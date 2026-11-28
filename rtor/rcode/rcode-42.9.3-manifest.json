@@ -1,0 +1,28 @@
+{
+ "artifacts": [
+  {
+   "built": "2026-11-28T12:43-07:00",
+   "file": "RCODE-android-42.9.3-debug.apk",
+   "platform": "android",
+   "sha256": "4ccfe62282499f920bd5035258c0b452ff16812bc30d0e3ed3077764a9da378e",
+   "size": 50420243,
+   "versionCode": 4293
+  }
+ ],
+ "built": "2026-11-28",
+ "changes": [
+  "on-device prompt trimmed (answers in seconds), 4096 ctx when RAM allows",
+  "fix stray 'null' prefix in streamed replies",
+  "network wording reflects the phone's real network",
+  "model switch ends leftover servers; debug intents rcode_model / rcode_download",
+  "RVM guest: LINUX RIZAL 1.1.1.6 onphone (riscv64) sha256 1cb5d6b6\u2026"
+ ],
+ "follows": {
+  "manifest_sha256": "5cb75e539898d00fd01887aeae034bbadaf18a684a543399ea09ddb5b5fc66c8",
+  "version": "42.9.2"
+ },
+ "note": "Android-only follow-up to 42.9.2; iOS/Mac stay on 42.9.2. Unsigned until the Decider's typed GHOSTKEY sign on the iPhone 17e.",
+ "schema": "rcode-release-manifest-v1",
+ "signed": false,
+ "version": "42.9.3"
+}
