@@ -1,7 +1,7 @@
 {
  "schema": "rzl.rtrackr.rtor-live.v2",
- "updated_at": "2026-11-28T13:38:24-07:00",
- "updated_at_mt": "Nov 28, 2026, 1:38:24 PM MT",
+ "updated_at": "2026-11-28T14:08:52-07:00",
+ "updated_at_mt": "Nov 28, 2026, 2:08:52 PM MT",
  "timezone": "America/Denver",
  "stale_after_s": 1200,
  "ghostchain": {
@@ -29,10 +29,10 @@
    "device": "rtor-neo-rtrackr-backside",
    "os": "darwin/arm64",
    "library_items": 1297,
-   "uptime_s": 74740,
+   "uptime_s": 76567,
    "magnet_ok": true,
-   "filechain_height": 1359,
-   "filechain_head": "60a35d35515e3efe7e7136a62d4c9ec53c11febf880a50faa66a3610333d2e22",
+   "filechain_height": 1360,
+   "filechain_head": "ab7b6087f16252d89069d471cddea05fecdec1e6921da6887bd1abe13f2a882a",
    "swarm_claim": "none claimed",
    "reseed": {
     "state": "waiting",
@@ -15639,13 +15639,13 @@
    "device": "rtor-android-moto-g-5G---2024",
    "version": "0.2.3",
    "files": 0,
-   "checked": "2026-11-28T13:33:48-07:00"
+   "checked": "2026-11-28T14:04:07-07:00"
   },
   {
    "name": "pixel",
    "reachable": false,
    "files": 0,
-   "checked": "2026-11-28T13:38:21-07:00"
+   "checked": "2026-11-28T14:08:40-07:00"
   }
  ],
  "devices": [
@@ -15657,14 +15657,14 @@
    "app": "rtor-live-report",
    "version": "1",
    "status": "live",
-   "reported_at": "2026-11-28T13:38:25-07:00",
-   "reported_at_mt": "Nov 28, 2026, 1:38:25 PM MT",
+   "reported_at": "2026-11-28T14:08:52-07:00",
+   "reported_at_mt": "Nov 28, 2026, 2:08:52 PM MT",
    "rtor": {
     "status": "up",
     "client": "RTOR GHOSTCHAIN cryptoclient 0.2.6.2",
     "device": "rtor-neo-rtrackr-backside",
     "library_items": 1297,
-    "chain_height": 1359
+    "chain_height": 1360
    },
    "files": 20,
    "peers_up": 0,
@@ -15721,7 +15721,7 @@
   "device_id": "neo",
   "device_name": "Neo",
   "role": "primary",
-  "lease_until": "2026-11-28T13:53:24-07:00",
+  "lease_until": "2026-11-28T14:23:52-07:00",
   "lease_s": 900,
   "failover": "Neo is primary. If this snapshot is older than stale_after_s, the next live device that holds a local publish mark and gh auth (LINUX-RIZAL when restored) takes the lease and writes rizal.pw. Phones report over RTOR only and never receive a publish token."
  },
