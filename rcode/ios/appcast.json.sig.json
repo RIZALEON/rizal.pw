@@ -1,10 +1,23 @@
 {
- "kind": "appcast",
+ "approval": "auto-sign policy t672u+t673u/t674u (allowlist + provenance; no typed command)",
  "id": "appcast.rcode.ios",
- "version": "20261119T013000Z",
+ "keyId": "7c843e232d28",
+ "kind": "appcast",
+ "label": "ASSM GHOSTMACHINE @chaserizal INDIGHOST KEY RZL111682",
  "name": "appcast.json",
- "size": 1871,
+ "rootP256": "MEYCIQDfH+l3mfudhaR1YzxHXgdpUJS6Bs80arw6WXY4rAIeXwIhAN2SHMp3ba9vOikfNeqv7vcVBWPIONSwvp7bdf3v6CEc",
  "sha256": "5bcd6c253177f5f31a3d78f6085b02fedf320760dd5fd406f524aa6d997e0503",
- "ed25519": "tNFNKjsQ/xD/sTt5MIwqy1nKNzGufs6Io7IbjsntxHdNtyHeRzDDnWdeIzTLVU3IiY+a/dHh4880sU1WztglDA==",
- "keyId": "e5833fdfbbfe"
+ "signedAt": "2026-11-28T20:05:15Z",
+ "size": 1871,
+ "version": "20261119T013000Z",
+ "previous_sidecar": {
+  "kind": "appcast",
+  "id": "appcast.rcode.ios",
+  "version": "20261119T013000Z",
+  "name": "appcast.json",
+  "size": 1871,
+  "sha256": "5bcd6c253177f5f31a3d78f6085b02fedf320760dd5fd406f524aa6d997e0503",
+  "ed25519": "tNFNKjsQ/xD/sTt5MIwqy1nKNzGufs6Io7IbjsntxHdNtyHeRzDDnWdeIzTLVU3IiY+a/dHh4880sU1WztglDA==",
+  "keyId": "e5833fdfbbfe"
+ }
 }
