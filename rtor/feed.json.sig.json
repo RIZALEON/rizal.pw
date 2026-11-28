@@ -1,10 +1,23 @@
 {
- "kind": "web",
+ "approval": "auto-sign policy t672u+t673u/t674u (allowlist + provenance; no typed command)",
  "id": "rtor-feed.rizal.pw",
- "version": "20261118-5",
+ "keyId": "7c843e232d28",
+ "kind": "web",
+ "label": "ASSM GHOSTMACHINE @chaserizal INDIGHOST KEY RZL111682",
  "name": "feed.json",
- "size": 13858,
- "sha256": "f54159f9141b5ec9e4e7db00ed3159430166465ca5fbacfe041e3995e58db402",
- "ed25519": "DQhHl/MctuCBEzvbY3/QboAURPXGkDf7oMqq6ThutE1gQeZwc9PDA/ZfxdSavEdiw8kVsNM+qhu8P/8ysyOEDw==",
- "keyId": "e5833fdfbbfe"
+ "rootP256": "MEQCIAz/cjpApBv7VQvAr8lshaTVwn2AWBhxY3yZbp/bmRjhAiAy1FI5HLbM/JWZq5QgPqYu2NbUjJfb1ct99MAYd1RqCQ==",
+ "sha256": "035fc0b3750f37601362e057f4840723a4d060d27e3e270434384a92fae6e41e",
+ "signedAt": "2026-11-28T20:08:52Z",
+ "size": 25360,
+ "version": "20261126-1",
+ "previous_sidecar": {
+  "kind": "web",
+  "id": "rtor-feed.rizal.pw",
+  "version": "20261118-5",
+  "name": "feed.json",
+  "size": 13858,
+  "sha256": "f54159f9141b5ec9e4e7db00ed3159430166465ca5fbacfe041e3995e58db402",
+  "ed25519": "DQhHl/MctuCBEzvbY3/QboAURPXGkDf7oMqq6ThutE1gQeZwc9PDA/ZfxdSavEdiw8kVsNM+qhu8P/8ysyOEDw==",
+  "keyId": "e5833fdfbbfe"
+ }
 }
