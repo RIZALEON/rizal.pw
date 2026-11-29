@@ -1,7 +1,7 @@
 {
  "schema": "rzl.rtrackr.rtor-live.v2",
- "updated_at": "2026-11-29T10:11:17-07:00",
- "updated_at_mt": "Nov 29, 2026, 10:11:17 AM MT",
+ "updated_at": "2026-11-29T10:26:33-07:00",
+ "updated_at_mt": "Nov 29, 2026, 10:26:33 AM MT",
  "timezone": "America/Denver",
  "stale_after_s": 1200,
  "ghostchain": {
@@ -29,7 +29,7 @@
    "device": "rtor-neo-rtrackr-backside",
    "os": "darwin/arm64",
    "library_items": 1299,
-   "uptime_s": 148712,
+   "uptime_s": 149628,
    "magnet_ok": true,
    "filechain_height": 1363,
    "filechain_head": "6daa928a1b79efce3c064a261ca5e281757b974a54f0fd5c2c919ca22021bc7f",
@@ -15663,13 +15663,13 @@
    "device": "rtor-android-moto-g-5G---2024",
    "version": "0.2.3",
    "files": 0,
-   "checked": "2026-11-29T10:07:29-07:00"
+   "checked": "2026-11-29T10:22:42-07:00"
   },
   {
    "name": "pixel",
    "reachable": false,
    "files": 0,
-   "checked": "2026-11-29T10:06:59-07:00"
+   "checked": "2026-11-29T10:22:12-07:00"
   }
  ],
  "devices": [
@@ -15681,8 +15681,8 @@
    "app": "rtor-live-report",
    "version": "1",
    "status": "live",
-   "reported_at": "2026-11-29T10:11:17-07:00",
-   "reported_at_mt": "Nov 29, 2026, 10:11:17 AM MT",
+   "reported_at": "2026-11-29T10:26:34-07:00",
+   "reported_at_mt": "Nov 29, 2026, 10:26:34 AM MT",
    "rtor": {
     "status": "up",
     "client": "RTOR GHOSTCHAIN cryptoclient 0.2.6.2",
@@ -15708,7 +15708,7 @@
    "app": "RDRAGON",
    "version": "1.0.6.8",
    "build": "88",
-   "status": "live",
+   "status": "stale",
    "reported_at": "2026-11-29T10:04:45-07:00",
    "reported_at_mt": "Nov 29, 2026, 10:04:45 AM MT",
    "rtor": {
@@ -15765,7 +15765,7 @@
   "device_id": "neo",
   "device_name": "Neo",
   "role": "primary",
-  "lease_until": "2026-11-29T10:26:17-07:00",
+  "lease_until": "2026-11-29T10:41:33-07:00",
   "lease_s": 900,
   "failover": "Neo is primary. If this snapshot is older than stale_after_s, the next live device that holds a local publish mark and gh auth (LINUX-RIZAL when restored) takes the lease and writes rizal.pw. Phones report over RTOR only and never receive a publish token."
  },
