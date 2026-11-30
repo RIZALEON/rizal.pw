@@ -1,7 +1,7 @@
 {
  "schema": "rzl.rtrackr.rtor-live.v2",
- "updated_at": "2026-11-30T12:19:46-07:00",
- "updated_at_mt": "Nov 30, 2026, 12:19:46 PM MT",
+ "updated_at": "2026-11-30T12:35:05-07:00",
+ "updated_at_mt": "Nov 30, 2026, 12:35:05 PM MT",
  "timezone": "America/Denver",
  "stale_after_s": 1200,
  "ghostchain": {
@@ -29,7 +29,7 @@
    "device": "rtor-neo-rtrackr-backside",
    "os": "darwin/arm64",
    "library_items": 1373,
-   "uptime_s": 11677,
+   "uptime_s": 12595,
    "magnet_ok": true,
    "filechain_height": 1389,
    "filechain_head": "3b5e69b5285b40b65448d63e6a3318ac7bc0902c413221c749bf636cdc7df9d0",
@@ -16542,13 +16542,13 @@
    "name": "moto",
    "reachable": false,
    "files": 0,
-   "checked": "2026-11-30T12:18:56-07:00"
+   "checked": "2026-11-30T12:34:03-07:00"
   },
   {
    "name": "pixel",
    "reachable": false,
    "files": 0,
-   "checked": "2026-11-30T12:18:58-07:00"
+   "checked": "2026-11-30T12:34:06-07:00"
   }
  ],
  "devices": [
@@ -16560,8 +16560,8 @@
    "app": "rtor-live-report",
    "version": "1",
    "status": "live",
-   "reported_at": "2026-11-30T12:19:47-07:00",
-   "reported_at_mt": "Nov 30, 2026, 12:19:47 PM MT",
+   "reported_at": "2026-11-30T12:35:05-07:00",
+   "reported_at_mt": "Nov 30, 2026, 12:35:05 PM MT",
    "rtor": {
     "status": "up",
     "client": "RTOR GHOSTCHAIN cryptoclient 0.2.6.2",
@@ -16587,7 +16587,7 @@
    "app": "RDRAGON",
    "version": "1.0.6.8",
    "build": "88",
-   "status": "live",
+   "status": "stale",
    "reported_at": "2026-11-30T12:00:42-07:00",
    "reported_at_mt": "Nov 30, 2026, 12:00:42 PM MT",
    "rtor": {
@@ -16644,7 +16644,7 @@
   "device_id": "neo",
   "device_name": "Neo",
   "role": "primary",
-  "lease_until": "2026-11-30T12:34:46-07:00",
+  "lease_until": "2026-11-30T12:50:05-07:00",
   "lease_s": 900,
   "failover": "Neo is primary. If this snapshot is older than stale_after_s, the next live device that holds a local publish mark and gh auth (LINUX-RIZAL when restored) takes the lease and writes rizal.pw. Phones report over RTOR only and never receive a publish token."
  },
