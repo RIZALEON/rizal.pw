@@ -1,7 +1,7 @@
 {
  "schema": "rzl.rtrackr.rtor-live.v2",
- "updated_at": "2026-11-30T09:16:40-07:00",
- "updated_at_mt": "Nov 30, 2026, 9:16:40 AM MT",
+ "updated_at": "2026-11-30T10:32:45-07:00",
+ "updated_at_mt": "Nov 30, 2026, 10:32:45 AM MT",
  "timezone": "America/Denver",
  "stale_after_s": 1200,
  "ghostchain": {
@@ -28,8 +28,8 @@
    "swarm": "up",
    "device": "rtor-neo-rtrackr-backside",
    "os": "darwin/arm64",
-   "library_items": 1306,
-   "uptime_s": 691,
+   "library_items": 1308,
+   "uptime_s": 5256,
    "magnet_ok": true,
    "filechain_height": 1364,
    "filechain_head": "72a8ef3a80b9e0072b46e96ec07df49f10fbc6cb256f97364d11f56b068edac8",
@@ -210,6 +210,18 @@
   {
    "name": "rtor-live-report-iphone-17e.json",
    "type": "crypto-json",
+   "sha256": "141be495b81c85171e558bba36c350d4932021dc0b39db15adb3d6266584bd0b",
+   "size": 2192,
+   "verified": true,
+   "seeding": true,
+   "leeching": true,
+   "up_bps": 0,
+   "down_bps": 0,
+   "magnet": "magnet:?xt=urn:sha256:141be495b81c85171e558bba36c350d4932021dc0b39db15adb3d6266584bd0b&dn=rtor-live-report-iphone-17e.json&tr=https://rizal.pw/rtrackr&xl=2192"
+  },
+  {
+   "name": "rtor-live-report-iphone-17e.json",
+   "type": "crypto-json",
    "sha256": "312f34a8473776f0535380149c6353b71eec10adfaf177822923cb7ba981c300",
    "size": 2191,
    "verified": true,
@@ -266,6 +278,18 @@
    "up_bps": 0,
    "down_bps": 0,
    "magnet": "magnet:?xt=urn:sha256:6f7b9ac6d50ebbdf71d6c49551725dd276a26406b330009a9b7dde403405ca88&dn=rtor-live-report-iphone-17e.json&tr=https://rizal.pw/rtrackr&xl=2189"
+  },
+  {
+   "name": "rtor-live-report-iphone-17e.json",
+   "type": "crypto-json",
+   "sha256": "7483820e229d85c5d58afa4f200aaa2fe1c91a0e576b243271fd261ee17256e9",
+   "size": 2192,
+   "verified": true,
+   "seeding": true,
+   "leeching": true,
+   "up_bps": 0,
+   "down_bps": 0,
+   "magnet": "magnet:?xt=urn:sha256:7483820e229d85c5d58afa4f200aaa2fe1c91a0e576b243271fd261ee17256e9&dn=rtor-live-report-iphone-17e.json&tr=https://rizal.pw/rtrackr&xl=2192"
   },
   {
    "name": "rtor-live-report-iphone-17e.json",
@@ -15738,13 +15762,13 @@
    "name": "moto",
    "reachable": false,
    "files": 0,
-   "checked": "2026-11-30T09:12:51-07:00"
+   "checked": "2026-11-30T10:28:29-07:00"
   },
   {
    "name": "pixel",
    "reachable": false,
    "files": 0,
-   "checked": "2026-11-30T09:12:52-07:00"
+   "checked": "2026-11-30T10:28:31-07:00"
   }
  ],
  "devices": [
@@ -15756,13 +15780,13 @@
    "app": "rtor-live-report",
    "version": "1",
    "status": "live",
-   "reported_at": "2026-11-30T09:16:41-07:00",
-   "reported_at_mt": "Nov 30, 2026, 9:16:41 AM MT",
+   "reported_at": "2026-11-30T10:32:45-07:00",
+   "reported_at_mt": "Nov 30, 2026, 10:32:45 AM MT",
    "rtor": {
     "status": "up",
     "client": "RTOR GHOSTCHAIN cryptoclient 0.2.6.2",
     "device": "rtor-neo-rtrackr-backside",
-    "library_items": 1306,
+    "library_items": 1308,
     "chain_height": 1364
    },
    "files": 20,
@@ -15783,9 +15807,9 @@
    "app": "RDRAGON",
    "version": "1.0.6.8",
    "build": "88",
-   "status": "stale",
-   "reported_at": "2026-11-30T08:41:17-07:00",
-   "reported_at_mt": "Nov 30, 2026, 8:41:17 AM MT",
+   "status": "live",
+   "reported_at": "2026-11-30T10:19:58-07:00",
+   "reported_at_mt": "Nov 30, 2026, 10:19:58 AM MT",
    "rtor": {
     "client": "RDRAGON RTORKit",
     "library_items": 7,
@@ -15794,7 +15818,7 @@
     "version": "0.2.3"
    },
    "files": 6,
-   "peers_up": 1,
+   "peers_up": 0,
    "peers": 3,
    "assm_sync": {
     "peer": true,
@@ -15840,7 +15864,7 @@
   "device_id": "neo",
   "device_name": "Neo",
   "role": "primary",
-  "lease_until": "2026-11-30T09:31:40-07:00",
+  "lease_until": "2026-11-30T10:47:45-07:00",
   "lease_s": 900,
   "failover": "Neo is primary. If this snapshot is older than stale_after_s, the next live device that holds a local publish mark and gh auth (LINUX-RIZAL when restored) takes the lease and writes rizal.pw. Phones report over RTOR only and never receive a publish token."
  },
