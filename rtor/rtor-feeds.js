@@ -20,6 +20,9 @@
   function expectFor(url) {
     var u = pathOf(url); if (!u) return null; var p = u.pathname.replace(/^\/+/, ''), name = p.split('/').pop(), m;
     if (p === 'rdragon-version.json') return { id: 'rizal.pw-version', name: name };
+    if (p === 'rdragon-cryptosocial/rdragon-reply.rzl.js') return { id: 'rdragon-reply', name: name };
+    if (p === 'rdragon-cryptosocial/engine/answers.json') return { id: 'rdragon.answers-pack', name: name };
+    if (p === 'rdragon-cryptosocial/site-posts.json') return { id: 'rdragon.site-posts', name: name };
     if (p === 'rwallet-v6/RWALLET.sha256') return { id: 'rwallet-v6', name: name };
     if (p === 'ALL-APPCASTS.json') return { id: 'all-appcasts', name: name };
     if (p === 'terraformya/updates/manifest.json') return { id: 'terraformya-updates', name: name };

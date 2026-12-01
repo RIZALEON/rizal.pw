@@ -28,7 +28,7 @@ const fs = require('fs'), path = require('path'), crypto = require('crypto');
 const ROOT = path.join(__dirname, '..', '..');
 const HOST = fs.existsSync(path.join(ROOT, 'CNAME')) ? fs.readFileSync(path.join(ROOT, 'CNAME'), 'utf8').trim() : 'rizal.pw';
 const PEER = HOST === 'rizal.pw' ? 'rizal.info' : 'rizal.pw';
-const FEED_VERSION = '20261126-1'; // bump by hand when the feed content changes (entries, seeder claim, anything); every bump needs a new feed.json.sig.json
+const FEED_VERSION = '20261201-1'; // bump by hand when the feed content changes (entries, seeder claim, anything); every bump needs a new feed.json.sig.json
 const KEY_ID = 'e5833fdfbbfe';
 const PUBKEY_B64 = 'zs7M4OOB0zQhWOQw3SHpAY+XYxbZJvcPESy1y400Ti0='; // pinned owner Ed25519 public key (same as rtor/rtor-verify.js)
 const FEED_ID = 'rtor-feed.rizal.pw';
@@ -66,6 +66,11 @@ function list(assumeSigned) {
   const out = [];
   const add = (p, kind, id, version, role) => { if (!has(p)) return; const b = rd(p); out.push({ kind, id, version: String(version), name: path.basename(p), size: b.length, sha256: sha(b), url: '/' + p, sig: '/' + p + '.sig.json', role }); };
   if (has('rdragon-version.json')) add('rdragon-version.json', 'web', 'rizal.pw-version', JSON.parse(rd('rdragon-version.json')).v, 'site version manifest (RDIAG in-page updater gate)');
+  if (has('rdragon-cryptosocial/rdragon-reply.rzl.js')) add('rdragon-cryptosocial/rdragon-reply.rzl.js', 'web', 'rdragon-reply', '1.4-t229u-offline-pack-20261130', 'RDRAGON reply client 1.4 (offline pack first)');
+  if (has('rdragon-cryptosocial/engine/answers.json')) add('rdragon-cryptosocial/engine/answers.json', 'web', 'rdragon.answers-pack', '64-t229u-20261130', 'RDRAGON answers pack (64 entries, including KROG and can-you-reply)');
+  if (has('rdragon-cryptosocial/site-posts.json')) { let sv; try { sv = stamp(JSON.parse(rd('rdragon-cryptosocial/site-posts.json')).updated); } catch (e) { sv = null; }
+    add('rdragon-cryptosocial/site-posts.json', 'web', 'rdragon.site-posts', sv || ('sha-' + sha(rd('rdragon-cryptosocial/site-posts.json')).slice(0, 12)), 'ASSM public site posts (static, unsigned, add-only)'); }
+
   if (has('rwallet-v6/RWALLET.sha256')) add('rwallet-v6/RWALLET.sha256', 'web', 'rwallet-v6', has('rwallet-v6/RWALLET.version') ? rd('rwallet-v6/RWALLET.version').toString().trim() : 'unversioned', 'RWALLET v6 signed file list (drift check)');
   if (has('ALL-APPCASTS.json')) add('ALL-APPCASTS.json', 'appcast', 'all-appcasts', 'sha-' + sha(rd('ALL-APPCASTS.json')).slice(0, 12), 'appcast index');
   const casts = [];

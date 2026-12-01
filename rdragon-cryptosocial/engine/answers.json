@@ -2,7 +2,7 @@
   "v": 1,
   "kind": "rdragon.answers",
   "version": "nostore-relay-20261028",
-  "note": "Normalized-q → sealed FAQ stubs served before granite. GHOSTMACHINE fan-out stamps strong ENJIN/IBM hits into this pack on the next deploy. Keep public-safe: no IPs, keys, wallets, or device names. Empty entries allowed; loader must not throw.",
+  "note": "Normalized-q → sealed FAQ stubs served before granite. GHOSTMACHINE fan-out stamps strong ENJIN/IBM hits into this pack on the next deploy. Keep public-safe: no IPs, keys, wallets, or device names. Empty entries allowed; loader must not throw. t229u/t230u: added local KROG and can-you-reply pack entries for offline answers; not a live-site deploy.",
   "answers": [
     {
       "nq": [
@@ -474,6 +474,33 @@
       ],
       "a": "Pick one language (JavaScript or Python), follow a free beginner course, and build a tiny project each week. Finishing small things beats reading big books.",
       "src": "pack:nostore-20261028"
+    },
+    {
+      "nq": [
+        "what is krog",
+        "what's krog",
+        "whats krog",
+        "who is krog",
+        "who is @krog",
+        "explain krog",
+        "tell me about krog",
+        "what is @krog"
+      ],
+      "a": "KROG (@krog) is the ASSM test bot. It can post and reply only. It never gets the owner's signer, wallet, approval, or mint paths. RDRAGON does not answer KROG, and KROG does not answer RDRAGON.",
+      "src": "card:krog-t229u"
+    },
+    {
+      "nq": [
+        "can you reply",
+        "can you reply?",
+        "could you reply",
+        "please reply",
+        "can rdragon reply",
+        "can you answer",
+        "reply to this"
+      ],
+      "a": "Yes. RDRAGON answers from the local answers pack or the on-device model, online or offline, on this device. A question is not queued on Neo just to get a first answer.",
+      "src": "card:reply-t229u"
     }
   ]
 }
