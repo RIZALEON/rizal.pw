@@ -3,7 +3,7 @@
 (function (root) {
   var CORE_SHA = '87e93fe344ef306229e1dd07953901b7387532e855683dee0438f1988a7599c7';
   var REC_EXCLUDE = ['record_sha256', 'rstamp', 'signature', 'signed', 'status', 'lifecycle', 'verify'];
-  var POST_EXCLUDE = ['post_sha256', 'rstamp', 'signature', 'signed', 'superseded', 'superseded_by', 'superseded_at', 'supersede_note', 'verify', 'badge'];
+  var POST_EXCLUDE = ['post_sha256', 'rstamp', 'signature', 'signed', 'superseded', 'superseded_by', 'superseded_at', 'supersede_note', 'verify', 'badge', 'seq', 'prev', 'hash'];
   var INDEX_EXCLUDE = ['index_sha256', 'index_stamp', 'signature', 'signed', 'status', 'verify'];
   function cjson(v) {
     if (Array.isArray(v)) return '[' + v.map(cjson).join(',') + ']';

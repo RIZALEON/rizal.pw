@@ -3,10 +3,68 @@
   "app_id": "renjin",
   "display_name": "RENJIN",
   "add_only": true,
-  "records": [],
+  "records": [
+    {
+      "schema": "rzl.rsync.version-record.v1",
+      "status": "pending",
+      "signed": false,
+      "signature": null,
+      "signature_slot": "reserved for GHOSTCHAIN GHOSTKEY (inside the RVM only the GHOSTKEY signs; bots never sign)",
+      "lifecycle": {
+        "superseded": false,
+        "superseded_by": null
+      },
+      "record_id": "renjin/unbuilt/none/unbuilt",
+      "app_id": "renjin",
+      "display_name": "RENJIN",
+      "platform": "linux",
+      "bundle_id": null,
+      "version": "unbuilt",
+      "build": "none",
+      "build_num": 0,
+      "location": {
+        "id": "none",
+        "kind": "host",
+        "observed_via": "BUILD LOCATIONS 2026-12-01: no build row (XRCODE package mentions a RENJIN Linux seat only)"
+      },
+      "artifact": {
+        "name": null,
+        "size": null,
+        "sha256": null,
+        "storage": "hash-only",
+        "refs": []
+      },
+      "source": {
+        "note": "XRCODE 0.2.2-hybrid notes a RENJIN Linux seat; no RENJIN build row or artifact hash recorded"
+      },
+      "supersedes": null,
+      "observation": "unbuilt",
+      "note": "No build row in BUILD LOCATIONS 2026-12-01. Recorded as unbuilt; no version invented.",
+      "stamp_chain": "neo.rsync",
+      "record_sha256": "adfbd3a14f3ea764bfc1a198343c4237f1ddef67ba883f39d51645ae292e98da",
+      "rstamp": {
+        "schema": "rstamp/1",
+        "created_utc": "2026-12-01T16:50:01.000Z",
+        "local": "2026-12-01T09:50:01.000-07:00",
+        "tz": "America/Denver",
+        "epoch_ms": 1796143801000,
+        "seq": 16,
+        "online": false,
+        "label": "rv1:adfbd3a14f3ea764bfc1a198343c4237f1ddef67ba883f39d51645ae292e98da",
+        "prev": "d46df7ae052e9c3a5d8127c29ffc414491d831fba94aba20933b3e35793e1951",
+        "geo": null,
+        "hash": "96c1885f987a35aacd90a76acb671404b932ff78afd9c2565d0a789f4430c658",
+        "id": "RSTAMP-96C1885F987A"
+      }
+    }
+  ],
   "derived": {
     "note": "derived view, recomputed by every reader; never trusted over records",
-    "current": {},
-    "newest": {}
+    "current": {
+      "linux@none": "renjin/unbuilt/none/unbuilt"
+    },
+    "newest": {
+      "linux": "renjin/unbuilt/none/unbuilt"
+    }
   }
 }
