@@ -1,0 +1,150 @@
+{
+  "schema": "rzl.rsync.app-manifest.v1",
+  "app_id": "rcode",
+  "display_name": "RCODE",
+  "add_only": true,
+  "records": [
+    {
+      "schema": "rzl.rsync.version-record.v1",
+      "status": "pending",
+      "signed": false,
+      "signature": null,
+      "signature_slot": "reserved for GHOSTCHAIN GHOSTKEY (inside the RVM only the GHOSTKEY signs; bots never sign)",
+      "lifecycle": {
+        "superseded": false,
+        "superseded_by": null
+      },
+      "record_id": "rcode/ios/17e/1.0+42.9.11",
+      "app_id": "rcode",
+      "display_name": "RCODE",
+      "platform": "ios",
+      "bundle_id": "info.rizal.rcode",
+      "version": "1.0",
+      "build": "42.9.11",
+      "build_num": null,
+      "build_sort": [
+        42,
+        9,
+        11
+      ],
+      "location": {
+        "id": "17e",
+        "kind": "device",
+        "observed_via": "rklowd-hub devicectl"
+      },
+      "artifact": {
+        "name": "RCODE-1.0-42.9.11.zip",
+        "size": 1861564287,
+        "sha256": "cbd1fb584462adde259d062e71c01770913aab994ca8a69a3dec612c8ca991e3",
+        "storage": "hash-only",
+        "refs": [
+          {
+            "kind": "drive-private"
+          },
+          {
+            "kind": "github-draft-release",
+            "repo": "RIZALEON/RCODE",
+            "intended_tag": "device-17e-rcode-42.9.11"
+          }
+        ]
+      },
+      "source": {
+        "repo": "RIZALEON/RCODE",
+        "branch": "backup/device-17e-20261130",
+        "commit": "b02f051169b1420b09d389de303ebb27289d8184",
+        "note": "tree is 42.9.13; 42.9.11 has no own tree"
+      },
+      "supersedes": null,
+      "stamp_chain": "neo.rsync",
+      "record_sha256": "613d48ff87efa612e13afb86ece7cdbef33357131bc9292e28157f3390fdedfe",
+      "rstamp": {
+        "schema": "rstamp/1",
+        "created_utc": "2026-12-01T14:20:03.000Z",
+        "local": "2026-12-01T07:20:03.000-07:00",
+        "tz": "America/Denver",
+        "epoch_ms": 1796134803000,
+        "seq": 3,
+        "online": false,
+        "label": "rv1:613d48ff87efa612e13afb86ece7cdbef33357131bc9292e28157f3390fdedfe",
+        "prev": "a828040a1cd0d52624cc5d2f2338c24ec1d57635cb08f0c395ff2785bf0a6016",
+        "geo": null,
+        "hash": "abe28b09797096882a7a118549884458480807e236b18a9a375f9c0fce992f5d",
+        "id": "RSTAMP-ABE28B097970"
+      }
+    },
+    {
+      "schema": "rzl.rsync.version-record.v1",
+      "status": "pending",
+      "signed": false,
+      "signature": null,
+      "signature_slot": "reserved for GHOSTCHAIN GHOSTKEY (inside the RVM only the GHOSTKEY signs; bots never sign)",
+      "lifecycle": {
+        "superseded": false,
+        "superseded_by": null
+      },
+      "record_id": "rcode/macos/neo-dock/1.0+42.9.13",
+      "app_id": "rcode",
+      "display_name": "RCODE",
+      "platform": "macos",
+      "bundle_id": "info.rizal.rcode",
+      "version": "1.0",
+      "build": "42.9.13",
+      "build_num": null,
+      "build_sort": [
+        42,
+        9,
+        13
+      ],
+      "location": {
+        "id": "neo-dock",
+        "kind": "host",
+        "observed_via": "BUILD LOCATIONS inventory 2026-12-01"
+      },
+      "artifact": {
+        "name": "RCODE-1.0-42.9.13.zip",
+        "size": 106662831,
+        "sha256": "d2a0f24352bbc02e8a9c308f2ba61f8b7864df7e91178afb8baa8063f9da5994",
+        "storage": "hash-only",
+        "refs": [
+          {
+            "kind": "drive-private"
+          }
+        ]
+      },
+      "source": {
+        "repo": "RIZALEON/RCODE",
+        "branch": "rcode-macos-parity-20261127",
+        "commit": "9854759",
+        "dirty": 53
+      },
+      "supersedes": null,
+      "stamp_chain": "neo.rsync",
+      "record_sha256": "c343eb1bb61ba5e9f85f6fe5de036660e642be09d7925b728e89f6e4fb12a5e3",
+      "rstamp": {
+        "schema": "rstamp/1",
+        "created_utc": "2026-12-01T14:20:04.000Z",
+        "local": "2026-12-01T07:20:04.000-07:00",
+        "tz": "America/Denver",
+        "epoch_ms": 1796134804000,
+        "seq": 4,
+        "online": false,
+        "label": "rv1:c343eb1bb61ba5e9f85f6fe5de036660e642be09d7925b728e89f6e4fb12a5e3",
+        "prev": "abe28b09797096882a7a118549884458480807e236b18a9a375f9c0fce992f5d",
+        "geo": null,
+        "hash": "ffc8a706132c340290ba4b843c3809b118a3328c8bf608b2259cb0ce96fa589b",
+        "id": "RSTAMP-FFC8A706132C"
+      }
+    }
+  ],
+  "derived": {
+    "note": "derived view, recomputed by every reader; never trusted over records",
+    "current": {
+      "ios@17e": "rcode/ios/17e/1.0+42.9.11",
+      "macos@neo-dock": "rcode/macos/neo-dock/1.0+42.9.13"
+    },
+    "newest": {
+      "ios": "rcode/ios/17e/1.0+42.9.11",
+      "macos": "rcode/macos/neo-dock/1.0+42.9.13"
+    }
+  }
+}

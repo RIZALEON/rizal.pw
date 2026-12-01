@@ -1,0 +1,75 @@
+{
+  "schema": "rzl.rsync.app-manifest.v1",
+  "app_id": "rtor",
+  "display_name": "RTOR",
+  "add_only": true,
+  "records": [
+    {
+      "schema": "rzl.rsync.version-record.v1",
+      "status": "pending",
+      "signed": false,
+      "signature": null,
+      "signature_slot": "reserved for GHOSTCHAIN GHOSTKEY (inside the RVM only the GHOSTKEY signs; bots never sign)",
+      "lifecycle": {
+        "superseded": false,
+        "superseded_by": null
+      },
+      "record_id": "rtor/macos/neo-dock/0.2.3+6",
+      "app_id": "rtor",
+      "display_name": "RTOR",
+      "platform": "macos",
+      "bundle_id": null,
+      "version": "0.2.3",
+      "build": "6",
+      "build_num": 6,
+      "location": {
+        "id": "neo-dock",
+        "kind": "host",
+        "observed_via": "BUILD LOCATIONS inventory 2026-12-01"
+      },
+      "artifact": {
+        "name": "RTOR-0.2.3-6.zip",
+        "size": 409145,
+        "sha256": "050089ea9b69119622a7153b6ef8c1108162748d8572d308293e5b4a90ea83a3",
+        "storage": "hash-only",
+        "refs": [
+          {
+            "kind": "drive-public",
+            "folder": "BUILD-BACKUP-20261130"
+          }
+        ]
+      },
+      "source": {
+        "repo": null,
+        "commit": null,
+        "note": "no git; no Xcode project found"
+      },
+      "supersedes": null,
+      "stamp_chain": "neo.rsync",
+      "record_sha256": "4bfbf9ff5c865b4326a156982052c38e58b7d7e69160923c40786a458ee29721",
+      "rstamp": {
+        "schema": "rstamp/1",
+        "created_utc": "2026-12-01T14:20:13.000Z",
+        "local": "2026-12-01T07:20:13.000-07:00",
+        "tz": "America/Denver",
+        "epoch_ms": 1796134813000,
+        "seq": 13,
+        "online": false,
+        "label": "rv1:4bfbf9ff5c865b4326a156982052c38e58b7d7e69160923c40786a458ee29721",
+        "prev": "517c8a9dc3fce474a5f63f45df6d073db84573f653918462ded6146a7c4eb214",
+        "geo": null,
+        "hash": "7b7c6d3d4d5d145383740a4d399ef606ac7ff6fbea4cf1433860882b537b5df3",
+        "id": "RSTAMP-7B7C6D3D4D5D"
+      }
+    }
+  ],
+  "derived": {
+    "note": "derived view, recomputed by every reader; never trusted over records",
+    "current": {
+      "macos@neo-dock": "rtor/macos/neo-dock/0.2.3+6"
+    },
+    "newest": {
+      "macos": "rtor/macos/neo-dock/0.2.3+6"
+    }
+  }
+}

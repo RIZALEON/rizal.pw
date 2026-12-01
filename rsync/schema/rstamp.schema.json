@@ -1,0 +1,22 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "rzl:rstamp/1",
+ "title": "RSTAMP stamp (rstamp/1, RSTAMP 0.1.0 core)",
+ "type": "object",
+ "required": ["schema", "created_utc", "local", "tz", "epoch_ms", "seq", "online", "label", "prev", "geo", "hash", "id"],
+ "properties": {
+  "schema": {"const": "rstamp/1"},
+  "created_utc": {"type": "string"},
+  "local": {"type": "string"},
+  "tz": {"type": "string"},
+  "epoch_ms": {"type": "integer"},
+  "seq": {"type": "integer", "minimum": 0},
+  "online": {"type": ["boolean", "null"]},
+  "label": {"type": "string", "maxLength": 80, "pattern": "^(rv1|rp1|rb1|ri1):[0-9a-f]{64}$"},
+  "prev": {"type": "string", "pattern": "^(GENESIS|[0-9a-f]{64})$"},
+  "geo": {"type": ["object", "null"]},
+  "hash": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+  "id": {"type": "string", "pattern": "^RSTAMP-[0-9A-F]{12}$"}
+ },
+ "additionalProperties": false
+}

@@ -1,0 +1,75 @@
+{
+  "schema": "rzl.rsync.app-manifest.v1",
+  "app_id": "rscribe",
+  "display_name": "ЯSCRIBE",
+  "add_only": true,
+  "records": [
+    {
+      "schema": "rzl.rsync.version-record.v1",
+      "status": "pending",
+      "signed": false,
+      "signature": null,
+      "signature_slot": "reserved for GHOSTCHAIN GHOSTKEY (inside the RVM only the GHOSTKEY signs; bots never sign)",
+      "lifecycle": {
+        "superseded": false,
+        "superseded_by": null
+      },
+      "record_id": "rscribe/macos/neo-dock/0.5.0+2026113001",
+      "app_id": "rscribe",
+      "display_name": "ЯSCRIBE",
+      "platform": "macos",
+      "bundle_id": null,
+      "version": "0.5.0",
+      "build": "2026113001",
+      "build_num": 2026113001,
+      "location": {
+        "id": "neo-dock",
+        "kind": "host",
+        "observed_via": "BUILD LOCATIONS inventory 2026-12-01"
+      },
+      "artifact": {
+        "name": "RSCRIBE-0.5.0-2026113001.zip",
+        "size": 7412569,
+        "sha256": "585cb7a905934bb97ddf294906c147df02dd48f58dd9e943e252d9d8bdaf1018",
+        "storage": "hash-only",
+        "refs": [
+          {
+            "kind": "drive-public",
+            "folder": "BUILD-BACKUP-20261130"
+          }
+        ]
+      },
+      "source": {
+        "repo": null,
+        "commit": null,
+        "note": "no git on the live tree"
+      },
+      "supersedes": null,
+      "stamp_chain": "neo.rsync",
+      "record_sha256": "bf4328849f2a6776aeb9039bdbcbb4708ebc7bf2a4969022cda5df803aaf0f1d",
+      "rstamp": {
+        "schema": "rstamp/1",
+        "created_utc": "2026-12-01T14:20:06.000Z",
+        "local": "2026-12-01T07:20:06.000-07:00",
+        "tz": "America/Denver",
+        "epoch_ms": 1796134806000,
+        "seq": 6,
+        "online": false,
+        "label": "rv1:bf4328849f2a6776aeb9039bdbcbb4708ebc7bf2a4969022cda5df803aaf0f1d",
+        "prev": "ce7e916520e2f260aebee158474a82edbcf1ca587430bce65ebc9a8978d8630f",
+        "geo": null,
+        "hash": "4f12d92b4b83668d45d74cf94bd887aa03fa1a295da8ba7e54fec1b2c9db272d",
+        "id": "RSTAMP-4F12D92B4B83"
+      }
+    }
+  ],
+  "derived": {
+    "note": "derived view, recomputed by every reader; never trusted over records",
+    "current": {
+      "macos@neo-dock": "rscribe/macos/neo-dock/0.5.0+2026113001"
+    },
+    "newest": {
+      "macos": "rscribe/macos/neo-dock/0.5.0+2026113001"
+    }
+  }
+}

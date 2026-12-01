@@ -1,0 +1,75 @@
+{
+  "schema": "rzl.rsync.app-manifest.v1",
+  "app_id": "rbowzr",
+  "display_name": "ЯBOWZR",
+  "add_only": true,
+  "records": [
+    {
+      "schema": "rzl.rsync.version-record.v1",
+      "status": "pending",
+      "signed": false,
+      "signature": null,
+      "signature_slot": "reserved for GHOSTCHAIN GHOSTKEY (inside the RVM only the GHOSTKEY signs; bots never sign)",
+      "lifecycle": {
+        "superseded": false,
+        "superseded_by": null
+      },
+      "record_id": "rbowzr/macos/neo-dock/2.1.9+2026113001",
+      "app_id": "rbowzr",
+      "display_name": "ЯBOWZR",
+      "platform": "macos",
+      "bundle_id": "info.rizal.rbowzr.native",
+      "version": "2.1.9",
+      "build": "2026113001",
+      "build_num": 2026113001,
+      "location": {
+        "id": "neo-dock",
+        "kind": "host",
+        "observed_via": "BUILD LOCATIONS inventory 2026-12-01"
+      },
+      "artifact": {
+        "name": "RBOWZR-2.1.9-2026113001.zip",
+        "size": 638146402,
+        "sha256": "c63695d855fe5c8212a4c784710f051bf85258fdd9cc2a7f52c12c9ec2e02232",
+        "storage": "hash-only",
+        "refs": [
+          {
+            "kind": "drive-public",
+            "folder": "BUILD-BACKUP-20261130"
+          }
+        ]
+      },
+      "source": {
+        "repo": null,
+        "commit": null,
+        "note": "no git on the live tree; Xcode pbx bundle id is info.rizal.rbowzr.rw"
+      },
+      "supersedes": null,
+      "stamp_chain": "neo.rsync",
+      "record_sha256": "6dea549093b5a00df6c8a35766ceb8a1e5e89916fe22d2c2d07eb5ae1492ae86",
+      "rstamp": {
+        "schema": "rstamp/1",
+        "created_utc": "2026-12-01T14:20:07.000Z",
+        "local": "2026-12-01T07:20:07.000-07:00",
+        "tz": "America/Denver",
+        "epoch_ms": 1796134807000,
+        "seq": 7,
+        "online": false,
+        "label": "rv1:6dea549093b5a00df6c8a35766ceb8a1e5e89916fe22d2c2d07eb5ae1492ae86",
+        "prev": "4f12d92b4b83668d45d74cf94bd887aa03fa1a295da8ba7e54fec1b2c9db272d",
+        "geo": null,
+        "hash": "8bbb4ee28bb6cf50325f41affa7c066e209116693d8888f2cdde42ea0ffe7873",
+        "id": "RSTAMP-8BBB4EE28BB6"
+      }
+    }
+  ],
+  "derived": {
+    "note": "derived view, recomputed by every reader; never trusted over records",
+    "current": {
+      "macos@neo-dock": "rbowzr/macos/neo-dock/2.1.9+2026113001"
+    },
+    "newest": {
+      "macos": "rbowzr/macos/neo-dock/2.1.9+2026113001"
+    }
+  }
+}

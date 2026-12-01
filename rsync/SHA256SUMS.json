@@ -1,0 +1,102 @@
+{
+  "schema": "rzl.rsync.publish-manifest.v1",
+  "dry": true,
+  "generated_at_local": "Tue Dec 01 2026 07:20:00 GMT-0700 (Mountain Standard Time)",
+  "feed_version": "20261201-r1",
+  "feed_seq": 1,
+  "records": 14,
+  "files": {
+    "rsync/apps/rdragon.json": {
+      "sha256": "251609a6412b3fb3bb398c1e0fe66edb8a78b78632ea969bb3d6d16bd4036531",
+      "size": 6500
+    },
+    "rsync/apps/thundr.json": {
+      "sha256": "fa949e9877a868c97e04f5c7de2d018e24e8442b6540861c37dc606de4b57695",
+      "size": 4126
+    },
+    "rsync/apps/rbemax.json": {
+      "sha256": "445e40e6101b1c163ccc9495dfeec0b41b7b850b75060bc05bcc4ed139c7c985",
+      "size": 271
+    },
+    "rsync/apps/renjin.json": {
+      "sha256": "8123dc49e8ff6efb5c50bd50f433fb9a5b028812c188d33c064b221bfc7d62fa",
+      "size": 271
+    },
+    "rsync/apps/terraformr.json": {
+      "sha256": "7fc16ea41f816ece057855fc072559e9850a5496e27beaea993e1faf2351e968",
+      "size": 2560
+    },
+    "rsync/apps/rcode.json": {
+      "sha256": "ec770f7de52fb23ede1233ccc8ed754c66181314ef61a448c195b2d08ae2bca9",
+      "size": 4674
+    },
+    "rsync/apps/rmail.json": {
+      "sha256": "9b604e8a73525955be57822331ebcb1e12b11e0cea59f7f9cb565f6e795773e6",
+      "size": 2309
+    },
+    "rsync/apps/rscribe.json": {
+      "sha256": "736e6c7ed95ed61dbe685f1a21cdd20be31398cbcdaed726a82a5d8b72b6e57e",
+      "size": 2355
+    },
+    "rsync/apps/rbowzr.json": {
+      "sha256": "44c040c38ccd55e7711bbbbbcd2e4b8644d18bdbdd26be602bc7808352c18e9d",
+      "size": 2416
+    },
+    "rsync/apps/rwalet.json": {
+      "sha256": "0c941d789a4313d849e482aac827f210aea33861bc9e12837b797c0f3ea035b5",
+      "size": 2289
+    },
+    "rsync/apps/rtor.json": {
+      "sha256": "92d86e31bb5fa9e6af7ffdac052c85b4d8a4e66b4b2ec4876ce96b5eef16f306",
+      "size": 2282
+    },
+    "rsync/apps/rbot.json": {
+      "sha256": "1e9480fef8763b106e03044a22b09050085ba8d3ccb88b83797079531f30e7ff",
+      "size": 2640
+    },
+    "rsync/posts/site-posts.stamps.json": {
+      "sha256": "77b5210c5614d2bf3ae89851c5a5d8fb008973a88207b4b6dae04001f95da532",
+      "size": 15134
+    },
+    "rsync/posts/rizal.pw.stamps.json": {
+      "sha256": "77b5210c5614d2bf3ae89851c5a5d8fb008973a88207b4b6dae04001f95da532",
+      "size": 15134
+    },
+    "rsync/posts/rizal.info.stamps.json": {
+      "sha256": "77b5210c5614d2bf3ae89851c5a5d8fb008973a88207b4b6dae04001f95da532",
+      "size": 15134
+    },
+    "rsync/chains/backfill.site-posts.json": {
+      "sha256": "2f7cde9cd3525c1cca8e5451ade633381e273251848cd8ba6686c7576eb556cd",
+      "size": 6581
+    },
+    "rsync/schema/rstamp.schema.json": {
+      "sha256": "8c7de54d7c327ab534eefc0fe1e7731e44972063ebd199a56b88e1fe7571f573",
+      "size": 915
+    },
+    "rsync/schema/version-record.schema.json": {
+      "sha256": "7459892cc4347d208ec484840d5d745692afdbae65839a2aba9514c2c8376582",
+      "size": 2543
+    },
+    "rsync/schema/post.schema.json": {
+      "sha256": "c2ae1ca9cab92ccbdb0d9349913d2a93cb603952e61bba8eb9def3e31545c1fb",
+      "size": 1234
+    },
+    "rsync/rstamp-core.js": {
+      "sha256": "87e93fe344ef306229e1dd07953901b7387532e855683dee0438f1988a7599c7",
+      "size": 9907
+    },
+    "rsync/chains/neo.rsync.json": {
+      "sha256": "9af689543e9e9d12e2b394af01f17e2a1d8fc4a7ec72439fec0d89cf77b49d07",
+      "size": 8206
+    },
+    "rsync/index.json": {
+      "sha256": "490340fa775f374b2c72d67e4826f02fef19909c94f275a118ba9d2414711135",
+      "size": 4159
+    }
+  },
+  "core_sha256": "87e93fe344ef306229e1dd07953901b7387532e855683dee0438f1988a7599c7",
+  "signed": false,
+  "status": "pending",
+  "note": "byte-identical /rsync/ tree for rizal.pw and rizal.info"
+}

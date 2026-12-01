@@ -1,0 +1,132 @@
+{
+  "schema": "rzl.rsync.observations.v1",
+  "source": "BUILD LOCATIONS 2026-12-01 00:37 MT",
+  "note": "Real observations only. No path_hint, no Drive file ids, no LAN IPs, no keys. Hashes only for artifacts.",
+  "records": [
+    {
+      "record_id": "rdragon/macos-wrapper/neo-dock/1.0.6.8+92",
+      "app_id": "rdragon", "display_name": "RDRAGON (DRAGON SKULL)", "platform": "macos-wrapper",
+      "bundle_id": "info.rizal.dragonskull", "version": "1.0.6.8", "build": "92", "build_num": 92,
+      "location": {"id": "neo-dock", "kind": "host", "observed_via": "BUILD LOCATIONS inventory 2026-12-01"},
+      "artifact": {"name": "RDRAGON-1.0.6.8-92.zip", "size": 195088568, "sha256": "148d79a5a01c8b2f2257f3c4ea79f22026f834c0d8d674b3f1efb46f381094f5", "storage": "hash-only", "refs": [{"kind": "drive-private"}]},
+      "source": null, "supersedes": null
+    },
+    {
+      "record_id": "rdragon/ios/17e/1.0.6.8+93",
+      "app_id": "rdragon", "display_name": "RDRAGON (DRAGON SKULL)", "platform": "ios",
+      "bundle_id": "info.rizal.dragonskull", "version": "1.0.6.8", "build": "93", "build_num": 93,
+      "location": {"id": "17e", "kind": "device", "observed_via": "rklowd-hub devicectl (Neo-initiated, paired channel)"},
+      "artifact": {"name": "RDRAGON-1.0.6.8-93.zip", "size": 194873721, "sha256": "478a3dbf73fb5b38a9195e37657889b83e72c14d5e4784bc387dc27c8acaeb05", "storage": "hash-only", "refs": [{"kind": "drive-private"}, {"kind": "github-draft-release", "repo": "RIZALEON/RDRAGONSKULL-backup", "intended_tag": "device-17e-rdragon-1.0.6.8-93"}]},
+      "source": {"repo": "RIZALEON/RDRAGONSKULL-backup", "branch": "backup/device-17e-20261130", "commit": "e57f30767df7004402fd20c945ad2e214fa01b96", "complete": false, "note": "live Xcode project 89/143 refs"},
+      "supersedes": null
+    },
+    {
+      "record_id": "rdragon/ios/neo-xcode/1.0.6.8+93",
+      "app_id": "rdragon", "display_name": "RDRAGON (DRAGON SKULL)", "platform": "ios",
+      "bundle_id": "info.rizal.dragonskull", "version": "1.0.6.8", "build": "93", "build_num": 93,
+      "location": {"id": "neo-xcode", "kind": "host", "observed_via": "BUILD LOCATIONS inventory 2026-12-01"},
+      "artifact": {"name": null, "size": null, "sha256": null, "storage": "hash-only", "refs": [], "note": "Xcode project is 1.0.6.8/93; artifact sha256 not recorded separately from the 17e zip"},
+      "source": {"repo": "RIZALEON/RDRAGONSKULL-backup", "note": "no git on the live tree; backup repo holds a copy"},
+      "supersedes": null
+    },
+    {
+      "record_id": "rcode/ios/17e/1.0+42.9.11",
+      "app_id": "rcode", "display_name": "RCODE", "platform": "ios",
+      "bundle_id": "info.rizal.rcode", "version": "1.0", "build": "42.9.11", "build_num": null, "build_sort": [42, 9, 11],
+      "location": {"id": "17e", "kind": "device", "observed_via": "rklowd-hub devicectl"},
+      "artifact": {"name": "RCODE-1.0-42.9.11.zip", "size": 1861564287, "sha256": "cbd1fb584462adde259d062e71c01770913aab994ca8a69a3dec612c8ca991e3", "storage": "hash-only", "refs": [{"kind": "drive-private"}, {"kind": "github-draft-release", "repo": "RIZALEON/RCODE", "intended_tag": "device-17e-rcode-42.9.11"}]},
+      "source": {"repo": "RIZALEON/RCODE", "branch": "backup/device-17e-20261130", "commit": "b02f051169b1420b09d389de303ebb27289d8184", "note": "tree is 42.9.13; 42.9.11 has no own tree"},
+      "supersedes": null
+    },
+    {
+      "record_id": "rcode/macos/neo-dock/1.0+42.9.13",
+      "app_id": "rcode", "display_name": "RCODE", "platform": "macos",
+      "bundle_id": "info.rizal.rcode", "version": "1.0", "build": "42.9.13", "build_num": null, "build_sort": [42, 9, 13],
+      "location": {"id": "neo-dock", "kind": "host", "observed_via": "BUILD LOCATIONS inventory 2026-12-01"},
+      "artifact": {"name": "RCODE-1.0-42.9.13.zip", "size": 106662831, "sha256": "d2a0f24352bbc02e8a9c308f2ba61f8b7864df7e91178afb8baa8063f9da5994", "storage": "hash-only", "refs": [{"kind": "drive-private"}]},
+      "source": {"repo": "RIZALEON/RCODE", "branch": "rcode-macos-parity-20261127", "commit": "9854759", "dirty": 53},
+      "supersedes": null
+    },
+    {
+      "record_id": "rbot/ios/17e/2.1.9+2026112601",
+      "app_id": "rbot", "display_name": "ЯBOT", "platform": "ios",
+      "bundle_id": "io.github.rizaleon.yaaim", "version": "2.1.9", "build": "2026112601", "build_num": 2026112601,
+      "location": {"id": "17e", "kind": "device", "observed_via": "rklowd-hub devicectl"},
+      "artifact": {"name": "RBOT-2.1.9-2026112601.zip", "size": 717604499, "sha256": "de1c8ac9cf3130b23d2112df429564ac67ca4279dfe7d4e3b9906ad43ed5c81a", "storage": "hash-only", "refs": [{"kind": "drive-public", "folder": "NEO DESKTOP"}, {"kind": "drive-private"}, {"kind": "github-draft-release", "repo": "RIZALEON/RBOT-IOS-backup", "intended_tag": "device-17e-rbot-2.1.9-2026112601"}]},
+      "source": {"repo": "RIZALEON/RBOT-IOS-backup", "branch": "backup/device-17e-20261130", "commit": "2f15523d09ddff23b29d78ddeb5bf6128cdd527e", "note": "pbx still 2026112201"},
+      "supersedes": null
+    },
+    {
+      "record_id": "rscribe/macos/neo-dock/0.5.0+2026113001",
+      "app_id": "rscribe", "display_name": "ЯSCRIBE", "platform": "macos",
+      "bundle_id": null, "version": "0.5.0", "build": "2026113001", "build_num": 2026113001,
+      "location": {"id": "neo-dock", "kind": "host", "observed_via": "BUILD LOCATIONS inventory 2026-12-01"},
+      "artifact": {"name": "RSCRIBE-0.5.0-2026113001.zip", "size": 7412569, "sha256": "585cb7a905934bb97ddf294906c147df02dd48f58dd9e943e252d9d8bdaf1018", "storage": "hash-only", "refs": [{"kind": "drive-public", "folder": "BUILD-BACKUP-20261130"}]},
+      "source": {"repo": null, "commit": null, "note": "no git on the live tree"},
+      "supersedes": null
+    },
+    {
+      "record_id": "rbowzr/macos/neo-dock/2.1.9+2026113001",
+      "app_id": "rbowzr", "display_name": "ЯBOWZR", "platform": "macos",
+      "bundle_id": "info.rizal.rbowzr.native", "version": "2.1.9", "build": "2026113001", "build_num": 2026113001,
+      "location": {"id": "neo-dock", "kind": "host", "observed_via": "BUILD LOCATIONS inventory 2026-12-01"},
+      "artifact": {"name": "RBOWZR-2.1.9-2026113001.zip", "size": 638146402, "sha256": "c63695d855fe5c8212a4c784710f051bf85258fdd9cc2a7f52c12c9ec2e02232", "storage": "hash-only", "refs": [{"kind": "drive-public", "folder": "BUILD-BACKUP-20261130"}]},
+      "source": {"repo": null, "commit": null, "note": "no git on the live tree; Xcode pbx bundle id is info.rizal.rbowzr.rw"},
+      "supersedes": null
+    },
+    {
+      "record_id": "terraformr/macos/neo-dock/0.5.1.25-b38",
+      "app_id": "terraformr", "display_name": "TerraformЯ", "platform": "macos",
+      "bundle_id": null, "version": "0.5.1.25", "build": "b38", "build_num": 38, "build_sort": [0, 5, 1, 25, 38],
+      "location": {"id": "neo-dock", "kind": "host", "observed_via": "BUILD LOCATIONS inventory 2026-12-01"},
+      "artifact": {"name": "TerraformYa-0.5.1.25-b38.zip", "size": 109297147, "sha256": "2bddc9ea75c855fbffb2e25d561352ffcfe4e42de9e74e704c5ae187dd82b267", "storage": "hash-only", "refs": [{"kind": "drive-public", "folder": "BUILD-BACKUP-20261130"}]},
+      "source": {"repo": "RIZALEON/TERAFORMR", "branch": "rbot-integrate-20261124-terraformr", "commit": "2328f42", "dirty": 4, "note": "origin/main still 0.5.1.19/30; b38 not pushed"},
+      "supersedes": null
+    },
+    {
+      "record_id": "thundr/macos/neo-dock/1.2.4+8",
+      "app_id": "thundr", "display_name": "RTHUNDR", "platform": "macos",
+      "bundle_id": null, "version": "1.2.4", "build": "8", "build_num": 8,
+      "location": {"id": "neo-dock", "kind": "host", "observed_via": "BUILD LOCATIONS inventory 2026-12-01"},
+      "artifact": {"name": "RTHUNDR-1.2.4-8.zip", "size": 1797025740, "sha256": "3ec5242d9bc819e68c178b4cb53f2ab5b01b84ab2ac0a95dd8cfddf771fa99cc", "storage": "hash-only", "refs": [{"kind": "drive-private"}]},
+      "source": {"repo": null, "commit": null, "note": "no live git; Mac Xcode is also 1.2.4/8"},
+      "supersedes": null
+    },
+    {
+      "record_id": "thundr/ios/neo-xcode/1.0.0+5",
+      "app_id": "thundr", "display_name": "RTHUNDR", "platform": "ios",
+      "bundle_id": null, "version": "1.0.0", "build": "5", "build_num": 5,
+      "location": {"id": "neo-xcode", "kind": "host", "observed_via": "BUILD LOCATIONS inventory 2026-12-01"},
+      "artifact": {"name": null, "size": null, "sha256": null, "storage": "hash-only", "refs": [], "note": "iOS Xcode project RTHUNDR-IOS is 1.0.0/5; no artifact hash recorded"},
+      "source": {"repo": null, "note": "no live git"},
+      "supersedes": null
+    },
+    {
+      "record_id": "rwalet/macos/neo-dock/0.2.0+20261125",
+      "app_id": "rwalet", "display_name": "RWALET", "platform": "macos",
+      "bundle_id": null, "version": "0.2.0", "build": "20261125", "build_num": 20261125,
+      "location": {"id": "neo-dock", "kind": "host", "observed_via": "BUILD LOCATIONS inventory 2026-12-01"},
+      "artifact": {"name": "RWALET-0.2.0-20261125.zip", "size": 17587586, "sha256": "c53c2852091e49cc99b621906eb309bd943f18a543dba0814cde623611ac6c9c", "storage": "hash-only", "refs": [{"kind": "drive-private"}]},
+      "source": {"repo": null, "commit": null, "note": "no git on the live tree"},
+      "supersedes": null
+    },
+    {
+      "record_id": "rmail/macos/neo-dock/0.2.0+20261125",
+      "app_id": "rmail", "display_name": "RMAIL", "platform": "macos",
+      "bundle_id": null, "version": "0.2.0", "build": "20261125", "build_num": 20261125,
+      "location": {"id": "neo-dock", "kind": "host", "observed_via": "BUILD LOCATIONS inventory 2026-12-01"},
+      "artifact": {"name": "RMAIL-0.2.0-20261125.zip", "size": 79731715, "sha256": "e9dee1447fef049611281f7d7d5a659dc1aef3a8f8a96f6ea7af60c82d82286c", "storage": "hash-only", "refs": [{"kind": "drive-private"}]},
+      "source": {"repo": null, "commit": null, "note": "no git on the live tree; project one file-ref short"},
+      "supersedes": null
+    },
+    {
+      "record_id": "rtor/macos/neo-dock/0.2.3+6",
+      "app_id": "rtor", "display_name": "RTOR", "platform": "macos",
+      "bundle_id": null, "version": "0.2.3", "build": "6", "build_num": 6,
+      "location": {"id": "neo-dock", "kind": "host", "observed_via": "BUILD LOCATIONS inventory 2026-12-01"},
+      "artifact": {"name": "RTOR-0.2.3-6.zip", "size": 409145, "sha256": "050089ea9b69119622a7153b6ef8c1108162748d8572d308293e5b4a90ea83a3", "storage": "hash-only", "refs": [{"kind": "drive-public", "folder": "BUILD-BACKUP-20261130"}]},
+      "source": {"repo": null, "commit": null, "note": "no git; no Xcode project found"},
+      "supersedes": null
+    }
+  ]
+}

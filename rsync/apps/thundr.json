@@ -1,0 +1,129 @@
+{
+  "schema": "rzl.rsync.app-manifest.v1",
+  "app_id": "thundr",
+  "display_name": "RTHUNDR",
+  "add_only": true,
+  "records": [
+    {
+      "schema": "rzl.rsync.version-record.v1",
+      "status": "pending",
+      "signed": false,
+      "signature": null,
+      "signature_slot": "reserved for GHOSTCHAIN GHOSTKEY (inside the RVM only the GHOSTKEY signs; bots never sign)",
+      "lifecycle": {
+        "superseded": false,
+        "superseded_by": null
+      },
+      "record_id": "thundr/macos/neo-dock/1.2.4+8",
+      "app_id": "thundr",
+      "display_name": "RTHUNDR",
+      "platform": "macos",
+      "bundle_id": null,
+      "version": "1.2.4",
+      "build": "8",
+      "build_num": 8,
+      "location": {
+        "id": "neo-dock",
+        "kind": "host",
+        "observed_via": "BUILD LOCATIONS inventory 2026-12-01"
+      },
+      "artifact": {
+        "name": "RTHUNDR-1.2.4-8.zip",
+        "size": 1797025740,
+        "sha256": "3ec5242d9bc819e68c178b4cb53f2ab5b01b84ab2ac0a95dd8cfddf771fa99cc",
+        "storage": "hash-only",
+        "refs": [
+          {
+            "kind": "drive-private"
+          }
+        ]
+      },
+      "source": {
+        "repo": null,
+        "commit": null,
+        "note": "no live git; Mac Xcode is also 1.2.4/8"
+      },
+      "supersedes": null,
+      "stamp_chain": "neo.rsync",
+      "record_sha256": "e235a97bc2360745766ae37c5ca6305f5a67057747c09d8470f44e57e7a7a590",
+      "rstamp": {
+        "schema": "rstamp/1",
+        "created_utc": "2026-12-01T14:20:09.000Z",
+        "local": "2026-12-01T07:20:09.000-07:00",
+        "tz": "America/Denver",
+        "epoch_ms": 1796134809000,
+        "seq": 9,
+        "online": false,
+        "label": "rv1:e235a97bc2360745766ae37c5ca6305f5a67057747c09d8470f44e57e7a7a590",
+        "prev": "327bc426704fa22013581670dc7081944dacdb76ea2724fadd34fed46cbbfe53",
+        "geo": null,
+        "hash": "8c9ee7b0abc4bd1c8db0cae878f70b15edc5bdf23858d636998797b63f5764cc",
+        "id": "RSTAMP-8C9EE7B0ABC4"
+      }
+    },
+    {
+      "schema": "rzl.rsync.version-record.v1",
+      "status": "pending",
+      "signed": false,
+      "signature": null,
+      "signature_slot": "reserved for GHOSTCHAIN GHOSTKEY (inside the RVM only the GHOSTKEY signs; bots never sign)",
+      "lifecycle": {
+        "superseded": false,
+        "superseded_by": null
+      },
+      "record_id": "thundr/ios/neo-xcode/1.0.0+5",
+      "app_id": "thundr",
+      "display_name": "RTHUNDR",
+      "platform": "ios",
+      "bundle_id": null,
+      "version": "1.0.0",
+      "build": "5",
+      "build_num": 5,
+      "location": {
+        "id": "neo-xcode",
+        "kind": "host",
+        "observed_via": "BUILD LOCATIONS inventory 2026-12-01"
+      },
+      "artifact": {
+        "name": null,
+        "size": null,
+        "sha256": null,
+        "storage": "hash-only",
+        "refs": [],
+        "note": "iOS Xcode project RTHUNDR-IOS is 1.0.0/5; no artifact hash recorded"
+      },
+      "source": {
+        "repo": null,
+        "note": "no live git"
+      },
+      "supersedes": null,
+      "stamp_chain": "neo.rsync",
+      "record_sha256": "eb7dde1785470d6fe2f00e5070b7e8a6dc8f9c15fbbd40a413246d7e2aca067b",
+      "rstamp": {
+        "schema": "rstamp/1",
+        "created_utc": "2026-12-01T14:20:10.000Z",
+        "local": "2026-12-01T07:20:10.000-07:00",
+        "tz": "America/Denver",
+        "epoch_ms": 1796134810000,
+        "seq": 10,
+        "online": false,
+        "label": "rv1:eb7dde1785470d6fe2f00e5070b7e8a6dc8f9c15fbbd40a413246d7e2aca067b",
+        "prev": "8c9ee7b0abc4bd1c8db0cae878f70b15edc5bdf23858d636998797b63f5764cc",
+        "geo": null,
+        "hash": "2d2af9bbb678286dd2eba77cc45ce3ba8592130d5a74cb9cd0d798a03b4bf3e6",
+        "id": "RSTAMP-2D2AF9BBB678"
+      }
+    }
+  ],
+  "derived": {
+    "note": "derived view, recomputed by every reader; never trusted over records",
+    "current": {
+      "macos@neo-dock": "thundr/macos/neo-dock/1.2.4+8",
+      "ios@neo-xcode": "thundr/ios/neo-xcode/1.0.0+5"
+    },
+    "newest": {
+      "macos": "thundr/macos/neo-dock/1.2.4+8",
+      "ios": "thundr/ios/neo-xcode/1.0.0+5"
+    }
+  }
+}

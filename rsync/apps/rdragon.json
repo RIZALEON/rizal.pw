@@ -1,0 +1,190 @@
+{
+  "schema": "rzl.rsync.app-manifest.v1",
+  "app_id": "rdragon",
+  "display_name": "RDRAGON (DRAGON SKULL)",
+  "add_only": true,
+  "records": [
+    {
+      "schema": "rzl.rsync.version-record.v1",
+      "status": "pending",
+      "signed": false,
+      "signature": null,
+      "signature_slot": "reserved for GHOSTCHAIN GHOSTKEY (inside the RVM only the GHOSTKEY signs; bots never sign)",
+      "lifecycle": {
+        "superseded": false,
+        "superseded_by": null
+      },
+      "record_id": "rdragon/macos-wrapper/neo-dock/1.0.6.8+92",
+      "app_id": "rdragon",
+      "display_name": "RDRAGON (DRAGON SKULL)",
+      "platform": "macos-wrapper",
+      "bundle_id": "info.rizal.dragonskull",
+      "version": "1.0.6.8",
+      "build": "92",
+      "build_num": 92,
+      "location": {
+        "id": "neo-dock",
+        "kind": "host",
+        "observed_via": "BUILD LOCATIONS inventory 2026-12-01"
+      },
+      "artifact": {
+        "name": "RDRAGON-1.0.6.8-92.zip",
+        "size": 195088568,
+        "sha256": "148d79a5a01c8b2f2257f3c4ea79f22026f834c0d8d674b3f1efb46f381094f5",
+        "storage": "hash-only",
+        "refs": [
+          {
+            "kind": "drive-private"
+          }
+        ]
+      },
+      "source": null,
+      "supersedes": null,
+      "stamp_chain": "neo.rsync",
+      "record_sha256": "2dc06826aaab91cc6cd723d8405827fa099a67c328cfd2e0d1736aac2d000a5c",
+      "rstamp": {
+        "schema": "rstamp/1",
+        "created_utc": "2026-12-01T14:20:00.000Z",
+        "local": "2026-12-01T07:20:00.000-07:00",
+        "tz": "America/Denver",
+        "epoch_ms": 1796134800000,
+        "seq": 0,
+        "online": false,
+        "label": "rv1:2dc06826aaab91cc6cd723d8405827fa099a67c328cfd2e0d1736aac2d000a5c",
+        "prev": "GENESIS",
+        "geo": null,
+        "hash": "e196883b3b3054d35e2dc15b55ff7e3deb7a98294c59e841a403f87983cadd4e",
+        "id": "RSTAMP-E196883B3B30"
+      }
+    },
+    {
+      "schema": "rzl.rsync.version-record.v1",
+      "status": "pending",
+      "signed": false,
+      "signature": null,
+      "signature_slot": "reserved for GHOSTCHAIN GHOSTKEY (inside the RVM only the GHOSTKEY signs; bots never sign)",
+      "lifecycle": {
+        "superseded": false,
+        "superseded_by": null
+      },
+      "record_id": "rdragon/ios/17e/1.0.6.8+93",
+      "app_id": "rdragon",
+      "display_name": "RDRAGON (DRAGON SKULL)",
+      "platform": "ios",
+      "bundle_id": "info.rizal.dragonskull",
+      "version": "1.0.6.8",
+      "build": "93",
+      "build_num": 93,
+      "location": {
+        "id": "17e",
+        "kind": "device",
+        "observed_via": "rklowd-hub devicectl (Neo-initiated, paired channel)"
+      },
+      "artifact": {
+        "name": "RDRAGON-1.0.6.8-93.zip",
+        "size": 194873721,
+        "sha256": "478a3dbf73fb5b38a9195e37657889b83e72c14d5e4784bc387dc27c8acaeb05",
+        "storage": "hash-only",
+        "refs": [
+          {
+            "kind": "drive-private"
+          },
+          {
+            "kind": "github-draft-release",
+            "repo": "RIZALEON/RDRAGONSKULL-backup",
+            "intended_tag": "device-17e-rdragon-1.0.6.8-93"
+          }
+        ]
+      },
+      "source": {
+        "repo": "RIZALEON/RDRAGONSKULL-backup",
+        "branch": "backup/device-17e-20261130",
+        "commit": "e57f30767df7004402fd20c945ad2e214fa01b96",
+        "complete": false,
+        "note": "live Xcode project 89/143 refs"
+      },
+      "supersedes": null,
+      "stamp_chain": "neo.rsync",
+      "record_sha256": "4eb9bf9e05e10f6a34701757ed77823be3d53e8acbc901298bae081a091aad54",
+      "rstamp": {
+        "schema": "rstamp/1",
+        "created_utc": "2026-12-01T14:20:01.000Z",
+        "local": "2026-12-01T07:20:01.000-07:00",
+        "tz": "America/Denver",
+        "epoch_ms": 1796134801000,
+        "seq": 1,
+        "online": false,
+        "label": "rv1:4eb9bf9e05e10f6a34701757ed77823be3d53e8acbc901298bae081a091aad54",
+        "prev": "e196883b3b3054d35e2dc15b55ff7e3deb7a98294c59e841a403f87983cadd4e",
+        "geo": null,
+        "hash": "fad1cae553392ea42bbd3149833c540e0392639ca58603561eca7de8099d97ba",
+        "id": "RSTAMP-FAD1CAE55339"
+      }
+    },
+    {
+      "schema": "rzl.rsync.version-record.v1",
+      "status": "pending",
+      "signed": false,
+      "signature": null,
+      "signature_slot": "reserved for GHOSTCHAIN GHOSTKEY (inside the RVM only the GHOSTKEY signs; bots never sign)",
+      "lifecycle": {
+        "superseded": false,
+        "superseded_by": null
+      },
+      "record_id": "rdragon/ios/neo-xcode/1.0.6.8+93",
+      "app_id": "rdragon",
+      "display_name": "RDRAGON (DRAGON SKULL)",
+      "platform": "ios",
+      "bundle_id": "info.rizal.dragonskull",
+      "version": "1.0.6.8",
+      "build": "93",
+      "build_num": 93,
+      "location": {
+        "id": "neo-xcode",
+        "kind": "host",
+        "observed_via": "BUILD LOCATIONS inventory 2026-12-01"
+      },
+      "artifact": {
+        "name": null,
+        "size": null,
+        "sha256": null,
+        "storage": "hash-only",
+        "refs": [],
+        "note": "Xcode project is 1.0.6.8/93; artifact sha256 not recorded separately from the 17e zip"
+      },
+      "source": {
+        "repo": "RIZALEON/RDRAGONSKULL-backup",
+        "note": "no git on the live tree; backup repo holds a copy"
+      },
+      "supersedes": null,
+      "stamp_chain": "neo.rsync",
+      "record_sha256": "8dc16f5c530b02529dd6124c63e8ae945efbc5bef2c3e5c87c56f0ee8b04d042",
+      "rstamp": {
+        "schema": "rstamp/1",
+        "created_utc": "2026-12-01T14:20:02.000Z",
+        "local": "2026-12-01T07:20:02.000-07:00",
+        "tz": "America/Denver",
+        "epoch_ms": 1796134802000,
+        "seq": 2,
+        "online": false,
+        "label": "rv1:8dc16f5c530b02529dd6124c63e8ae945efbc5bef2c3e5c87c56f0ee8b04d042",
+        "prev": "fad1cae553392ea42bbd3149833c540e0392639ca58603561eca7de8099d97ba",
+        "geo": null,
+        "hash": "a828040a1cd0d52624cc5d2f2338c24ec1d57635cb08f0c395ff2785bf0a6016",
+        "id": "RSTAMP-A828040A1CD0"
+      }
+    }
+  ],
+  "derived": {
+    "note": "derived view, recomputed by every reader; never trusted over records",
+    "current": {
+      "macos-wrapper@neo-dock": "rdragon/macos-wrapper/neo-dock/1.0.6.8+92",
+      "ios@17e": "rdragon/ios/17e/1.0.6.8+93",
+      "ios@neo-xcode": "rdragon/ios/neo-xcode/1.0.6.8+93"
+    },
+    "newest": {
+      "macos-wrapper": "rdragon/macos-wrapper/neo-dock/1.0.6.8+92",
+      "ios": "rdragon/ios/neo-xcode/1.0.6.8+93"
+    }
+  }
+}

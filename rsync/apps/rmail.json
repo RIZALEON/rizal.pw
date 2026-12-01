@@ -1,0 +1,74 @@
+{
+  "schema": "rzl.rsync.app-manifest.v1",
+  "app_id": "rmail",
+  "display_name": "RMAIL",
+  "add_only": true,
+  "records": [
+    {
+      "schema": "rzl.rsync.version-record.v1",
+      "status": "pending",
+      "signed": false,
+      "signature": null,
+      "signature_slot": "reserved for GHOSTCHAIN GHOSTKEY (inside the RVM only the GHOSTKEY signs; bots never sign)",
+      "lifecycle": {
+        "superseded": false,
+        "superseded_by": null
+      },
+      "record_id": "rmail/macos/neo-dock/0.2.0+20261125",
+      "app_id": "rmail",
+      "display_name": "RMAIL",
+      "platform": "macos",
+      "bundle_id": null,
+      "version": "0.2.0",
+      "build": "20261125",
+      "build_num": 20261125,
+      "location": {
+        "id": "neo-dock",
+        "kind": "host",
+        "observed_via": "BUILD LOCATIONS inventory 2026-12-01"
+      },
+      "artifact": {
+        "name": "RMAIL-0.2.0-20261125.zip",
+        "size": 79731715,
+        "sha256": "e9dee1447fef049611281f7d7d5a659dc1aef3a8f8a96f6ea7af60c82d82286c",
+        "storage": "hash-only",
+        "refs": [
+          {
+            "kind": "drive-private"
+          }
+        ]
+      },
+      "source": {
+        "repo": null,
+        "commit": null,
+        "note": "no git on the live tree; project one file-ref short"
+      },
+      "supersedes": null,
+      "stamp_chain": "neo.rsync",
+      "record_sha256": "d85f7025ed9a807f03c9b6d6d4c0fbb9e05ee83b642029d479c025664f0f9379",
+      "rstamp": {
+        "schema": "rstamp/1",
+        "created_utc": "2026-12-01T14:20:12.000Z",
+        "local": "2026-12-01T07:20:12.000-07:00",
+        "tz": "America/Denver",
+        "epoch_ms": 1796134812000,
+        "seq": 12,
+        "online": false,
+        "label": "rv1:d85f7025ed9a807f03c9b6d6d4c0fbb9e05ee83b642029d479c025664f0f9379",
+        "prev": "009f4e7e462e7e31b2a8c82a157841070710932c43508264e2cb972deaf401dc",
+        "geo": null,
+        "hash": "517c8a9dc3fce474a5f63f45df6d073db84573f653918462ded6146a7c4eb214",
+        "id": "RSTAMP-517C8A9DC3FC"
+      }
+    }
+  ],
+  "derived": {
+    "note": "derived view, recomputed by every reader; never trusted over records",
+    "current": {
+      "macos@neo-dock": "rmail/macos/neo-dock/0.2.0+20261125"
+    },
+    "newest": {
+      "macos": "rmail/macos/neo-dock/0.2.0+20261125"
+    }
+  }
+}

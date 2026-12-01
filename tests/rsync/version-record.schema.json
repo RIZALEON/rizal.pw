@@ -1,0 +1,51 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "rzl:rsync/version-record.v1",
+ "title": "RSYNC per-app version record (unsigned, pending, add-only)",
+ "type": "object",
+ "required": ["schema", "record_id", "app_id", "platform", "version", "build", "location", "artifact", "source", "supersedes", "stamp_chain", "record_sha256", "rstamp", "status", "signed", "signature"],
+ "properties": {
+  "schema": {"const": "rzl.rsync.version-record.v1"},
+  "record_id": {"type": "string", "pattern": "^[a-z0-9-]+/[a-z0-9-]+/[a-z0-9.-]+/[^\\s]+$"},
+  "app_id": {"enum": ["rdragon", "thundr", "rbemax", "renjin", "terraformr", "rcode", "rmail", "rscribe", "rbowzr", "rwalet", "rtor", "rbot"]},
+  "display_name": {"type": "string"},
+  "platform": {"enum": ["ios", "macos", "macos-wrapper", "android", "linux", "web", "rzl"]},
+  "bundle_id": {"type": ["string", "null"]},
+  "version": {"type": "string", "not": {"pattern": "^2\\.2\\.2(\\b|$)"}},
+  "build": {"type": "string"},
+  "build_num": {"type": ["integer", "null"]},
+  "build_sort": {"type": "array", "items": {"type": "integer"}},
+  "location": {
+   "type": "object", "required": ["id", "kind"],
+   "properties": {
+    "id": {"enum": ["neo-dock", "neo-xcode", "17e", "moto", "pixel", "rizal.pw", "rizal.info", "drive-private", "drive-public", "github"]},
+    "kind": {"enum": ["host", "device", "site", "backup"]}
+   }
+  },
+  "artifact": {
+   "type": "object", "required": ["name", "size", "sha256", "storage"],
+   "properties": {
+    "size": {"type": ["integer", "null"]},
+    "sha256": {"type": ["string", "null"], "pattern": "^[0-9a-f]{64}$"},
+    "storage": {"enum": ["hash-only", "inline"]},
+    "refs": {"type": "array"}
+   }
+  },
+  "source": {
+   "type": ["object", "null"],
+   "properties": {"repo": {"type": ["string", "null"]}, "branch": {"type": "string"}, "commit": {"type": ["string", "null"], "pattern": "^[0-9a-f]{7,40}$"}}
+  },
+  "supersedes": {"type": ["string", "null"]},
+  "stamp_chain": {"type": "string"},
+  "record_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+  "rstamp": {"$ref": "rstamp.schema.json"},
+  "status": {"enum": ["pending", "quarantined", "superseded-view"]},
+  "signed": {"const": false},
+  "signature": {"type": "null", "description": "Reserved for the GHOSTCHAIN GHOSTKEY. Bots never fill this."},
+  "signature_slot": {"type": "string"},
+  "lifecycle": {
+   "type": "object",
+   "properties": {"superseded": {"type": "boolean"}, "superseded_by": {"type": ["string", "null"]}, "superseded_at_stamp": {"type": "string"}}
+  }
+ }
+}

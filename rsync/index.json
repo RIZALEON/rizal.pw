@@ -1,0 +1,131 @@
+{
+  "schema": "rzl.rsync.feed-index.v1",
+  "feed_version": "20261201-r1",
+  "feed_seq": 1,
+  "prev_index_sha256": null,
+  "source_of_truth": "RIZALEON/rizal.pw:rsync/ (generated); rizal.info serves byte-identical copy",
+  "hosts": [
+    "https://rizal.pw/rsync/index.json",
+    "https://rizal.info/rsync/index.json"
+  ],
+  "status": "pending",
+  "signed": false,
+  "signature": null,
+  "signature_slot": "reserved for GHOSTCHAIN GHOSTKEY",
+  "stamp_chain": "neo.rsync",
+  "chains": [
+    {
+      "writer": "neo.rsync",
+      "path": "/rsync/chains/neo.rsync.json",
+      "count": 14,
+      "tip": "7b7c6d3d4d5d145383740a4d399ef606ac7ff6fbea4cf1433860882b537b5df3"
+    },
+    {
+      "writer": "backfill.site-posts",
+      "path": "/rsync/chains/backfill.site-posts.json",
+      "count": 12,
+      "tip": "292eca54b4aae346bbdcf3ae3a0493a23b2a9f0799690abfd7c14d930723f0ec"
+    }
+  ],
+  "apps": [
+    {
+      "app_id": "rdragon",
+      "path": "/rsync/apps/rdragon.json",
+      "records": 3,
+      "manifest_sha256": "251609a6412b3fb3bb398c1e0fe66edb8a78b78632ea969bb3d6d16bd4036531"
+    },
+    {
+      "app_id": "thundr",
+      "path": "/rsync/apps/thundr.json",
+      "records": 2,
+      "manifest_sha256": "fa949e9877a868c97e04f5c7de2d018e24e8442b6540861c37dc606de4b57695"
+    },
+    {
+      "app_id": "rbemax",
+      "path": "/rsync/apps/rbemax.json",
+      "records": 0,
+      "manifest_sha256": "445e40e6101b1c163ccc9495dfeec0b41b7b850b75060bc05bcc4ed139c7c985"
+    },
+    {
+      "app_id": "renjin",
+      "path": "/rsync/apps/renjin.json",
+      "records": 0,
+      "manifest_sha256": "8123dc49e8ff6efb5c50bd50f433fb9a5b028812c188d33c064b221bfc7d62fa"
+    },
+    {
+      "app_id": "terraformr",
+      "path": "/rsync/apps/terraformr.json",
+      "records": 1,
+      "manifest_sha256": "7fc16ea41f816ece057855fc072559e9850a5496e27beaea993e1faf2351e968"
+    },
+    {
+      "app_id": "rcode",
+      "path": "/rsync/apps/rcode.json",
+      "records": 2,
+      "manifest_sha256": "ec770f7de52fb23ede1233ccc8ed754c66181314ef61a448c195b2d08ae2bca9"
+    },
+    {
+      "app_id": "rmail",
+      "path": "/rsync/apps/rmail.json",
+      "records": 1,
+      "manifest_sha256": "9b604e8a73525955be57822331ebcb1e12b11e0cea59f7f9cb565f6e795773e6"
+    },
+    {
+      "app_id": "rscribe",
+      "path": "/rsync/apps/rscribe.json",
+      "records": 1,
+      "manifest_sha256": "736e6c7ed95ed61dbe685f1a21cdd20be31398cbcdaed726a82a5d8b72b6e57e"
+    },
+    {
+      "app_id": "rbowzr",
+      "path": "/rsync/apps/rbowzr.json",
+      "records": 1,
+      "manifest_sha256": "44c040c38ccd55e7711bbbbbcd2e4b8644d18bdbdd26be602bc7808352c18e9d"
+    },
+    {
+      "app_id": "rwalet",
+      "path": "/rsync/apps/rwalet.json",
+      "records": 1,
+      "manifest_sha256": "0c941d789a4313d849e482aac827f210aea33861bc9e12837b797c0f3ea035b5"
+    },
+    {
+      "app_id": "rtor",
+      "path": "/rsync/apps/rtor.json",
+      "records": 1,
+      "manifest_sha256": "92d86e31bb5fa9e6af7ffdac052c85b4d8a4e66b4b2ec4876ce96b5eef16f306"
+    },
+    {
+      "app_id": "rbot",
+      "path": "/rsync/apps/rbot.json",
+      "records": 1,
+      "manifest_sha256": "1e9480fef8763b106e03044a22b09050085ba8d3ccb88b83797079531f30e7ff"
+    }
+  ],
+  "posts": {
+    "sidecar": "/rsync/posts/site-posts.stamps.json",
+    "verified": 12,
+    "broken": 0,
+    "unstamped": 0,
+    "backfilled": 12,
+    "note": "sidecars only; site-posts.json originals are untouched"
+  },
+  "free_floating_readers": [
+    "thundr"
+  ],
+  "generated_note": "GO#1 pending unsigned publish. Bots never sign.",
+  "index_sha256": "56eaa32b4219a07eca72f1c16d5b5408801ee1c810612e9aae2aec632767e30f",
+  "index_stamp": {
+    "schema": "rstamp/1",
+    "created_utc": "2026-12-01T14:20:26.000Z",
+    "local": "2026-12-01T07:20:26.000-07:00",
+    "tz": "America/Denver",
+    "epoch_ms": 1796134826000,
+    "seq": 14,
+    "online": false,
+    "label": "ri1:56eaa32b4219a07eca72f1c16d5b5408801ee1c810612e9aae2aec632767e30f",
+    "prev": "7b7c6d3d4d5d145383740a4d399ef606ac7ff6fbea4cf1433860882b537b5df3",
+    "geo": null,
+    "hash": "a97d5870f7b84e3369040d59f52e564f2d69bd0c3b2daede744c5041fce053a7",
+    "id": "RSTAMP-A97D5870F7B8"
+  }
+}

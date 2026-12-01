@@ -1,0 +1,84 @@
+{
+  "schema": "rzl.rsync.app-manifest.v1",
+  "app_id": "terraformr",
+  "display_name": "TerraformЯ",
+  "add_only": true,
+  "records": [
+    {
+      "schema": "rzl.rsync.version-record.v1",
+      "status": "pending",
+      "signed": false,
+      "signature": null,
+      "signature_slot": "reserved for GHOSTCHAIN GHOSTKEY (inside the RVM only the GHOSTKEY signs; bots never sign)",
+      "lifecycle": {
+        "superseded": false,
+        "superseded_by": null
+      },
+      "record_id": "terraformr/macos/neo-dock/0.5.1.25-b38",
+      "app_id": "terraformr",
+      "display_name": "TerraformЯ",
+      "platform": "macos",
+      "bundle_id": null,
+      "version": "0.5.1.25",
+      "build": "b38",
+      "build_num": 38,
+      "build_sort": [
+        0,
+        5,
+        1,
+        25,
+        38
+      ],
+      "location": {
+        "id": "neo-dock",
+        "kind": "host",
+        "observed_via": "BUILD LOCATIONS inventory 2026-12-01"
+      },
+      "artifact": {
+        "name": "TerraformYa-0.5.1.25-b38.zip",
+        "size": 109297147,
+        "sha256": "2bddc9ea75c855fbffb2e25d561352ffcfe4e42de9e74e704c5ae187dd82b267",
+        "storage": "hash-only",
+        "refs": [
+          {
+            "kind": "drive-public",
+            "folder": "BUILD-BACKUP-20261130"
+          }
+        ]
+      },
+      "source": {
+        "repo": "RIZALEON/TERAFORMR",
+        "branch": "rbot-integrate-20261124-terraformr",
+        "commit": "2328f42",
+        "dirty": 4,
+        "note": "origin/main still 0.5.1.19/30; b38 not pushed"
+      },
+      "supersedes": null,
+      "stamp_chain": "neo.rsync",
+      "record_sha256": "429321138d5f0435620d677346b7cbae3caa99058f402e3fc257f3d61f3a06ff",
+      "rstamp": {
+        "schema": "rstamp/1",
+        "created_utc": "2026-12-01T14:20:08.000Z",
+        "local": "2026-12-01T07:20:08.000-07:00",
+        "tz": "America/Denver",
+        "epoch_ms": 1796134808000,
+        "seq": 8,
+        "online": false,
+        "label": "rv1:429321138d5f0435620d677346b7cbae3caa99058f402e3fc257f3d61f3a06ff",
+        "prev": "8bbb4ee28bb6cf50325f41affa7c066e209116693d8888f2cdde42ea0ffe7873",
+        "geo": null,
+        "hash": "327bc426704fa22013581670dc7081944dacdb76ea2724fadd34fed46cbbfe53",
+        "id": "RSTAMP-327BC426704F"
+      }
+    }
+  ],
+  "derived": {
+    "note": "derived view, recomputed by every reader; never trusted over records",
+    "current": {
+      "macos@neo-dock": "terraformr/macos/neo-dock/0.5.1.25-b38"
+    },
+    "newest": {
+      "macos": "terraformr/macos/neo-dock/0.5.1.25-b38"
+    }
+  }
+}

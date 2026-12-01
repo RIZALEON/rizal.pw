@@ -1,0 +1,26 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "rzl:post.v1",
+ "title": "RSTAMP-stamped post / comment / autoreply (unsigned)",
+ "type": "object",
+ "required": ["schema", "id", "t", "by", "seat", "ts", "text", "thread", "parent", "stamp_chain", "post_sha256", "rstamp", "signed", "signature"],
+ "properties": {
+  "schema": {"const": "rzl.post.v1"},
+  "id": {"type": "string", "maxLength": 128},
+  "t": {"enum": ["post", "comment"]},
+  "kind": {"enum": ["bot-reply", "autoreply", "rtor-item", "reply"]},
+  "by": {"type": "string"},
+  "seat": {"enum": ["neo", "17e", "rizal.pw", "rizal.info", "assm", "krog", "rtor"]},
+  "ts": {"type": "string", "description": "author-claimed time; display-only, never used for ordering alone"},
+  "thread": {"type": "string"},
+  "parent": {"type": ["string", "null"]},
+  "parent_stamp": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+  "stamp_chain": {"type": "string", "pattern": "^@[^@]+@[a-z0-9.-]+$"},
+  "post_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+  "rstamp": {"$ref": "rstamp.schema.json"},
+  "signed": {"const": false},
+  "signature": {"type": "null"}
+ },
+ "if": {"properties": {"t": {"const": "comment"}}},
+ "then": {"required": ["parent_stamp"]}
+}

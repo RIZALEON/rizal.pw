@@ -1,0 +1,12 @@
+{
+  "schema": "rzl.rsync.app-manifest.v1",
+  "app_id": "renjin",
+  "display_name": "RENJIN",
+  "add_only": true,
+  "records": [],
+  "derived": {
+    "note": "derived view, recomputed by every reader; never trusted over records",
+    "current": {},
+    "newest": {}
+  }
+}

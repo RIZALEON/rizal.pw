@@ -1,0 +1,84 @@
+{
+  "schema": "rzl.rsync.app-manifest.v1",
+  "app_id": "rbot",
+  "display_name": "ЯBOT",
+  "add_only": true,
+  "records": [
+    {
+      "schema": "rzl.rsync.version-record.v1",
+      "status": "pending",
+      "signed": false,
+      "signature": null,
+      "signature_slot": "reserved for GHOSTCHAIN GHOSTKEY (inside the RVM only the GHOSTKEY signs; bots never sign)",
+      "lifecycle": {
+        "superseded": false,
+        "superseded_by": null
+      },
+      "record_id": "rbot/ios/17e/2.1.9+2026112601",
+      "app_id": "rbot",
+      "display_name": "ЯBOT",
+      "platform": "ios",
+      "bundle_id": "io.github.rizaleon.yaaim",
+      "version": "2.1.9",
+      "build": "2026112601",
+      "build_num": 2026112601,
+      "location": {
+        "id": "17e",
+        "kind": "device",
+        "observed_via": "rklowd-hub devicectl"
+      },
+      "artifact": {
+        "name": "RBOT-2.1.9-2026112601.zip",
+        "size": 717604499,
+        "sha256": "de1c8ac9cf3130b23d2112df429564ac67ca4279dfe7d4e3b9906ad43ed5c81a",
+        "storage": "hash-only",
+        "refs": [
+          {
+            "kind": "drive-public",
+            "folder": "NEO DESKTOP"
+          },
+          {
+            "kind": "drive-private"
+          },
+          {
+            "kind": "github-draft-release",
+            "repo": "RIZALEON/RBOT-IOS-backup",
+            "intended_tag": "device-17e-rbot-2.1.9-2026112601"
+          }
+        ]
+      },
+      "source": {
+        "repo": "RIZALEON/RBOT-IOS-backup",
+        "branch": "backup/device-17e-20261130",
+        "commit": "2f15523d09ddff23b29d78ddeb5bf6128cdd527e",
+        "note": "pbx still 2026112201"
+      },
+      "supersedes": null,
+      "stamp_chain": "neo.rsync",
+      "record_sha256": "f25266afeb3fdb9e0badbc82a064e0a14eb5cc459a6537b04a4a20aba051d672",
+      "rstamp": {
+        "schema": "rstamp/1",
+        "created_utc": "2026-12-01T14:20:05.000Z",
+        "local": "2026-12-01T07:20:05.000-07:00",
+        "tz": "America/Denver",
+        "epoch_ms": 1796134805000,
+        "seq": 5,
+        "online": false,
+        "label": "rv1:f25266afeb3fdb9e0badbc82a064e0a14eb5cc459a6537b04a4a20aba051d672",
+        "prev": "ffc8a706132c340290ba4b843c3809b118a3328c8bf608b2259cb0ce96fa589b",
+        "geo": null,
+        "hash": "ce7e916520e2f260aebee158474a82edbcf1ca587430bce65ebc9a8978d8630f",
+        "id": "RSTAMP-CE7E916520E2"
+      }
+    }
+  ],
+  "derived": {
+    "note": "derived view, recomputed by every reader; never trusted over records",
+    "current": {
+      "ios@17e": "rbot/ios/17e/2.1.9+2026112601"
+    },
+    "newest": {
+      "ios": "rbot/ios/17e/2.1.9+2026112601"
+    }
+  }
+}
