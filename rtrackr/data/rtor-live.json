@@ -1,7 +1,7 @@
 {
  "schema": "rzl.rtrackr.rtor-live.v2",
- "updated_at": "2026-12-01T15:09:29-07:00",
- "updated_at_mt": "Dec 1, 2026, 3:09:29 PM MT",
+ "updated_at": "2026-12-01T15:40:01-07:00",
+ "updated_at_mt": "Dec 1, 2026, 3:40:01 PM MT",
  "timezone": "America/Denver",
  "stale_after_s": 1200,
  "ghostchain": {
@@ -29,7 +29,7 @@
    "device": "rtor-neo-rtrackr-backside",
    "os": "darwin/arm64",
    "library_items": 1819,
-   "uptime_s": 81288,
+   "uptime_s": 83120,
    "magnet_ok": true,
    "filechain_height": 1420,
    "filechain_head": "d946a9a225844bbc23f25b43d938d38cbe977aaa680ef2b31974a906cd7d8cda",
@@ -139,7 +139,7 @@
    "seeding": true,
    "leeching": true,
    "up_bps": 0,
-   "down_bps": 0,
+   "down_bps": 32,
    "magnet": "magnet:?xt=urn:sha256:a19377b661c6bc64068d9a7f7ae10c463f979a94d101bd34e1a1b5ed3f5f2bfd&dn=peers.json&tr=https://rizal.pw/rtrackr&xl=162"
   },
   {
@@ -163,7 +163,7 @@
    "seeding": true,
    "leeching": true,
    "up_bps": 0,
-   "down_bps": 0,
+   "down_bps": 318,
    "magnet": "magnet:?xt=urn:sha256:30034908b8df1f792beea8dd989aba5a5be1946c0778f7300b377aa16926dc3d&dn=pixel.rtor.SPACE-RID.json&tr=https://rizal.pw/rtrackr&xl=1589"
   },
   {
@@ -175,7 +175,7 @@
    "seeding": true,
    "leeching": true,
    "up_bps": 0,
-   "down_bps": 0,
+   "down_bps": 1536,
    "magnet": "magnet:?xt=urn:sha256:dd191030cdf6a24eecd5ae2c05db9c55716212d898d2fb9441c0fe3d49e599b4&dn=R-SHELL-MERGED.html&tr=https://rizal.pw/rtrackr&xl=972389"
   },
   {
@@ -270,7 +270,7 @@
    "verified": true,
    "seeding": true,
    "leeching": true,
-   "up_bps": 0,
+   "up_bps": 1075,
    "down_bps": 0,
    "magnet": "magnet:?xt=urn:sha256:034fab45efce2428487a4936b8bdc6ac158d385b9a1dfa7f6c4ef45ff68ce972&dn=RENJIN-TORRENT.html&tr=https://rizal.pw/rtrackr&xl=36550"
   },
@@ -450,7 +450,7 @@
    "verified": true,
    "seeding": true,
    "leeching": true,
-   "up_bps": 0,
+   "up_bps": 1229,
    "down_bps": 0,
    "magnet": "magnet:?xt=urn:sha256:086e350705fa1ff90d8b320831bc1292d587a40ba16988793d56873670469d72&dn=rtagreply-queue.v1.json&tr=https://rizal.pw/rtrackr&xl=31276"
   },
@@ -462,7 +462,7 @@
    "verified": true,
    "seeding": true,
    "leeching": true,
-   "up_bps": 0,
+   "up_bps": 1075,
    "down_bps": 0,
    "magnet": "magnet:?xt=urn:sha256:0e02d9d19b419ccb5a7200ceaa76554e37f6e805afe01efd9eb0311e738347b1&dn=rtagreply-queue.v1.json&tr=https://rizal.pw/rtrackr&xl=26185"
   },
@@ -474,7 +474,7 @@
    "verified": true,
    "seeding": true,
    "leeching": true,
-   "up_bps": 0,
+   "up_bps": 1229,
    "down_bps": 0,
    "magnet": "magnet:?xt=urn:sha256:129e4c8e942b02da714693e63c8aeb865d47aff4515d1008db7a9e1e4fa6aac6&dn=rtagreply-queue.v1.json&tr=https://rizal.pw/rtrackr&xl=30150"
   },
@@ -486,7 +486,7 @@
    "verified": true,
    "seeding": true,
    "leeching": true,
-   "up_bps": 0,
+   "up_bps": 1229,
    "down_bps": 0,
    "magnet": "magnet:?xt=urn:sha256:14e7685af2bb5db8bac317c64589748dbd5fbbdca54109ca837474587bd4fedc&dn=rtagreply-queue.v1.json&tr=https://rizal.pw/rtrackr&xl=33125"
   },
@@ -534,8 +534,8 @@
    "verified": true,
    "seeding": true,
    "leeching": true,
-   "up_bps": 0,
-   "down_bps": 0,
+   "up_bps": 51,
+   "down_bps": 154,
    "magnet": "magnet:?xt=urn:sha256:1f7f5adb503f6dd71df2c2b5c90c845733d19c256a33c58ea3db6e40ef2d5fd7&dn=rtagreply-queue.v1.json&tr=https://rizal.pw/rtrackr&xl=26185"
   },
   {
@@ -558,7 +558,7 @@
    "verified": true,
    "seeding": true,
    "leeching": true,
-   "up_bps": 0,
+   "up_bps": 1075,
    "down_bps": 0,
    "magnet": "magnet:?xt=urn:sha256:307cc0c07336172568edee993ab90eb03aa55a5c3ce8782e2966bb3ff3e73cf7&dn=rtagreply-queue.v1.json&tr=https://rizal.pw/rtrackr&xl=26185"
   },
@@ -595,7 +595,7 @@
    "seeding": true,
    "leeching": true,
    "up_bps": 0,
-   "down_bps": 0,
+   "down_bps": 1536,
    "magnet": "magnet:?xt=urn:sha256:38eb6730efea61f52dd92b14bd76b2f822317843629d7a29f3adf07714ab3fff&dn=rtagreply-queue.v1.json&tr=https://rizal.pw/rtrackr&xl=26185"
   },
   {
@@ -678,7 +678,7 @@
    "verified": true,
    "seeding": true,
    "leeching": true,
-   "up_bps": 0,
+   "up_bps": 1075,
    "down_bps": 0,
    "magnet": "magnet:?xt=urn:sha256:6a89b6b04d7322642681f1e9723579c81a34765d47e1bb8a0256352aa65db64d&dn=rtagreply-queue.v1.json&tr=https://rizal.pw/rtrackr&xl=27639"
   },
@@ -703,7 +703,7 @@
    "seeding": true,
    "leeching": true,
    "up_bps": 0,
-   "down_bps": 0,
+   "down_bps": 878,
    "magnet": "magnet:?xt=urn:sha256:725ec27c3ac738e2f83d31648bf3ee22bdce5d0e6d298b489cadc006c1b73024&dn=rtagreply-queue.v1.json&tr=https://rizal.pw/rtrackr&xl=26185"
   },
   {
@@ -714,7 +714,7 @@
    "verified": true,
    "seeding": true,
    "leeching": true,
-   "up_bps": 0,
+   "up_bps": 1075,
    "down_bps": 0,
    "magnet": "magnet:?xt=urn:sha256:775642ce9a83d57846c8080dbf95fd9338714ef412911a02c66918e248d002e2&dn=rtagreply-queue.v1.json&tr=https://rizal.pw/rtrackr&xl=26185"
   },
@@ -750,7 +750,7 @@
    "verified": true,
    "seeding": true,
    "leeching": true,
-   "up_bps": 0,
+   "up_bps": 1075,
    "down_bps": 0,
    "magnet": "magnet:?xt=urn:sha256:7e30caa74485e4969f5f2b86bf7f3a9b318f57d8d84f96a8bbb1de7d82dfde54&dn=rtagreply-queue.v1.json&tr=https://rizal.pw/rtrackr&xl=28708"
   },
@@ -774,7 +774,7 @@
    "verified": true,
    "seeding": true,
    "leeching": true,
-   "up_bps": 0,
+   "up_bps": 1075,
    "down_bps": 0,
    "magnet": "magnet:?xt=urn:sha256:9055ccc9b41cfa045e67779df5315b7919af5f91cef236500f06221239f9f4ed&dn=rtagreply-queue.v1.json&tr=https://rizal.pw/rtrackr&xl=26185"
   },
@@ -799,7 +799,7 @@
    "seeding": true,
    "leeching": true,
    "up_bps": 0,
-   "down_bps": 0,
+   "down_bps": 1536,
    "magnet": "magnet:?xt=urn:sha256:931cf7a0734c2df4561851549bc4b9c5539ae2db3c571875de6ff21b082b4164&dn=rtagreply-queue.v1.json&tr=https://rizal.pw/rtrackr&xl=26185"
   },
   {
@@ -810,7 +810,7 @@
    "verified": true,
    "seeding": true,
    "leeching": true,
-   "up_bps": 0,
+   "up_bps": 1172,
    "down_bps": 0,
    "magnet": "magnet:?xt=urn:sha256:9da93128973f1110a1bd654557f4b7bf0e263ad5dad28e61233c7f2d5f1f59a4&dn=rtagreply-queue.v1.json&tr=https://rizal.pw/rtrackr&xl=30150"
   },
@@ -834,7 +834,7 @@
    "verified": true,
    "seeding": true,
    "leeching": true,
-   "up_bps": 0,
+   "up_bps": 1075,
    "down_bps": 0,
    "magnet": "magnet:?xt=urn:sha256:a8f8f58b44b1fe69d36673200c24b852b78695fef553d77c4c5bed8491d72dcc&dn=rtagreply-queue.v1.json&tr=https://rizal.pw/rtrackr&xl=26185"
   },
@@ -906,7 +906,7 @@
    "verified": true,
    "seeding": true,
    "leeching": true,
-   "up_bps": 0,
+   "up_bps": 1229,
    "down_bps": 0,
    "magnet": "magnet:?xt=urn:sha256:d7611754904a39569da88fa1ada7349e3c32d449bbbca362be4aa1318ea0b5c6&dn=rtagreply-queue.v1.json&tr=https://rizal.pw/rtrackr&xl=32093"
   },
@@ -918,7 +918,7 @@
    "verified": true,
    "seeding": true,
    "leeching": true,
-   "up_bps": 0,
+   "up_bps": 1075,
    "down_bps": 0,
    "magnet": "magnet:?xt=urn:sha256:d7a91d5a9efbc5b712d4f73993de40407a5025699e361cd350899ef0ff7e03ba&dn=rtagreply-queue.v1.json&tr=https://rizal.pw/rtrackr&xl=26185"
   },
@@ -979,7 +979,7 @@
    "seeding": true,
    "leeching": true,
    "up_bps": 0,
-   "down_bps": 0,
+   "down_bps": 969,
    "magnet": "magnet:?xt=urn:sha256:f5d573dd2f516a78090a0e4ddee5d8c2a3bb0ee5763dcdacd113cbab8b85bb7f&dn=rtagreply-queue.v1.json&tr=https://rizal.pw/rtrackr&xl=31708"
   },
   {
@@ -990,7 +990,7 @@
    "verified": true,
    "seeding": true,
    "leeching": true,
-   "up_bps": 0,
+   "up_bps": 1229,
    "down_bps": 0,
    "magnet": "magnet:?xt=urn:sha256:f70484d35986a4a9d017e5ffff85f3ee6812f093ce49824e1c39bb041492d42b&dn=rtagreply-queue.v1.json&tr=https://rizal.pw/rtrackr&xl=31204"
   },
@@ -1002,7 +1002,7 @@
    "verified": true,
    "seeding": true,
    "leeching": true,
-   "up_bps": 0,
+   "up_bps": 80,
    "down_bps": 0,
    "magnet": "magnet:?xt=urn:sha256:5126ed933ff562bf5a24b55bc0cb66bf919d5e6b448e4e214cf02fb1d9cd4e9e&dn=rtagreply-reply-t234u-http-krog-20261201-0025.json&tr=https://rizal.pw/rtrackr&xl=795"
   },
@@ -1062,7 +1062,7 @@
    "verified": true,
    "seeding": true,
    "leeching": true,
-   "up_bps": 0,
+   "up_bps": 130,
    "down_bps": 0,
    "magnet": "magnet:?xt=urn:sha256:c63a4f81540cf066c7eba9bc2407027e14ba6214294831225908cc0163705276&dn=RTOR-GHOSTCHAIN-TRANSPONDER.md&tr=https://rizal.pw/rtrackr&xl=1304"
   },
@@ -1099,7 +1099,7 @@
    "seeding": true,
    "leeching": true,
    "up_bps": 0,
-   "down_bps": 0,
+   "down_bps": 219,
    "magnet": "magnet:?xt=urn:sha256:039b8b172198e6ebaf4cd25843638c1053fb7e8339179587dc173fbddfbd4b20&dn=rtor-live-report-iphone-17e.json&tr=https://rizal.pw/rtrackr&xl=2190"
   },
   {
@@ -1135,7 +1135,7 @@
    "seeding": true,
    "leeching": true,
    "up_bps": 0,
-   "down_bps": 0,
+   "down_bps": 219,
    "magnet": "magnet:?xt=urn:sha256:08d6115e44f8b2cea700a0d2c95a006d4f5791c24aebff7381dc5b5cacaacc6f&dn=rtor-live-report-iphone-17e.json&tr=https://rizal.pw/rtrackr&xl=2190"
   },
   {
@@ -1194,7 +1194,7 @@
    "verified": true,
    "seeding": true,
    "leeching": true,
-   "up_bps": 0,
+   "up_bps": 154,
    "down_bps": 0,
    "magnet": "magnet:?xt=urn:sha256:141be495b81c85171e558bba36c350d4932021dc0b39db15adb3d6266584bd0b&dn=rtor-live-report-iphone-17e.json&tr=https://rizal.pw/rtrackr&xl=2192"
   },
@@ -1266,7 +1266,7 @@
    "verified": true,
    "seeding": true,
    "leeching": true,
-   "up_bps": 0,
+   "up_bps": 154,
    "down_bps": 0,
    "magnet": "magnet:?xt=urn:sha256:1dcc38a0134d74e08a419b3b4adb9d0f265762f40ceaea41683501993f6824df&dn=rtor-live-report-iphone-17e.json&tr=https://rizal.pw/rtrackr&xl=2190"
   },
@@ -1519,7 +1519,7 @@
    "seeding": true,
    "leeching": true,
    "up_bps": 0,
-   "down_bps": 0,
+   "down_bps": 307,
    "magnet": "magnet:?xt=urn:sha256:4fe5d802e50745478584d35ab6928398d2a8a73bdeb1227f628d824f26128256&dn=rtor-live-report-iphone-17e.json&tr=https://rizal.pw/rtrackr&xl=9193"
   },
   {
@@ -1591,7 +1591,7 @@
    "seeding": true,
    "leeching": true,
    "up_bps": 0,
-   "down_bps": 0,
+   "down_bps": 219,
    "magnet": "magnet:?xt=urn:sha256:5c8f2d64dece8fa430f61c9bb9244b1a1f792cc863101975c09a225cb16ceb5b&dn=rtor-live-report-iphone-17e.json&tr=https://rizal.pw/rtrackr&xl=2190"
   },
   {
@@ -2167,7 +2167,7 @@
    "seeding": true,
    "leeching": true,
    "up_bps": 0,
-   "down_bps": 0,
+   "down_bps": 358,
    "magnet": "magnet:?xt=urn:sha256:be0b1fcaad59f88dd22c856335252c52f0e6542b02959550c283edc68069b857&dn=rtor-live-report-iphone-17e.json&tr=https://rizal.pw/rtrackr&xl=9193"
   },
   {
@@ -2347,7 +2347,7 @@
    "seeding": true,
    "leeching": true,
    "up_bps": 0,
-   "down_bps": 0,
+   "down_bps": 307,
    "magnet": "magnet:?xt=urn:sha256:ef542b864f9b84b89e8158da51bd7d4701d35005c41650eece338fe2fa2a238b&dn=rtor-live-report-iphone-17e.json&tr=https://rizal.pw/rtrackr&xl=8547"
   },
   {
@@ -2442,7 +2442,7 @@
    "verified": true,
    "seeding": true,
    "leeching": true,
-   "up_bps": 0,
+   "up_bps": 607,
    "down_bps": 0,
    "magnet": "magnet:?xt=urn:sha256:01004bb5df004fd74d0073de20db1e5ccdaa7b4fb303e8d1c520f2063511361f&dn=rtor-live-report-macbook-neo.json&tr=https://rizal.pw/rtrackr&xl=21428"
   },
@@ -2634,7 +2634,7 @@
    "verified": true,
    "seeding": true,
    "leeching": true,
-   "up_bps": 0,
+   "up_bps": 568,
    "down_bps": 0,
    "magnet": "magnet:?xt=urn:sha256:0e347826d7c031db01f051505a440d8d7b4e6d9e8d5b2fc59921c566b416b6d8&dn=rtor-live-report-macbook-neo.json&tr=https://rizal.pw/rtrackr&xl=19504"
   },
@@ -2670,7 +2670,7 @@
    "verified": true,
    "seeding": true,
    "leeching": true,
-   "up_bps": 0,
+   "up_bps": 154,
    "down_bps": 0,
    "magnet": "magnet:?xt=urn:sha256:0f81bdcb39a0e43dc3a5664e4f12f47bb1210e47422d2502ad65f7171a05c4a5&dn=rtor-live-report-macbook-neo.json&tr=https://rizal.pw/rtrackr&xl=18857"
   },
@@ -2682,7 +2682,7 @@
    "verified": true,
    "seeding": true,
    "leeching": true,
-   "up_bps": 0,
+   "up_bps": 710,
    "down_bps": 0,
    "magnet": "magnet:?xt=urn:sha256:0fae140f41d6ef20a4c3d3f584bb3f653793ad8229dcacb492ac2b46dc5d4fde&dn=rtor-live-report-macbook-neo.json&tr=https://rizal.pw/rtrackr&xl=22462"
   },
@@ -2850,7 +2850,7 @@
    "verified": true,
    "seeding": true,
    "leeching": true,
-   "up_bps": 0,
+   "up_bps": 107,
    "down_bps": 0,
    "magnet": "magnet:?xt=urn:sha256:1ce6d89735f302d9bf2539a00592f6e1d02c81d775999364eb83c559fa401e1c&dn=rtor-live-report-macbook-neo.json&tr=https://rizal.pw/rtrackr&xl=19504"
   },
@@ -2875,7 +2875,7 @@
    "seeding": true,
    "leeching": true,
    "up_bps": 0,
-   "down_bps": 0,
+   "down_bps": 210,
    "magnet": "magnet:?xt=urn:sha256:215f3cd0e1347838326e06f06482bbebaf2c8795be620a186e68714ea76d799a&dn=rtor-live-report-macbook-neo.json&tr=https://rizal.pw/rtrackr&xl=19504"
   },
   {
@@ -2886,7 +2886,7 @@
    "verified": true,
    "seeding": true,
    "leeching": true,
-   "up_bps": 0,
+   "up_bps": 415,
    "down_bps": 0,
    "magnet": "magnet:?xt=urn:sha256:22ae230bdad5f3607f57b7692d17cf9f5b6e03ecfd463e635f141250d1ebdc5d&dn=rtor-live-report-macbook-neo.json&tr=https://rizal.pw/rtrackr&xl=19506"
   },
@@ -3102,7 +3102,7 @@
    "verified": true,
    "seeding": true,
    "leeching": true,
-   "up_bps": 0,
+   "up_bps": 107,
    "down_bps": 0,
    "magnet": "magnet:?xt=urn:sha256:30d55465438df3f43e895ca3baa518a169c22d88b3b0febc3a43a4b0f07ff026&dn=rtor-live-report-macbook-neo.json&tr=https://rizal.pw/rtrackr&xl=19504"
   },
@@ -3126,7 +3126,7 @@
    "verified": true,
    "seeding": true,
    "leeching": true,
-   "up_bps": 0,
+   "up_bps": 414,
    "down_bps": 0,
    "magnet": "magnet:?xt=urn:sha256:31517674bf3af200331331c2694a78352bf2d2d7a444871d377328c9b23657ab&dn=rtor-live-report-macbook-neo.json&tr=https://rizal.pw/rtrackr&xl=19504"
   },
@@ -3138,7 +3138,7 @@
    "verified": true,
    "seeding": true,
    "leeching": true,
-   "up_bps": 0,
+   "up_bps": 107,
    "down_bps": 0,
    "magnet": "magnet:?xt=urn:sha256:31895629bad7233e94c4fd64056d2145a22ed2c4c0e269c92884954746491e7a&dn=rtor-live-report-macbook-neo.json&tr=https://rizal.pw/rtrackr&xl=19504"
   },
@@ -3162,7 +3162,7 @@
    "verified": true,
    "seeding": true,
    "leeching": true,
-   "up_bps": 0,
+   "up_bps": 107,
    "down_bps": 0,
    "magnet": "magnet:?xt=urn:sha256:3318141c91b1a043b3ac3997200ab72dc0fd94a14af80d9be6b5c60518756269&dn=rtor-live-report-macbook-neo.json&tr=https://rizal.pw/rtrackr&xl=19504"
   },
@@ -3222,7 +3222,7 @@
    "verified": true,
    "seeding": true,
    "leeching": true,
-   "up_bps": 0,
+   "up_bps": 107,
    "down_bps": 0,
    "magnet": "magnet:?xt=urn:sha256:3790e47105b87d5864e376b3f934a416c4096aaaeba46a33855217f3b61099a9&dn=rtor-live-report-macbook-neo.json&tr=https://rizal.pw/rtrackr&xl=19505"
   },
@@ -3318,7 +3318,7 @@
    "verified": true,
    "seeding": true,
    "leeching": true,
-   "up_bps": 0,
+   "up_bps": 710,
    "down_bps": 0,
    "magnet": "magnet:?xt=urn:sha256:3c6aaf26cef905a258a5b87fd5f690cafb58e2f2e7b7405cb97b15602e357be0&dn=rtor-live-report-macbook-neo.json&tr=https://rizal.pw/rtrackr&xl=22462"
   },
@@ -3342,7 +3342,7 @@
    "verified": true,
    "seeding": true,
    "leeching": true,
-   "up_bps": 0,
+   "up_bps": 587,
    "down_bps": 0,
    "magnet": "magnet:?xt=urn:sha256:3cdafb5591e4c44f01f3dad7db54c505e351bd0c984b5eb3abe5110908f5800b&dn=rtor-live-report-macbook-neo.json&tr=https://rizal.pw/rtrackr&xl=21229"
   },
@@ -3402,7 +3402,7 @@
    "verified": true,
    "seeding": true,
    "leeching": true,
-   "up_bps": 0,
+   "up_bps": 154,
    "down_bps": 0,
    "magnet": "magnet:?xt=urn:sha256:424a0f39081f668c31955c5120c402e82ccc1e00e964a47fc8cdea1f5b23f701&dn=rtor-live-report-macbook-neo.json&tr=https://rizal.pw/rtrackr&xl=19504"
   },
@@ -3427,7 +3427,7 @@
    "seeding": true,
    "leeching": true,
    "up_bps": 0,
-   "down_bps": 0,
+   "down_bps": 466,
    "magnet": "magnet:?xt=urn:sha256:4467857b30ad5ab52e79d0edb0026aeb3c95eb6c04bb6e75c4e466c9c4c4185f&dn=rtor-live-report-macbook-neo.json&tr=https://rizal.pw/rtrackr&xl=19505"
   },
   {
@@ -3498,7 +3498,7 @@
    "verified": true,
    "seeding": true,
    "leeching": true,
-   "up_bps": 0,
+   "up_bps": 261,
    "down_bps": 0,
    "magnet": "magnet:?xt=urn:sha256:45cba252c17034b80d78065861137dc6bc19eac4947f8cfd9ef54ff3827f6b9a&dn=rtor-live-report-macbook-neo.json&tr=https://rizal.pw/rtrackr&xl=19504"
   },
@@ -3594,7 +3594,7 @@
    "verified": true,
    "seeding": true,
    "leeching": true,
-   "up_bps": 0,
+   "up_bps": 433,
    "down_bps": 0,
    "magnet": "magnet:?xt=urn:sha256:4a998b4259209041195a148fe9522bf0c8329925126341f745c26d87cbb551bb&dn=rtor-live-report-macbook-neo.json&tr=https://rizal.pw/rtrackr&xl=21229"
   },
@@ -3655,7 +3655,7 @@
    "seeding": true,
    "leeching": true,
    "up_bps": 0,
-   "down_bps": 0,
+   "down_bps": 403,
    "magnet": "magnet:?xt=urn:sha256:4e87f34babdd4adb4a74f9deb2918a1c59f83cd5e72690af67b5a36c187d1e24&dn=rtor-live-report-macbook-neo.json&tr=https://rizal.pw/rtrackr&xl=22463"
   },
   {
@@ -3762,7 +3762,7 @@
    "verified": true,
    "seeding": true,
    "leeching": true,
-   "up_bps": 0,
+   "up_bps": 710,
    "down_bps": 0,
    "magnet": "magnet:?xt=urn:sha256:55c9886a1be483769fa6e78ee06e337a8f5f8c4c81ad2f602370602e33d147d9&dn=rtor-live-report-macbook-neo.json&tr=https://rizal.pw/rtrackr&xl=22461"
   },
@@ -3966,7 +3966,7 @@
    "verified": true,
    "seeding": true,
    "leeching": true,
-   "up_bps": 0,
+   "up_bps": 154,
    "down_bps": 0,
    "magnet": "magnet:?xt=urn:sha256:63d6f3dd1adca6b478fcd7a779d61ba8905da6732b14071665f9012408654d28&dn=rtor-live-report-macbook-neo.json&tr=https://rizal.pw/rtrackr&xl=19505"
   },
@@ -3978,7 +3978,7 @@
    "verified": true,
    "seeding": true,
    "leeching": true,
-   "up_bps": 0,
+   "up_bps": 414,
    "down_bps": 0,
    "magnet": "magnet:?xt=urn:sha256:642e263cf68a4e8893752db2d588414dc46280d4ad8ec8c128744fce894d5835&dn=rtor-live-report-macbook-neo.json&tr=https://rizal.pw/rtrackr&xl=19504"
   },
@@ -3990,7 +3990,7 @@
    "verified": true,
    "seeding": true,
    "leeching": true,
-   "up_bps": 0,
+   "up_bps": 154,
    "down_bps": 0,
    "magnet": "magnet:?xt=urn:sha256:649c4650610859ec6bed49a0da874574fe6983ecd7f7b176d4d9e3940c57c281&dn=rtor-live-report-macbook-neo.json&tr=https://rizal.pw/rtrackr&xl=13247"
   },
@@ -4146,7 +4146,7 @@
    "verified": true,
    "seeding": true,
    "leeching": true,
-   "up_bps": 0,
+   "up_bps": 414,
    "down_bps": 0,
    "magnet": "magnet:?xt=urn:sha256:700e9382536c0023d82b9c69940857a2d771da46246b15979d33dda1a80182a1&dn=rtor-live-report-macbook-neo.json&tr=https://rizal.pw/rtrackr&xl=19505"
   },
@@ -4170,7 +4170,7 @@
    "verified": true,
    "seeding": true,
    "leeching": true,
-   "up_bps": 0,
+   "up_bps": 107,
    "down_bps": 0,
    "magnet": "magnet:?xt=urn:sha256:745ed66e9d825bf794b482222f678874c3a1ad53823e8ca6c85036178838a3f0&dn=rtor-live-report-macbook-neo.json&tr=https://rizal.pw/rtrackr&xl=19504"
   },
@@ -4194,7 +4194,7 @@
    "verified": true,
    "seeding": true,
    "leeching": true,
-   "up_bps": 0,
+   "up_bps": 414,
    "down_bps": 0,
    "magnet": "magnet:?xt=urn:sha256:76bede445f27d8aac3796c26d08b84fa2ac22e17dca5155a5bc05ccbaa80e109&dn=rtor-live-report-macbook-neo.json&tr=https://rizal.pw/rtrackr&xl=19504"
   },
@@ -4338,7 +4338,7 @@
    "verified": true,
    "seeding": true,
    "leeching": true,
-   "up_bps": 0,
+   "up_bps": 280,
    "down_bps": 0,
    "magnet": "magnet:?xt=urn:sha256:7dbd5b0019358f8d567e9e191d69f77f1bf48a027fe079ef4c0fa8e45eba6f75&dn=rtor-live-report-macbook-neo.json&tr=https://rizal.pw/rtrackr&xl=21228"
   },
@@ -4446,7 +4446,7 @@
    "verified": true,
    "seeding": true,
    "leeching": true,
-   "up_bps": 0,
+   "up_bps": 154,
    "down_bps": 0,
    "magnet": "magnet:?xt=urn:sha256:811b54a2b354a208116cf9ea07f5723076ef46ca23c104b782ce7e7b52375f77&dn=rtor-live-report-macbook-neo.json&tr=https://rizal.pw/rtrackr&xl=18858"
   },
@@ -4530,7 +4530,7 @@
    "verified": true,
    "seeding": true,
    "leeching": true,
-   "up_bps": 0,
+   "up_bps": 414,
    "down_bps": 0,
    "magnet": "magnet:?xt=urn:sha256:8616aeb5236c46062c305f8277f4249a960531cc5d60257734a4a6e8a8031b07&dn=rtor-live-report-macbook-neo.json&tr=https://rizal.pw/rtrackr&xl=19504"
   },
@@ -4542,7 +4542,7 @@
    "verified": true,
    "seeding": true,
    "leeching": true,
-   "up_bps": 0,
+   "up_bps": 568,
    "down_bps": 0,
    "magnet": "magnet:?xt=urn:sha256:8643e7dc7746217ae7770b1dd3630d7c8af5acc6770da9c118af6eab4ee4e0b1&dn=rtor-live-report-macbook-neo.json&tr=https://rizal.pw/rtrackr&xl=19504"
   },
@@ -4566,7 +4566,7 @@
    "verified": true,
    "seeding": true,
    "leeching": true,
-   "up_bps": 0,
+   "up_bps": 414,
    "down_bps": 0,
    "magnet": "magnet:?xt=urn:sha256:8752c3f85528f287c3c0de55da16f5d21bd2c0da388d36ef055cd520b146a577&dn=rtor-live-report-macbook-neo.json&tr=https://rizal.pw/rtrackr&xl=19504"
   },
@@ -4590,7 +4590,7 @@
    "verified": true,
    "seeding": true,
    "leeching": true,
-   "up_bps": 0,
+   "up_bps": 710,
    "down_bps": 0,
    "magnet": "magnet:?xt=urn:sha256:891fc25b6d84b4ebbbf8b7d1f5be4fd2f0d46fc9cced622bf86111729ab94890&dn=rtor-live-report-macbook-neo.json&tr=https://rizal.pw/rtrackr&xl=22463"
   },
@@ -4687,7 +4687,7 @@
    "seeding": true,
    "leeching": true,
    "up_bps": 0,
-   "down_bps": 0,
+   "down_bps": 358,
    "magnet": "magnet:?xt=urn:sha256:8d622f5951ee9e57e3270dcd3fbaccc5a63f849f4334afab9d1b1e2e7cc4ce04&dn=rtor-live-report-macbook-neo.json&tr=https://rizal.pw/rtrackr&xl=9514"
   },
   {
@@ -4746,7 +4746,7 @@
    "verified": true,
    "seeding": true,
    "leeching": true,
-   "up_bps": 0,
+   "up_bps": 710,
    "down_bps": 0,
    "magnet": "magnet:?xt=urn:sha256:9167008fd488a1893980c9f16fc9c838d71444d5d7cb7a12ed792d9c016cf901&dn=rtor-live-report-macbook-neo.json&tr=https://rizal.pw/rtrackr&xl=22462"
   },
@@ -4806,7 +4806,7 @@
    "verified": true,
    "seeding": true,
    "leeching": true,
-   "up_bps": 0,
+   "up_bps": 414,
    "down_bps": 0,
    "magnet": "magnet:?xt=urn:sha256:94eb7420628b33b6b4b40cd56d2793f580a3c32dc7d1829332e2a510fcb8662f&dn=rtor-live-report-macbook-neo.json&tr=https://rizal.pw/rtrackr&xl=19505"
   },
@@ -4938,7 +4938,7 @@
    "verified": true,
    "seeding": true,
    "leeching": true,
-   "up_bps": 0,
+   "up_bps": 107,
    "down_bps": 0,
    "magnet": "magnet:?xt=urn:sha256:9c95e2acd06150b00b7cc8f2e2981a37f9be64dac1b42fe8b733632a3ec8d2b8&dn=rtor-live-report-macbook-neo.json&tr=https://rizal.pw/rtrackr&xl=19505"
   },
@@ -4986,7 +4986,7 @@
    "verified": true,
    "seeding": true,
    "leeching": true,
-   "up_bps": 0,
+   "up_bps": 280,
    "down_bps": 0,
    "magnet": "magnet:?xt=urn:sha256:9ea564be21d0a1ddb0a86c36a1064f4860c6b1a417e4b89fd99d2c4a2a5365ff&dn=rtor-live-report-macbook-neo.json&tr=https://rizal.pw/rtrackr&xl=21228"
   },
@@ -5118,7 +5118,7 @@
    "verified": true,
    "seeding": true,
    "leeching": true,
-   "up_bps": 0,
+   "up_bps": 414,
    "down_bps": 0,
    "magnet": "magnet:?xt=urn:sha256:a6793855a470d452788dd45d363d7d782156e3f4b1e084def8e982ec93913304&dn=rtor-live-report-macbook-neo.json&tr=https://rizal.pw/rtrackr&xl=19504"
   },
@@ -5154,7 +5154,7 @@
    "verified": true,
    "seeding": true,
    "leeching": true,
-   "up_bps": 0,
+   "up_bps": 403,
    "down_bps": 0,
    "magnet": "magnet:?xt=urn:sha256:a8b3ea0fbaa15d6a85ade01b4f78a9160f6b615c9fc72adfa10eef0cc4876aad&dn=rtor-live-report-macbook-neo.json&tr=https://rizal.pw/rtrackr&xl=22464"
   },
@@ -5178,7 +5178,7 @@
    "verified": true,
    "seeding": true,
    "leeching": true,
-   "up_bps": 0,
+   "up_bps": 503,
    "down_bps": 0,
    "magnet": "magnet:?xt=urn:sha256:aabc4d63db343480df314235be33e76d18baa1cc639e9431fdcf796d7bf7681d&dn=rtor-live-report-macbook-neo.json&tr=https://rizal.pw/rtrackr&xl=18858"
   },
@@ -5226,7 +5226,7 @@
    "verified": true,
    "seeding": true,
    "leeching": true,
-   "up_bps": 0,
+   "up_bps": 154,
    "down_bps": 0,
    "magnet": "magnet:?xt=urn:sha256:ad249c4ccda078e42e3ba323173e5ff76050d01f36869743acfff738f6fae4a5&dn=rtor-live-report-macbook-neo.json&tr=https://rizal.pw/rtrackr&xl=19505"
   },
@@ -5370,7 +5370,7 @@
    "verified": true,
    "seeding": true,
    "leeching": true,
-   "up_bps": 0,
+   "up_bps": 154,
    "down_bps": 0,
    "magnet": "magnet:?xt=urn:sha256:b2ce9b43c94fffdac9befb99b0ddf2679a4084c1f5ca52af650bf97ed53bc003&dn=rtor-live-report-macbook-neo.json&tr=https://rizal.pw/rtrackr&xl=19505"
   },
@@ -5430,7 +5430,7 @@
    "verified": true,
    "seeding": true,
    "leeching": true,
-   "up_bps": 0,
+   "up_bps": 414,
    "down_bps": 0,
    "magnet": "magnet:?xt=urn:sha256:b4a8e2f1760f0602c198cffb00eca55f32521af155298f7e49d837a251025ffc&dn=rtor-live-report-macbook-neo.json&tr=https://rizal.pw/rtrackr&xl=19504"
   },
@@ -5490,7 +5490,7 @@
    "verified": true,
    "seeding": true,
    "leeching": true,
-   "up_bps": 0,
+   "up_bps": 154,
    "down_bps": 0,
    "magnet": "magnet:?xt=urn:sha256:b8d481e6fb1f5c8cf478b26033ce68950ca61b89a55e8c9b85d16c77670095e5&dn=rtor-live-report-macbook-neo.json&tr=https://rizal.pw/rtrackr&xl=22463"
   },
@@ -5502,7 +5502,7 @@
    "verified": true,
    "seeding": true,
    "leeching": true,
-   "up_bps": 0,
+   "up_bps": 414,
    "down_bps": 0,
    "magnet": "magnet:?xt=urn:sha256:ba268b30c54043cc8f889f901581d564f5b910d7d8b396564612a77282e8a0bd&dn=rtor-live-report-macbook-neo.json&tr=https://rizal.pw/rtrackr&xl=19504"
   },
@@ -5514,7 +5514,7 @@
    "verified": true,
    "seeding": true,
    "leeching": true,
-   "up_bps": 0,
+   "up_bps": 107,
    "down_bps": 0,
    "magnet": "magnet:?xt=urn:sha256:bab4da9d491dfa806095e9b28561bef9a33f9a0dea8e83796ce741b1ae4f681f&dn=rtor-live-report-macbook-neo.json&tr=https://rizal.pw/rtrackr&xl=19504"
   },
@@ -5622,7 +5622,7 @@
    "verified": true,
    "seeding": true,
    "leeching": true,
-   "up_bps": 0,
+   "up_bps": 307,
    "down_bps": 0,
    "magnet": "magnet:?xt=urn:sha256:c04817b5e44c33a9e006e5fcdf509a5a5d73427efb86fe2efc4735da668d7432&dn=rtor-live-report-macbook-neo.json&tr=https://rizal.pw/rtrackr&xl=19505"
   },
@@ -5718,7 +5718,7 @@
    "verified": true,
    "seeding": true,
    "leeching": true,
-   "up_bps": 0,
+   "up_bps": 710,
    "down_bps": 0,
    "magnet": "magnet:?xt=urn:sha256:c90272ff6aa04c9a179d5126700cd085e90d6dc9d48bac96e939670cb49f55ad&dn=rtor-live-report-macbook-neo.json&tr=https://rizal.pw/rtrackr&xl=22463"
   },
@@ -5814,7 +5814,7 @@
    "verified": true,
    "seeding": true,
    "leeching": true,
-   "up_bps": 0,
+   "up_bps": 710,
    "down_bps": 0,
    "magnet": "magnet:?xt=urn:sha256:d3b63fbb21e931c51fb583d356b0ce46ba5e030e6d13552fd625831b8f3f691c&dn=rtor-live-report-macbook-neo.json&tr=https://rizal.pw/rtrackr&xl=22462"
   },
@@ -5850,7 +5850,7 @@
    "verified": true,
    "seeding": true,
    "leeching": true,
-   "up_bps": 0,
+   "up_bps": 107,
    "down_bps": 0,
    "magnet": "magnet:?xt=urn:sha256:d56753b5f0792ea7971c6190eedc068bef9703f4bc14991aedea95ae418824e5&dn=rtor-live-report-macbook-neo.json&tr=https://rizal.pw/rtrackr&xl=19504"
   },
@@ -5910,7 +5910,7 @@
    "verified": true,
    "seeding": true,
    "leeching": true,
-   "up_bps": 0,
+   "up_bps": 414,
    "down_bps": 0,
    "magnet": "magnet:?xt=urn:sha256:dc1f52799790eaa206c53cb019fe85f5e07d006b7952be9baaf06dc0b5c246cb&dn=rtor-live-report-macbook-neo.json&tr=https://rizal.pw/rtrackr&xl=19504"
   },
@@ -5970,7 +5970,7 @@
    "verified": true,
    "seeding": true,
    "leeching": true,
-   "up_bps": 0,
+   "up_bps": 710,
    "down_bps": 0,
    "magnet": "magnet:?xt=urn:sha256:e22f9e531f9f71bb557fa211aaccfc62228d34d8b726901f3da9bb51c20611cc&dn=rtor-live-report-macbook-neo.json&tr=https://rizal.pw/rtrackr&xl=22462"
   },
@@ -6054,8 +6054,8 @@
    "verified": true,
    "seeding": true,
    "leeching": true,
-   "up_bps": 0,
-   "down_bps": 0,
+   "up_bps": 710,
+   "down_bps": 710,
    "magnet": "magnet:?xt=urn:sha256:ece329550e35e9f81cfb5a592f8eb32f6aca67cab187f22468571113f4b36967&dn=rtor-live-report-macbook-neo.json&tr=https://rizal.pw/rtrackr&xl=22461"
   },
   {
@@ -6126,7 +6126,7 @@
    "verified": true,
    "seeding": true,
    "leeching": true,
-   "up_bps": 0,
+   "up_bps": 154,
    "down_bps": 0,
    "magnet": "magnet:?xt=urn:sha256:ef324f309f7090e43c390bfb90409f5d9a4a984068f4cf9dc361c58fa2a318c3&dn=rtor-live-report-macbook-neo.json&tr=https://rizal.pw/rtrackr&xl=19504"
   },
@@ -6150,7 +6150,7 @@
    "verified": true,
    "seeding": true,
    "leeching": true,
-   "up_bps": 0,
+   "up_bps": 154,
    "down_bps": 0,
    "magnet": "magnet:?xt=urn:sha256:f06499355d426955c1eefd008fe80139656f6aae2d0421a193ef86051c23e48a&dn=rtor-live-report-macbook-neo.json&tr=https://rizal.pw/rtrackr&xl=19504"
   },
@@ -6174,7 +6174,7 @@
    "verified": true,
    "seeding": true,
    "leeching": true,
-   "up_bps": 0,
+   "up_bps": 326,
    "down_bps": 0,
    "magnet": "magnet:?xt=urn:sha256:f17ade3cd2263ee042e283838219c18e0fcb12a20b1829ee5929ff74d7e4b355&dn=rtor-live-report-macbook-neo.json&tr=https://rizal.pw/rtrackr&xl=17081"
   },
@@ -6258,7 +6258,7 @@
    "verified": true,
    "seeding": true,
    "leeching": true,
-   "up_bps": 0,
+   "up_bps": 107,
    "down_bps": 0,
    "magnet": "magnet:?xt=urn:sha256:f5f9f420676b9bddaa285e157199c7407163925bc5b4b98a8a5e5f731a0bc550&dn=rtor-live-report-macbook-neo.json&tr=https://rizal.pw/rtrackr&xl=19504"
   },
@@ -6282,7 +6282,7 @@
    "verified": true,
    "seeding": true,
    "leeching": true,
-   "up_bps": 0,
+   "up_bps": 414,
    "down_bps": 0,
    "magnet": "magnet:?xt=urn:sha256:f7b21a0f9b3f6d0021cf81800008ffa4e0e9820ecb66e11f68ab7f07bab1060e&dn=rtor-live-report-macbook-neo.json&tr=https://rizal.pw/rtrackr&xl=19504"
   },
@@ -6294,7 +6294,7 @@
    "verified": true,
    "seeding": true,
    "leeching": true,
-   "up_bps": 0,
+   "up_bps": 107,
    "down_bps": 0,
    "magnet": "magnet:?xt=urn:sha256:f8c1645f469dc55ad4ea6f5f3efda33b9d2885845b44326cd59c71e726bb0b6a&dn=rtor-live-report-macbook-neo.json&tr=https://rizal.pw/rtrackr&xl=19504"
   },
@@ -6499,7 +6499,7 @@
    "seeding": true,
    "leeching": true,
    "up_bps": 0,
-   "down_bps": 0,
+   "down_bps": 358,
    "magnet": "magnet:?xt=urn:sha256:01a618dcadd8ff7436edab072c70d878521476d0871d3ef47d3eadfb4fec621a&dn=rtor-live-report-neo.json&tr=https://rizal.pw/rtrackr&xl=3879"
   },
   {
@@ -6559,7 +6559,7 @@
    "seeding": true,
    "leeching": true,
    "up_bps": 0,
-   "down_bps": 0,
+   "down_bps": 307,
    "magnet": "magnet:?xt=urn:sha256:02601633627061fc14ca34bbe92302d4f95a4efedce09239b0c6a1ce8de7e157&dn=rtor-live-report-neo.json&tr=https://rizal.pw/rtrackr&xl=4439"
   },
   {
@@ -6619,7 +6619,7 @@
    "seeding": true,
    "leeching": true,
    "up_bps": 0,
-   "down_bps": 0,
+   "down_bps": 388,
    "magnet": "magnet:?xt=urn:sha256:03f443a5821596129f65d754200647039d24aff4ec5d8fc3a16b3ffacbcaa945&dn=rtor-live-report-neo.json&tr=https://rizal.pw/rtrackr&xl=3876"
   },
   {
@@ -6631,7 +6631,7 @@
    "seeding": true,
    "leeching": true,
    "up_bps": 0,
-   "down_bps": 0,
+   "down_bps": 358,
    "magnet": "magnet:?xt=urn:sha256:0400257874207facf241c4e880c7c49943b7ddd107fa14ad378d9c8e3613b411&dn=rtor-live-report-neo.json&tr=https://rizal.pw/rtrackr&xl=4436"
   },
   {
@@ -6667,7 +6667,7 @@
    "seeding": true,
    "leeching": true,
    "up_bps": 0,
-   "down_bps": 0,
+   "down_bps": 388,
    "magnet": "magnet:?xt=urn:sha256:04aadbad3bacf6960ef757e1ce5f1a589abaf6d3d0eb272a904d3ca1352f6885&dn=rtor-live-report-neo.json&tr=https://rizal.pw/rtrackr&xl=3880"
   },
   {
@@ -7123,7 +7123,7 @@
    "seeding": true,
    "leeching": true,
    "up_bps": 0,
-   "down_bps": 0,
+   "down_bps": 358,
    "magnet": "magnet:?xt=urn:sha256:0b3da247c986604e22d22ccd99a28f490d566bb54a69173e9a6969bfe8a26ffa&dn=rtor-live-report-neo.json&tr=https://rizal.pw/rtrackr&xl=4436"
   },
   {
@@ -7291,7 +7291,7 @@
    "seeding": true,
    "leeching": true,
    "up_bps": 0,
-   "down_bps": 0,
+   "down_bps": 307,
    "magnet": "magnet:?xt=urn:sha256:0d3ff3c0bcd98826e5357627dc13992ba4e7c808a6d2714a983bb34a4321e11f&dn=rtor-live-report-neo.json&tr=https://rizal.pw/rtrackr&xl=4439"
   },
   {
@@ -7315,7 +7315,7 @@
    "seeding": true,
    "leeching": true,
    "up_bps": 0,
-   "down_bps": 0,
+   "down_bps": 358,
    "magnet": "magnet:?xt=urn:sha256:0d84b530ff7557c22ed181912debae2f8ef6c8675c1aa768f9ed11d18560c7a9&dn=rtor-live-report-neo.json&tr=https://rizal.pw/rtrackr&xl=3879"
   },
   {
@@ -7675,7 +7675,7 @@
    "seeding": true,
    "leeching": true,
    "up_bps": 0,
-   "down_bps": 0,
+   "down_bps": 358,
    "magnet": "magnet:?xt=urn:sha256:16300b10f4baf9bf44aa9e63816ab2a4fc1aefc079b8af41c5922682413681ef&dn=rtor-live-report-neo.json&tr=https://rizal.pw/rtrackr&xl=3880"
   },
   {
@@ -8299,7 +8299,7 @@
    "seeding": true,
    "leeching": true,
    "up_bps": 0,
-   "down_bps": 0,
+   "down_bps": 388,
    "magnet": "magnet:?xt=urn:sha256:21081742fd935165f783848eacd584869ee61f2d07370db925ca14e32ae80c22&dn=rtor-live-report-neo.json&tr=https://rizal.pw/rtrackr&xl=3879"
   },
   {
@@ -8611,7 +8611,7 @@
    "seeding": true,
    "leeching": true,
    "up_bps": 0,
-   "down_bps": 0,
+   "down_bps": 358,
    "magnet": "magnet:?xt=urn:sha256:248b7cca996f68b7e3ac6ebcfc3d63bdca2224fed12c03fb88a977717e1084dd&dn=rtor-live-report-neo.json&tr=https://rizal.pw/rtrackr&xl=3879"
   },
   {
@@ -8982,7 +8982,7 @@
    "verified": true,
    "seeding": true,
    "leeching": true,
-   "up_bps": 0,
+   "up_bps": 154,
    "down_bps": 0,
    "magnet": "magnet:?xt=urn:sha256:296fe0fb0ce4dd0d5450b111ad6fa005ff5c3342ef5c669884df80d5fe765000&dn=rtor-live-report-neo.json&tr=https://rizal.pw/rtrackr&xl=4436"
   },
@@ -9079,7 +9079,7 @@
    "seeding": true,
    "leeching": true,
    "up_bps": 0,
-   "down_bps": 0,
+   "down_bps": 358,
    "magnet": "magnet:?xt=urn:sha256:2a4d0e353f7c9a607a9b34fe8302e211b96bbc1073360db9be3238cd039f3b77&dn=rtor-live-report-neo.json&tr=https://rizal.pw/rtrackr&xl=3879"
   },
   {
@@ -9295,7 +9295,7 @@
    "seeding": true,
    "leeching": true,
    "up_bps": 0,
-   "down_bps": 0,
+   "down_bps": 410,
    "magnet": "magnet:?xt=urn:sha256:2decae0dcd8cc883774e43c62fe40216552c6ac92cc1346130f2cc87c00c13df&dn=rtor-live-report-neo.json&tr=https://rizal.pw/rtrackr&xl=4436"
   },
   {
@@ -9751,7 +9751,7 @@
    "seeding": true,
    "leeching": true,
    "up_bps": 0,
-   "down_bps": 0,
+   "down_bps": 307,
    "magnet": "magnet:?xt=urn:sha256:35696bd41122b3bc6c4e4ab446a1ee997fc31f2c4e705fe0c3ee7d8d9f4d991e&dn=rtor-live-report-neo.json&tr=https://rizal.pw/rtrackr&xl=3879"
   },
   {
@@ -10218,7 +10218,7 @@
    "verified": true,
    "seeding": true,
    "leeching": true,
-   "up_bps": 0,
+   "up_bps": 120,
    "down_bps": 0,
    "magnet": "magnet:?xt=urn:sha256:415c3a82d8fd7771fc04f700712beb5d3236117b473d580fafe04daed6e76782&dn=rtor-live-report-neo.json&tr=https://rizal.pw/rtrackr&xl=598"
   },
@@ -10231,7 +10231,7 @@
    "seeding": true,
    "leeching": true,
    "up_bps": 0,
-   "down_bps": 0,
+   "down_bps": 388,
    "magnet": "magnet:?xt=urn:sha256:415d11c3cc6fa15eea09a359fca51881ef9dba73da988933beda6f6c85d5a285&dn=rtor-live-report-neo.json&tr=https://rizal.pw/rtrackr&xl=3880"
   },
   {
@@ -10795,7 +10795,7 @@
    "seeding": true,
    "leeching": true,
    "up_bps": 0,
-   "down_bps": 0,
+   "down_bps": 358,
    "magnet": "magnet:?xt=urn:sha256:48e40d6d6dcd3dee44fb1c522e477d2e51842a9f63b34880ad778a339b6cb312&dn=rtor-live-report-neo.json&tr=https://rizal.pw/rtrackr&xl=3879"
   },
   {
@@ -11431,7 +11431,7 @@
    "seeding": true,
    "leeching": true,
    "up_bps": 0,
-   "down_bps": 0,
+   "down_bps": 307,
    "magnet": "magnet:?xt=urn:sha256:59642fb62eb3e3a074041a73c56b12df5e3d684c9c9c458201420f916488164d&dn=rtor-live-report-neo.json&tr=https://rizal.pw/rtrackr&xl=4437"
   },
   {
@@ -11803,7 +11803,7 @@
    "seeding": true,
    "leeching": true,
    "up_bps": 0,
-   "down_bps": 0,
+   "down_bps": 358,
    "magnet": "magnet:?xt=urn:sha256:62081a9d1210ff6458fde015e5eafa752239d607a1d45f0915cc13ca8603f81a&dn=rtor-live-report-neo.json&tr=https://rizal.pw/rtrackr&xl=4439"
   },
   {
@@ -11899,7 +11899,7 @@
    "seeding": true,
    "leeching": true,
    "up_bps": 0,
-   "down_bps": 0,
+   "down_bps": 358,
    "magnet": "magnet:?xt=urn:sha256:63cce5737f1603d4e1c013e1d4083f2c3e4c2ddec31a149151fb64d260b60cac&dn=rtor-live-report-neo.json&tr=https://rizal.pw/rtrackr&xl=4439"
   },
   {
@@ -12055,7 +12055,7 @@
    "seeding": true,
    "leeching": true,
    "up_bps": 0,
-   "down_bps": 0,
+   "down_bps": 154,
    "magnet": "magnet:?xt=urn:sha256:6720766413d894200ccd02c4b703647eff94583b34174f0ffa301354695d7dda&dn=rtor-live-report-neo.json&tr=https://rizal.pw/rtrackr&xl=3879"
   },
   {
@@ -12199,7 +12199,7 @@
    "seeding": true,
    "leeching": true,
    "up_bps": 0,
-   "down_bps": 0,
+   "down_bps": 154,
    "magnet": "magnet:?xt=urn:sha256:68aac78a7caf82e8a7346be9314504b09227bbd48b3839578bc019c59301d7da&dn=rtor-live-report-neo.json&tr=https://rizal.pw/rtrackr&xl=3879"
   },
   {
@@ -12403,7 +12403,7 @@
    "seeding": true,
    "leeching": true,
    "up_bps": 0,
-   "down_bps": 0,
+   "down_bps": 358,
    "magnet": "magnet:?xt=urn:sha256:6c4f02a9d394f9b5e190eb1c5ac8fa4ed8b53676617180b4d7f9d9954bb10a92&dn=rtor-live-report-neo.json&tr=https://rizal.pw/rtrackr&xl=4436"
   },
   {
@@ -12631,7 +12631,7 @@
    "seeding": true,
    "leeching": true,
    "up_bps": 0,
-   "down_bps": 0,
+   "down_bps": 358,
    "magnet": "magnet:?xt=urn:sha256:6f74f9126033b968f4a4371bb243c74876e5672859ce88cfe6ee6f3def0e6697&dn=rtor-live-report-neo.json&tr=https://rizal.pw/rtrackr&xl=3879"
   },
   {
@@ -13195,7 +13195,7 @@
    "seeding": true,
    "leeching": true,
    "up_bps": 0,
-   "down_bps": 0,
+   "down_bps": 410,
    "magnet": "magnet:?xt=urn:sha256:7707332a5de5954c49968f263dbaffb55a688b136e24327a5cbd27e271f29843&dn=rtor-live-report-neo.json&tr=https://rizal.pw/rtrackr&xl=4436"
   },
   {
@@ -13615,7 +13615,7 @@
    "seeding": true,
    "leeching": true,
    "up_bps": 0,
-   "down_bps": 0,
+   "down_bps": 154,
    "magnet": "magnet:?xt=urn:sha256:7e8ab342ed1995ddfb68821f59d392827fb6861b48d3388189464c997dddd44a&dn=rtor-live-report-neo.json&tr=https://rizal.pw/rtrackr&xl=4440"
   },
   {
@@ -14131,7 +14131,7 @@
    "seeding": true,
    "leeching": true,
    "up_bps": 0,
-   "down_bps": 0,
+   "down_bps": 307,
    "magnet": "magnet:?xt=urn:sha256:856a511b72f746ac882b9a59cbfe7c45d1010d248dd6c26029635688ff863bce&dn=rtor-live-report-neo.json&tr=https://rizal.pw/rtrackr&xl=4436"
   },
   {
@@ -14382,7 +14382,7 @@
    "verified": true,
    "seeding": true,
    "leeching": true,
-   "up_bps": 0,
+   "up_bps": 114,
    "down_bps": 0,
    "magnet": "magnet:?xt=urn:sha256:89f40a21280f2ca9869593e27ce1928d6a06b3089de568fb84567f6feb0c61c5&dn=rtor-live-report-neo.json&tr=https://rizal.pw/rtrackr&xl=570"
   },
@@ -14454,7 +14454,7 @@
    "verified": true,
    "seeding": true,
    "leeching": true,
-   "up_bps": 0,
+   "up_bps": 154,
    "down_bps": 0,
    "magnet": "magnet:?xt=urn:sha256:8aa504aa394c70d878688b218d1fafcac983377881ed694e84d0b3eaed7c438e&dn=rtor-live-report-neo.json&tr=https://rizal.pw/rtrackr&xl=3879"
   },
@@ -15391,7 +15391,7 @@
    "seeding": true,
    "leeching": true,
    "up_bps": 0,
-   "down_bps": 0,
+   "down_bps": 388,
    "magnet": "magnet:?xt=urn:sha256:9adde7231467f5c5b98e767e0c2d316ada6a3e6e2fbfa564528b0a9b3fff2ab9&dn=rtor-live-report-neo.json&tr=https://rizal.pw/rtrackr&xl=3879"
   },
   {
@@ -15918,7 +15918,7 @@
    "verified": true,
    "seeding": true,
    "leeching": true,
-   "up_bps": 0,
+   "up_bps": 154,
    "down_bps": 0,
    "magnet": "magnet:?xt=urn:sha256:a3afa844ef7ea51a093102253859130a477f3bf1652c7a696263b85266e82c24&dn=rtor-live-report-neo.json&tr=https://rizal.pw/rtrackr&xl=3879"
   },
@@ -16807,7 +16807,7 @@
    "seeding": true,
    "leeching": true,
    "up_bps": 0,
-   "down_bps": 0,
+   "down_bps": 307,
    "magnet": "magnet:?xt=urn:sha256:b31afcf0368b46ac88101289f79ca08fd6e1fa4cdd3f9e7956ab240510018a84&dn=rtor-live-report-neo.json&tr=https://rizal.pw/rtrackr&xl=3880"
   },
   {
@@ -17154,7 +17154,7 @@
    "verified": true,
    "seeding": true,
    "leeching": true,
-   "up_bps": 0,
+   "up_bps": 114,
    "down_bps": 0,
    "magnet": "magnet:?xt=urn:sha256:b6c8d527d1d0c8ae6b5b7cdf077861118d918a698029b3eafd477ab62cc4b705&dn=rtor-live-report-neo.json&tr=https://rizal.pw/rtrackr&xl=571"
   },
@@ -17707,7 +17707,7 @@
    "seeding": true,
    "leeching": true,
    "up_bps": 0,
-   "down_bps": 0,
+   "down_bps": 358,
    "magnet": "magnet:?xt=urn:sha256:bd5f81254e8257ba83bc25755907f4c447de30800838c7e9df718494745fc720&dn=rtor-live-report-neo.json&tr=https://rizal.pw/rtrackr&xl=4440"
   },
   {
@@ -18139,7 +18139,7 @@
    "seeding": true,
    "leeching": true,
    "up_bps": 0,
-   "down_bps": 0,
+   "down_bps": 388,
    "magnet": "magnet:?xt=urn:sha256:c499225c3d00c5fba873bc82932076318a1a55975fe14c4124f8083edf4cdd68&dn=rtor-live-report-neo.json&tr=https://rizal.pw/rtrackr&xl=3879"
   },
   {
@@ -18343,7 +18343,7 @@
    "seeding": true,
    "leeching": true,
    "up_bps": 0,
-   "down_bps": 0,
+   "down_bps": 307,
    "magnet": "magnet:?xt=urn:sha256:c760c82c1bb695d86c88e84ad8ee811b0457ca73f2d74c32ccc7cfbf7452e450&dn=rtor-live-report-neo.json&tr=https://rizal.pw/rtrackr&xl=3880"
   },
   {
@@ -18403,7 +18403,7 @@
    "seeding": true,
    "leeching": true,
    "up_bps": 0,
-   "down_bps": 0,
+   "down_bps": 358,
    "magnet": "magnet:?xt=urn:sha256:c91ff8ff30bfd2d388641390821229a32ebff058075ba704aca0a05fecbe4652&dn=rtor-live-report-neo.json&tr=https://rizal.pw/rtrackr&xl=3879"
   },
   {
@@ -19183,7 +19183,7 @@
    "seeding": true,
    "leeching": true,
    "up_bps": 0,
-   "down_bps": 0,
+   "down_bps": 358,
    "magnet": "magnet:?xt=urn:sha256:d559318d9858dd8d4c34e273aea59ad1694312d7c6c871ccdf8b1592c1dcd4f7&dn=rtor-live-report-neo.json&tr=https://rizal.pw/rtrackr&xl=4439"
   },
   {
@@ -19243,7 +19243,7 @@
    "seeding": true,
    "leeching": true,
    "up_bps": 0,
-   "down_bps": 0,
+   "down_bps": 358,
    "magnet": "magnet:?xt=urn:sha256:d6d7e9776132fe82b1658efc098393950b5399be37b2b07d563a75020449e63d&dn=rtor-live-report-neo.json&tr=https://rizal.pw/rtrackr&xl=3880"
   },
   {
@@ -19423,7 +19423,7 @@
    "seeding": true,
    "leeching": true,
    "up_bps": 0,
-   "down_bps": 0,
+   "down_bps": 358,
    "magnet": "magnet:?xt=urn:sha256:da85f94febfd495a4a841fb51019d3cdfa3cdfd910380aecec6553f8bf9e5697&dn=rtor-live-report-neo.json&tr=https://rizal.pw/rtrackr&xl=3879"
   },
   {
@@ -19807,7 +19807,7 @@
    "seeding": true,
    "leeching": true,
    "up_bps": 0,
-   "down_bps": 0,
+   "down_bps": 358,
    "magnet": "magnet:?xt=urn:sha256:e097978986b03357a4d25ed565fb8c3354c10bba1d1517ec765235083b8e1cf5&dn=rtor-live-report-neo.json&tr=https://rizal.pw/rtrackr&xl=4440"
   },
   {
@@ -20071,7 +20071,7 @@
    "seeding": true,
    "leeching": true,
    "up_bps": 0,
-   "down_bps": 0,
+   "down_bps": 307,
    "magnet": "magnet:?xt=urn:sha256:e54fa9fc46eec0707f2be4541e7bced15d5db2393d27d14003e45d5757a846e6&dn=rtor-live-report-neo.json&tr=https://rizal.pw/rtrackr&xl=3879"
   },
   {
@@ -20623,7 +20623,7 @@
    "seeding": true,
    "leeching": true,
    "up_bps": 0,
-   "down_bps": 0,
+   "down_bps": 358,
    "magnet": "magnet:?xt=urn:sha256:edd4e074c6f26a49b803cf9896bd5cf62f1e562c7fd6e8b5e5b725df671e17b5&dn=rtor-live-report-neo.json&tr=https://rizal.pw/rtrackr&xl=3880"
   },
   {
@@ -20839,7 +20839,7 @@
    "seeding": true,
    "leeching": true,
    "up_bps": 0,
-   "down_bps": 0,
+   "down_bps": 410,
    "magnet": "magnet:?xt=urn:sha256:f135c2fe67bda0d6921e16945d582c74bfd8d45274cb145b97a0142108c9da20&dn=rtor-live-report-neo.json&tr=https://rizal.pw/rtrackr&xl=4440"
   },
   {
@@ -21210,7 +21210,7 @@
    "verified": true,
    "seeding": true,
    "leeching": true,
-   "up_bps": 0,
+   "up_bps": 154,
    "down_bps": 0,
    "magnet": "magnet:?xt=urn:sha256:f8110277922035d9f463f2a646c6264960bf580a243282b5378a9e2f26d757b4&dn=rtor-live-report-neo.json&tr=https://rizal.pw/rtrackr&xl=4439"
   },
@@ -21355,7 +21355,7 @@
    "seeding": true,
    "leeching": true,
    "up_bps": 0,
-   "down_bps": 0,
+   "down_bps": 358,
    "magnet": "magnet:?xt=urn:sha256:fa680726e8d226d58584631d863c85fba68f8c67cdbf59d7803d366cb13f8cb9&dn=rtor-live-report-neo.json&tr=https://rizal.pw/rtrackr&xl=4440"
   },
   {
@@ -21415,7 +21415,7 @@
    "seeding": true,
    "leeching": true,
    "up_bps": 0,
-   "down_bps": 0,
+   "down_bps": 358,
    "magnet": "magnet:?xt=urn:sha256:fb59770193f4bcdfc322077e360ff1346cb8366f14b1423df6d11b68ee69760b&dn=rtor-live-report-neo.json&tr=https://rizal.pw/rtrackr&xl=4437"
   },
   {
@@ -21426,7 +21426,7 @@
    "verified": true,
    "seeding": true,
    "leeching": true,
-   "up_bps": 0,
+   "up_bps": 154,
    "down_bps": 0,
    "magnet": "magnet:?xt=urn:sha256:fbaffd9df1159ff03b44f934179265a06bf82cb9488ea6ea979954682be770a7&dn=rtor-live-report-neo.json&tr=https://rizal.pw/rtrackr&xl=4439"
   },
@@ -21595,7 +21595,7 @@
    "seeding": true,
    "leeching": true,
    "up_bps": 0,
-   "down_bps": 0,
+   "down_bps": 358,
    "magnet": "magnet:?xt=urn:sha256:fe71ae7a63dbe23d21e3acfc0621ebec5393d7154d9a10febfeea944109d132f&dn=rtor-live-report-neo.json&tr=https://rizal.pw/rtrackr&xl=3879"
   },
   {
@@ -21870,7 +21870,7 @@
    "verified": true,
    "seeding": true,
    "leeching": true,
-   "up_bps": 0,
+   "up_bps": 64,
    "down_bps": 0,
    "magnet": "magnet:?xt=urn:sha256:181ae715b5eb5ed5360ec3e12f80807c458f555c6e4202facec33e2966ff9ca6&dn=SPACE-RID.json&tr=https://rizal.pw/rtrackr&xl=644"
   },
@@ -21899,17 +21899,17 @@
   },
   {
    "name": "moto",
-   "reachable": false,
+   "reachable": true,
    "device": "rtor-android-moto-g-5G---2024",
    "version": "0.2.3",
-   "files": 0,
-   "checked": "2026-12-01T15:05:51-07:00"
+   "files": 1816,
+   "checked": "2026-12-01T15:39:49-07:00"
   },
   {
    "name": "pixel",
    "reachable": false,
    "files": 0,
-   "checked": "2026-12-01T15:08:54-07:00"
+   "checked": "2026-12-01T15:39:51-07:00"
   },
   {
    "name": "rdragon-17e",
@@ -21917,7 +21917,7 @@
    "device": "17e-ios",
    "version": "0.2.4",
    "files": 0,
-   "checked": "2026-12-01T15:05:34-07:00"
+   "checked": "2026-12-01T15:36:07-07:00"
   },
   {
    "name": "rdragon-mac",
@@ -21925,7 +21925,7 @@
    "device": "17e-ios",
    "version": "0.2.4",
    "files": 0,
-   "checked": "2026-12-01T15:09:09-07:00"
+   "checked": "2026-12-01T15:34:49-07:00"
   }
  ],
  "devices": [
@@ -21937,8 +21937,8 @@
    "app": "rtor-live-report",
    "version": "1",
    "status": "live",
-   "reported_at": "2026-12-01T15:09:30-07:00",
-   "reported_at_mt": "Dec 1, 2026, 3:09:30 PM MT",
+   "reported_at": "2026-12-01T15:40:02-07:00",
+   "reported_at_mt": "Dec 1, 2026, 3:40:02 PM MT",
    "rtor": {
     "status": "up",
     "client": "RTOR GHOSTCHAIN cryptoclient 0.2.6.2",
@@ -22053,7 +22053,7 @@
   "device_id": "neo",
   "device_name": "Neo",
   "role": "primary",
-  "lease_until": "2026-12-01T15:24:29-07:00",
+  "lease_until": "2026-12-01T15:55:01-07:00",
   "lease_s": 900,
   "failover": "Neo is primary. If this snapshot is older than stale_after_s, the next live device that holds a local publish mark and gh auth (LINUX-RIZAL when restored) takes the lease and writes rizal.pw. Phones report over RTOR only and never receive a publish token."
  },
