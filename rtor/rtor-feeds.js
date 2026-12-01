@@ -1,6 +1,6 @@
 /* Rtor feeds 1.0 (2026-11-18, ЯBOWZR for Rizal, branch rtor-finish-20261118). Browser + Node. No deps, no keys.
  * Fail-closed gate for JSON feeds: app appcasts, ALL-APPCASTS.json, the TerraformЯ/GIZMO updates manifest and /rtor/feed.json.
- * Parsed JSON is returned ONLY when <url>.sig.json verifies with RTOR_VERIFY (Rizal's pinned owner key e5833fdfbbfe, exact
+ * Parsed JSON is returned ONLY when <url>.sig.json verifies with RTOR_VERIFY (GHOSTKEY root set: active 7c843e232d28, legacy e5833fdfbbfe verify-only, exact
  * size + sha256) AND the signed entry is for this exact file (id + name, same rule as RDIAG for rdragon-version.json).
  * Anything else resolves { ok:false, refused:true, status:"refused: signature missing/invalid", why }. Never signs.
  * Ids match tests/rtor/make-feed.cjs (the feed generator) so one sign request = one sidecar.
@@ -49,7 +49,7 @@
       return { ok: true, bytes: r.bytes, entry: r.entry };
     }, function (e) { return refuse('verify error: ' + (e && e.message)); });
   }
-  /** Resolve {ok:true, json, entry} only for an owner-signed feed; otherwise the refusal object. */
+  /** Resolve {ok:true, json, entry} only for an GHOSTKEY-signed feed; otherwise the refusal object. */
   function fetchVerifiedJSON(url, expect) {
     return fetchVerifiedBytes(url, expect).then(function (r) {
       if (!r.ok) return r;
@@ -60,8 +60,8 @@
   function ensureVerifier(src) {
     if (root.RTOR_VERIFY) return Promise.resolve(root.RTOR_VERIFY);
     var d = root.document; if (!d || !d.createElement) return Promise.resolve(null);
-    return new Promise(function (ok) { var s = d.createElement('script'); s.src = src || '/rtor/rtor-verify.js?v=1.0';
+    return new Promise(function (ok) { var s = d.createElement('script'); s.src = src || '/rtor/rtor-verify.js?v=1.3';
       s.onload = function () { ok(root.RTOR_VERIFY || null); }; s.onerror = function () { ok(null); }; (d.head || d.documentElement).appendChild(s); });
   }
-  return { VERSION: '1.0', STATUS: STATUS, expectFor: expectFor, fetchVerifiedBytes: fetchVerifiedBytes, fetchVerifiedJSON: fetchVerifiedJSON, ensureVerifier: ensureVerifier };
+  return { VERSION: '1.1', STATUS: STATUS, expectFor: expectFor, fetchVerifiedBytes: fetchVerifiedBytes, fetchVerifiedJSON: fetchVerifiedJSON, ensureVerifier: ensureVerifier };
 }));

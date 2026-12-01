@@ -10,9 +10,9 @@ async function msign(m, it) { const s = await subtle.sign({ name: 'ECDSA', hash:
 function rootKey() { const { publicKey, privateKey } = nc.generateKeyPairSync('ed25519'); return { priv: privateKey, pub: Buffer.from(publicKey.export({ format: 'jwk' }).x, 'base64url').toString('base64') }; }
 function rsign(rk, it) { return Object.assign({}, it, { ed25519: nc.sign(null, Buffer.from(V.message(it)), rk.priv).toString('base64') }); }
 (async () => {
-  eq('ring file is ghostkey-ring-v1, root e5833fdfbbfe, 6 members', ring.schema === 'ghostkey-ring-v1' && ring.root.keyId === 'e5833fdfbbfe' && ring.members.length === 6);
-  eq('pinned GHOSTKEY ring == ghostkey.json (root + members)', V.GHOSTKEY.root.pub === ring.root.pub && JSON.stringify(V.GHOSTKEY.members.map(m => [m.fp, m.pub, m.ops, m.status])) === JSON.stringify(ring.members.map(m => [m.fp, m.pub, m.ops, m.status])));
-  eq('members are the six registered keys', ['772af9d72bb8', 'cd8e3026fe33', 'f905b7901a31', '75b0428a4d67', '5e110f5d1b4c', 'da2a35874ca0'].every(f => V.GHOSTKEY.members.some(m => m.fp === f)));
+  eq('ring file is ghostkey-ring-v1, active root 7c843e232d28 + superseded e5833fdfbbfe, 7 members', ring.schema === 'ghostkey-ring-v1' && ring.roots.some(r => r.keyId === '7c843e232d28' && r.status === 'ACTIVE') && ring.roots.some(r => r.keyId === 'e5833fdfbbfe' && r.status === 'SUPERSEDED') && ring.members.length === 7);
+  eq('pinned GHOSTKEY ring == ghostkey.json (roots + members)', JSON.stringify(V.GHOSTKEY.roots.map(r => [r.keyId, r.alg, r.pub, r.status])) === JSON.stringify(ring.roots.map(r => [r.keyId, r.alg, r.pub, r.status])) && JSON.stringify(V.GHOSTKEY.members.map(m => [m.fp, m.pub, m.ops, m.status])) === JSON.stringify(ring.members.map(m => [m.fp, m.pub, m.ops, m.status])));
+  eq('members are the seven registered keys', ['772af9d72bb8', 'cd8e3026fe33', 'f905b7901a31', '75b0428a4d67', '5e110f5d1b4c', 'da2a35874ca0', 'dc56e85e4bdc'].every(f => V.GHOSTKEY.members.some(m => m.fp === f)));
   eq('rtor-devices.json is an alias of ghostkey.json', alias.alias_of === '/rtor/ghostkey.json');
   eq("aliases: owner-command -> ghostkey, authorized-by-owner-command -> authorized-by-ghostkey", V.authOf({ authorization: 'owner-command' }) === 'ghostkey' && V.authOf({ status: 'authorized-by-owner-command' }) === 'authorized-by-ghostkey');
   for (const op of V.OPS) await t('GHOSTKEY root (real owner-signed) accepted for ' + op, V.verifyGhostkey(owner[0], op), true, r => /^GHOSTKEY root e5833fdfbbfe/.test(r.signer));

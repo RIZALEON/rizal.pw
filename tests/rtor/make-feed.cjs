@@ -28,26 +28,48 @@ const fs = require('fs'), path = require('path'), crypto = require('crypto');
 const ROOT = path.join(__dirname, '..', '..');
 const HOST = fs.existsSync(path.join(ROOT, 'CNAME')) ? fs.readFileSync(path.join(ROOT, 'CNAME'), 'utf8').trim() : 'rizal.pw';
 const PEER = HOST === 'rizal.pw' ? 'rizal.info' : 'rizal.pw';
-const FEED_VERSION = '20261201-1'; // bump by hand when the feed content changes (entries, seeder claim, anything); every bump needs a new feed.json.sig.json
-const KEY_ID = 'e5833fdfbbfe';
-const PUBKEY_B64 = 'zs7M4OOB0zQhWOQw3SHpAY+XYxbZJvcPESy1y400Ti0='; // pinned owner Ed25519 public key (same as rtor/rtor-verify.js)
+const FEED_VERSION = '20261201-2'; // bump by hand when the feed content changes (entries, seeder claim, anything); every bump needs a new feed.json.sig.json
+const ACTIVE_ROOT_KEY_ID = '7c843e232d28';
+const ACTIVE_ROOT_PUB_B64 = 'BNfuWTA+Fjc2YXH6lsaM3iQdEw98KneAy/Km0sjSLLmrSFZNaqY8oQUUz+La6TlOG3O5cUCcw25oPxLCbIPhlgU='; // GHOSTKEY active root, Secure Enclave P-256 (ghostkey.json roots[])
+const LEGACY_ROOT_KEY_ID = 'e5833fdfbbfe';
+const LEGACY_ROOT_PUB_B64 = 'zs7M4OOB0zQhWOQw3SHpAY+XYxbZJvcPESy1y400Ti0='; // superseded Ed25519 root, verify-only for old sidecars
+const KEY_ID = ACTIVE_ROOT_KEY_ID; // feed.verify.keyId names the ACTIVE root; per-entry keyId names the sidecar key that actually signed
 const FEED_ID = 'rtor-feed.rizal.pw';
 const SPKI_PREFIX = Buffer.from('302a300506032b6570032100', 'hex'); // Ed25519 SPKI prefix for Node crypto.verify
 const rd = (p) => fs.readFileSync(path.join(ROOT, p));
 const has = (p) => fs.existsSync(path.join(ROOT, p));
 const sha = (b) => crypto.createHash('sha256').update(b).digest('hex');
 function stamp(s) { const d = new Date(s); return isNaN(d) ? null : d.toISOString().replace(/[-:]/g, '').replace(/\.\d+Z$/, 'Z'); }
+function sidecarMessage(s) { return Buffer.from('rlab-update-v1\n' + s.kind + '\n' + s.id + '\n' + s.version + '\n' + s.name + '\n' + s.size + '\n' + String(s.sha256).toLowerCase(), 'utf8'); }
+function rawP256ToDer(raw) { const enc = (x) => { let v = Buffer.from(x); while (v.length > 1 && v[0] === 0 && !(v[1] & 0x80)) v = v.slice(1); if (v[0] & 0x80) v = Buffer.concat([Buffer.from([0]), v]); return Buffer.concat([Buffer.from([2, v.length]), v]); }; const body = Buffer.concat([enc(raw.slice(0, 32)), enc(raw.slice(32, 64))]); return Buffer.concat([Buffer.from([0x30, body.length]), body]); }
+/** Cryptographic sidecar check for the GHOSTKEY root set: ACTIVE P-256 root (rootP256) or SUPERSEDED Ed25519 root (ed25519, verify-only). */
+function verifySidecar(s) {
+  if (!s || !s.kind || !s.id || !s.version || !s.name || !Number.isInteger(s.size) || !/^[0-9a-fA-F]{64}$/.test(String(s.sha256))) return false;
+  const msg = sidecarMessage(s);
+  try {
+    if (s.keyId === ACTIVE_ROOT_KEY_ID && s.rootP256) {
+      const raw = Buffer.from(ACTIVE_ROOT_PUB_B64, 'base64');
+      if (raw.length !== 65 || raw[0] !== 4 || sha(raw).slice(0, 12) !== ACTIVE_ROOT_KEY_ID) return false;
+      const key = crypto.createPublicKey({ key: { kty: 'EC', crv: 'P-256', x: raw.slice(1, 33).toString('base64url'), y: raw.slice(33, 65).toString('base64url') }, format: 'jwk' });
+      let sig = Buffer.from(s.rootP256, 'base64'); if (sig.length === 64) sig = rawP256ToDer(sig);
+      return crypto.verify('sha256', msg, { key, dsaEncoding: 'der' }, sig);
+    }
+    if (s.keyId === LEGACY_ROOT_KEY_ID && s.ed25519) {
+      const key = crypto.createPublicKey({ key: Buffer.concat([SPKI_PREFIX, Buffer.from(LEGACY_ROOT_PUB_B64, 'base64')]), format: 'der', type: 'spki' });
+      return crypto.verify(null, msg, key, Buffer.from(s.ed25519, 'base64'));
+    }
+  } catch (e) { return false; }
+  return false;
+}
 /** True only if the published feed self-sidecar verifies against these exact candidate bytes
  *  (keyId + kind + id + version + name + size + sha256 + Ed25519 over the rlab-update-v1 message). */
 function feedSelfSigned(candidateText) {
   if (!has('rtor/feed.json.sig.json')) return false;
   let s; try { s = JSON.parse(rd('rtor/feed.json.sig.json')); } catch (e) { return false; }
   const b = Buffer.from(candidateText, 'utf8');
-  if (s.keyId !== KEY_ID || s.kind !== 'web' || s.id !== FEED_ID || s.version !== FEED_VERSION || s.name !== 'feed.json') return false;
+  if (s.keyId !== ACTIVE_ROOT_KEY_ID || s.kind !== 'web' || s.id !== FEED_ID || s.version !== FEED_VERSION || s.name !== 'feed.json') return false;
   if (s.size !== b.length || s.sha256 !== sha(b)) return false;
-  const msg = Buffer.from('rlab-update-v1\n' + s.kind + '\n' + s.id + '\n' + s.version + '\n' + s.name + '\n' + s.size + '\n' + s.sha256, 'utf8');
-  let key; try { key = crypto.createPublicKey({ key: Buffer.concat([SPKI_PREFIX, Buffer.from(PUBKEY_B64, 'base64')]), format: 'der', type: 'spki' }); } catch (e) { return false; }
-  try { return crypto.verify(null, msg, key, Buffer.from(s.ed25519, 'base64')); } catch (e) { return false; }
+  return verifySidecar(s);
 }
 /** Seated entries from tests/rtor/external-entries.json (see the header note). Emitted verbatim after the
  *  file-walk entries, in seat order. Fail-closed: anything the generator cannot stand behind is a build error. */
@@ -56,7 +78,7 @@ function seatedEntries() {
   if (!has(p)) return [];
   const seat = JSON.parse(rd(p));
   return (seat.entries || []).map((e) => {
-    if (!e || e.signed !== false || e.keyId !== KEY_ID || ('sig' in e) || ('ed25519' in e) || !/unsigned|record/i.test(String(e.status || '')))
+    if (!e || e.signed !== false || e.keyId !== ACTIVE_ROOT_KEY_ID || ('sig' in e) || ('ed25519' in e) || !/unsigned|record/i.test(String(e.status || '')))
       throw new Error('seated entry refused (fail-closed): ' + (e && e.id));
     return e;
   });
@@ -83,14 +105,12 @@ function list(assumeSigned) {
     for (const pt of (m.patches || [])) if (pt.url && !/[\/:]/.test(pt.url)) add('terraformya/updates/' + pt.url, 'pck', pt.id, pt.version, 'TerraformЯ GIZMO pack listed in manifest.json'); }
   for (const f of ['rghostchain.json', 'rtoken.json', 'token-pool.json', 'economy-rates.json'])
     add('rtrackr/data/' + f, 'data', 'rtrackr.' + f.replace(/\.json$/, ''), 'sha-' + (has('rtrackr/data/' + f) ? sha(rd('rtrackr/data/' + f)).slice(0, 12) : ''), f === 'rghostchain.json' ? 'GHOSTCHAIN public copy (read-only; RMINT on Neo is the only writer)' : 'RTRACKR public data (read-only)');
-  // Owner-command authorizations (rtor/owner-commands.json, Rizal 2026-11-18): bind one exact file (id+name+size+sha256). Not a signature.
-  let oc = []; if (has('rtor/owner-commands.json')) { try { oc = JSON.parse(rd('rtor/owner-commands.json')).entries || []; } catch (x) { oc = []; } }
+  // Labels (owner-command / ghostkey) are not signatures: unsigned entries stay pending until a root sidecar verifies.
   const mapped = out.map((e) => { const sp = e.sig.slice(1); let s = null; if (has(sp)) { try { s = JSON.parse(rd(sp)); } catch (x) { s = null; } }
-    if (s && s.keyId === KEY_ID && s.sha256 === e.sha256 && s.size === e.size && s.id === e.id && s.kind === e.kind) return Object.assign(e, { version: String(s.version), keyId: KEY_ID, signed: true, status: 'signed-by-owner' });
-    if (assume.has(e.id)) return Object.assign(e, { keyId: KEY_ID, signed: true, status: 'signed-by-owner' });
-    const o = oc.find((c) => c.authorization === 'owner-command' && c.ref && c.id === e.id && c.kind === e.kind && c.name === e.name && c.size === e.size && c.sha256 === e.sha256);
-    if (o) return Object.assign(e, { keyId: KEY_ID, signed: false, authorization: 'owner-command', authorizationRef: o.ref, status: 'authorized-by-owner-command' });
-    return Object.assign(e, { keyId: KEY_ID, signed: false, status: 'pending-owner-signature' }); });
+    if (s && s.sha256 === e.sha256 && s.size === e.size && s.id === e.id && s.kind === e.kind && s.name === e.name && verifySidecar(s))
+      return Object.assign(e, { version: String(s.version), keyId: s.keyId, signed: true, authorization: 'ghostkey', status: s.keyId === ACTIVE_ROOT_KEY_ID ? 'signed-by-ghostkey' : 'signed-by-ghostkey-legacy' });
+    if (assume.has(e.id)) return Object.assign(e, { keyId: ACTIVE_ROOT_KEY_ID, signed: true, authorization: 'ghostkey', status: 'signed-by-ghostkey' });
+    return Object.assign(e, { keyId: ACTIVE_ROOT_KEY_ID, signed: false, status: 'pending-ghostkey-signature' }); });
   return mapped.concat(seatedEntries());
 }
 // The Neo seeder claim, derived from rtor/tracker-status.json (see the header note). Only stable
@@ -111,10 +131,10 @@ function feedObject(entries, signed) {
   return {
     schema: 'rtor-feed-v1', host: HOST, version: FEED_VERSION, signed: signed,
     status: signed
-      ? 'SIGNED: this feed and every signed entry verify against owner key ' + KEY_ID + ' (owner-command, GHOSTKEY). Unsigned or tampered entries are still REFUSED. Bots never sign.'
-      : 'PENDING: no owner signature for this feed version yet. Every entry is REFUSED until its .sig.json verifies against owner key ' + KEY_ID + ' (owner-command, GHOSTKEY). Bots never sign.',
-    note: 'Generated by tests/rtor/make-feed.cjs. Entries carry kind/id/version/name/size/sha256 (rlab-update-v1 fields) but no ed25519; the signature lives only in the sidecar.',
-    verify: { message: 'rlab-update-v1', keyId: KEY_ID, verifier: '/rtor/rtor-verify.js', python: 'rtor_verify.py <file> <file>.sig.json', sidecar: '<url>.sig.json', rule: 'unsigned, tampered, wrong key or size/sha256 mismatch = REFUSED (quarantine, keep old version)' },
+      ? 'SIGNED: this feed verifies against GHOSTKEY root ' + ACTIVE_ROOT_KEY_ID + '; every signed entry verifies against its sidecar keyId (active root, or legacy ' + LEGACY_ROOT_KEY_ID + ' verify-only). Unsigned or tampered entries are still REFUSED. Bots never sign.'
+      : 'PENDING: no GHOSTKEY root signature for this feed version yet. Every entry is REFUSED until its .sig.json verifies against its keyId (active root ' + ACTIVE_ROOT_KEY_ID + '; legacy ' + LEGACY_ROOT_KEY_ID + ' verify-only). Bots never sign.',
+    note: 'Generated by tests/rtor/make-feed.cjs. Entries carry kind/id/version/name/size/sha256 (rlab-update-v1 fields) but no signature inline; the signature lives only in the sidecar (rootP256 for the active root, ed25519 for legacy sidecars).',
+    verify: { message: 'rlab-update-v1', keyId: ACTIVE_ROOT_KEY_ID, roots: [{ keyId: ACTIVE_ROOT_KEY_ID, alg: 'p256', status: 'ACTIVE' }, { keyId: LEGACY_ROOT_KEY_ID, alg: 'ed25519', status: 'SUPERSEDED', legacyVerify: true }], verifier: '/rtor/rtor-verify.js', python: 'rtor_verify.py <file> <file>.sig.json', sidecar: '<url>.sig.json', rule: 'unsigned, tampered, wrong key or size/sha256 mismatch = REFUSED (quarantine, keep old version)' },
     feed_sig: '/rtor/feed.json.sig.json',
     peer_feed: 'https://' + PEER + '/rtor/feed.json',
     join: '/rtor/join/',
@@ -133,10 +153,10 @@ function build(opts) {
   if (feedSelfSigned(JSON.stringify(signed, null, 1) + '\n')) return signed;
   return feedObject(entries, false);
 }
-module.exports = { build, list, feedSelfSigned, feedObject, FEED_VERSION, KEY_ID };
+module.exports = { build, list, feedSelfSigned, feedObject, verifySidecar, FEED_VERSION, KEY_ID, ACTIVE_ROOT_KEY_ID, LEGACY_ROOT_KEY_ID };
 if (require.main === module) {
   const args = process.argv.slice(2);
-  if (args.includes('--sign-list')) { console.log(JSON.stringify(list().map(({ kind, id, version, name, size, sha256, url, sig }) => ({ kind, id, version, name, size, sha256, url, sig })), null, 1)); }
+  if (args.includes('--sign-list')) { console.log(JSON.stringify(list().map(({ kind, id, version, name, size, sha256, url, sig }) => ({ kind, id, version, name, size, sha256, url, sig, keyId: ACTIVE_ROOT_KEY_ID, alg: 'p256', signatureField: 'rootP256' })), null, 1)); }
   else if (args.includes('--sign-candidate')) {
     const ai = args.indexOf('--assume-signed');
     const assume = new Set(ai >= 0 && args[ai + 1] ? args[ai + 1].split(',').map((s) => s.trim()).filter(Boolean) : []);

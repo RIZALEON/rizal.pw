@@ -1,16 +1,16 @@
 # /rtor — Rtor verify for rizal.pw (branch rtor-verify-20261117)
-`rtor-verify.js` pins Rizal's release public key (keyId prefix e5833fdf, same key as RDRAGON SelfUpdate / rlab-sign / ЯCASKET).
-Message format = rlab-update-v1, so ЯCASKET Face ID signatures verify directly. Fail-closed.
+`rtor-verify.js` pins the GHOSTKEY root set: active root `7c843e232d28` (Secure Enclave P-256, command approval) for new signatures, plus superseded root `e5833fdfbbfe` (Ed25519) verify-only for old sidecars.
+Message format = rlab-update-v1; active-root sidecars carry `rootP256`, legacy sidecars carry `ed25519`. Fail-closed.
 
 Gates added:
 - `RDIAG.update.check/hot/force` only act on `/rdragon-version.json` when `/rdragon-version.json.sig.json`
-  (kind web, id `rizal.pw-version`, name `rdragon-version.json`) verifies against the owner key + exact bytes.
+  (kind web, id `rizal.pw-version`, name `rdragon-version.json`) verifies against its GHOSTKEY sidecar keyId + exact bytes.
 - RWALLET v6 drift check also requires `RWALLET.sha256.sig.json` (name `RWALLET.sha256`); unsigned = warning.
 
 ## Rollout order (do not merge before step 2)
 1. Regenerate `rdragon-version.json` (`node tests/diag-profile/make-version-manifest.js`).
 2. Rizal commands ThundR to sign it: `~/R/ЯLAB/RTOR/tools/rtor-sign-request --signer thundr --app rizal.pw-version --version <v> --file rdragon-version.json --owner-command "<Rizal: rizal.pw-version <v> <sha12>>" --queue`,
-   approve with Face ID on the 17e, copy the produced `rdragon-version.json.sig.json` next to the manifest. Same for `rwallet-v6/RWALLET.sha256`.
+   approve with Rizal's GHOSTKEY command on the 17e, copy the produced `rdragon-version.json.sig.json` next to the manifest. Same for `rwallet-v6/RWALLET.sha256`.
 3. Merge to main (Rizal) → Pages deploys. Every later manifest change needs a new signature (CI does not sign).
 
 ## 2026-11-18 · rtor-finish-20261118 (ЯBOWZR for Rizal, local branch, not pushed)
@@ -22,12 +22,12 @@ Gates added:
   so `RTOR_VERIFY.verifyItem` refuses every entry until Rizal's sidecar is published. `tests/rtor/test-feed.cjs` checks this.
   The feed itself needs `/rtor/feed.json.sig.json`. Regenerate the feed (and re-request its signature) after any listed file changes.
 - `/rtor/join/`: landing page for the RSYNC QR codes. Labels only (whitelisted, no authority) → ЯLOGIN option 3 at
-  https://rizal.pw/login/options/. No secrets, no auto-approval; every join needs Rizal's Face ID approval.
+  https://rizal.pw/login/options/. No secrets, no auto-approval; every join needs Rizal's GHOSTKEY approval.
 - `rdragon-version.json` bytes were deliberately **not** changed, so a signature Rizal already approved for it still matches.
 
 ### Feed consumers are now gated (Rizal YES 2026-11-18, 1:49 PM MT)
 - `/rtor/rtor-feeds.js` (`RTOR_FEEDS`): `fetchVerifiedJSON(url)` returns JSON only when `<url>.sig.json` verifies under the pinned
-  owner key for that exact file (id + name, ids = `tests/rtor/make-feed.cjs`). Otherwise `{refused, status:"refused: signature missing/invalid", why}`.
+  GHOSTKEY root/member key for that exact file (id + name, ids = `tests/rtor/make-feed.cjs`). Otherwise `{refused, status:"refused: signature missing/invalid", why}`.
 - Wired: `/rtor/` checks every feed entry live; `terraformya/updates/` lists patches only from a verified manifest.
   rizal.info also: the TerraformЯ egg (`terraformya/play/`) allows `.pck` patches only from a verified `manifest.json`, and
   `download/notices.js` (ЯBOWZR / ЯBOT update alerts) uses only signed appcasts.
@@ -41,14 +41,14 @@ A plain `source` label is spoofable, so device origin is cryptographic:
 - `ghostkey.json` (was `rtor-devices.json`, now an alias) pins the lab devices' **public** P-256 keys (iPhone 17e, MacBook Neo, Moto Android; from the Rizal-edited ASSM-RSYNC `trusted-devices.json`), fingerprint = first 12 hex of sha256(raw key), ops `seed leech send receive`.
 - A device-sourced sidecar carries `device` (fingerprint) and `p256` (ECDSA-P256-SHA256, raw r||s or DER, base64) over
   `rlab-device-update-v1\n<fp>\n<kind>\n<id>\n<version>\n<name>\n<size>\n<sha256>`.
-- `verifyItemFrom(item, op)` / `verifyItemBytesFrom(item, bytes, op)`: owner `e5833fdfbbfe` (ed25519) for every op, or a pinned ACTIVE device allowed that op. Size + sha256 always checked.
+- `verifyItemFrom(item, op)` / `verifyItemBytesFrom(item, bytes, op)`: GHOSTKEY roots (active `7c843e232d28` P-256; legacy `e5833fdfbbfe` Ed25519 verify-only) for every op, or a pinned ACTIVE device allowed that op. Size + sha256 always checked.
 - Refused: unsigned, label-only (`source: "neo"`), unknown or revoked device, op not allowed, tampered fields or bytes.
 - The list is pinned in the verifier; a remote copy counts only if owner-signed. No private key is ever in this repo or held by a bot.
 - Tests: `node tests/rtor/test-devices.cjs` (throwaway in-memory TEST keys).
 
 ## 1.2 — GHOSTKEY (Rizal t177u, 2026-11-18): "Change owner command to Ghostkey and integrate all keys into that one"
 Private keys cannot be merged, so GHOSTKEY is ONE trust root + keyring (`/rtor/ghostkey.json`, schema `ghostkey-ring-v1`):
-- **root** = owner key `e5833fdfbbfe` (ed25519, ЯCASKET / Face ID); **members** = the six registered device/app P-256 keys
+- **roots** = active `7c843e232d28` (P-256, Secure Enclave, command approval) + superseded `e5833fdfbbfe` (Ed25519, verify-only); **members** = the seven registered device/app P-256 keys
   (17e `772af9d72bb8` `cd8e3026fe33` · Neo `f905b7901a31` `75b0428a4d67` `5e110f5d1b4c` · Moto `da2a35874ca0`), each with ops + status.
 - Apps check one thing: `verifyGhostkey(item, op)` / `verifyGhostkeyBytes(item, bytes, op)` = signed by the root OR by an ACTIVE member allowed `op`.
 - A ring from the web replaces the pinned ring only through `ringFromSigned(ringBytes, sidecar)`: sidecar `ghostkey.json.sig.json`
