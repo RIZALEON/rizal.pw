@@ -8,6 +8,6 @@ Runs RENJIN (rzl-tx 0.1.0 on RZL-ENGINE 0.2.6) in the browser, offline. Open `in
   2. Local service addresses and ports in help text read "local service"; the Apple team id is dropped.
   3. Boot is offline: RFEEDS and RAUTO stay off and there is no feed adapter. No online hooks.
   4. RIZAL Mono is the default font.
-- Signing: the live weights and the signed engine pack were signed in RTOR by the owner's GHOSTKEY (root `7c843e232d28`, request `8254bb43`). This page carries no signature and signs nothing.
+- Signing: the signed engine pack and the live weights were signed in RTOR by the owner's GHOSTKEY (root `7c843e232d28`, request `8254bb43`). The web engine pack and the folder's SHA256SUMS are staged for signing; their sidecars appear under `/rtor/rcode/` once signed. This page carries no signature and signs nothing.
 - Not included: the RZL-ENGINE quickstart and its auto-arm.
 - Add-only: nothing outside `/renjin/0.2.6/` was changed except the RENJIN block at the top of the home page `index.html`.
