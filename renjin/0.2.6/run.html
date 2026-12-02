@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>RENJIN · live pin 826924af · offline</title>
+<link rel="stylesheet" href="/rfont.css" />
+<style>
+  html, body { height: 100%; margin: 0; background: #000; color: #9f9; font-family: "RIZAL Mono", ui-monospace, Menlo, Consolas, monospace; }
+  #rzl-status { position: absolute; left: 12px; top: 12px; font-size: 12px; opacity: 0.7; }
+</style>
+</head>
+<body>
+<div id="rzl-status">RENJIN · reading pack…</div>
+<script>
+/* RENJIN web runner. Everything runs in this browser tab: the .rzl pack and the live weights are read from this
+ * same folder, nothing is sent anywhere, online hooks (feeds, auto-grow, signing) are off. This page signs nothing. */
+(function () {
+  var PACK = 'RZL-ENGINE-0.2.6-RSHELL-web.rzl';
+  var LIVE = 'rzl-tx-0.1.0-live-826924af.rzlw';
+  var LIVE_SHA = '826924afcd20515ecac10abac6a9a214e7a9d11136075f4e70625ddb783c51b1';
+  var status = document.getElementById('rzl-status');
+  function say(t) { if (status) status.textContent = t; try { console.log('[RENJIN web]', t); } catch (e) {} }
+  function tell(o) { try { o.type = 'renjin-pin'; parent.postMessage(o, location.origin); } catch (e) {} }
+  function u8(b) { return b instanceof Uint8Array ? b : new Uint8Array(b); }
+  function getBin(url, cb) {
+    var x = new XMLHttpRequest();
+    x.open('GET', url, true); x.responseType = 'arraybuffer';
+    x.onload = function () { if (x.status !== 200 && x.status !== 0) return cb(new Error('HTTP ' + x.status + ' for ' + url)); cb(null, new Uint8Array(x.response)); };
+    x.onerror = function () { cb(new Error('could not read ' + url)); };
+    x.send();
+  }
+  function readSection(bytes, name) {
+    var dec = new TextDecoder();
+    if (dec.decode(bytes.subarray(0, 8)) !== 'RZLPACK1') throw new Error('not RZLPACK1');
+    var mlen = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength).getUint32(8);
+    var man = JSON.parse(dec.decode(bytes.subarray(12, 12 + mlen)));
+    var sec = (man.sections || []).filter(function (s) { return s.name === name; })[0];
+    if (!sec) throw new Error('missing ' + name);
+    return bytes.subarray(12 + mlen + sec.offset, 12 + mlen + sec.offset + sec.clen);
+  }
+  function runScript(src, cb) {
+    var url = URL.createObjectURL(new Blob([src], { type: 'text/javascript' }));
+    var s = document.createElement('script');
+    s.onload = function () { cb(null); };
+    s.onerror = function () { cb(new Error('section did not run')); };
+    s.src = url; document.head.appendChild(s);
+  }
+  /* after the shell has booted: swap the foundation weights for the live pin, but only if the sha256 matches */
+  function applyLivePin(liveBytes) {
+    var tries = 0;
+    (function wait() {
+      var ros = window.RZL_ROS, eng = ros && ros.parts && ros.parts.engine;
+      if (!eng) { if (++tries > 300) return tell({ ok: false, why: 'shell did not boot' }); return setTimeout(wait, 100); }
+      try {
+        var got = window.RZLEngine.sha256(liveBytes);
+        if (got !== LIVE_SHA) return tell({ ok: false, why: 'live weights sha256 mismatch; foundation weights stay loaded' });
+        var key = eng.mm.load(liveBytes, 'rzl-tx', '0.1.0');
+        eng.mm.use(key);
+        var L = eng._ensureLive();
+        L.modelHash = eng.hashModel(); L.modelHashSource = 'live-pin-file';
+        var M = ros.parts.measure;
+        try { ros.exec('grow off'); } catch (e0) {} /* web edition: nothing automatic runs */
+        Promise.resolve(M ? M.measure(['fast', 'ho', 'speed', 'qa'], 'live-pin') : eng.measureHeld()).then(function () {
+          eng.emitStats('live-pin');
+          var ho = M && M.values && M.values.ho && M.values.ho.value;
+          if (ho == null) ho = L.held;
+          tell({ ok: true, hash: L.modelHash, sha256: got, held: ho, ppl: Math.exp(ho), params: eng.mm.registry[key].params });
+        });
+      } catch (e) { tell({ ok: false, why: String(e && e.message || e) }); }
+    })();
+  }
+  function start(pack, live) {
+    window.__RZL_PACK_BYTES__ = pack;
+    say('opening RENJIN…');
+    runScript(readSection(pack, 'engine/rzl-engine.js'), function (err) {
+      if (err) return say('engine failed: ' + err.message);
+      try {
+        window.RZLEngine.open(pack, { autoDisplay: true });
+        if (live) applyLivePin(live); else tell({ ok: false, why: 'live weights file not loaded' });
+      } catch (e) { say('open failed: ' + (e && e.message || e)); tell({ ok: false, why: 'open failed' }); }
+    });
+  }
+  getBin(PACK, function (e1, pack) {
+    if (e1) return say('not loaded: ' + e1.message);
+    getBin(LIVE, function (e2, live) { start(pack, e2 ? null : live); });
+  });
+})();
+</script>
+</body>
+</html>
