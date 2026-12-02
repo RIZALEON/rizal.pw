@@ -1,256 +1,272 @@
 {
- "schema": "rtor-owner-commands-v1",
- "policy": {
-  "id": "owner-command-is-signature",
-  "kind": "rlab-policy-v1",
-  "effective": "2026-11-18T14:30:00-07:00",
-  "note": "Rizal: a recorded owner command counts as his authorization. No key is used and no signature is implied."
- },
- "rule": "An entry here authorizes exactly one file (id + name + size + sha256). Any byte change voids it. Bots never sign; nothing here is a cryptographic signature.",
- "entries": [
-  {
-   "kind": "appcast",
-   "id": "appcast.rcode.ios",
-   "name": "appcast.json",
-   "url": "/rcode/ios/appcast.json",
-   "size": 1371,
-   "sha256": "0beaf58b5e2d4fc25fe9a284e31ae94bf70c1df6670e92f14c3e5ab246e71ac5",
-   "authorization": "owner-command",
-   "ref": "Rizal 2026-11-18 16:53 MT: Install it into the TeraformR in RDRAGON and RCODE on 17 e now",
-   "alias": "GHOSTKEY (owner-command authorization; not a cryptographic signature)",
-   "recorded": "2026-11-18T17:05:00-07:00",
-   "previous": {
-    "ref": "Rizal 2026-11-18 15:35 MT: No Face ID is needed for updates just do it",
-    "sha256": "efdc8ef469a993f0e9a3cf91106322b2555ed4f6e42a52c54e42dd4d36ca8584"
-   }
+  "schema": "rtor-owner-commands-v1",
+  "policy": {
+    "id": "owner-command-is-signature",
+    "kind": "rlab-policy-v1",
+    "effective": "2026-11-18T14:30:00-07:00",
+    "note": "Rizal: a recorded owner command counts as his authorization. No key is used and no signature is implied."
   },
-  {
-   "kind": "web",
-   "id": "rizal.pw-version",
-   "name": "rdragon-version.json",
-   "url": "/rdragon-version.json",
-   "size": 2420,
-   "sha256": "7736047f12c834c125eb5a499be1ac25a1dd60b02ce20da2f0484978e576d8ec",
-   "authorization": "owner-command",
-   "ref": "Rizal t226u 2026-11-25 14:49 MT: my command is my signature",
-   "alias": "owner-command authorization; not a cryptographic signature",
-   "recorded": "2026-11-25T14:51:50-07:00",
-   "version": "rtoken20261105-race-pack-rfont-feed-1.300",
-   "owner_signature": "RZL111682",
-   "citation": "Prof. Marcum,C.A.,III (26,Nov 19) .RZL AI CRYPTOBOT ENJIN MODEL, RIZAL.PW, MAPS (MASTER of American Asia Pacific Systems) TECH Series, Aetaneo Rizal . Chase Rizal.",
-   "owner_confirmation": {
-    "confirmed": true,
-    "by": "Rizal (Decider)",
-    "ref": "t254u",
-    "text": "all of them",
-    "at": "2026-12-01T18:22:00-07:00",
-    "confirms": "this entry's ref / the feed's authorizationRef (t226u)",
-    "note": "owner confirmation of the recorded command; not a cryptographic signature (signatures live only in GHOSTKEY sidecars)"
-   }
-  },
-  {
-   "kind": "web",
-   "id": "rfont-feed.rizal.pw",
-   "name": "rfont-feed.json",
-   "url": "/fonts/rfont-feed.json",
-   "size": 5637,
-   "sha256": "093a9758187e09aca74c602125be0f775073d40031c355e1ac20992247444d12",
-   "authorization": "owner-command",
-   "ref": "Rizal t226u 2026-11-25 14:49 MT: my command is my signature",
-   "alias": "owner-command authorization; not a cryptographic signature",
-   "recorded": "2026-11-25T14:51:50-07:00",
-   "version": "1.300",
-   "owner_signature": "RZL111682",
-   "citation": "Prof. Marcum,C.A.,III (26,Nov 19) .RZL AI CRYPTOBOT ENJIN MODEL, RIZAL.PW, MAPS (MASTER of American Asia Pacific Systems) TECH Series, Aetaneo Rizal . Chase Rizal."
-  },
-  {
-   "kind": "web",
-   "id": "rtor-feed.rizal.pw",
-   "name": "feed.json",
-   "url": "/rtor/feed.json",
-   "size": 24431,
-   "sha256": "d0b83dc5d016aab7766e2064c12b7d7cc3a450271a30abcf601f0755143695ed",
-   "authorization": "owner-command",
-   "ref": "Rizal t226u 2026-11-25 14:49 MT: my command is my signature",
-   "alias": "owner-command authorization; not a cryptographic signature",
-   "recorded": "2026-11-25T14:52:03-07:00",
-   "version": "20261125-1",
-   "owner_signature": "RZL111682",
-   "citation": "Prof. Marcum,C.A.,III (26,Nov 19) .RZL AI CRYPTOBOT ENJIN MODEL, RIZAL.PW, MAPS (MASTER of American Asia Pacific Systems) TECH Series, Aetaneo Rizal . Chase Rizal."
-  },
-  {
-   "kind": "appcast",
-   "id": "appcast.rthundr.macos",
-   "name": "appcast.json",
-   "url": "/rthundr/macos/appcast.json",
-   "size": 2261,
-   "sha256": "e9cf052ffd007ad4acac3f42c43734290cedc04a59653ccd5d7cffb9962cee03",
-   "authorization": "owner-command",
-   "ref": "Rizal t149u/t150u 2026-11-25 22:08 MT: use that to fine tune thundr … since its made with the new rfont now it should know all about it (standing go t146u/t147u: the command is my signature)",
-   "alias": "owner-command authorization; not a cryptographic signature",
-   "recorded": "2026-11-25T23:00:00-07:00",
-   "version": "1.2.3 (7)",
-   "previous": {
-    "ref": "Rizal t146u/t147u 2026-11-25 21:46 MT: Yes go the command is my signature (sign+install RTHUNDR 1.2.2 (6)); No need my command is enough just do it",
-    "sha256": "c723b3dc8be3a949b8fab6adf3b07e933924d3b4057b7aabd36edf4d2594c85f",
-    "version": "1.2.2 (6)"
-   },
-   "owner_confirmation": {
-    "confirmed": true,
-    "by": "Rizal (Decider)",
-    "ref": "t254u",
-    "text": "all of them",
-    "at": "2026-12-01T18:22:00-07:00",
-    "confirms": "this entry's ref / the feed's authorizationRef (t149u/t150u)",
-    "note": "owner confirmation of the recorded command; not a cryptographic signature (signatures live only in GHOSTKEY sidecars)"
-   }
-  },
-  {
-   "kind": "appcast",
-   "id": "appcast.dragon-skull.ios",
-   "name": "appcast.json",
-   "url": "/dragon-skull/ios/appcast.json",
-   "size": 2180,
-   "sha256": "0baf2791a7c6f709d1b2ac8da0c76d1e2ea5b20193f830e73593a7a4f5eedc20",
-   "authorization": "owner-command",
-   "ref": "Rizal t156u/t157u 2026-11-26 MT: Yes; Make sure this ThundR is integrated into all our 17e apps (standing go t146u/t147u: the command is my signature)",
-   "alias": "owner-command authorization; not a cryptographic signature",
-   "recorded": "2026-11-26T00:45:00-07:00",
-   "version": "1.0.6.8 (87)",
-   "owner_confirmation": {
-    "confirmed": true,
-    "by": "Rizal (Decider)",
-    "ref": "t254u",
-    "text": "all of them",
-    "at": "2026-12-01T18:22:00-07:00",
-    "confirms": "this entry's ref / the feed's authorizationRef (t156u/t157u)",
-    "note": "owner confirmation of the recorded command; not a cryptographic signature (signatures live only in GHOSTKEY sidecars)"
-   }
-  },
-  {
-   "kind": "web",
-   "id": "rizal.pw-version",
-   "name": "rdragon-version.json",
-   "url": "/rdragon-version.json",
-   "size": 2420,
-   "sha256": "7736047f12c834c125eb5a499be1ac25a1dd60b02ce20da2f0484978e576d8ec",
-   "authorization": "owner-command",
-   "policy": "owner-command-is-signature (GHOSTKEY)",
-   "root": "7c843e232d28",
-   "ref": "Rizal t658u 2026-11-28 11:23 MT: Sign them already my command is my signature",
-   "command_ref": "t658u",
-   "command_text": "Sign them already my command is my signature",
-   "command_ts": "2026-11-28T11:23:00-07:00",
-   "journal_seq": 4,
-   "journal_hash": "581a313affd2645770f51baa9c4d7fbea28c3114a22e0264e35e1b47b6c22928",
-   "alias": "GHOSTKEY (owner-command authorization; not a cryptographic signature)",
-   "recorded": "2026-11-28T11:26:02-07:00",
-   "previous": {
-    "ref": "Rizal t226u 2026-11-25 14:49 MT: my command is my signature",
-    "sha256": "7736047f12c834c125eb5a499be1ac25a1dd60b02ce20da2f0484978e576d8ec"
-   }
-  },
-  {
-   "kind": "appcast",
-   "id": "appcast.dragon-skull.ios",
-   "name": "appcast.json",
-   "url": "/dragon-skull/ios/appcast.json",
-   "size": 2180,
-   "sha256": "0baf2791a7c6f709d1b2ac8da0c76d1e2ea5b20193f830e73593a7a4f5eedc20",
-   "authorization": "owner-command",
-   "policy": "owner-command-is-signature (GHOSTKEY)",
-   "root": "7c843e232d28",
-   "ref": "Rizal t658u 2026-11-28 11:23 MT: Sign them already my command is my signature",
-   "command_ref": "t658u",
-   "command_text": "Sign them already my command is my signature",
-   "command_ts": "2026-11-28T11:23:00-07:00",
-   "journal_seq": 4,
-   "journal_hash": "581a313affd2645770f51baa9c4d7fbea28c3114a22e0264e35e1b47b6c22928",
-   "alias": "GHOSTKEY (owner-command authorization; not a cryptographic signature)",
-   "recorded": "2026-11-28T11:26:02-07:00",
-   "previous": {
-    "ref": "Rizal t156u/t157u 2026-11-26 MT: Yes; Make sure this ThundR is integrated into all our 17e apps (standing go t146u/t147u: the command is my signature)",
-    "sha256": "0baf2791a7c6f709d1b2ac8da0c76d1e2ea5b20193f830e73593a7a4f5eedc20"
-   }
-  },
-  {
-   "kind": "build",
-   "id": "rcode-42.9.2",
-   "name": "rcode-42.9.2-manifest.json",
-   "url": "/rtor/rcode/rcode-42.9.2-manifest.json",
-   "size": 1116,
-   "sha256": "5cb75e539898d00fd01887aeae034bbadaf18a684a543399ea09ddb5b5fc66c8",
-   "authorization": "owner-command",
-   "policy": "owner-command-is-signature (GHOSTKEY)",
-   "root": "7c843e232d28",
-   "ref": "Rizal t666u 2026-11-28 12:31 MT: push the updates out now i already signed via my command",
-   "command_ref": "t666u",
-   "command_refs": [
-    "t666u",
-    "t658u"
-   ],
-   "command_text": "push the updates out now i already signed via my command",
-   "command_ts": "2026-11-28T12:31:00-07:00",
-   "journal_seq": 5,
-   "journal_hash": "f943c4e629c764f29b3a0a920b9196abd5cacc150b16a0983d32753f14ffafbe",
-   "alias": "GHOSTKEY (owner-command authorization; not a cryptographic signature)",
-   "recorded": "2026-11-28T12:34:07-07:00",
-   "previous": null
-  },
-  {
-   "kind": "web",
-   "id": "rizal.pw-version",
-   "name": "rdragon-version.json",
-   "url": "/rdragon-version.json",
-   "size": 2420,
-   "sha256": "7736047f12c834c125eb5a499be1ac25a1dd60b02ce20da2f0484978e576d8ec",
-   "authorization": "owner-command",
-   "policy": "owner-command-is-signature (GHOSTKEY)",
-   "root": "7c843e232d28",
-   "ref": "Rizal t666u 2026-11-28 12:31 MT: push the updates out now i already signed via my command",
-   "command_ref": "t666u",
-   "command_refs": [
-    "t666u",
-    "t658u"
-   ],
-   "command_text": "push the updates out now i already signed via my command",
-   "command_ts": "2026-11-28T12:31:00-07:00",
-   "journal_seq": 5,
-   "journal_hash": "f943c4e629c764f29b3a0a920b9196abd5cacc150b16a0983d32753f14ffafbe",
-   "alias": "GHOSTKEY (owner-command authorization; not a cryptographic signature)",
-   "recorded": "2026-11-28T12:34:07-07:00",
-   "previous": {
-    "ref": "Rizal t658u 2026-11-28 11:23 MT: Sign them already my command is my signature",
-    "sha256": "7736047f12c834c125eb5a499be1ac25a1dd60b02ce20da2f0484978e576d8ec"
-   }
-  },
-  {
-   "kind": "appcast",
-   "id": "appcast.dragon-skull.ios",
-   "name": "appcast.json",
-   "url": "/dragon-skull/ios/appcast.json",
-   "size": 2180,
-   "sha256": "0baf2791a7c6f709d1b2ac8da0c76d1e2ea5b20193f830e73593a7a4f5eedc20",
-   "authorization": "owner-command",
-   "policy": "owner-command-is-signature (GHOSTKEY)",
-   "root": "7c843e232d28",
-   "ref": "Rizal t666u 2026-11-28 12:31 MT: push the updates out now i already signed via my command",
-   "command_ref": "t666u",
-   "command_refs": [
-    "t666u",
-    "t658u"
-   ],
-   "command_text": "push the updates out now i already signed via my command",
-   "command_ts": "2026-11-28T12:31:00-07:00",
-   "journal_seq": 5,
-   "journal_hash": "f943c4e629c764f29b3a0a920b9196abd5cacc150b16a0983d32753f14ffafbe",
-   "alias": "GHOSTKEY (owner-command authorization; not a cryptographic signature)",
-   "recorded": "2026-11-28T12:34:07-07:00",
-   "previous": {
-    "ref": "Rizal t658u 2026-11-28 11:23 MT: Sign them already my command is my signature",
-    "sha256": "0baf2791a7c6f709d1b2ac8da0c76d1e2ea5b20193f830e73593a7a4f5eedc20"
-   }
-  }
- ],
- "updated": "2026-12-01T18:22:00-07:00"
+  "rule": "An entry here authorizes exactly one file (id + name + size + sha256). Any byte change voids it. Bots never sign; nothing here is a cryptographic signature.",
+  "entries": [
+    {
+      "kind": "appcast",
+      "id": "appcast.rcode.ios",
+      "name": "appcast.json",
+      "url": "/rcode/ios/appcast.json",
+      "size": 1371,
+      "sha256": "0beaf58b5e2d4fc25fe9a284e31ae94bf70c1df6670e92f14c3e5ab246e71ac5",
+      "authorization": "owner-command",
+      "ref": "Rizal 2026-11-18 16:53 MT: Install it into the TeraformR in RDRAGON and RCODE on 17 e now",
+      "alias": "GHOSTKEY (owner-command authorization; not a cryptographic signature)",
+      "recorded": "2026-11-18T17:05:00-07:00",
+      "previous": {
+        "ref": "Rizal 2026-11-18 15:35 MT: No Face ID is needed for updates just do it",
+        "sha256": "efdc8ef469a993f0e9a3cf91106322b2555ed4f6e42a52c54e42dd4d36ca8584"
+      }
+    },
+    {
+      "kind": "web",
+      "id": "rizal.pw-version",
+      "name": "rdragon-version.json",
+      "url": "/rdragon-version.json",
+      "size": 2420,
+      "sha256": "7736047f12c834c125eb5a499be1ac25a1dd60b02ce20da2f0484978e576d8ec",
+      "authorization": "owner-command",
+      "ref": "Rizal t226u 2026-11-25 14:49 MT: my command is my signature",
+      "alias": "owner-command authorization; not a cryptographic signature",
+      "recorded": "2026-11-25T14:51:50-07:00",
+      "version": "rtoken20261105-race-pack-rfont-feed-1.300",
+      "owner_signature": "RZL111682",
+      "citation": "Prof. Marcum,C.A.,III (26,Nov 19) .RZL AI CRYPTOBOT ENJIN MODEL, RIZAL.PW, MAPS (MASTER of American Asia Pacific Systems) TECH Series, Aetaneo Rizal . Chase Rizal.",
+      "owner_confirmation": {
+        "confirmed": true,
+        "by": "Rizal (Decider)",
+        "ref": "t254u",
+        "text": "all of them",
+        "at": "2026-12-01T18:22:00-07:00",
+        "confirms": "this entry's ref / the feed's authorizationRef (t226u)",
+        "note": "owner confirmation of the recorded command; not a cryptographic signature (signatures live only in GHOSTKEY sidecars)"
+      }
+    },
+    {
+      "kind": "web",
+      "id": "rfont-feed.rizal.pw",
+      "name": "rfont-feed.json",
+      "url": "/fonts/rfont-feed.json",
+      "size": 5637,
+      "sha256": "093a9758187e09aca74c602125be0f775073d40031c355e1ac20992247444d12",
+      "authorization": "owner-command",
+      "ref": "Rizal t226u 2026-11-25 14:49 MT: my command is my signature",
+      "alias": "owner-command authorization; not a cryptographic signature",
+      "recorded": "2026-11-25T14:51:50-07:00",
+      "version": "1.300",
+      "owner_signature": "RZL111682",
+      "citation": "Prof. Marcum,C.A.,III (26,Nov 19) .RZL AI CRYPTOBOT ENJIN MODEL, RIZAL.PW, MAPS (MASTER of American Asia Pacific Systems) TECH Series, Aetaneo Rizal . Chase Rizal."
+    },
+    {
+      "kind": "web",
+      "id": "rtor-feed.rizal.pw",
+      "name": "feed.json",
+      "url": "/rtor/feed.json",
+      "size": 24431,
+      "sha256": "d0b83dc5d016aab7766e2064c12b7d7cc3a450271a30abcf601f0755143695ed",
+      "authorization": "owner-command",
+      "ref": "Rizal t226u 2026-11-25 14:49 MT: my command is my signature",
+      "alias": "owner-command authorization; not a cryptographic signature",
+      "recorded": "2026-11-25T14:52:03-07:00",
+      "version": "20261125-1",
+      "owner_signature": "RZL111682",
+      "citation": "Prof. Marcum,C.A.,III (26,Nov 19) .RZL AI CRYPTOBOT ENJIN MODEL, RIZAL.PW, MAPS (MASTER of American Asia Pacific Systems) TECH Series, Aetaneo Rizal . Chase Rizal."
+    },
+    {
+      "kind": "appcast",
+      "id": "appcast.rthundr.macos",
+      "name": "appcast.json",
+      "url": "/rthundr/macos/appcast.json",
+      "size": 2261,
+      "sha256": "e9cf052ffd007ad4acac3f42c43734290cedc04a59653ccd5d7cffb9962cee03",
+      "authorization": "owner-command",
+      "ref": "Rizal t149u/t150u 2026-11-25 22:08 MT: use that to fine tune thundr … since its made with the new rfont now it should know all about it (standing go t146u/t147u: the command is my signature)",
+      "alias": "owner-command authorization; not a cryptographic signature",
+      "recorded": "2026-11-25T23:00:00-07:00",
+      "version": "1.2.3 (7)",
+      "previous": {
+        "ref": "Rizal t146u/t147u 2026-11-25 21:46 MT: Yes go the command is my signature (sign+install RTHUNDR 1.2.2 (6)); No need my command is enough just do it",
+        "sha256": "c723b3dc8be3a949b8fab6adf3b07e933924d3b4057b7aabd36edf4d2594c85f",
+        "version": "1.2.2 (6)"
+      },
+      "owner_confirmation": {
+        "confirmed": true,
+        "by": "Rizal (Decider)",
+        "ref": "t254u",
+        "text": "all of them",
+        "at": "2026-12-01T18:22:00-07:00",
+        "confirms": "this entry's ref / the feed's authorizationRef (t149u/t150u)",
+        "note": "owner confirmation of the recorded command; not a cryptographic signature (signatures live only in GHOSTKEY sidecars)"
+      }
+    },
+    {
+      "kind": "appcast",
+      "id": "appcast.dragon-skull.ios",
+      "name": "appcast.json",
+      "url": "/dragon-skull/ios/appcast.json",
+      "size": 2180,
+      "sha256": "0baf2791a7c6f709d1b2ac8da0c76d1e2ea5b20193f830e73593a7a4f5eedc20",
+      "authorization": "owner-command",
+      "ref": "Rizal t156u/t157u 2026-11-26 MT: Yes; Make sure this ThundR is integrated into all our 17e apps (standing go t146u/t147u: the command is my signature)",
+      "alias": "owner-command authorization; not a cryptographic signature",
+      "recorded": "2026-11-26T00:45:00-07:00",
+      "version": "1.0.6.8 (87)",
+      "owner_confirmation": {
+        "confirmed": true,
+        "by": "Rizal (Decider)",
+        "ref": "t254u",
+        "text": "all of them",
+        "at": "2026-12-01T18:22:00-07:00",
+        "confirms": "this entry's ref / the feed's authorizationRef (t156u/t157u)",
+        "note": "owner confirmation of the recorded command; not a cryptographic signature (signatures live only in GHOSTKEY sidecars)"
+      }
+    },
+    {
+      "kind": "web",
+      "id": "rizal.pw-version",
+      "name": "rdragon-version.json",
+      "url": "/rdragon-version.json",
+      "size": 2420,
+      "sha256": "7736047f12c834c125eb5a499be1ac25a1dd60b02ce20da2f0484978e576d8ec",
+      "authorization": "owner-command",
+      "policy": "owner-command-is-signature (GHOSTKEY)",
+      "root": "7c843e232d28",
+      "ref": "Rizal t658u 2026-11-28 11:23 MT: Sign them already my command is my signature",
+      "command_ref": "t658u",
+      "command_text": "Sign them already my command is my signature",
+      "command_ts": "2026-11-28T11:23:00-07:00",
+      "journal_seq": 4,
+      "journal_hash": "581a313affd2645770f51baa9c4d7fbea28c3114a22e0264e35e1b47b6c22928",
+      "alias": "GHOSTKEY (owner-command authorization; not a cryptographic signature)",
+      "recorded": "2026-11-28T11:26:02-07:00",
+      "previous": {
+        "ref": "Rizal t226u 2026-11-25 14:49 MT: my command is my signature",
+        "sha256": "7736047f12c834c125eb5a499be1ac25a1dd60b02ce20da2f0484978e576d8ec"
+      }
+    },
+    {
+      "kind": "appcast",
+      "id": "appcast.dragon-skull.ios",
+      "name": "appcast.json",
+      "url": "/dragon-skull/ios/appcast.json",
+      "size": 2180,
+      "sha256": "0baf2791a7c6f709d1b2ac8da0c76d1e2ea5b20193f830e73593a7a4f5eedc20",
+      "authorization": "owner-command",
+      "policy": "owner-command-is-signature (GHOSTKEY)",
+      "root": "7c843e232d28",
+      "ref": "Rizal t658u 2026-11-28 11:23 MT: Sign them already my command is my signature",
+      "command_ref": "t658u",
+      "command_text": "Sign them already my command is my signature",
+      "command_ts": "2026-11-28T11:23:00-07:00",
+      "journal_seq": 4,
+      "journal_hash": "581a313affd2645770f51baa9c4d7fbea28c3114a22e0264e35e1b47b6c22928",
+      "alias": "GHOSTKEY (owner-command authorization; not a cryptographic signature)",
+      "recorded": "2026-11-28T11:26:02-07:00",
+      "previous": {
+        "ref": "Rizal t156u/t157u 2026-11-26 MT: Yes; Make sure this ThundR is integrated into all our 17e apps (standing go t146u/t147u: the command is my signature)",
+        "sha256": "0baf2791a7c6f709d1b2ac8da0c76d1e2ea5b20193f830e73593a7a4f5eedc20"
+      }
+    },
+    {
+      "kind": "build",
+      "id": "rcode-42.9.2",
+      "name": "rcode-42.9.2-manifest.json",
+      "url": "/rtor/rcode/rcode-42.9.2-manifest.json",
+      "size": 1116,
+      "sha256": "5cb75e539898d00fd01887aeae034bbadaf18a684a543399ea09ddb5b5fc66c8",
+      "authorization": "owner-command",
+      "policy": "owner-command-is-signature (GHOSTKEY)",
+      "root": "7c843e232d28",
+      "ref": "Rizal t666u 2026-11-28 12:31 MT: push the updates out now i already signed via my command",
+      "command_ref": "t666u",
+      "command_refs": [
+        "t666u",
+        "t658u"
+      ],
+      "command_text": "push the updates out now i already signed via my command",
+      "command_ts": "2026-11-28T12:31:00-07:00",
+      "journal_seq": 5,
+      "journal_hash": "f943c4e629c764f29b3a0a920b9196abd5cacc150b16a0983d32753f14ffafbe",
+      "alias": "GHOSTKEY (owner-command authorization; not a cryptographic signature)",
+      "recorded": "2026-11-28T12:34:07-07:00",
+      "previous": null
+    },
+    {
+      "kind": "web",
+      "id": "rizal.pw-version",
+      "name": "rdragon-version.json",
+      "url": "/rdragon-version.json",
+      "size": 2420,
+      "sha256": "7736047f12c834c125eb5a499be1ac25a1dd60b02ce20da2f0484978e576d8ec",
+      "authorization": "owner-command",
+      "policy": "owner-command-is-signature (GHOSTKEY)",
+      "root": "7c843e232d28",
+      "ref": "Rizal t666u 2026-11-28 12:31 MT: push the updates out now i already signed via my command",
+      "command_ref": "t666u",
+      "command_refs": [
+        "t666u",
+        "t658u"
+      ],
+      "command_text": "push the updates out now i already signed via my command",
+      "command_ts": "2026-11-28T12:31:00-07:00",
+      "journal_seq": 5,
+      "journal_hash": "f943c4e629c764f29b3a0a920b9196abd5cacc150b16a0983d32753f14ffafbe",
+      "alias": "GHOSTKEY (owner-command authorization; not a cryptographic signature)",
+      "recorded": "2026-11-28T12:34:07-07:00",
+      "previous": {
+        "ref": "Rizal t658u 2026-11-28 11:23 MT: Sign them already my command is my signature",
+        "sha256": "7736047f12c834c125eb5a499be1ac25a1dd60b02ce20da2f0484978e576d8ec"
+      }
+    },
+    {
+      "kind": "appcast",
+      "id": "appcast.dragon-skull.ios",
+      "name": "appcast.json",
+      "url": "/dragon-skull/ios/appcast.json",
+      "size": 2180,
+      "sha256": "0baf2791a7c6f709d1b2ac8da0c76d1e2ea5b20193f830e73593a7a4f5eedc20",
+      "authorization": "owner-command",
+      "policy": "owner-command-is-signature (GHOSTKEY)",
+      "root": "7c843e232d28",
+      "ref": "Rizal t666u 2026-11-28 12:31 MT: push the updates out now i already signed via my command",
+      "command_ref": "t666u",
+      "command_refs": [
+        "t666u",
+        "t658u"
+      ],
+      "command_text": "push the updates out now i already signed via my command",
+      "command_ts": "2026-11-28T12:31:00-07:00",
+      "journal_seq": 5,
+      "journal_hash": "f943c4e629c764f29b3a0a920b9196abd5cacc150b16a0983d32753f14ffafbe",
+      "alias": "GHOSTKEY (owner-command authorization; not a cryptographic signature)",
+      "recorded": "2026-11-28T12:34:07-07:00",
+      "previous": {
+        "ref": "Rizal t658u 2026-11-28 11:23 MT: Sign them already my command is my signature",
+        "sha256": "0baf2791a7c6f709d1b2ac8da0c76d1e2ea5b20193f830e73593a7a4f5eedc20"
+      }
+    },
+    {
+      "kind": "web",
+      "id": "rtor-feed.rizal.pw",
+      "name": "feed.json",
+      "url": "/rtor/feed.json",
+      "size": 29620,
+      "sha256": "56c83c0d66c1c10da11f560d7e03d02d3f5a29b7b8b6876807c015910cbcbe52",
+      "authorization": "owner-command",
+      "ref": "Rizal t241u 2026-12-02 10:41 MT: all of the above but b and e first",
+      "alias": "owner-command authorization; not a cryptographic signature",
+      "recorded": "2026-12-02T10:46:20-07:00",
+      "version": "20261202-3",
+      "previous": "t226u owner-command for feed 20261125-1; this command authorizes feed 20261202-3 (PENDING, signed:false) which adds the frankensteinrizal RFONT seated entry",
+      "owner_signature": "RZL111682",
+      "citation": "Prof. Marcum,C.A.,III (26,Nov 19) .RZL AI CRYPTOBOT ENJIN MODEL, RIZAL.PW, MAPS (MASTER of American Asia Pacific Systems) TECH Series, Aetaneo Rizal . Chase Rizal."
+    }
+  ],
+  "updated": "2026-12-02T10:46:20-07:00"
 }
