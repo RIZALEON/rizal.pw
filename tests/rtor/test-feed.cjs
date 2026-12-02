@@ -24,11 +24,17 @@ let pass = 0, fail = 0; const t = (name, ok, why) => { ok ? pass++ : fail++; con
       // seat, so there is no local file to byte-match and no sidecar path to claim. What is checked instead:
       // fact consistency, an honest unsigned marking under the owner key, the Step-1 naming for the
       // frankensteinrizal pair (below the loop), and REFUSAL — the gates keep their teeth for seated entries.
+      if (e.signed === true) {
+        // KEY-7C843: a seated entry is signed only by a verifying seat sidecar over its exact facts.
+        const sp = path.join(ROOT, String(e.seat_sig || '').replace(/^\//, '')); const s = e.seat_sig && fs.existsSync(sp) ? JSON.parse(fs.readFileSync(sp, 'utf8')) : null;
+        const { verifySidecar } = require('./make-feed.cjs');
+        t(e.id + ' seated entry signed: seat sidecar verifies over the exact seat facts', !!s && s.kind === e.kind && s.id === e.id && s.version === e.version && s.name === e.name && s.size === e.size && s.sha256 === e.sha256 && s.keyId === e.keyId && verifySidecar(s) && !('ed25519' in e) && !('rootP256' in e) && /^signed-by-ghostkey/.test(e.status));
+      } else
       t(e.id + ' seated entry: unsigned, owner key, no inline signature, honest status', e.signed === false && e.keyId === feed.verify.keyId && !('ed25519' in e) && /unsigned|record/i.test(e.status));
       t(e.id + ' seated entry: facts well-formed (size, sha256, ipfs_cid forms)', Number.isInteger(e.size) && e.size > 0 && (e.sha256 === undefined || /^[0-9a-f]{64}$/.test(e.sha256)) && (e.ipfs_cid === undefined || /^Qm[1-9A-HJ-NP-Za-km-z]{44}$/.test(e.ipfs_cid)));
       if (/^https?:\/\//.test(e.url)) t(e.id + ' seated entry: url carries its ipfs_cid', !e.ipfs_cid || e.url.includes(e.ipfs_cid));
       else t(e.id + ' seated entry: seat file exists at url', !!b, e.url);
-      const r = await V.verifyItem(e); t(e.id + ' seated entry refused by rtor-verify.js while unsigned', r.ok === false, r.why);
+      if (e.signed !== true) { const r = await V.verifyItem(e); t(e.id + ' seated entry refused by rtor-verify.js while unsigned', r.ok === false, r.why); }
     } else {
     t(e.url + ' exists, size+sha256 match', !!b && b.length === e.size && crypto.createHash('sha256').update(b).digest('hex') === e.sha256);
     if (e.signed === true) {

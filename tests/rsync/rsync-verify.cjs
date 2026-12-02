@@ -78,3 +78,42 @@ module.exports = {
   CORE_SHA, REC_EXCLUDE, POST_EXCLUDE, INDEX_EXCLUDE,
   loadCore, cjson, sha, digest, verifyItem, verifyParentLink
 };
+
+// KEY-7C843 (Rizal t254u, 2026-12-01): GHOSTKEY root-set check for the feed index's detached sidecar
+// (rsync/index.json.sig.json). The inline `signature` slot stays null (bots never sign); a sidecar binds the exact
+// index bytes with the rlab-update-v1 message. ACTIVE root 7c843e232d28 (P-256, rootP256) for new signatures;
+// SUPERSEDED e5833fdfbbfe (Ed25519) is legacy verify-only. Public keys only. Never signs.
+const GHOSTKEY_ROOTS = {
+  '7c843e232d28': { alg: 'p256', pub: 'BNfuWTA+Fjc2YXH6lsaM3iQdEw98KneAy/Km0sjSLLmrSFZNaqY8oQUUz+La6TlOG3O5cUCcw25oPxLCbIPhlgU=', status: 'ACTIVE' },
+  'e5833fdfbbfe': { alg: 'ed25519', pub: 'zs7M4OOB0zQhWOQw3SHpAY+XYxbZJvcPESy1y400Ti0=', status: 'SUPERSEDED' }
+};
+function rlabMessage(s) { return Buffer.from('rlab-update-v1\n' + s.kind + '\n' + s.id + '\n' + s.version + '\n' + s.name + '\n' + s.size + '\n' + String(s.sha256).toLowerCase(), 'utf8'); }
+function rootSigOk(s) {
+  const r = s && GHOSTKEY_ROOTS[s.keyId]; if (!r) return false;
+  try {
+    if (r.alg === 'p256' && s.rootP256) {
+      const raw = Buffer.from(r.pub, 'base64');
+      const key = crypto.createPublicKey({ key: { kty: 'EC', crv: 'P-256', x: raw.slice(1, 33).toString('base64url'), y: raw.slice(33, 65).toString('base64url') }, format: 'jwk' });
+      const sig = Buffer.from(s.rootP256, 'base64');
+      return crypto.verify('sha256', rlabMessage(s), { key, dsaEncoding: sig.length === 64 ? 'ieee-p1363' : 'der' }, sig);
+    }
+    if (r.alg === 'ed25519' && s.ed25519) {
+      const key = crypto.createPublicKey({ key: Buffer.concat([Buffer.from('302a300506032b6570032100', 'hex'), Buffer.from(r.pub, 'base64')]), format: 'der', type: 'spki' });
+      return crypto.verify(null, rlabMessage(s), key, Buffer.from(s.ed25519, 'base64'));
+    }
+  } catch (e) { return false; }
+  return false;
+}
+/** indexBytes: Buffer of rsync/index.json; side: parsed sidecar or null.
+ *  -> {status:'signed'|'signed-legacy'|'pending'|'refused', root, why} */
+function verifyIndexSidecar(indexBytes, side) {
+  if (!side) return { status: 'pending', why: 'no GHOSTKEY sidecar yet' };
+  if (!rootSigOk(side)) return { status: 'refused', why: 'sidecar signature invalid or unknown keyId ' + (side && side.keyId) };
+  let idx = null; try { idx = JSON.parse(indexBytes.toString('utf8')); } catch (e) { /* bytes still checked below */ }
+  const same = indexBytes.length === side.size && crypto.createHash('sha256').update(indexBytes).digest('hex') === String(side.sha256).toLowerCase();
+  if (!same) return { status: 'pending', root: side.keyId, why: 'sidecar verifies for v' + side.version + ' but not these index bytes' };
+  if (side.kind !== 'feed' || side.id !== 'rsync-index' || side.name !== 'index.json' || (idx && idx.feed_version !== side.version)) return { status: 'refused', why: 'sidecar fields do not name this index' };
+  return GHOSTKEY_ROOTS[side.keyId].status === 'ACTIVE' ? { status: 'signed', root: side.keyId } : { status: 'signed-legacy', root: side.keyId, why: 'legacy e5833fdfbbfe (superseded) - verify-only' };
+}
+module.exports.GHOSTKEY_ROOTS = GHOSTKEY_ROOTS;
+module.exports.verifyIndexSidecar = verifyIndexSidecar;
