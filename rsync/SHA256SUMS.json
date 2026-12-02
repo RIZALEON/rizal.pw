@@ -1,14 +1,14 @@
 {
   "schema": "rzl.rsync.publish-manifest.v1",
-  "dry": true,
-  "generated_at_local": "Tue Dec 01 2026 09:50:00 GMT-0700 (Mountain Standard Time)",
-  "feed_version": "20261201-r2",
-  "feed_seq": 2,
-  "records": 16,
+  "dry": false,
+  "generated_at_local": "Wed Dec 02 2026 00:36:56 MST-0700",
+  "feed_version": "20261201-r3",
+  "feed_seq": 3,
+  "records": 18,
   "files": {
     "rsync/apps/rdragon.json": {
-      "sha256": "251609a6412b3fb3bb398c1e0fe66edb8a78b78632ea969bb3d6d16bd4036531",
-      "size": 6500
+      "sha256": "274ece7943024669ff5aa6706b88b80d9ac3c5dc83bc840126aeb41482d253f2",
+      "size": 11726
     },
     "rsync/apps/thundr.json": {
       "sha256": "fa949e9877a868c97e04f5c7de2d018e24e8442b6540861c37dc606de4b57695",
@@ -87,11 +87,11 @@
       "size": 9907
     },
     "rsync/chains/neo.rsync.json": {
-      "sha256": "a180590f3efe3f688f439e081240540b28fae2cc6111d3770a6ed78b2b5840bb",
-      "size": 9841
+      "sha256": "aa567a685356209d81e0c336de972836d67fe8cb3b8b0b50008b6dadfe1a3728",
+      "size": 11476
     },
     "rsync/index.json": {
-      "sha256": "51d74f185d9dda9c7db281f46ecf89001bfffd97860f253679d30ca3f1ee9dff",
+      "sha256": "4bb15a53414840ec9fdc81837afedccdc7d166815de8aa39070baba3b456b0f0",
       "size": 4221
     }
   },

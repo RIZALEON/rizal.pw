@@ -1,8 +1,8 @@
 {
   "schema": "rzl.rsync.feed-index.v1",
-  "feed_version": "20261201-r2",
-  "feed_seq": 2,
-  "prev_index_sha256": "490340fa775f374b2c72d67e4826f02fef19909c94f275a118ba9d2414711135",
+  "feed_version": "20261201-r3",
+  "feed_seq": 3,
+  "prev_index_sha256": "51d74f185d9dda9c7db281f46ecf89001bfffd97860f253679d30ca3f1ee9dff",
   "source_of_truth": "RIZALEON/rizal.pw:rsync/ (generated); rizal.info serves byte-identical copy",
   "hosts": [
     "https://rizal.pw/rsync/index.json",
@@ -17,8 +17,8 @@
     {
       "writer": "neo.rsync",
       "path": "/rsync/chains/neo.rsync.json",
-      "count": 17,
-      "tip": "96c1885f987a35aacd90a76acb671404b932ff78afd9c2565d0a789f4430c658"
+      "count": 20,
+      "tip": "805268cfe9a89f15193a7746e519e70d6e06ff92de8f0fca5f0ca18b29827ca6"
     },
     {
       "writer": "backfill.site-posts",
@@ -31,8 +31,8 @@
     {
       "app_id": "rdragon",
       "path": "/rsync/apps/rdragon.json",
-      "records": 3,
-      "manifest_sha256": "251609a6412b3fb3bb398c1e0fe66edb8a78b78632ea969bb3d6d16bd4036531"
+      "records": 5,
+      "manifest_sha256": "274ece7943024669ff5aa6706b88b80d9ac3c5dc83bc840126aeb41482d253f2"
     },
     {
       "app_id": "thundr",
@@ -113,19 +113,19 @@
     "thundr"
   ],
   "generated_note": "GO#1 pending unsigned publish. Bots never sign.",
-  "index_sha256": "33c3cc09df579c4eddc19e5cdff66ffeec27ab1d31b42af6e2611db892fb7a42",
+  "index_sha256": "e1a0f312d863deb1c943b5e0d2c8454b77ccbd18558ee9032fb8c7aa5509b6de",
   "index_stamp": {
     "schema": "rstamp/1",
-    "created_utc": "2026-12-01T16:50:02.000Z",
-    "local": "2026-12-01T09:50:02.000-07:00",
+    "created_utc": "2026-12-02T06:20:37.328Z",
+    "local": "2026-12-01T23:20:37.328-07:00",
     "tz": "America/Denver",
-    "epoch_ms": 1796143802000,
-    "seq": 17,
+    "epoch_ms": 1796192437328,
+    "seq": 20,
     "online": false,
-    "label": "ri1:33c3cc09df579c4eddc19e5cdff66ffeec27ab1d31b42af6e2611db892fb7a42",
-    "prev": "96c1885f987a35aacd90a76acb671404b932ff78afd9c2565d0a789f4430c658",
+    "label": "ri1:e1a0f312d863deb1c943b5e0d2c8454b77ccbd18558ee9032fb8c7aa5509b6de",
+    "prev": "805268cfe9a89f15193a7746e519e70d6e06ff92de8f0fca5f0ca18b29827ca6",
     "geo": null,
-    "hash": "d2ebf65185303076e197ccc554d348e6c1f6731fb1eae0bc30241b52b517cb7c",
-    "id": "RSTAMP-D2EBF6518530"
+    "hash": "de3a777a394715e82628cb58e71fefd915d87bb9dcbe1307fbe161eefb1c7191",
+    "id": "RSTAMP-DE3A777A3947"
   }
 }

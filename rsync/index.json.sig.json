@@ -1,13 +1,26 @@
 {
- "approval": "command (typed `rtor sign all 937aa542`)",
+ "approval": "command (typed `rtor sign all 1b544b72`)",
  "id": "rsync-index",
  "keyId": "7c843e232d28",
  "kind": "feed",
  "label": "ASSM GHOSTMACHINE @chaserizal INDIGHOST KEY RZL111682",
  "name": "index.json",
- "rootP256": "MEYCIQDk8uwKS3Zo9OO3jzIlYLVeAlnuLzpINUa81Urc6WjiGwIhAK7RX2iv7CAfAU+7UKit0m6Ojdal6xMWR7YA8YGlv2YH",
- "sha256": "51d74f185d9dda9c7db281f46ecf89001bfffd97860f253679d30ca3f1ee9dff",
- "signedAt": "2026-12-02T06:14:38Z",
+ "rootP256": "MEQCIHGYpgOQlBYFFxhLfEwBqvhxM2yC3yxT+inG/FV/shflAiBI4+0l37mycr/QIGOhPHKkrOvxPxbGMC03MFMU9SA3EA==",
+ "sha256": "4bb15a53414840ec9fdc81837afedccdc7d166815de8aa39070baba3b456b0f0",
+ "signedAt": "2026-12-02T07:34:13Z",
  "size": 4221,
- "version": "20261201-r2"
+ "version": "20261201-r3",
+ "previous_sidecar": {
+  "approval": "command (typed `rtor sign all 937aa542`)",
+  "id": "rsync-index",
+  "keyId": "7c843e232d28",
+  "kind": "feed",
+  "label": "ASSM GHOSTMACHINE @chaserizal INDIGHOST KEY RZL111682",
+  "name": "index.json",
+  "rootP256": "MEYCIQDk8uwKS3Zo9OO3jzIlYLVeAlnuLzpINUa81Urc6WjiGwIhAK7RX2iv7CAfAU+7UKit0m6Ojdal6xMWR7YA8YGlv2YH",
+  "sha256": "51d74f185d9dda9c7db281f46ecf89001bfffd97860f253679d30ca3f1ee9dff",
+  "signedAt": "2026-12-02T06:14:38Z",
+  "size": 4221,
+  "version": "20261201-r2"
+ }
 }

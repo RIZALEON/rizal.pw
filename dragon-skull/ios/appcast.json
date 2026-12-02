@@ -6,13 +6,13 @@
  "lineVersion": "1.0.6.8",
  "latest": {
   "version": "1.0.6.8",
-  "build": "87",
-  "source": "RDRAGONSKULL/source/ios (Neo, not in git) · spec project-rwallet042.yml / DragonSkullRW042.xcodeproj",
-  "appTreeSha256": "370774e5bbd27de76a8c95f2e6f9988c2ad6990b364787df758d5176e6f2cf14",
-  "appTreeFiles": 1726,
-  "appTreeMethod": "sha256 over lines '<sha256>  <relative path>\\n' of every file in DRAGON SKULL.app sorted by path, excluding _CodeSignature",
-  "binarySha256": "33a6c0990be316433d83a43927cb6cc01ec1b548e95e0c77cf08390b26127b7b",
-  "notes": "Build 87 (Rizal t157u 2026-11-26: Make sure this ThundR is integrated into all our 17e apps): ThundR chat in RDRGN now runs the shared RTHUNDR 1.2.3 brain (APPS/SHARED/THUNDR-BRAIN, same ThundRTune + Knowledge as RTHUNDR.app 1.2.3 (7)): 4-turn conversation context to Apple on-device and the backup RLM, pronoun/follow-up and typo repair, direct RFONT answers (bundled thundr-know/RFONT.md), look-before-deny, tuned system prompt; Neo replies join the context. Includes build 86 (type out maya zero, rfont-maya.js 1.1). ThundR core build 16 unchanged; desktop FLY stays a Mac-helper stub on iOS.",
+  "build": "95",
+  "source": "live Xcode tree on Neo has no git; a pre-rebuild source snapshot is kept in local Neo backups (not published)",
+  "appTreeSha256": "efafc7ce9b31ebdc0ff6e77d3730222902874da7374b6d3c4ac4e50120072430",
+  "appTreeFiles": 1783,
+  "appTreeMethod": "sha256 over lines '<sha256>  <relative path>\\n' of every file in the .app sorted by path, excluding _CodeSignature (nested ones too)",
+  "binarySha256": "25d069c92d718b25fccd8da1bd9c77ccb2312a70f4b314dddf31509d314cf1a6",
+  "notes": "Build 95 (Rizal pt141u 2026-12-01 'go now do it'): RVP player under video replies in the RDRAGON chat, chat-history dedupe/strip fixes, /api/history endpoint, chat store untouched (add-only). Same bundle id and data container as 94.",
   "trust": {
    "ring": "/rtor/ghostkey.json",
    "ringVersion": "2026-11-18.2",
@@ -27,18 +27,32 @@
   }
  },
  "install": {
-  "method": "devicectl from the Neo seeder (iOS apps cannot replace themselves)",
+  "method": "devicectl from Neo (iOS apps cannot replace themselves)",
   "itms-services": "none (no OTA manifest exists)",
-  "installedAt": "2026-11-26T00:36:46-07:00",
-  "signing": "Apple Development (team 7D3P5F4V9M, automatic; existing profile, expires 2026-11-29 11:31 AM MST)"
+  "installedAt": "2026-12-01T18:34:34-07:00",
+  "signing": "Apple Development (team 7D3P5F4V9M, automatic)",
+  "installedOn": [
+   {
+    "location": "neo-dock",
+    "platform": "macos-wrapper",
+    "installedAt": "2026-12-01T18:34:34-07:00",
+    "observed_via": "discover-app.py read-only on Neo 2026-12-01 (build 95 signed 6:34 PM MT)"
+   },
+   {
+    "location": "17e",
+    "platform": "ios",
+    "installedAt": null,
+    "observed_via": "devicectl install by PB-14 over USB, reported 2026-12-01 evening; the 17e copy was NOT re-hashed here"
+   }
+  ]
  },
  "signed": false,
  "note": "Listing only: no cryptographic signature (none was made or faked) and no download is offered. The app's own signed feeds are unchanged.",
- "updated": "2026-11-26T00:45:00-07:00",
+ "updated": "2026-12-02T06:20:34Z",
  "previous": {
   "version": "1.0.6.8",
-  "build": "55",
-  "appTreeSha256": "2ab085561f2d44099fce3eb3d7f2c24133dcf1abe7fd194c477e004f986574a0"
+  "build": "87",
+  "appTreeSha256": "370774e5bbd27de76a8c95f2e6f9988c2ad6990b364787df758d5176e6f2cf14"
  },
- "authorization": "owner-command"
+ "authorization_note": "none yet: the old owner-command was bound to the old bytes; a new one is needed (typed by Rizal)"
 }
