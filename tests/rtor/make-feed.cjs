@@ -28,7 +28,7 @@ const fs = require('fs'), path = require('path'), crypto = require('crypto');
 const ROOT = path.join(__dirname, '..', '..');
 const HOST = fs.existsSync(path.join(ROOT, 'CNAME')) ? fs.readFileSync(path.join(ROOT, 'CNAME'), 'utf8').trim() : 'rizal.pw';
 const PEER = HOST === 'rizal.pw' ? 'rizal.info' : 'rizal.pw';
-const FEED_VERSION = '20261201-2'; // bump by hand when the feed content changes (entries, seeder claim, anything); every bump needs a new feed.json.sig.json
+const FEED_VERSION = '20261201-3'; // bump by hand when the feed content changes (entries, seeder claim, anything); every bump needs a new feed.json.sig.json
 const ACTIVE_ROOT_KEY_ID = '7c843e232d28';
 const ACTIVE_ROOT_PUB_B64 = 'BNfuWTA+Fjc2YXH6lsaM3iQdEw98KneAy/Km0sjSLLmrSFZNaqY8oQUUz+La6TlOG3O5cUCcw25oPxLCbIPhlgU='; // GHOSTKEY active root, Secure Enclave P-256 (ghostkey.json roots[])
 const LEGACY_ROOT_KEY_ID = 'e5833fdfbbfe';
@@ -78,10 +78,24 @@ function seatedEntries() {
   if (!has(p)) return [];
   const seat = JSON.parse(rd(p));
   return (seat.entries || []).map((e) => {
-    if (!e || e.signed !== false || e.keyId !== ACTIVE_ROOT_KEY_ID || ('sig' in e) || ('ed25519' in e) || !/unsigned|record/i.test(String(e.status || '')))
+    if (!e || e.signed !== false || e.keyId !== ACTIVE_ROOT_KEY_ID || ('sig' in e) || ('seat_sig' in e) || ('ed25519' in e) || !/unsigned|record/i.test(String(e.status || '')))
       throw new Error('seated entry refused (fail-closed): ' + (e && e.id));
     return e;
   });
+}
+/** Seat sidecars (KEY-7C843, 2026-12-01): a seated entry is SIGNED only when rtor/seated-sigs/<id>.sig.json carries a
+ *  GHOSTKEY root signature (active 7c843e232d28, or legacy e5833fdfbbfe verify-only) over the seat's exact
+ *  rlab-update-v1 facts (kind/id/version/name/size/sha256 of the package of record). No sha256 = nothing to sign =
+ *  stays unsigned. The input seat file is never edited; the generator only reads the sidecar and verifies it. */
+const seatSigPath = (e) => 'rtor/seated-sigs/' + e.id + '.sig.json';
+function seatSigned(e, assume) {
+  if (!/^[0-9a-f]{64}$/.test(String(e.sha256 || '')) || !Number.isInteger(e.size)) return e;
+  const sp = seatSigPath(e); let s = null;
+  if (has(sp)) { try { s = JSON.parse(rd(sp)); } catch (x) { s = null; } }
+  const ok = s && s.kind === e.kind && s.id === e.id && s.version === e.version && s.name === e.name && s.size === e.size && s.sha256 === e.sha256 && verifySidecar(s);
+  if (!ok && !assume.has(e.id)) return e;
+  const kid = ok ? s.keyId : ACTIVE_ROOT_KEY_ID;
+  return Object.assign({}, e, { keyId: kid, signed: true, seat_sig: '/' + sp, authorization: 'ghostkey', status: (kid === ACTIVE_ROOT_KEY_ID ? 'signed-by-ghostkey' : 'signed-by-ghostkey-legacy') + ' (seat facts: package of record, not the seat file)' });
 }
 function list(assumeSigned) {
   const assume = assumeSigned instanceof Set ? assumeSigned : new Set();
@@ -111,7 +125,7 @@ function list(assumeSigned) {
       return Object.assign(e, { version: String(s.version), keyId: s.keyId, signed: true, authorization: 'ghostkey', status: s.keyId === ACTIVE_ROOT_KEY_ID ? 'signed-by-ghostkey' : 'signed-by-ghostkey-legacy' });
     if (assume.has(e.id)) return Object.assign(e, { keyId: ACTIVE_ROOT_KEY_ID, signed: true, authorization: 'ghostkey', status: 'signed-by-ghostkey' });
     return Object.assign(e, { keyId: ACTIVE_ROOT_KEY_ID, signed: false, status: 'pending-ghostkey-signature' }); });
-  return mapped.concat(seatedEntries());
+  return mapped.concat(seatedEntries().map((e) => seatSigned(e, assume)));
 }
 // The Neo seeder claim, derived from rtor/tracker-status.json (see the header note). Only stable
 // seeder fields feed the string; anything missing or not-seeding yields an honest unknown/not-seeding
