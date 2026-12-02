@@ -15,9 +15,9 @@
   "notes": "Build 95 (Rizal pt141u 2026-12-01 'go now do it'): RVP player under video replies in the RDRAGON chat, chat-history dedupe/strip fixes, /api/history endpoint, chat store untouched (add-only). Same bundle id and data container as 94.",
   "trust": {
    "ring": "/rtor/ghostkey.json",
-   "ringVersion": "2026-11-18.2",
-   "root": "e5833fdfbbfe",
-   "members": 6,
+   "ringVersion": "2026-11-27.1",
+   "root": "7c843e232d28",
+   "members": 7,
    "ops": [
     "seed",
     "leech",
@@ -48,7 +48,7 @@
  },
  "signed": false,
  "note": "Listing only: no cryptographic signature (none was made or faked) and no download is offered. The app's own signed feeds are unchanged.",
- "updated": "2026-12-02T06:20:34Z",
+ "updated": "2026-12-02T07:43:20Z",
  "previous": {
   "version": "1.0.6.8",
   "build": "87",
