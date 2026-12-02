@@ -1,10 +1,23 @@
 {
- "kind": "data",
+ "approval": "command (typed `rtor sign all 937aa542`)",
  "id": "rtrackr.rghostchain",
- "version": "sha-72fdf4a69a78",
+ "keyId": "7c843e232d28",
+ "kind": "data",
+ "label": "ASSM GHOSTMACHINE @chaserizal INDIGHOST KEY RZL111682",
  "name": "rghostchain.json",
- "size": 6950529,
- "sha256": "72fdf4a69a784e22124eabe9ae8b41a60972a83834280947311fff1196732e70",
- "ed25519": "64L+0W4+6NovnGSxgqYvzWK8eaEQ0Jjz/6hfpLAuwBfnDk/jY5efmE6P0g0RpReHLwVpoktWqN1xEuBkdoiADA==",
- "keyId": "e5833fdfbbfe"
+ "rootP256": "MEUCIBbmMlMkGYjddBDDiRNT5JNKrmsPHcRoQVXKTr48WduUAiEAlIER6aXvbkmvf46/cpxwMpeP/QVG8I2wH0mVFj5bStg=",
+ "sha256": "d55fcd36b299726b8558be49dcf9d690e4f71de9accedfac66d6092826b63d1d",
+ "signedAt": "2026-12-02T06:14:38Z",
+ "size": 6956800,
+ "version": "sha-d55fcd36b299",
+ "previous_sidecar": {
+  "kind": "data",
+  "id": "rtrackr.rghostchain",
+  "version": "sha-72fdf4a69a78",
+  "name": "rghostchain.json",
+  "size": 6950529,
+  "sha256": "72fdf4a69a784e22124eabe9ae8b41a60972a83834280947311fff1196732e70",
+  "ed25519": "64L+0W4+6NovnGSxgqYvzWK8eaEQ0Jjz/6hfpLAuwBfnDk/jY5efmE6P0g0RpReHLwVpoktWqN1xEuBkdoiADA==",
+  "keyId": "e5833fdfbbfe"
+ }
 }
