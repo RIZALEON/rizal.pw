@@ -1,6 +1,6 @@
 {
   "schema": "rtor-device-snapshots-v1",
-  "generated": "2026-11-30T17:41:00-07:00",
+  "generated": "2026-11-30T17:49:25-07:00",
   "note": "Unsigned device snapshot telemetry for RTOR/GHOSTCHAIN pickup. Verify hashes and signatures against root pin 7c843e232d28 before trusting entries. No LAN addresses, keys, or private builds in this file.",
   "root_pin": "7c843e232d28",
   "ghostchain": {
@@ -17,8 +17,18 @@
     }
   },
   "feeds": [
-    {"site": "rizal.pw", "version": "20261126-1", "signed": false, "entries": 35},
-    {"site": "rizal.info", "version": "20261120-2", "signed": false, "entries": 28}
+    {
+      "site": "rizal.pw",
+      "version": "20261126-1",
+      "signed": false,
+      "entries": 35
+    },
+    {
+      "site": "rizal.info",
+      "version": "20261120-2",
+      "signed": false,
+      "entries": 28
+    }
   ],
   "devices": [
     {
@@ -27,7 +37,23 @@
       "last_verified": "2026-11-30T17:29:34-07:00",
       "seeder_files": 207,
       "seeder_bytes": 14282368,
-      "lan_listener": "live"
+      "lan_listener": "live",
+      "nodes": {
+        "standalone": {
+          "node": "82a790074a8c8a3bb48447a7",
+          "software": "rtor-ghostchain 0.2.6.2",
+          "chain_height": 1395,
+          "head": "0198cc5bb48eed8883761596e67d17941a551f1d9850ee1554c9bb6067d94e8e",
+          "rid": "ЯID-0027-Z3N5",
+          "space": "neo.ASSM",
+          "rmail": "rtor-neo-assm@rizal.pw"
+        },
+        "mac_rdragon": {
+          "node": "eaddb894b758d49254214f6d",
+          "build": "92",
+          "version": "1.0.6.8"
+        }
+      }
     },
     {
       "name": "17e",
@@ -46,8 +72,28 @@
       "version": "0.2.3",
       "files_count": 1361,
       "last_verified": "2026-11-30T16:49:17-07:00",
-      "existing_rids_pending_founder_signature": ["ЯID-0020-CKQK", "ЯID-0021-32CZ", "ЯID-0022-ZWHQ", "ЯID-0023-YM9V"],
-      "moto_rtor": "pending dual-RID completion"
+      "existing_rids_pending_founder_signature": [
+        "ЯID-0020-CKQK",
+        "ЯID-0021-32CZ",
+        "ЯID-0022-ZWHQ",
+        "ЯID-0023-YM9V"
+      ],
+      "moto_rtor": "pending dual-RID completion",
+      "node_verified_by_scribe": false,
+      "node_scribe_note": "Node fbb37d982e9ac2afeb6eec81 was not verified by SCRIBE; the published hash is kept.",
+      "new_rids_pending_founder_signature": [
+        {
+          "rid": "ЯID-0029-6777",
+          "space": "moto.device",
+          "rmail": "rtor-moto-device@rizal.pw"
+        },
+        {
+          "rid": "ЯID-0030-DNKD",
+          "space": "moto.rtor",
+          "label": "RKLOWD moto.RTOR",
+          "rmail": "rtor-moto-rtor@rizal.pw"
+        }
+      ]
     },
     {
       "name": "pixel",

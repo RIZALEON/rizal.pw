@@ -1,0 +1,57 @@
+{
+  "schema": "rtor-device-snapshots-v1",
+  "generated": "2026-11-30T17:41:00-07:00",
+  "note": "Unsigned device snapshot telemetry for RTOR/GHOSTCHAIN pickup. Verify hashes and signatures against root pin 7c843e232d28 before trusting entries. No LAN addresses, keys, or private builds in this file.",
+  "root_pin": "7c843e232d28",
+  "ghostchain": {
+    "height": 5,
+    "blocks": 6,
+    "assets": 7,
+    "tip": "4006b570883c31aff44891971dd1935a3a58a822293f919ace27e59d8cf0bb5b",
+    "rtor_entry": {
+      "id": "rtrackr.rghostchain",
+      "kind": "data",
+      "version": "sha-d55fcd36b299",
+      "sha256": "d55fcd36b299726b8558be49dcf9d690e4f71de9accedfac66d6092826b63d1d",
+      "size": 6956800
+    }
+  },
+  "feeds": [
+    {"site": "rizal.pw", "version": "20261126-1", "signed": false, "entries": 35},
+    {"site": "rizal.info", "version": "20261120-2", "signed": false, "entries": 28}
+  ],
+  "devices": [
+    {
+      "name": "neo",
+      "role": "seeder-host",
+      "last_verified": "2026-11-30T17:29:34-07:00",
+      "seeder_files": 207,
+      "seeder_bytes": 14282368,
+      "lan_listener": "live"
+    },
+    {
+      "name": "17e",
+      "node": "66413c3f7d9cbc80977b27dc",
+      "device": "17e-ios",
+      "version": "0.2.4",
+      "rid": "ЯID-0017-WST7",
+      "space": "17e.dragonskull",
+      "last_verified": "2026-11-30T16:27:00-07:00",
+      "paired_lane": "online at 2026-11-30T17:37:00-07:00"
+    },
+    {
+      "name": "moto",
+      "node": "fbb37d982e9ac2afeb6eec81",
+      "device": "rtor-android-moto-g-5G---2024",
+      "version": "0.2.3",
+      "files_count": 1361,
+      "last_verified": "2026-11-30T16:49:17-07:00",
+      "existing_rids_pending_founder_signature": ["ЯID-0020-CKQK", "ЯID-0021-32CZ", "ЯID-0022-ZWHQ", "ЯID-0023-YM9V"],
+      "moto_rtor": "pending dual-RID completion"
+    },
+    {
+      "name": "pixel",
+      "status": "named RTOR peer; not live-verified in this snapshot"
+    }
+  ]
+}
