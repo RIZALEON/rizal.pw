@@ -3,21 +3,18 @@
  "id": "rcode-ios",
  "platform": "ios",
  "bundleId": "info.rizal.rcode",
- "lineVersion": "1.0",
+ "lineVersion": "42.9",
  "latest": {
-  "version": "1.0",
-  "build": 9,
-  "commit": "94fa435",
-  "repo": "RIZALEON/RCODE (private), branch offline-model (PR #1, merge 2bc612f)",
-  "appTreeSha256": "b1b6247b3a3793967074478a9933e9fe77fee2680558fa64890b3366bca7d4c8",
-  "appTreeFiles": 17,
-  "modelSha256": "061b54daade076b5d3362dac252678d17da8c68f07560be70818cace6590cb1a",
-  "notes": "Build 9: Rtor 1.2 GHOSTKEY: updates accepted only when signed by the GHOSTKEY root e5833fdfbbfe or an ACTIVE ring member (iPhone 17e, MacBook Neo, Moto Android; /rtor/ghostkey.json 2026-11-18.2) for seed/leech/send/receive. Unsigned, label-only, unknown, revoked and tampered items are refused. Built on build 7 (Mint Approve screen, Rtor update check, fused Qwen3-1.7B, add/delete/rename chats, honesty rule).",
+  "version": "42.9.24",
+  "build": 42,
+  "fullBuild": "42.9.24",
+  "commit": "3a0ed07 (local branch mek-renjin-state-voice-20261203, not pushed)",
+  "appTreeSha256": "4274d82ef7b68045f692f5c3366d0266454c4badb4fa76522e6ef6725e4c3c74",
+  "appTreeFiles": 176,
+  "notes": "42.9.24: routines, skills, bots, voice prefs and small Library files sync over ASSM on any network (fixes the HTTP 403 that stalled chat push); sync on launch, foreground and every 90 s; RTOR LAN channels skipped on cellular; RTOR panel adds UD WEBSITE (top), IPFS node, PIN SITE and GHOSTCHAIN auto-pull.",
   "trust": {
    "ring": "/rtor/ghostkey.json",
-   "ringVersion": "2026-11-18.2",
-   "root": "e5833fdfbbfe",
-   "members": 6,
+   "root": "7c843e232d28",
    "ops": [
     "seed",
     "leech",
@@ -28,11 +25,10 @@
  },
  "install": {
   "method": "devicectl from the Neo seeder (iOS apps cannot replace themselves)",
-  "tool": "tools/rtor-install-rcode.py install <RCODE.app> (RCODE repo): accepts Rizal's e5833fdfbbfe sidecar, or an owner-command-authorized feed entry whose size+sha256 match this file; then checks the app-tree sha256 and build and runs xcrun devicectl device install app",
+  "tool": "tools/rtor-install-rcode.py install <RCODE.app> (RCODE repo): verifies the GHOSTKEY sidecar on this appcast, then the app-tree sha256 and build, then xcrun devicectl device install app",
   "itms-services": "none (no OTA manifest exists)"
  },
- "signed": false,
- "note": "No cryptographic signature (none was made or faked). Build 9 itself refuses label-only entries, so this listing is informational until it is signed by the GHOSTKEY root or a ring member. The feed entry carries this file's exact size and sha256.",
- "updated": "2026-11-18T18:30:00-07:00",
+ "note": "Signature: rcode/ios/appcast.json.sig.json (GHOSTKEY 7c843e232d28, RCODE auto-sign on the 17e). Owner GO: Rizal t748u 2026-12-03 4:24 PM MT.",
+ "updated": "2026-12-03T23:28:02Z",
  "authorization": "owner-command"
 }
