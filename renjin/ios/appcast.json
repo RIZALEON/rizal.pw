@@ -1,0 +1,53 @@
+{
+ "product": "RENJIN",
+ "id": "renjin-ios",
+ "platform": "ios",
+ "bundleId": "info.rizal.renjin.cryptobot",
+ "lineVersion": "0.2",
+ "updated": "2026-12-03T17:56:00Z",
+ "latest": {
+  "version": "0.2.6",
+  "build": 4,
+  "commit": "6765bbf",
+  "repo": "local: R/ЯLAB/RENJIN/RZL RENJIN Ai CRYPTOBOT MODEL, branch renjin-checkpoint-20261203 (not pushed)",
+  "artifact": {
+   "name": "RENJIN-0.2.6-4-ios.zip",
+   "size": 7466667,
+   "sha256": "30ddcaff96de9b1fbfb53a98d0b21844315ae22020b910ea9490c81cd168b023",
+   "storage": "neo-local (not published: the build is development-signed and embeds a provisioning profile)",
+   "path": "R/ЯLAB/RENJIN/RELEASES/0.2.6-4/RENJIN-0.2.6-4-ios.zip"
+  },
+  "appTreeSha256": "7ffe45102c16633612520f9eaa1e43c54899f71fc7b075934f374d7cb2728f79",
+  "appTreeFiles": 61,
+  "appTreeMethod": "sha256 over lines '<sha256>  <relative path>\\n' of every file in RENJINCryptobot.app sorted by path (LC_ALL=C), excluding _CodeSignature",
+  "binarySha256": "4b5588bebb10fabdf75a3d4a70f131399b4aaac19a74eec1b1de44ef9b3441d6",
+  "engine": {
+   "pack": "RZL-ENGINE-0.2.6-RSHELL.rzl",
+   "sha256": "0dd30ef3d4f8276a4a679c122e09333066e69550e41142985712241e94cd7290"
+  },
+  "weights": {
+   "pin": "826924afcd20515ecac10abac6a9a214e7a9d11136075f4e70625ddb783c51b1",
+   "pinHO": 2.420438,
+   "pinSidecar": "/renjin/0.2.6/rzl-tx-0.1.0-live-826924af.rzlw",
+   "boot": "best -> latest -> pin 826924af (app-local checkpoints)"
+  },
+  "notes": "0.2.6 (4) self-save: live weights are checkpointed on quit (macOS applicationShouldTerminate waits up to 5 s), on background/inactive (iOS background task), on every kept GROW/RAUTO step (30 s poll) and by a timer fallback while training keeps the poll busy. Checkpoints are atomic step-<n>-<sha8>.rzlw files with manifest.json/latest.json; a save is promoted to best only if its frozen held-out loss (HO) does not regress. On launch the app loads best -> latest -> pinned 826924af. Engine pack 0dd30ef3 unchanged."
+ },
+ "install": {
+  "method": "devicectl from the Neo (iOS apps cannot replace themselves): xcrun devicectl device install app --device <17e> RENJINCryptobot.app; app data (checkpoints) is kept",
+  "devices": [
+   "iPhone 17e"
+  ],
+  "profileExpires": "2026-12-10T12:57:03Z",
+  "itms-services": "none (no OTA manifest exists)"
+ },
+ "verify": {
+  "feedEntry": "appcast.renjin.ios",
+  "sidecar": "/renjin/ios/appcast.json.sig.json",
+  "root": "7c843e232d28",
+  "verifier": "/rtor/rtor-verify.js",
+  "rule": "install only when this appcast's sidecar verifies against the GHOSTKEY root and the artifact's size+sha256 match latest.artifact"
+ },
+ "signed": false,
+ "note": "Signature lives only in the sidecar (appcast.json.sig.json), made by RCODE on the iPhone 17e under the auto-sign policy; bots never sign. Unsigned, tampered or size/sha256-mismatched = REFUSED."
+}
