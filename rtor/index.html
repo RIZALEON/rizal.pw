@@ -39,6 +39,13 @@ footer{font-size:11px;opacity:.7;margin-top:18px}
 <p>Every entry is <b>pending</b> until Rizal's signature is published next to it. Unsigned means refused: the feed never claims anything is signed. GHOSTCHAIN and RTRACKR are read-only here; only the RMINT service on the Neo writes the chain.</p>
 <p><b>Join:</b> <a href="/rtor/join/">/rtor/join/</a> is where the RSYNC QR codes land. It sends you to ЯLOGIN option 3, and every join needs Rizal's GHOSTKEY approval. No secrets on the page.</p>
 </div>
+<div class="float" id="ghostmachine">
+<h2>GHOSTMACHINE · frankensteinrizal.unstoppable</h2>
+<p>GHOSTMACHINE on <code>frankensteinrizal.unstoppable</code> (Unstoppable Domains). The link is read from the <code>frankensteinrizal.unstoppable-minimal-site</code> entry in <a href="/rtor/feed.json">/rtor/feed.json</a>. It only counts if it is an ipfs.io or Pinata gateway link to a CID. If the feed can't be read or the entry doesn't match, the built-in copy of the link is used and labelled as the fallback.</p>
+<p><a id="gm-link" href="https://ipfs.io/ipfs/QmYfsPeLtgTguSVHkHwNVUh7j3y4FUtXGWW2WpRKy2LNh8" target="_blank" rel="noopener noreferrer" data-src="built-in link (fallback)" style="display:inline-block;border:1px solid #39ff14;color:#39ff14;border-radius:999px;padding:7px 16px;font-weight:700;text-decoration:none">GHOSTMACHINE</a></p>
+<p id="gm-note" class="warn" style="font-size:12px">checking the RTOR feed&hellip;</p>
+<p style="font-size:12px;opacity:.8">This button doesn't verify any signature on the feed. The feed's own <code>signed</code> flag is shown above, and nothing here signs or mints anything.</p>
+</div>
 <div class="float">
 <h2>@chaserizal ASSM profile</h2>
 <p>Rtor belongs to Rizal's ASSM identity. Open the profile: <a href="https://rizal.pw/">Rizal the Younger · @chaserizal</a> (the same profile the RDRAGON apps and rizal.info link to).</p>
@@ -83,5 +90,16 @@ fetch(e.sig,{cache:"no-store"}).then(function(r){if(!r.ok){pend++;b.textContent=
 if(!F){bad++;b.textContent="refused: signature missing/invalid (Rtor feeds not loaded)";b.className="bad";return}
 return F.fetchVerifiedBytes(e.url,want).then(function(x){if(x.ok){ok++;b.textContent="verified ✓ GHOSTKEY " + ((x.entry && x.entry.keyId) || "");b.className="ok"}else{bad++;b.textContent=x.status+" ("+x.why+")";b.className="bad"}})}).catch(function(){bad++;b.textContent="check failed (network)";b.className="bad"}).then(upd)})
 }).catch(function(){st.textContent="feed not published yet";st.className="st bad"})})();
+</script>
+<script>
+(function(){var a=document.getElementById("gm-link"),n=document.getElementById("gm-note");if(!a||!n)return;
+var OK=/^https:\/\/(ipfs\.io|gateway\.pinata\.cloud)\/ipfs\/Qm[1-9A-HJ-NP-Za-km-z]{44}$/;
+function fb(){a.setAttribute("data-src","built-in link (fallback)");n.textContent="GHOSTMACHINE: frankensteinrizal.unstoppable (Unstoppable Domains) \u00b7 built-in link (fallback)";n.className="warn"}
+if(!window.fetch){fb();return}
+fetch("/rtor/feed.json",{credentials:"omit",cache:"no-cache"}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(f){
+var e=(f.entries||[]).filter(function(x){return x.id==="frankensteinrizal.unstoppable-minimal-site"&&x.domain==="frankensteinrizal.unstoppable"})[0];
+if(!e||!OK.test(e.url||""))throw 0;
+a.href=e.url;a.setAttribute("data-src","rtor feed");
+n.textContent="GHOSTMACHINE: link from the RTOR feed (version "+String(f.version||"?")+") \u00b7 feed signed flag: "+(f.signed===true?"true (not checked here)":"false")+" \u00b7 no signature check on this button";n.className="ok"}).catch(fb)})();
 </script>
 <script src="/rtrackr/rtrackr-game.js?v=20261122g10"></script></body></html>
