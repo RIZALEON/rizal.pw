@@ -1,7 +1,7 @@
 {
  "schema": "rzl.rtrackr.rtor-live.v2",
- "updated_at": "2026-12-03T14:49:02-07:00",
- "updated_at_mt": "Dec 3, 2026, 2:49:02 PM MT",
+ "updated_at": "2026-12-03T15:04:37-07:00",
+ "updated_at_mt": "Dec 3, 2026, 3:04:37 PM MT",
  "timezone": "America/Denver",
  "stale_after_s": 1200,
  "ghostchain": {
@@ -29,7 +29,7 @@
    "device": "rtor-neo-rtrackr-backside",
    "os": "darwin/arm64",
    "library_items": 2010,
-   "uptime_s": 59013,
+   "uptime_s": 59948,
    "magnet_ok": true,
    "filechain_height": 1422,
    "filechain_head": "7e5f0201c2d87246528363962fcbca17d9c756eb5caf14f2fa170d5e013cbdf3",
@@ -24182,19 +24182,19 @@
  "peers": [
   {
    "name": "moto",
-   "reachable": true,
+   "reachable": false,
    "device": "rtor-android-moto-g-5G---2024",
    "version": "0.2.3",
-   "files": 2051,
-   "checked": "2026-12-03T14:48:48-07:00"
+   "files": 0,
+   "checked": "2026-12-03T15:04:26-07:00"
   },
   {
    "name": "neo",
-   "reachable": false,
+   "reachable": true,
    "device": "17e-ios",
    "version": "0.2.4",
-   "files": 0,
-   "checked": "2026-12-03T14:46:29-07:00"
+   "files": 2054,
+   "checked": "2026-12-03T15:04:26-07:00"
   },
   {
    "name": "pixel",
@@ -24202,7 +24202,7 @@
    "device": "rtor-linux-ubuntu-phablet",
    "version": "0.2.5",
    "files": 0,
-   "checked": "2026-12-03T14:45:30-07:00"
+   "checked": "2026-12-03T15:01:10-07:00"
   },
   {
    "name": "rdragon-17e",
@@ -24210,13 +24210,13 @@
    "device": "17e-ios",
    "version": "0.2.4",
    "files": 0,
-   "checked": "2026-12-03T14:45:12-07:00"
+   "checked": "2026-12-03T15:00:37-07:00"
   },
   {
    "name": "rdragon-mac",
    "reachable": false,
    "files": 0,
-   "checked": "2026-12-03T14:45:11-07:00"
+   "checked": "2026-12-03T15:00:35-07:00"
   },
   {
    "name": "rtor-moto",
@@ -24224,7 +24224,7 @@
    "device": "rtor-android-moto-g-5G---2024",
    "version": "0.2.3",
    "files": 0,
-   "checked": "2026-12-03T14:46:05-07:00"
+   "checked": "2026-12-03T15:00:37-07:00"
   }
  ],
  "devices": [
@@ -24236,8 +24236,8 @@
    "app": "rtor-live-report",
    "version": "1",
    "status": "live",
-   "reported_at": "2026-12-03T14:49:03-07:00",
-   "reported_at_mt": "Dec 3, 2026, 2:49:03 PM MT",
+   "reported_at": "2026-12-03T15:04:38-07:00",
+   "reported_at_mt": "Dec 3, 2026, 3:04:38 PM MT",
    "rtor": {
     "status": "up",
     "client": "RTOR GHOSTCHAIN cryptoclient 0.2.6.2",
@@ -24353,7 +24353,7 @@
   "device_id": "neo",
   "device_name": "Neo",
   "role": "primary",
-  "lease_until": "2026-12-03T15:04:02-07:00",
+  "lease_until": "2026-12-03T15:19:37-07:00",
   "lease_s": 900,
   "failover": "Neo is primary. If this snapshot is older than stale_after_s, the next live device that holds a local publish mark and gh auth (LINUX-RIZAL when restored) takes the lease and writes rizal.pw. Phones report over RTOR only and never receive a publish token."
  },
