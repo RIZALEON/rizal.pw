@@ -4,41 +4,35 @@
  "platform": "ios",
  "bundleId": "info.rizal.renjin.cryptobot",
  "lineVersion": "0.2",
- "updated": "2026-12-03T17:56:00Z",
+ "updated": "2026-12-03T22:25:50Z",
  "latest": {
   "version": "0.2.6",
-  "build": 4,
-  "commit": "6765bbf",
-  "repo": "local: R/ЯLAB/RENJIN/RZL RENJIN Ai CRYPTOBOT MODEL, branch renjin-checkpoint-20261203 (not pushed)",
+  "build": 6,
+  "commit": "95134f1",
+  "repo": "local: R/ЯLAB/RENJIN/RZL RENJIN Ai CRYPTOBOT MODEL",
   "artifact": {
-   "name": "RENJIN-0.2.6-4-ios.zip",
-   "size": 7466667,
-   "sha256": "30ddcaff96de9b1fbfb53a98d0b21844315ae22020b910ea9490c81cd168b023",
-   "storage": "neo-local (not published: the build is development-signed and embeds a provisioning profile)",
-   "path": "R/ЯLAB/RENJIN/RELEASES/0.2.6-4/RENJIN-0.2.6-4-ios.zip"
+   "name": "RENJIN-0.2.6-6-ios.zip",
+   "size": 7485311,
+   "sha256": "0d6d00cbb3a1baf2ded20a1f627b994a43a1d3ce9d6c215c22a008546a5e09f8",
+   "storage": "neo-local (not published: development-signed, embeds a provisioning profile)",
+   "path": "R/ЯLAB/RENJIN/RELEASES/0.2.6-6/RENJIN-0.2.6-6-ios.zip"
   },
-  "appTreeSha256": "7ffe45102c16633612520f9eaa1e43c54899f71fc7b075934f374d7cb2728f79",
+  "appTreeSha256": "95203d88e7b13321b31a4f1c52e58ea4d46e53551a39096c082172ade5f51322",
   "appTreeFiles": 61,
   "appTreeMethod": "sha256 over lines '<sha256>  <relative path>\\n' of every file in RENJINCryptobot.app sorted by path (LC_ALL=C), excluding _CodeSignature",
-  "binarySha256": "4b5588bebb10fabdf75a3d4a70f131399b4aaac19a74eec1b1de44ef9b3441d6",
-  "engine": {
-   "pack": "RZL-ENGINE-0.2.6-RSHELL.rzl",
-   "sha256": "0dd30ef3d4f8276a4a679c122e09333066e69550e41142985712241e94cd7290"
-  },
+  "binarySha256": "e7074c54f1f7a1454aca0f7163e56f39cf758c26cb35e2b3da922279e0a2ccac",
   "weights": {
    "pin": "826924afcd20515ecac10abac6a9a214e7a9d11136075f4e70625ddb783c51b1",
    "pinHO": 2.420438,
-   "pinSidecar": "/renjin/0.2.6/rzl-tx-0.1.0-live-826924af.rzlw",
    "boot": "best -> latest -> pin 826924af (app-local checkpoints)"
   },
-  "notes": "0.2.6 (4) self-save: live weights are checkpointed on quit (macOS applicationShouldTerminate waits up to 5 s), on background/inactive (iOS background task), on every kept GROW/RAUTO step (30 s poll) and by a timer fallback while training keeps the poll busy. Checkpoints are atomic step-<n>-<sha8>.rzlw files with manifest.json/latest.json; a save is promoted to best only if its frozen held-out loss (HO) does not regress. On launch the app loads best -> latest -> pinned 826924af. Engine pack 0dd30ef3 unchanged."
+  "notes": "Build 6: tracking - train-vs-heldout gap, calibration (ECE/Brier), 208 probes (orig 14 kept), forgetting check after each GROW, saved generation samples, Mac-vs-17e consistency; QA/UNK non-regression gates GROW accept. Includes build 5 (events, reply store, weight inbox)."
  },
  "install": {
-  "method": "devicectl from the Neo (iOS apps cannot replace themselves): xcrun devicectl device install app --device <17e> RENJINCryptobot.app; app data (checkpoints) is kept",
+  "method": "Neo RENJIN auto-update agent: devicectl install on the 17e when connected and unlocked (iOS apps cannot replace themselves); app data (checkpoints) is kept",
   "devices": [
    "iPhone 17e"
   ],
-  "profileExpires": "2026-12-10T12:57:03Z",
   "itms-services": "none (no OTA manifest exists)"
  },
  "verify": {
