@@ -56,3 +56,10 @@ Private keys cannot be merged, so GHOSTKEY is ONE trust root + keyring (`/rtor/g
 - The authorization label `owner-command` / `authorized-by-owner-command` is renamed `ghostkey` / `authorized-by-ghostkey`;
   the old names are read-only aliases. A label (either name) without a real signature + size/sha256 is refused.
 - Tests: `node tests/rtor/test-ghostkey.cjs`.
+
+## 1.3 — GHOSTMACHINE link on /rtor/ (Rizal t6u, 2026-12-03: "Add it to the Rtor app")
+Add-only (branch `rtor-ghostmachine-link`; backups `rtor/index.html.bak-20261203-ghostmachine`, `rtor/README.md.bak-20261203-ghostmachine`, kept local, not committed):
+- `rtor/index.html`: new `#ghostmachine` card (after "Rtor feed · join") + one new inline script (before the rtrackr-game script). Same logic as the rizal.pw home-page button (PR #93): fetch `/rtor/feed.json` (`credentials:'omit'`, `cache:'no-cache'`), take the first entry with `id === 'frankensteinrizal.unstoppable-minimal-site'` and `domain === 'frankensteinrizal.unstoppable'`, use its `url` only if it matches `^https://(ipfs.io|gateway.pinata.cloud)/ipfs/Qm<44 base58>$`.
+- Built-in fallback link: `https://ipfs.io/ipfs/QmYfsPeLtgTguSVHkHwNVUh7j3y4FUtXGWW2WpRKy2LNh8`. The note says "built-in link (fallback)" on ANY failure (feed unreachable, no entry, bad URL).
+- Honesty: the note shows the feed's `signed` flag as published and says this button does no signature check. It never calls the feed signed.
+- Nothing signed, nothing deployed, no feed changed. Feed entries and the UD record are untouched.
