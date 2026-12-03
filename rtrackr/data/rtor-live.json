@@ -1,7 +1,7 @@
 {
  "schema": "rzl.rtrackr.rtor-live.v2",
- "updated_at": "2026-12-02T16:31:49-07:00",
- "updated_at_mt": "Dec 2, 2026, 4:31:49 PM MT",
+ "updated_at": "2026-12-02T17:02:26-07:00",
+ "updated_at_mt": "Dec 2, 2026, 5:02:26 PM MT",
  "timezone": "America/Denver",
  "stale_after_s": 1200,
  "ghostchain": {
@@ -29,7 +29,7 @@
    "device": "rtor-neo-rtrackr-backside",
    "os": "darwin/arm64",
    "library_items": 2010,
-   "uptime_s": 3384,
+   "uptime_s": 5222,
    "magnet_ok": true,
    "filechain_height": 1422,
    "filechain_head": "7e5f0201c2d87246528363962fcbca17d9c756eb5caf14f2fa170d5e013cbdf3",
@@ -37,7 +37,9 @@
    "reseed": {
     "state": "waiting",
     "text": "Waiting for Rizal's RGHOSTKEY tap on the trusted device.",
-    "official_height": 0,
+    "official_height": 5,
+    "official_tip": "4006b570883c31aff44891971dd1935a3a58a822293f919ace27e59d8cf0bb5b",
+    "source": "https://rizal.pw/rtrackr/data/rghostchain.json",
     "unmet": [
      "no block 6 on the chain yet"
     ]
@@ -592,8 +594,8 @@
    "verified": true,
    "seeding": true,
    "leeching": true,
-   "up_bps": 0,
-   "down_bps": 0,
+   "up_bps": 563,
+   "down_bps": 614,
    "magnet": "magnet:?xt=urn:sha256:3449d945b42568a6d20b850d3a5e174009cce05db5e3ce227e1a16ac82412d8f&dn=rtagreply-queue.v1.json&tr=https://rizal.pw/rtrackr&xl=38213"
   },
   {
@@ -652,8 +654,8 @@
    "verified": true,
    "seeding": true,
    "leeching": true,
-   "up_bps": 1536,
-   "down_bps": 1536,
+   "up_bps": 109,
+   "down_bps": 928,
    "magnet": "magnet:?xt=urn:sha256:55a45f3bc30734cd231a79ed2374e590685633f165279828355d4c115386b59c&dn=rtagreply-queue.v1.json&tr=https://rizal.pw/rtrackr&xl=38463"
   },
   {
@@ -1024,8 +1026,8 @@
    "verified": true,
    "seeding": true,
    "leeching": true,
-   "up_bps": 0,
-   "down_bps": 0,
+   "up_bps": 81,
+   "down_bps": 81,
    "magnet": "magnet:?xt=urn:sha256:7c94e28e69b6f51393335371634f382cba757bbbae2329693ce4e3e46e84850a&dn=rtagreply-reply-t234u-rtor-krog-20261201-0044.json&tr=https://rizal.pw/rtrackr&xl=807"
   },
   {
@@ -5200,8 +5202,8 @@
    "verified": true,
    "seeding": true,
    "leeching": true,
-   "up_bps": 0,
-   "down_bps": 0,
+   "up_bps": 1382,
+   "down_bps": 1382,
    "magnet": "magnet:?xt=urn:sha256:75030ac3e66f05e60e1021c098efbebdff89d3fefa3943a2e44c346eb668d809&dn=rtor-live-report-macbook-neo.json&tr=https://rizal.pw/rtrackr&xl=18858"
   },
   {
@@ -6484,8 +6486,8 @@
    "verified": true,
    "seeding": true,
    "leeching": true,
-   "up_bps": 1007,
-   "down_bps": 1007,
+   "up_bps": 0,
+   "down_bps": 0,
    "magnet": "magnet:?xt=urn:sha256:a6517467c3eaa6b1410a783f557de750a02f54af944fc26a1065741d9ef600f6&dn=rtor-live-report-macbook-neo.json&tr=https://rizal.pw/rtrackr&xl=19290"
   },
   {
@@ -6592,8 +6594,8 @@
    "verified": true,
    "seeding": true,
    "leeching": true,
-   "up_bps": 563,
-   "down_bps": 614,
+   "up_bps": 94,
+   "down_bps": 43,
    "magnet": "magnet:?xt=urn:sha256:aabc4d63db343480df314235be33e76d18baa1cc639e9431fdcf796d7bf7681d&dn=rtor-live-report-macbook-neo.json&tr=https://rizal.pw/rtrackr&xl=18858"
   },
   {
@@ -24180,39 +24182,39 @@
  "peers": [
   {
    "name": "moto",
-   "reachable": false,
+   "reachable": true,
    "device": "rtor-android-moto-g-5G---2024",
    "version": "0.2.3",
-   "files": 0,
-   "checked": "2026-12-02T16:30:49-07:00"
+   "files": 2020,
+   "checked": "2026-12-02T17:02:18-07:00"
   },
   {
    "name": "neo",
    "reachable": true,
    "device": "17e-ios",
    "version": "0.2.4",
-   "files": 2017,
-   "checked": "2026-12-02T16:31:35-07:00"
+   "files": 2020,
+   "checked": "2026-12-02T17:02:16-07:00"
   },
   {
    "name": "pixel",
-   "reachable": true,
+   "reachable": false,
    "device": "rtor-linux-ubuntu-phablet",
    "version": "0.2.5",
-   "files": 2016,
-   "checked": "2026-12-02T16:31:36-07:00"
+   "files": 0,
+   "checked": "2026-12-02T17:01:44-07:00"
   },
   {
    "name": "rdragon-17e",
    "reachable": false,
    "files": 0,
-   "checked": "2026-12-02T16:29:39-07:00"
+   "checked": "2026-12-02T17:00:23-07:00"
   },
   {
    "name": "rdragon-mac",
    "reachable": false,
    "files": 0,
-   "checked": "2026-12-02T16:29:39-07:00"
+   "checked": "2026-12-02T17:00:23-07:00"
   },
   {
    "name": "rtor-moto",
@@ -24220,7 +24222,7 @@
    "device": "rtor-android-moto-g-5G---2024",
    "version": "0.2.3",
    "files": 0,
-   "checked": "2026-12-02T16:30:49-07:00"
+   "checked": "2026-12-02T16:57:18-07:00"
   }
  ],
  "devices": [
@@ -24232,8 +24234,8 @@
    "app": "rtor-live-report",
    "version": "1",
    "status": "live",
-   "reported_at": "2026-12-02T16:31:50-07:00",
-   "reported_at_mt": "Dec 2, 2026, 4:31:50 PM MT",
+   "reported_at": "2026-12-02T17:02:27-07:00",
+   "reported_at_mt": "Dec 2, 2026, 5:02:27 PM MT",
    "rtor": {
     "status": "up",
     "client": "RTOR GHOSTCHAIN cryptoclient 0.2.6.2",
@@ -24349,7 +24351,7 @@
   "device_id": "neo",
   "device_name": "Neo",
   "role": "primary",
-  "lease_until": "2026-12-02T16:46:49-07:00",
+  "lease_until": "2026-12-02T17:17:26-07:00",
   "lease_s": 900,
   "failover": "Neo is primary. If this snapshot is older than stale_after_s, the next live device that holds a local publish mark and gh auth (LINUX-RIZAL when restored) takes the lease and writes rizal.pw. Phones report over RTOR only and never receive a publish token."
  },
