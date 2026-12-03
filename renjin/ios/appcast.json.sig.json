@@ -5,9 +5,22 @@
  "kind": "appcast",
  "label": "ASSM GHOSTMACHINE @chaserizal INDIGHOST KEY RZL111682",
  "name": "appcast.json",
- "rootP256": "MEUCIQCIqJras5lfileTdndZjVNa1b1XNjHuw9F7oSRKOcqplAIgME+673ow5xUL4xGKDvB7S0JeWoMlLg9J16j1c6lVI6Y=",
- "sha256": "0e1cfec918e0f48cd62ccc3dcfd023b51a16dd3d2c098732aa17b1c285949058",
- "signedAt": "2026-12-03T18:05:34Z",
- "size": 2833,
- "version": "20261203T175600Z"
+ "rootP256": "MEUCIEAslfbApaQvs5l8/VanPcmLR/iHbRRjnQcwTsd9VCbZAiEA2tgCW/3GZhBWxQYKaHpmc4jjqQhetoghOyjtM3/IoKQ=",
+ "sha256": "715ae41283059f3cd878bbf4c346db14ddef820d06f7e441483e068d8fd23fe7",
+ "signedAt": "2026-12-03T22:28:40Z",
+ "size": 2269,
+ "version": "20261203T222550Z",
+ "previous_sidecar": {
+  "approval": "auto-sign policy t672u+t673u/t674u (allowlist + provenance; no typed command)",
+  "id": "appcast.renjin.ios",
+  "keyId": "7c843e232d28",
+  "kind": "appcast",
+  "label": "ASSM GHOSTMACHINE @chaserizal INDIGHOST KEY RZL111682",
+  "name": "appcast.json",
+  "rootP256": "MEUCIQCIqJras5lfileTdndZjVNa1b1XNjHuw9F7oSRKOcqplAIgME+673ow5xUL4xGKDvB7S0JeWoMlLg9J16j1c6lVI6Y=",
+  "sha256": "0e1cfec918e0f48cd62ccc3dcfd023b51a16dd3d2c098732aa17b1c285949058",
+  "signedAt": "2026-12-03T18:05:34Z",
+  "size": 2833,
+  "version": "20261203T175600Z"
+ }
 }
