@@ -41,10 +41,11 @@ footer{font-size:11px;opacity:.7;margin-top:18px}
 </div>
 <div class="float" id="ghostmachine">
 <h2>GHOSTMACHINE · frankensteinrizal.unstoppable</h2>
-<p>GHOSTMACHINE on <code>frankensteinrizal.unstoppable</code> (Unstoppable Domains). The link is read from the <code>frankensteinrizal.unstoppable-minimal-site</code> entry in <a href="/rtor/feed.json">/rtor/feed.json</a>. It only counts if it is an ipfs.io or Pinata gateway link to a CID. If the feed can't be read or the entry doesn't match, the built-in copy of the link is used and labelled as the fallback.</p>
-<p><a id="gm-link" href="https://ipfs.io/ipfs/QmYfsPeLtgTguSVHkHwNVUh7j3y4FUtXGWW2WpRKy2LNh8" target="_blank" rel="noopener noreferrer" data-src="built-in link (fallback)" style="display:inline-block;border:1px solid #39ff14;color:#39ff14;border-radius:999px;padding:7px 16px;font-weight:700;text-decoration:none">GHOSTMACHINE</a></p>
-<p id="gm-note" class="warn" style="font-size:12px">checking the RTOR feed&hellip;</p>
-<p style="font-size:12px;opacity:.8">This button doesn't verify any signature on the feed. The feed's own <code>signed</code> flag is shown above, and nothing here signs or mints anything.</p>
+<p>GHOSTMACHINE opens what <code>frankensteinrizal.unstoppable</code> (Unstoppable Domains) points at <b>right now</b>. This page reads the domain's <code>ipfs.html.value</code> record from the Polygon UNS registry (public RPC, no key), matches it to an entry in <a href="/rtor/feed.json">/rtor/feed.json</a>, checks that entry's GHOSTKEY sidecar against the pinned active root <code>7c843e232d28</code>, then fetches through RTOR first (the local IPFS gateway on the Neo) and falls back to a public gateway or the rizal.pw mirror, and says which path it used. An entry with no valid signature is shown as <b>UNSIGNED, NOT VERIFIED</b> and asks before it opens.</p>
+<p><a id="gm-link" href="/sites/frankensteinrizal/" target="_blank" rel="noopener noreferrer" data-src="static mirror (no script)" style="display:inline-block;border:1px solid #39ff14;color:#39ff14;border-radius:999px;padding:7px 16px;font-weight:700;text-decoration:none">GHOSTMACHINE</a></p>
+<p id="gm-note" class="warn" style="font-size:12px">checking the UD record and the RTOR feed&hellip;</p>
+<div id="gm-status" style="font-size:12px;opacity:.9;word-break:break-all"></div>
+<p style="font-size:12px;opacity:.8">Read-only. Nothing here signs, mints or writes. The signature covers the record fields (kind, id, version, name, size, sha256), not the CID itself.</p>
 </div>
 <div class="float">
 <h2>@chaserizal ASSM profile</h2>
@@ -91,15 +92,5 @@ if(!F){bad++;b.textContent="refused: signature missing/invalid (Rtor feeds not l
 return F.fetchVerifiedBytes(e.url,want).then(function(x){if(x.ok){ok++;b.textContent="verified ✓ GHOSTKEY " + ((x.entry && x.entry.keyId) || "");b.className="ok"}else{bad++;b.textContent=x.status+" ("+x.why+")";b.className="bad"}})}).catch(function(){bad++;b.textContent="check failed (network)";b.className="bad"}).then(upd)})
 }).catch(function(){st.textContent="feed not published yet";st.className="st bad"})})();
 </script>
-<script>
-(function(){var a=document.getElementById("gm-link"),n=document.getElementById("gm-note");if(!a||!n)return;
-var OK=/^https:\/\/(ipfs\.io|gateway\.pinata\.cloud)\/ipfs\/Qm[1-9A-HJ-NP-Za-km-z]{44}$/;
-function fb(){a.setAttribute("data-src","built-in link (fallback)");n.textContent="GHOSTMACHINE: frankensteinrizal.unstoppable (Unstoppable Domains) \u00b7 built-in link (fallback)";n.className="warn"}
-if(!window.fetch){fb();return}
-fetch("/rtor/feed.json",{credentials:"omit",cache:"no-cache"}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(f){
-var e=(f.entries||[]).filter(function(x){return x.id==="frankensteinrizal.unstoppable-minimal-site"&&x.domain==="frankensteinrizal.unstoppable"})[0];
-if(!e||!OK.test(e.url||""))throw 0;
-a.href=e.url;a.setAttribute("data-src","rtor feed");
-n.textContent="GHOSTMACHINE: link from the RTOR feed (version "+String(f.version||"?")+") \u00b7 feed signed flag: "+(f.signed===true?"true (not checked here)":"false")+" \u00b7 no signature check on this button";n.className="ok"}).catch(fb)})();
-</script>
+<script src="/rtor/ghostmachine-direct.js?v=20261206"></script>
 <script src="/rtrackr/rtrackr-game.js?v=20261122g10"></script></body></html>
