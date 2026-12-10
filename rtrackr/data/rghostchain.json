@@ -10,8 +10,8 @@
   "blocks": 6,
   "method": "rghostchain.py verify (player-mint service)"
  },
- "height": 5,
- "tip": "4006b570883c31aff44891971dd1935a3a58a822293f919ace27e59d8cf0bb5b",
+ "height": 6,
+ "tip": "c33ba7aeeba0abe326e834d96fa2d67fd25b7ea3dfe5aae195df0a7370a90d70",
  "blocks": [
   {
    "index": 0,
@@ -365,6 +365,43 @@
     "sign_policy": "none: Rizal t11u 2026-11-17 (no sign, no Face ID, automatic on player command)",
     "unsigned": true,
     "via": "player-mint/1.1.0"
+   }
+  },
+  {
+   "index": 6,
+   "hash": "c33ba7aeeba0abe326e834d96fa2d67fd25b7ea3dfe5aae195df0a7370a90d70",
+   "prev_hash": "4006b570883c31aff44891971dd1935a3a58a822293f919ace27e59d8cf0bb5b",
+   "ts": "2026-12-09T17:26:43-07:00",
+   "type": "rtor_record",
+   "schema": "rzl.rghostchain.block.v1.1",
+   "sig": {
+    "alg": "p256",
+    "method": "owner typed command in RCODE on the 17e (rtor sign item c33ba7ae)",
+    "value": "MEUCIQCdhRoMIEyPUaqPuHQKLjPVpMy4k3qTnPa97kylLRY/KwIgJyfeL+fhilLSHvHhgKaLXJWDSPl1BrgFAW952eDWlNE=",
+    "keyId": "7c843e232d28",
+    "root_label": "ASSM GHOSTMACHINE @chaserizal INDIGHOST KEY RZL111682",
+    "signedAt": "2026-12-10T00:30:21Z",
+    "nonce": "e924d602c147522f092cc1c1162b94dd"
+   },
+   "payload": {
+    "kind": "rtor_record",
+    "name": "5e74c43f27e8-NEO-RTOR-ALL.rtor.json",
+    "anchor": "5e74c43f27e8f341b1c6509fb7a1bfae9a69fd771f7908d8aa3f51f282f2e8a5",
+    "record_sha256": "92dee05613b0c26a3b75fa95485d7453a36ed053e2e16f6ae2dad1bb0963536c",
+    "record_size": 862667,
+    "payload_name": "rtor.ghostchain.json",
+    "payload_sha256": "caadce8016a33836e225b6f997c9b2a218d389743f43d2ba839648b8da52e18d",
+    "payload_size": 37279071,
+    "items": 2162,
+    "total_bytes": 27067010,
+    "anchor_signature": {
+     "root": "7c843e232d28",
+     "sidecar": "5e74c43f27e8-NEO-RTOR-ALL.manifest.json.sig.json",
+     "sidecar_sha256": "94897f2a267c0192aa0f3764e42c16e9528bc6041366124958b6a3cc8ba6a15c",
+     "verified_by": "rtor_verify.py"
+    },
+    "chain_target": "live",
+    "handle": "@chaserizal"
    }
   }
  ],
