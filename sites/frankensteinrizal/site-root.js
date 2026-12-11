@@ -31,6 +31,7 @@
     if (p.charAt(0) === "/") return root + p.replace(/^\/+/, "");
     return p;
   };
+  w.__siteurl=w.__siteUrl;
 
   function rewriteAbs(p) {
     if (typeof p !== "string" || !p) return p;
