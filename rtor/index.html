@@ -41,8 +41,8 @@ footer{font-size:11px;opacity:.7;margin-top:18px}
 </div>
 <div class="float" id="ghostmachine">
 <h2>GHOSTMACHINE · frankensteinrizal.unstoppable</h2>
-<p>GHOSTMACHINE on <code>frankensteinrizal.unstoppable</code> (Unstoppable Domains). The link is read from the <code>frankensteinrizal.unstoppable-minimal-site</code> entry in <a href="/rtor/feed.json">/rtor/feed.json</a>. It only counts if it is an ipfs.io or Pinata gateway link to a CID. If the feed can't be read or the entry doesn't match, the built-in copy of the link is used and labelled as the fallback.</p>
-<p><a id="gm-link" href="https://ipfs.io/ipfs/QmYfsPeLtgTguSVHkHwNVUh7j3y4FUtXGWW2WpRKy2LNh8" target="_blank" rel="noopener noreferrer" data-src="built-in link (fallback)" style="display:inline-block;border:1px solid #39ff14;color:#39ff14;border-radius:999px;padding:7px 16px;font-weight:700;text-decoration:none">GHOSTMACHINE</a></p>
+<p>GHOSTMACHINE on <code>frankensteinrizal.unstoppable</code> (Unstoppable Domains). The link is resolved from UD on-chain first (Polygon ProxyReader <code>getData</code> for <code>ipfs.html.value</code> on frankensteinrizal.unstoppable), then from the <code>frankensteinrizal-ud-v3</code> / <code>frankensteinrizal.unstoppable-minimal-site</code> entry in <a href="/rtor/feed.json">/rtor/feed.json</a>. It only counts if it is a valid CIDv0/CIDv1. If neither answers, the built-in copy of the link is used and labelled as the fallback.</p>
+<p><a id="gm-link" href="https://ipfs.io/ipfs/QmXr99oQHcPHErPJXiih1Z8uMfE8K3EZLjVNC4KRhBiawE/" target="_blank" rel="noopener noreferrer" data-src="built-in link (fallback)" style="display:inline-block;border:1px solid #39ff14;color:#39ff14;border-radius:999px;padding:7px 16px;font-weight:700;text-decoration:none">GHOSTMACHINE</a></p>
 <p id="gm-note" class="warn" style="font-size:12px">checking the RTOR feed&hellip;</p>
 <p style="font-size:12px;opacity:.8">This button doesn't verify any signature on the feed. The feed's own <code>signed</code> flag is shown above, and nothing here signs or mints anything.</p>
 </div>
@@ -92,14 +92,61 @@ return F.fetchVerifiedBytes(e.url,want).then(function(x){if(x.ok){ok++;b.textCon
 }).catch(function(){st.textContent="feed not published yet";st.className="st bad"})})();
 </script>
 <script>
-(function(){var a=document.getElementById("gm-link"),n=document.getElementById("gm-note");if(!a||!n)return;
-var OK=/^https:\/\/(ipfs\.io|gateway\.pinata\.cloud)\/ipfs\/Qm[1-9A-HJ-NP-Za-km-z]{44}$/;
-function fb(){a.setAttribute("data-src","built-in link (fallback)");n.textContent="GHOSTMACHINE: frankensteinrizal.unstoppable (Unstoppable Domains) \u00b7 built-in link (fallback)";n.className="warn"}
-if(!window.fetch){fb();return}
-fetch("/rtor/feed.json",{credentials:"omit",cache:"no-cache"}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(f){
-var e=(f.entries||[]).filter(function(x){return x.id==="frankensteinrizal.unstoppable-minimal-site"&&x.domain==="frankensteinrizal.unstoppable"})[0];
-if(!e||!OK.test(e.url||""))throw 0;
-a.href=e.url;a.setAttribute("data-src","rtor feed");
-n.textContent="GHOSTMACHINE: link from the RTOR feed (version "+String(f.version||"?")+") \u00b7 feed signed flag: "+(f.signed===true?"true (not checked here)":"false")+" \u00b7 no signature check on this button";n.className="ok"}).catch(fb)})();
+(function(){var a=document.getElementById('gm-link'),n=document.getElementById('gm-note');if(!a)return;
+var BUILTIN='QmXr99oQHcPHErPJXiih1Z8uMfE8K3EZLjVNC4KRhBiawE';
+var CID=/^(?:Qm[1-9A-HJ-NP-Za-km-z]{44}|bafy[a-z2-7]{20,})$/;
+function note(t){if(n){n.textContent='GHOSTMACHINE: frankensteinrizal.unstoppable (Unstoppable Domains) \u00b7 '+t;n.className=(t.indexOf('fallback')>=0?'warn':'ok')}}
+function set(cid,src){if(!CID.test(cid||''))return false;a.href='https://ipfs.io/ipfs/'+cid+'/';a.setAttribute('data-src',src);note(src);return true}
+function parseUD(hex){
+  if(!hex||typeof hex!=='string'||hex.slice(0,2)!=='0x')return null;
+  var h=hex.slice(2);if(h.length%2)h='0'+h;
+  function num(off){if(off<0||off+32>h.length/2)return -1;var sl=h.slice(off*2,off*2+64);if(sl.length<64||!/^0+$/.test(sl.slice(0,52)))return -1;return parseInt(sl.slice(-12),16)}
+  function strAt(off){var len=num(off);if(len<0||len>200||off+32+len>h.length/2)return null;var d=h.slice((off+32)*2,(off+32+len)*2),o='';for(var i=0;i<d.length;i+=2)o+=String.fromCharCode(parseInt(d.substr(i,2),16));return o}
+  function fromArray(off){var cnt=num(off);if(cnt<1||cnt>16)return null;var rel=num(off+32);if(rel<0)return null;var v=strAt(off+32+rel);return (v&&CID.test(v))?v:null}
+  var direct=fromArray(0);if(direct)return direct;
+  for(var w=0;w<8;w++){var off=num(w*32);if(off<0)continue;var v=fromArray(off);if(v)return v;var d=strAt(off);if(d&&CID.test(d))return d}
+  return null;
+}
+/* UD on-chain first: Polygon ProxyReader getData(["ipfs.html.value"], tokenId for frankensteinrizal.unstoppable) */
+var RPCS=['https://polygon-bor-rpc.publicnode.com','https://gateway.tenderly.co/public/polygon','https://polygon-rpc.com','https://polygon.drpc.org'];
+var CALL={to:'0xA3f32c8cd786dc089Bd1fC175F2707223aeE5d00',data:'0x91015f6b00000000000000000000000000000000000000000000000000000000000000406781941590afef8ba55647f546776d15f093bc7b7beb60648e13bf2ea5a0433e00000000000000000000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000000000000000000020000000000000000000000000000000000000000000000000000000000000000f697066732e68746d6c2e76616c75650000000000000000000000000000000000'};
+function tryRPC(i){
+  if(i>=RPCS.length)return Promise.reject(0);
+  var ctl=(typeof AbortController!=='undefined')?new AbortController():null;
+  var timer=ctl?setTimeout(function(){ctl.abort()},6000):null;
+  return fetch(RPCS[i],{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({jsonrpc:'2.0',id:1,method:'eth_call',params:[CALL,'latest']}),signal:ctl?ctl.signal:undefined})
+    .then(function(r){if(timer)clearTimeout(timer);if(!r.ok)throw 0;return r.json()})
+    .then(function(j){var cid=parseUD(j&&j.result);if(!cid)throw 0;return cid})
+    .catch(function(){if(timer)clearTimeout(timer);return tryRPC(i+1)});
+}
+function cidFrom(e){
+  if(!e)return null;var cands=[e.ipfs_cid,e.url];
+  for(var i=0;i<cands.length;i++){var c=cands[i];if(!c)continue;if(CID.test(c))return c;var m=String(c).match(/(Qm[1-9A-HJ-NP-Za-km-z]{44}|bafy[a-z2-7]{20,})/);if(m)return m[1]}
+  return null;
+}
+function tryFeed(){
+  return fetch('/rtor/feed.json',{credentials:'omit',cache:'no-cache'})
+    .then(function(r){if(!r.ok)throw 0;return r.json()})
+    .then(function(f){
+      var entries=f.entries||[];
+      var ids=['frankensteinrizal-ud-v3','frankensteinrizal.unstoppable-minimal-site'];
+      for(var k=0;k<ids.length;k++){
+        for(var i=0;i<entries.length;i++){
+          if(entries[i].id===ids[k]&&entries[i].domain==='frankensteinrizal.unstoppable'){
+            var cid=cidFrom(entries[i]);if(cid)return {cid:cid,version:f.version};
+          }
+        }
+      }
+      throw 0;
+    });
+}
+if(!window.fetch){set(BUILTIN,'built-in link (fallback)');return}
+tryRPC(0)
+  .then(function(cid){set(cid,'link from UD on-chain (Polygon ProxyReader ipfs.html.value)')})
+  .catch(function(){
+    return tryFeed().then(function(x){set(x.cid,'link from the RTOR feed (version '+String(x.version||'?')+')')});
+  })
+  .catch(function(){set(BUILTIN,'built-in link (fallback)')});
+})()
 </script>
 <script src="/rtrackr/rtrackr-game.js?v=20261122g10"></script></body></html>
