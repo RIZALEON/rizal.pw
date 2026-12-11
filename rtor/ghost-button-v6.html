@@ -1,13 +1,19 @@
-<!-- GHOST BUTTON v6 (2026-12-11, STAGED — not published). Supersedes the 2026-12-10 embed
-     (byte-exact copy kept at rtor/ghost-button.canonical-20261210.html).
-     v6 fixes: (1) ABSOLUTE feed URLs (works on any host: UD gateway, /ipfs/<cid>/, apps, other sites);
-     (2) a feed entry is honoured ONLY when f.signed===true AND the .sig.json sidecar verifies with
-     RTOR_VERIFY (active P-256 root 7c843e232d28; superseded Ed25519 e5833fdfbbfe accepted by rtor-verify 1.3 ring);
-     (3) prefers ids frankensteinrizal-ud-v6 > -v5 > -v3; (4) RTOR ghost-serve used only if it answers 200.
-     Resolution order: signed+verified feed -> frankensteinrizal.unstoppable.limo -> https://rizal.pw/rtor/ghost-serve/ -> built-in CID.
+<!-- GHOST BUTTON v6 RTOR-FIRST (2026-12-11). Supersedes the 2026-12-11 limo-first v6 embed
+     (byte-exact copy kept beside this file as ghost-button-v6.html.bak-20261211-limofirst;
+     2026-12-10 canonical stays at rtor/ghost-button.canonical-20261210.html).
+     Rule (Rizal 2026-12-11): serve DIRECT through RTOR. IPFS/CID and limo are fallback only.
+     Resolution order:
+       1. same-origin /rtor/ghost-serve/   (if this page is served over http(s) and the sub-path answers 200)
+       2. https://rizal.pw/rtor/ghost-serve/
+       3. https://rizal.info/rtor/ghost-serve/
+       4. signed+verified feed entry (f.signed===true AND .sig.json sidecar verifies with RTOR_VERIFY,
+          active P-256 root 7c843e232d28; ids frankensteinrizal-ud-v6 > -v5 > -v3; entry.rtor_serve_url preferred)
+       5. fallback: frankensteinrizal.unstoppable.limo  ->  6. built-in CID gateway
+     RTOR serves are probed on a real sub-path (site-root.js), never just "/".
+     The signed feed is always checked; its result is recorded in data-ghost-feed.
      Variants: data-ghost-variant="site" (default) | "webview" (posts {type:"ghost-open",url} to webkit.messageHandlers.ghost). -->
-<a id="ghost-button" href="https://frankensteinrizal.unstoppable.limo/"
-   title="GHOSTMACHINE on frankensteinrizal.unstoppable — RTOR GhostChain serve"
+<a id="ghost-button" href="https://rizal.pw/rtor/ghost-serve/"
+   title="GHOSTMACHINE — RTOR GhostChain serve (frankensteinrizal.unstoppable v6)"
    style="display:inline-block;border:1px solid #39ff14;color:#39ff14;background:#0a0a12;border-radius:999px;padding:7px 16px;font-weight:700;font-size:13px;font-family:'RFONT',inherit;text-decoration:none">GHOSTMACHINE</a>
 <script>
 (function(){
@@ -15,10 +21,13 @@
  var FEEDS=['https://rizal.pw/rtor/feed.json','https://rizal.info/rtor/feed.json'];
  var VERIFY_JS='https://rizal.pw/rtor/rtor-verify.js';
  var IDS=['frankensteinrizal-ud-v6','frankensteinrizal-ud-v5','frankensteinrizal-ud-v3'];
+ var RTOR_SERVES=[];
+ try{ if(/^https?:$/.test(location.protocol)) RTOR_SERVES.push(location.origin+'/rtor/ghost-serve/'); }catch(e){}
+ ['https://rizal.pw/rtor/ghost-serve/','https://rizal.info/rtor/ghost-serve/'].forEach(function(u){ if(RTOR_SERVES.indexOf(u)<0) RTOR_SERVES.push(u); });
  var LIMO='https://frankensteinrizal.unstoppable.limo/';
- var RTOR_SERVE='https://rizal.pw/rtor/ghost-serve/';
- var CID=b.getAttribute('data-ghost-cid')||'QmXr99oQHcPHErPJXiih1Z8uMfE8K3EZLjVNC4KRhBiawE'; /* UD record value 2026-12-11 */
- var BUILTIN='https://'+CID+'.ipfs.dweb.link/';
+ var CID=b.getAttribute('data-ghost-cid')||'QmWJF2iLL7NAtMEEquhqmMUTvVLZqGt89prHNmKhz6iADo'; /* UD record value v6, 2026-12-11 */
+ var BUILTIN='https://dweb.link/ipfs/'+CID+'/';
+ var PROBE='site-root.js';
  var variant=b.getAttribute('data-ghost-variant')||'site';
  if(variant!=='webview'){b.target='_blank';b.rel='noopener';}
  b.addEventListener('click',function(ev){
@@ -31,7 +40,11 @@
   var s=document.createElement('script');s.src=VERIFY_JS;s.async=true;
   s.onload=function(){res(window.RTOR_VERIFY||null)};s.onerror=function(){res(null)};
   (document.head||document.documentElement).appendChild(s);});}
- function head(u){return fetch(u,{method:'GET',cache:'no-store',mode:'cors'}).then(function(r){return r.ok;}).catch(function(){return false;});}
+ function ok(u){return fetch(u,{method:'GET',cache:'no-store',mode:'cors'}).then(function(r){return r.ok;}).catch(function(){return false;});}
+ function tryServe(i){
+  if(i>=RTOR_SERVES.length) return Promise.resolve(null);
+  return ok(RTOR_SERVES[i]+PROBE).then(function(y){return y?RTOR_SERVES[i]:tryServe(i+1);});
+ }
  function tryFeed(i,V){
   if(i>=FEEDS.length) return Promise.resolve(null);
   return V.fetchVerified(FEEDS[i]).then(function(r){
@@ -40,22 +53,23 @@
    if(f.signed!==true) return null;                 /* draft feed: never presented as signed */
    var es=f.entries||f.files||[];
    for(var k=0;k<IDS.length;k++) for(var j=0;j<es.length;j++){var e=es[j];
-    if(e.id===IDS[k]&&e.url&&/^https:\/\//.test(e.url)) return {url:e.url,why:'signed feed '+(f.version||'?')+' entry '+e.id+' (sidecar '+(r.entry&&r.entry.keyId)+' verified)'};}
+    var u=(e.rtor_serve_url&&/^https:\/\//.test(e.rtor_serve_url))?e.rtor_serve_url:e.url;
+    if(e.id===IDS[k]&&u&&/^https:\/\//.test(u)) return {url:u,id:e.id,why:'signed feed '+(f.version||'?')+' entry '+e.id+' (sidecar '+(r.entry&&r.entry.keyId)+' verified)'};}
    return null;
   }).catch(function(){return tryFeed(i+1,V);});
  }
- set(LIMO,'UD name (feed check pending)');
- loadVerify().then(function(V){return V?tryFeed(0,V):null;}).then(function(hit){
-  if(hit) return set(hit.url,hit.why);
-  /* No signed+verified entry: UD name stays the pointer. limo answers 200 at / even when the CID has no provider,
-     so probe a sub-path that exists in the site; if it fails, try RTOR ghost-serve, then built-in CID. */
-  return head(LIMO+'site-root.js').then(function(ok){
-   if(ok) return set(LIMO,'UD name -> limo (record CID '+CID+'; feed unsigned/unverified)');
-   return head(RTOR_SERVE).then(function(ok2){
-    if(ok2) return set(RTOR_SERVE,'RTOR ghost-serve mirror (limo sub-path failed)');
-    set(BUILTIN,'built-in CID '+CID+' (limo + ghost-serve unavailable)');
+ set(RTOR_SERVES[0],'RTOR ghost-serve (probe pending)');
+ var feedP=loadVerify().then(function(V){return V?tryFeed(0,V):null;}).catch(function(){return null;});
+ feedP.then(function(hit){b.setAttribute('data-ghost-feed',hit?hit.why:'no signed+verified v6/v5/v3 entry');});
+ tryServe(0).then(function(serve){
+  if(serve) return set(serve,'RTOR ghost-serve direct '+serve);
+  return feedP.then(function(hit){
+   if(hit) return set(hit.url,hit.why);
+   return ok(LIMO+PROBE).then(function(y){
+    if(y) return set(LIMO,'fallback: UD name -> limo (RTOR serves + signed feed unavailable)');
+    set(BUILTIN,'fallback: built-in CID '+CID+' (RTOR, feed and limo unavailable)');
    });
   });
- }).catch(function(){set(LIMO,'UD name (verify error)');});
+ }).catch(function(){set(RTOR_SERVES[RTOR_SERVES.length-1],'RTOR ghost-serve (probe error)');});
 })();
 </script>
