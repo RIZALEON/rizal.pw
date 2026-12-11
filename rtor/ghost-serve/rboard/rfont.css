@@ -1,0 +1,11 @@
+/* t60u working copy: RFONT 1.4.1 (Version 1.401, adds Egyptian Hieroglyphs + Ext-A + PROVISIONAL Mayan Hieroglyphs U+15500-1570F, U+15728); earlier t59u: RFONT 1.4 (Version 1.400) bundled as fonts/RFONT-1.4.1.woff2; was RFONT 1.3.1 (Version 1.301, family RFONT, SIL OFL 1.1) since 2026-11-25 t39u;
+   RIZAL Mono (0.100) stays for monospace with RFONT as first fallback; RIZAL 0.100 kept as a fallback only.
+   Single shared copy: the host bundles RCRYPTOFORGE/STANDALONE/RINSTALL-STAGE-20261112/rfont/ as a folder
+   reference named "rfont" next to this "web" folder. Nothing is copied into web/. If the folder is absent,
+   local("RIZAL") (UIAppFonts registration) is tried, then the bundled Noto faces in style.css, then system-ui.
+   Covers every RBOARD-emitted code point incl. U+170D, U+25CC and U+1D2E0-1D2F3; nothing in U+15500-156EF. */
+@font-face{font-family:RFONT;src:url("fonts/RFONT-1.4.1.woff2") format("woff2"),local("RFONT"),local("RFONT-Regular");font-weight:400;font-display:swap}
+@font-face{font-family:RIZAL;src:url("../rfont/RIZAL-Regular.woff2") format("woff2"),url("../rfont/RIZAL-Regular.ttf") format("truetype"),local("RIZAL"),local("RIZAL-Regular");font-weight:400;font-display:swap}
+@font-face{font-family:"RIZAL Mono";src:url("../rfont/RIZALMono-Regular.woff2") format("woff2"),url("../rfont/RIZALMono-Regular.ttf") format("truetype"),local("RIZAL Mono"),local("RIZALMono-Regular");font-weight:400;font-display:swap}
+:host,body{font-family:RFONT,RIZAL,GhostrootTagalog,GhostrootMayan,GhostrootEgyptian,system-ui,sans-serif}
+:host .corner-left,:host .corner-right,:host .english-base,:host button{font-family:RFONT,RIZAL,GhostrootTagalog,GhostrootMayan,GhostrootEgyptian,system-ui,sans-serif}

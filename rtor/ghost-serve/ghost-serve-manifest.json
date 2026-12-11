@@ -1,0 +1,1918 @@
+{
+  "schema": "rzl.rtor.ghost-serve.v2",
+  "prefix": "/rtor/ghost-serve/",
+  "cid": "QmWJF2iLL7NAtMEEquhqmMUTvVLZqGt89prHNmKhz6iADo",
+  "cid_verified": true,
+  "pinned_locally": true,
+  "zip_sha256": "b43fe65f92b064fdb78896dfa2ad21d264c58023bda3bad8224655ec08648acc",
+  "zip_bytes": 18235898,
+  "zip_signature_verified": null,
+  "ghostchain_height": 6,
+  "ghostchain_tip": "c33ba7aeeba0abe326e834d96fa2d67fd25b7ea3dfe5aae195df0a7370a90d70",
+  "signed": false,
+  "label": "SIGNED (decider authority, Rizal) \u2014 authorization label, not a cryptographic signature",
+  "headers_all": {
+    "X-RTOR-CID": "QmWJF2iLL7NAtMEEquhqmMUTvVLZqGt89prHNmKhz6iADo",
+    "X-RTOR-GhostChain": "height=6 tip=c33ba7ae"
+  },
+  "file_count": 271,
+  "files": [
+    {
+      "path": "ALL-APPCASTS.json",
+      "bytes": 13837,
+      "sha256": "b780ccf281f73438a219d3eab5e0c8672d5bf1b360d48a8528d9bd6a895b3466",
+      "content_type": "application/json; charset=utf-8",
+      "cache_control": "public, max-age=300"
+    },
+    {
+      "path": "ALL-APPCASTS.json.sig.json",
+      "bytes": 332,
+      "sha256": "7fd4a35ce7e226b17d17eb370ed3dade3f77ea2dc7126d3a468ef76c768b13dc",
+      "content_type": "application/json; charset=utf-8",
+      "cache_control": "public, max-age=300"
+    },
+    {
+      "path": "api/rsync/entries",
+      "bytes": 12368,
+      "sha256": "78005591a0c6c7f9abb45be95b5aad000464920846d17ce9ac588aebc247ad66",
+      "content_type": "application/octet-stream",
+      "cache_control": "public, max-age=300"
+    },
+    {
+      "path": "api/rsync/entries.json",
+      "bytes": 12368,
+      "sha256": "78005591a0c6c7f9abb45be95b5aad000464920846d17ce9ac588aebc247ad66",
+      "content_type": "application/json; charset=utf-8",
+      "cache_control": "public, max-age=300"
+    },
+    {
+      "path": "data/auth/vault.json",
+      "bytes": 4294,
+      "sha256": "ff008fe67345077faa6749844e58b0427e054c4aed19f3b29f1d70b0c9f637ff",
+      "content_type": "application/json; charset=utf-8",
+      "cache_control": "public, max-age=300"
+    },
+    {
+      "path": "data/founder/assm-profile.json",
+      "bytes": 1461,
+      "sha256": "ee88c1bd6322735961af929ca60e10dde3742721091d2cc3bed208bb67013d29",
+      "content_type": "application/json; charset=utf-8",
+      "cache_control": "public, max-age=300"
+    },
+    {
+      "path": "data/founder/bio-source.json",
+      "bytes": 2458,
+      "sha256": "4972c444b0ccc667d57028c233e5748ffe4c7e080e88e804d3a4c4db8730921c",
+      "content_type": "application/json; charset=utf-8",
+      "cache_control": "public, max-age=300"
+    },
+    {
+      "path": "dragon-skull/android/appcast.json",
+      "bytes": 1495,
+      "sha256": "acd07e5420d28f909bfb7f9d0ddf3eba27765b0194e94d171b8df4490fc3161f",
+      "content_type": "application/json; charset=utf-8",
+      "cache_control": "public, max-age=300"
+    },
+    {
+      "path": "dragon-skull/ios-web/appcast.json",
+      "bytes": 3256,
+      "sha256": "286e9dbd3208326aa213d6d84bb220f6ca5e39e99347dcc1e753283f62b6d3ee",
+      "content_type": "application/json; charset=utf-8",
+      "cache_control": "public, max-age=300"
+    },
+    {
+      "path": "dragon-skull/linux/appcast.json",
+      "bytes": 661,
+      "sha256": "0ca903cf2c2205542f9b4d854c74d637ac79a40a73dcb54a7247bea4f207dcf1",
+      "content_type": "application/json; charset=utf-8",
+      "cache_control": "public, max-age=300"
+    },
+    {
+      "path": "dragon-skull/macos/appcast.json",
+      "bytes": 670,
+      "sha256": "c98d900dce9acbec79d0a057fdeee713582b5afe42125a1f55612bb11e72f406",
+      "content_type": "application/json; charset=utf-8",
+      "cache_control": "public, max-age=300"
+    },
+    {
+      "path": "fonts/1.300/RIZAL-Regular.ttf",
+      "bytes": 1752012,
+      "sha256": "f35658883d5a8ed8214a554c50befa2b566f8603edc82ff7758afc75a8c7e74e",
+      "content_type": "font/ttf",
+      "cache_control": "public, max-age=31536000, immutable"
+    },
+    {
+      "path": "fonts/1.300/RIZAL-Regular.woff2",
+      "bytes": 732744,
+      "sha256": "6641c77195fb849971a7331fe443b2a1829cee2ffa1faa53ef13510d0b6257aa",
+      "content_type": "font/woff2",
+      "cache_control": "public, max-age=31536000, immutable"
+    },
+    {
+      "path": "fonts/BabelStoneMayanNumerals.ttf",
+      "bytes": 32400,
+      "sha256": "c2c178728af8161fc0cdfbfd8e11fc308f9ff5b3e1c3d046de47b62281a282e9",
+      "content_type": "font/ttf",
+      "cache_control": "public, max-age=31536000, immutable"
+    },
+    {
+      "path": "fonts/BabelStoneMayanNumerals.woff2",
+      "bytes": 10996,
+      "sha256": "706c02124ef785241c1b0d38c9511426eb4232d16c918dfea5954ce0c84f31d2",
+      "content_type": "font/woff2",
+      "cache_control": "public, max-age=31536000, immutable"
+    },
+    {
+      "path": "fonts/NotoSansMayanNumerals-Regular.ttf",
+      "bytes": 50672,
+      "sha256": "b073279ae1eabfbe8bd4232f5f83fdaeb439267f5580a7849ed9c4a04cf35d34",
+      "content_type": "font/ttf",
+      "cache_control": "public, max-age=31536000, immutable"
+    },
+    {
+      "path": "fonts/NotoSansMayanNumerals-Regular.woff2",
+      "bytes": 21352,
+      "sha256": "a7377dcb11f87f399e78d06ef356e4a7e90a207d6b20db7581249a469e078df6",
+      "content_type": "font/woff2",
+      "cache_control": "public, max-age=31536000, immutable"
+    },
+    {
+      "path": "fonts/NotoSansTagalog-Regular.ttf",
+      "bytes": 53012,
+      "sha256": "871a66319d10d1a027eee889f75ea49be0b7d2a4e97acd6bf7f7a0ed1d741aac",
+      "content_type": "font/ttf",
+      "cache_control": "public, max-age=31536000, immutable"
+    },
+    {
+      "path": "fonts/NotoSansTagalog-Regular.woff2",
+      "bytes": 23948,
+      "sha256": "92c9b97f9cf1d3b6477bd241247f95b262726af2a75e6d7cf67534728a184f8e",
+      "content_type": "font/woff2",
+      "cache_control": "public, max-age=31536000, immutable"
+    },
+    {
+      "path": "fonts/RFONT.ttf",
+      "bytes": 7135068,
+      "sha256": "edf079036ba2925f9d6c89281f8a3a1c670639ef7f777235fbe331a6f54a61f7",
+      "content_type": "font/ttf",
+      "cache_control": "public, max-age=31536000, immutable"
+    },
+    {
+      "path": "fonts/RIZAL-POLYCODE-placeholders.ttf",
+      "bytes": 265712,
+      "sha256": "fd724273628a71457ff141881ba033a8088cc66ba8b220c845f0bac4f234f505",
+      "content_type": "font/ttf",
+      "cache_control": "public, max-age=31536000, immutable"
+    },
+    {
+      "path": "fonts/RIZAL-POLYCODE-placeholders.woff2",
+      "bytes": 68120,
+      "sha256": "e96016f73991e9ad31b17c73cef37f70c77695f8a738ac6f8291916257745524",
+      "content_type": "font/woff2",
+      "cache_control": "public, max-age=31536000, immutable"
+    },
+    {
+      "path": "fonts/RIZALMono-POLYCODE-placeholders.ttf",
+      "bytes": 278964,
+      "sha256": "552f22ed339df7b2eff5c3ffbfcfbd45ab3532507be90d63c8763daed6275fd3",
+      "content_type": "font/ttf",
+      "cache_control": "public, max-age=31536000, immutable"
+    },
+    {
+      "path": "fonts/RIZALMono-POLYCODE-placeholders.woff2",
+      "bytes": 65084,
+      "sha256": "52f9fe4563febc39766fdd598469d140991c0c41944af964d3c960c2f618b850",
+      "content_type": "font/woff2",
+      "cache_control": "public, max-age=31536000, immutable"
+    },
+    {
+      "path": "fonts/rfont-feed.json",
+      "bytes": 5637,
+      "sha256": "093a9758187e09aca74c602125be0f775073d40031c355e1ac20992247444d12",
+      "content_type": "application/json; charset=utf-8",
+      "cache_control": "public, max-age=31536000, immutable"
+    },
+    {
+      "path": "fonts/rfont-feed.json.sig.json",
+      "bytes": 331,
+      "sha256": "aafa8a461f4699531da923f7f78075ba64652414934fe3b6cc44804fed56cfbe",
+      "content_type": "application/json; charset=utf-8",
+      "cache_control": "public, max-age=31536000, immutable"
+    },
+    {
+      "path": "ghost-button.html",
+      "bytes": 4286,
+      "sha256": "26d8fc21819388fffe2d1d8e18cc79635c029be6141662b3a834320b47bd87b5",
+      "content_type": "text/html; charset=utf-8",
+      "cache_control": "no-cache"
+    },
+    {
+      "path": "ghostmachine/index.html",
+      "bytes": 44519,
+      "sha256": "5b6ae184f0415380d996d2843d0516b5d81ba7e9cef6020dbe8f3b0c79f1df85",
+      "content_type": "text/html; charset=utf-8",
+      "cache_control": "no-cache"
+    },
+    {
+      "path": "index.html",
+      "bytes": 11019,
+      "sha256": "d9bcf2ab77a6d27db28f22c771d5b61a38025ec8a67a8ef3facdd34adf74279f",
+      "content_type": "text/html; charset=utf-8",
+      "cache_control": "no-cache"
+    },
+    {
+      "path": "login/index.html",
+      "bytes": 3238,
+      "sha256": "dd1f39ebb8763b812f07a857464c3ca3ecc7ef63c95547d2dddc650fb0a75711",
+      "content_type": "text/html; charset=utf-8",
+      "cache_control": "no-cache"
+    },
+    {
+      "path": "login/options/index.html",
+      "bytes": 8844,
+      "sha256": "0290519a3bcfdc71f1a4f208c9bbe99b4f2f57466917ba83ae19a3d7d75dc306",
+      "content_type": "text/html; charset=utf-8",
+      "cache_control": "no-cache"
+    },
+    {
+      "path": "manifest.webmanifest",
+      "bytes": 148,
+      "sha256": "d3344e2db075c996208435f93c4dcd20949ad65851c637e3f78c5fb0e499202a",
+      "content_type": "application/manifest+json",
+      "cache_control": "public, max-age=300"
+    },
+    {
+      "path": "rboard/app.js",
+      "bytes": 25431,
+      "sha256": "c63aef7c6395716632059154491209dd74f538d1ae3d4b15e53911e39cff2e7d",
+      "content_type": "text/javascript; charset=utf-8",
+      "cache_control": "public, max-age=300"
+    },
+    {
+      "path": "rboard/apple-theme.js",
+      "bytes": 36,
+      "sha256": "5a88cd83959127a5c503a1f2d63574466c6f45e0e2bc27d34809bbcd9da1b53d",
+      "content_type": "text/javascript; charset=utf-8",
+      "cache_control": "public, max-age=300"
+    },
+    {
+      "path": "rboard/apple.css",
+      "bytes": 12287,
+      "sha256": "99c6b8ed31525832b2eed5cd9f8be8455c97867f7f5ff085def5f950f6c0e8da",
+      "content_type": "text/css; charset=utf-8",
+      "cache_control": "public, max-age=300"
+    },
+    {
+      "path": "rboard/apple.js",
+      "bytes": 3792,
+      "sha256": "295b38a7a307bbf028695d084e424a89cd3bdc3549c4bf05e6360ad4837c1b0a",
+      "content_type": "text/javascript; charset=utf-8",
+      "cache_control": "public, max-age=300"
+    },
+    {
+      "path": "rboard/assets/maya-glyphs/U+15500.png",
+      "bytes": 6206,
+      "sha256": "1dcb0eca6a22b07b5df627400ebe5b3f0baf947bbce251d8602af66b63acadef",
+      "content_type": "image/png",
+      "cache_control": "public, max-age=300"
+    },
+    {
+      "path": "rboard/assets/maya-glyphs/U+15501.png",
+      "bytes": 5780,
+      "sha256": "cb4bee7595f56d3ab1649604717de56bcfb43c45bddab1e23563ecc9c67544d7",
+      "content_type": "image/png",
+      "cache_control": "public, max-age=300"
+    },
+    {
+      "path": "rboard/assets/maya-glyphs/U+15504.png",
+      "bytes": 4315,
+      "sha256": "d2c4643b1fc5158d7121d3ab1dbcd0323795b64ce25d2bd6425b676e7c1617f9",
+      "content_type": "image/png",
+      "cache_control": "public, max-age=300"
+    },
+    {
+      "path": "rboard/assets/maya-glyphs/U+15508.png",
+      "bytes": 4885,
+      "sha256": "622af76a290dc91c3517e31778363349bdf40c1cce70173308aab8b3910b0002",
+      "content_type": "image/png",
+      "cache_control": "public, max-age=300"
+    },
+    {
+      "path": "rboard/assets/maya-glyphs/U+15509.png",
+      "bytes": 3531,
+      "sha256": "871f269446e1644d66717cbdedf0398bcce85db9356fc6d82d6e0c8f0444ee81",
+      "content_type": "image/png",
+      "cache_control": "public, max-age=300"
+    },
+    {
+      "path": "rboard/assets/maya-glyphs/U+1550A.png",
+      "bytes": 9224,
+      "sha256": "4cc034493a535db2d76efe99161505b0bb7705f30d62d3a7d2f2d5d47d41a185",
+      "content_type": "image/png",
+      "cache_control": "public, max-age=300"
+    },
+    {
+      "path": "rboard/assets/maya-glyphs/U+1551E.png",
+      "bytes": 5105,
+      "sha256": "3b8e0c910a91252d22cdc23a9160751cbb4c8d98e295c65608dd51818d354852",
+      "content_type": "image/png",
+      "cache_control": "public, max-age=300"
+    },
+    {
+      "path": "rboard/assets/maya-glyphs/U+1553B.png",
+      "bytes": 5800,
+      "sha256": "04c0b37775ea275960d7e2d7840a3526c7cc45bf956316b1dec6b80f49b646ca",
+      "content_type": "image/png",
+      "cache_control": "public, max-age=300"
+    },
+    {
+      "path": "rboard/assets/maya-glyphs/U+15550.png",
+      "bytes": 8846,
+      "sha256": "5136a90fb5de7b7f05cb9681f3973d0976985ae53c7a2492ea35b0d1224bbed8",
+      "content_type": "image/png",
+      "cache_control": "public, max-age=300"
+    },
+    {
+      "path": "rboard/assets/maya-glyphs/U+15568.png",
+      "bytes": 8695,
+      "sha256": "9da0083468f6d0c2a99e2a899b3e16e8ad5315b0e555c57e94c8d653419220ba",
+      "content_type": "image/png",
+      "cache_control": "public, max-age=300"
+    },
+    {
+      "path": "rboard/assets/maya-glyphs/U+15575.png",
+      "bytes": 7746,
+      "sha256": "1d4bb6513ed23db4eee24a10266220d9265abdd465f863d1f2549ac09a83a51f",
+      "content_type": "image/png",
+      "cache_control": "public, max-age=300"
+    },
+    {
+      "path": "rboard/assets/maya-glyphs/U+15593.png",
+      "bytes": 12818,
+      "sha256": "13fa780b9babf65b6210369403289ec5391696a47a279688c42e647932c30767",
+      "content_type": "image/png",
+      "cache_control": "public, max-age=300"
+    },
+    {
+      "path": "rboard/assets/maya-glyphs/U+155BF.png",
+      "bytes": 14298,
+      "sha256": "df98478433ddba4d275b768bb6e782553a992972241c7f33618588d6a98ed8fb",
+      "content_type": "image/png",
+      "cache_control": "public, max-age=300"
+    },
+    {
+      "path": "rboard/assets/maya-glyphs/U+155FC.png",
+      "bytes": 12091,
+      "sha256": "e26e58057e47fe35b1751b1be1c7b82e500c9f6f1f5eb449a63e93903e8f6f42",
+      "content_type": "image/png",
+      "cache_control": "public, max-age=300"
+    },
+    {
+      "path": "rboard/assets/maya-glyphs/U+1562E.png",
+      "bytes": 7557,
+      "sha256": "d170186b63837e117d0ba8a3933883a540195b8d2613bb76f61d84df08304365",
+      "content_type": "image/png",
+      "cache_control": "public, max-age=300"
+    },
+    {
+      "path": "rboard/assets/maya-glyphs/U+1565E.png",
+      "bytes": 7895,
+      "sha256": "17a57d1e7107884d08c0349d5bd91be71f7f43c36bf907ef21b589621408ca53",
+      "content_type": "image/png",
+      "cache_control": "public, max-age=300"
+    },
+    {
+      "path": "rboard/assets/maya-glyphs/U+1566F.png",
+      "bytes": 9282,
+      "sha256": "48474d3cacdb443213a51354d87ccdb4daa07a54d2d9a3fe053edcbaaace0a00",
+      "content_type": "image/png",
+      "cache_control": "public, max-age=300"
+    },
+    {
+      "path": "rboard/assets/maya-glyphs/U+15671.png",
+      "bytes": 7692,
+      "sha256": "958904598831ddd8ebb4420ba14d7be0f678e73fbd3832ad5f3148c6504f99bf",
+      "content_type": "image/png",
+      "cache_control": "public, max-age=300"
+    },
+    {
+      "path": "rboard/assets/maya-glyphs/U+15728.png",
+      "bytes": 19787,
+      "sha256": "c1a0cd7b4ca436b7fa4cd8482c3d5c6936fc8b5a67a9b4b022362d7bd9d447c0",
+      "content_type": "image/png",
+      "cache_control": "public, max-age=300"
+    },
+    {
+      "path": "rboard/egyptian-map.js",
+      "bytes": 8437,
+      "sha256": "531d5cd39c08892693556179e26d5c3d96ef39fe076a00319ea5d5267768cea2",
+      "content_type": "text/javascript; charset=utf-8",
+      "cache_control": "public, max-age=300"
+    },
+    {
+      "path": "rboard/fonts/NotoSansMayanNumerals-Regular.ttf",
+      "bytes": 50672,
+      "sha256": "b073279ae1eabfbe8bd4232f5f83fdaeb439267f5580a7849ed9c4a04cf35d34",
+      "content_type": "font/ttf",
+      "cache_control": "public, max-age=31536000, immutable"
+    },
+    {
+      "path": "rboard/fonts/NotoSansTagalog-Regular.ttf",
+      "bytes": 53012,
+      "sha256": "871a66319d10d1a027eee889f75ea49be0b7d2a4e97acd6bf7f7a0ed1d741aac",
+      "content_type": "font/ttf",
+      "cache_control": "public, max-age=31536000, immutable"
+    },
+    {
+      "path": "rboard/fonts/OFL-CodicalMayan.txt",
+      "bytes": 4464,
+      "sha256": "cb90d64be66d38b2ceeb492fc2fb41a67e5d44cea6b69e15a197b8f3e624bf67",
+      "content_type": "text/plain; charset=utf-8",
+      "cache_control": "public, max-age=31536000, immutable"
+    },
+    {
+      "path": "rboard/fonts/OFL-Mayan.txt",
+      "bytes": 4390,
+      "sha256": "4ea975c31fc83692252a4c19382bbd539e7a06afa2eaacdad4ef433132cf64bc",
+      "content_type": "text/plain; charset=utf-8",
+      "cache_control": "public, max-age=31536000, immutable"
+    },
+    {
+      "path": "rboard/fonts/OFL-Noto-Egyptian.txt",
+      "bytes": 4330,
+      "sha256": "500bb1ccf43df7bbb522112f9133a52b16e1c35e809632f5d8609b179152de5b",
+      "content_type": "text/plain; charset=utf-8",
+      "cache_control": "public, max-age=31536000, immutable"
+    },
+    {
+      "path": "rboard/fonts/OFL-Tagalog.txt",
+      "bytes": 4383,
+      "sha256": "34e8361b8799f1e37b199f0260a66a38f4359f42ed0f2dcf96e3650f6bff2cd9",
+      "content_type": "text/plain; charset=utf-8",
+      "cache_control": "public, max-age=31536000, immutable"
+    },
+    {
+      "path": "rboard/fonts/OFL-UniHieroglyphica.txt",
+      "bytes": 4411,
+      "sha256": "1817ef535b6a95566b2059cce6c77ae4d451909002b7f80a05cfc7343047655e",
+      "content_type": "text/plain; charset=utf-8",
+      "cache_control": "public, max-age=31536000, immutable"
+    },
+    {
+      "path": "rboard/fonts/RFONT-1.4-SOURCES.md",
+      "bytes": 10657,
+      "sha256": "49076d8c0cc77e37021584ffb88b1acfdfee7763aaf41c04c0e33ad307b001bd",
+      "content_type": "text/markdown; charset=utf-8",
+      "cache_control": "public, max-age=31536000, immutable"
+    },
+    {
+      "path": "rboard/fonts/RFONT-1.4.1-SOURCES.md",
+      "bytes": 13112,
+      "sha256": "027004f3c657abaa24dea281668c9b9cab54c70c6197fa111ab5934941cccdeb",
+      "content_type": "text/markdown; charset=utf-8",
+      "cache_control": "public, max-age=31536000, immutable"
+    },
+    {
+      "path": "rboard/fonts/RFONT-1.4.1.woff2",
+      "bytes": 3344716,
+      "sha256": "425eff58ce570090e77473803edc6f42d0771279e4be399a75335cc0eb71cd3f",
+      "content_type": "font/woff2",
+      "cache_control": "public, max-age=31536000, immutable"
+    },
+    {
+      "path": "rboard/fonts/SOURCES.md",
+      "bytes": 1660,
+      "sha256": "8f4b5671a9c758c96ffbcf126e8eba4dbb30059e94917756605f812e675d9700",
+      "content_type": "text/markdown; charset=utf-8",
+      "cache_control": "public, max-age=31536000, immutable"
+    },
+    {
+      "path": "rboard/hold.js",
+      "bytes": 1832,
+      "sha256": "ee1e0307621fedd3279cc90981bb1159cf6b31eac6f8d76647e5900dc3e6755f",
+      "content_type": "text/javascript; charset=utf-8",
+      "cache_control": "public, max-age=300"
+    },
+    {
+      "path": "rboard/ime.css",
+      "bytes": 952,
+      "sha256": "9f17afa0c3d0737a028254bd713fbc8d4d37f04e88eacdf14d96541423ff909d",
+      "content_type": "text/css; charset=utf-8",
+      "cache_control": "public, max-age=300"
+    },
+    {
+      "path": "rboard/ime.html",
+      "bytes": 1106,
+      "sha256": "7e376db0a59d2b23cfad0085830d1b12a70cfe4ce85f963e0c8d355db7b9e221",
+      "content_type": "text/html; charset=utf-8",
+      "cache_control": "no-cache"
+    },
+    {
+      "path": "rboard/ime.js",
+      "bytes": 1522,
+      "sha256": "7b46157f77af07d1bbdde7343a47d7232d7f430331b89025fe8a9cf9f3e3741b",
+      "content_type": "text/javascript; charset=utf-8",
+      "cache_control": "public, max-age=300"
+    },
+    {
+      "path": "rboard/mapping.js",
+      "bytes": 12970,
+      "sha256": "fc5971f746f398a25f0becd440d76c3a09c440b0d7afed612c55b451e2eab8b6",
+      "content_type": "text/javascript; charset=utf-8",
+      "cache_control": "public, max-age=300"
+    },
+    {
+      "path": "rboard/maya-provisional.js",
+      "bytes": 7890,
+      "sha256": "74e8c8c661f7cd89511c07a15159b4bd9798f1af0519d3c22d967ed0a4da5f79",
+      "content_type": "text/javascript; charset=utf-8",
+      "cache_control": "public, max-age=300"
+    },
+    {
+      "path": "rboard/phonetic-map.js",
+      "bytes": 7306,
+      "sha256": "2d0eb97fc3c667fc0e25c8c435a0ed75fc2c49f17a406b62141d440cae98004a",
+      "content_type": "text/javascript; charset=utf-8",
+      "cache_control": "public, max-age=300"
+    },
+    {
+      "path": "rboard/rdragon-swipe-words.js",
+      "bytes": 3669,
+      "sha256": "c0c546a8b879be6b813ebb2f85abbf85680481cfd9baa0536ced1ad429046420",
+      "content_type": "text/javascript; charset=utf-8",
+      "cache_control": "public, max-age=300"
+    },
+    {
+      "path": "rboard/rdragon-swipe.js",
+      "bytes": 10286,
+      "sha256": "96bb6f9698ec2d1ce0af3f12cc734b9fc4144e42b6e07579cae108d062debfbf",
+      "content_type": "text/javascript; charset=utf-8",
+      "cache_control": "public, max-age=300"
+    },
+    {
+      "path": "rboard/rfont.css",
+      "bytes": 1720,
+      "sha256": "c21745d2fda206811aef55e8aaebfaf1b0d60dee46d405e2e304dff3c03c92e7",
+      "content_type": "text/css; charset=utf-8",
+      "cache_control": "public, max-age=300"
+    },
+    {
+      "path": "rboard/share-image.js",
+      "bytes": 5799,
+      "sha256": "306d195dede6c6ac9db8991741b0ded14ca34db1e6f01414e35a997894d2f634",
+      "content_type": "text/javascript; charset=utf-8",
+      "cache_control": "public, max-age=300"
+    },
+    {
+      "path": "rboard/style.css",
+      "bytes": 15487,
+      "sha256": "4f29cd59362263c6ac9d41ad3084e912be289273e9589bcd7cd75cf84de39291",
+      "content_type": "text/css; charset=utf-8",
+      "cache_control": "public, max-age=300"
+    },
+    {
+      "path": "rboard/swipe.js",
+      "bytes": 9592,
+      "sha256": "19ddcffd67bd13858c3b68212e8eb32b6b94f4ab336a86cef1f85945a86f0a04",
+      "content_type": "text/javascript; charset=utf-8",
+      "cache_control": "public, max-age=300"
+    },
+    {
+      "path": "rboard/template.js",
+      "bytes": 1588,
+      "sha256": "da1767cb61c2f96b332f04d4e15c4e84ebf5e98d10112c9be0c7d5a7bd237a4c",
+      "content_type": "text/javascript; charset=utf-8",
+      "cache_control": "public, max-age=300"
+    },
+    {
+      "path": "rboard/themes/thundr/README.md",
+      "bytes": 665,
+      "sha256": "6cabec46cadb301a0ffe4cf85688e3d7ed1cd48b55b2f9a17a723eb13f83c85c",
+      "content_type": "text/markdown; charset=utf-8",
+      "cache_control": "public, max-age=300"
+    },
+    {
+      "path": "rboard/themes/thundr/fonts/IBMPlexMono-Regular.ttf",
+      "bytes": 133796,
+      "sha256": "ab08018ccd276b79fb2c636bb95b9c543598f9d50505fe92506fcb4dae7810cd",
+      "content_type": "font/ttf",
+      "cache_control": "public, max-age=31536000, immutable"
+    },
+    {
+      "path": "rboard/themes/thundr/fonts/LICENSES.md",
+      "bytes": 1135,
+      "sha256": "863794ea1844a3c60b07c38f0f31619e7ff44b92497b794032a156bbd1b6a843",
+      "content_type": "text/markdown; charset=utf-8",
+      "cache_control": "public, max-age=31536000, immutable"
+    },
+    {
+      "path": "rboard/themes/thundr/fonts/PressStart2P-Regular.ttf",
+      "bytes": 116008,
+      "sha256": "8d0248e41694fdd875dbcde859ee1bae5982ecfdc6c7e5e451b48950d29ba95a",
+      "content_type": "font/ttf",
+      "cache_control": "public, max-age=31536000, immutable"
+    },
+    {
+      "path": "rboard/themes/thundr/fonts/VT323-Regular.ttf",
+      "bytes": 149688,
+      "sha256": "cee34b1d391e4b77b07b514f2c9c98fb2f60b49d4936fde107d212cceac5e012",
+      "content_type": "font/ttf",
+      "cache_control": "public, max-age=31536000, immutable"
+    },
+    {
+      "path": "rboard/themes/thundr/ime-thundr-fonts.css",
+      "bytes": 388,
+      "sha256": "32b8ef7422aa888c86984d2a36dd711adb70cbd7c0c0fea73794dab1a6e2366e",
+      "content_type": "text/css; charset=utf-8",
+      "cache_control": "public, max-age=300"
+    },
+    {
+      "path": "rboard/themes/thundr/ime-thundr-hook.js",
+      "bytes": 1061,
+      "sha256": "4596fb0d29dd26fc1f441b569f2073624b4887fbc5bd965adeac22c4409782a2",
+      "content_type": "text/javascript; charset=utf-8",
+      "cache_control": "public, max-age=300"
+    },
+    {
+      "path": "rboard/themes/thundr/ime-thundr.css",
+      "bytes": 4122,
+      "sha256": "71ad98f83916b48acb16ff46159c8ea1413d01ba0906eb199d47af0126849da7",
+      "content_type": "text/css; charset=utf-8",
+      "cache_control": "public, max-age=300"
+    },
+    {
+      "path": "rboard/words.js",
+      "bytes": 21050,
+      "sha256": "c17b41d31afdf270f0e05a956686197b41a4c6256f006796146890f0527b75c7",
+      "content_type": "text/javascript; charset=utf-8",
+      "cache_control": "public, max-age=300"
+    },
+    {
+      "path": "rdragon-cryptosocial/assets/avatar.webp",
+      "bytes": 982,
+      "sha256": "4b3f509965cfe13921e331715fa821e37315d1e2a968761fb7bcad1fded6c413",
+      "content_type": "image/webp",
+      "cache_control": "public, max-age=300"
+    },
+    {
+      "path": "rdragon-cryptosocial/assets/banner.webp",
+      "bytes": 7320,
+      "sha256": "445c1713bad3a5d52dffa89d8584f80c3785397bf45b02b70f426dde5237ba3e",
+      "content_type": "image/webp",
+      "cache_control": "public, max-age=300"
+    },
+    {
+      "path": "rdragon-cryptosocial/assets/botlatch/activity.webp",
+      "bytes": 62230,
+      "sha256": "ad3e3e32905dab87e099e7750559c1a3c4df1f61185f5226aa988b341c5a2d33",
+      "content_type": "image/webp",
+      "cache_control": "public, max-age=300"
+    },
+    {
+      "path": "rdragon-cryptosocial/assets/botlatch/banner-mobile.webp",
+      "bytes": 86462,
+      "sha256": "27c458bf9aac8eeb64a53ab8a7c06c5569dc5e3edda0d414983643b631c5501f",
+      "content_type": "image/webp",
+      "cache_control": "public, max-age=300"
+    },
+    {
+      "path": "rdragon-cryptosocial/assets/botlatch/banner.webp",
+      "bytes": 134854,
+      "sha256": "932f4f16d938c0922d3e3cd01d4b15df4c41a44f7c150608d488cc754bca8557",
+      "content_type": "image/webp",
+      "cache_control": "public, max-age=300"
+    },
+    {
+      "path": "rdragon-cryptosocial/assets/botlatch/exchange.webp",
+      "bytes": 118646,
+      "sha256": "2d25120ca937acde5834a295d4a0751901031c0b709c9d3efe5b9167384171b1",
+      "content_type": "image/webp",
+      "cache_control": "public, max-age=300"
+    },
+    {
+      "path": "rdragon-cryptosocial/assets/botlatch/tracker.webp",
+      "bytes": 98930,
+      "sha256": "2c300f450342b05dde7eb4416d857af83c572f20a1d9ee010ecc321ff536f5fc",
+      "content_type": "image/webp",
+      "cache_control": "public, max-age=300"
+    },
+    {
+      "path": "rdragon-cryptosocial/assets/first-video.webp",
+      "bytes": 45694,
+      "sha256": "4dcc4b719685d8d6dfeaddc5b53d1b973f70bc49fa0a928204b618ccc7eee7b6",
+      "content_type": "image/webp",
+      "cache_control": "public, max-age=300"
+    },
+    {
+      "path": "rdragon-cryptosocial/assets/ghostmachine-logo.webp",
+      "bytes": 13310,
+      "sha256": "b46dba1d08ac2bc16afc13f5f8647ab352d02699730e52ede4828cd81468edd6",
+      "content_type": "image/webp",
+      "cache_control": "public, max-age=300"
+    },
+    {
+      "path": "rdragon-cryptosocial/assets/og-default.webp",
+      "bytes": 8178,
+      "sha256": "d177dc255a064f0ac329b1e22041dfff4481968b768074a3d98fef247160c840",
+      "content_type": "image/webp",
+      "cache_control": "public, max-age=300"
+    },
+    {
+      "path": "rdragon-cryptosocial/assets/post.webp",
+      "bytes": 9380,
+      "sha256": "4c13969d214807fba1d65d9c952018bb68073e78d54780047bb7d6a03a19188c",
+      "content_type": "image/webp",
+      "cache_control": "public, max-age=300"
+    },
+    {
+      "path": "rdragon-cryptosocial/assets/teraformr/banner.webp",
+      "bytes": 19342,
+      "sha256": "ef455ac908bd4e2d8e69507fd6b6449c01029977e456fdb1e1da3f6102f062e3",
+      "content_type": "image/webp",
+      "cache_control": "public, max-age=300"
+    },
+    {
+      "path": "rdragon-cryptosocial/assets/teraformr/v5-title.webp",
+      "bytes": 67824,
+      "sha256": "4c79c408d55af59e0e0d009f4debed735d4cef66ff8b9dfe6bf186f9806ad0e2",
+      "content_type": "image/webp",
+      "cache_control": "public, max-age=300"
+    },
+    {
+      "path": "rdragon-cryptosocial/assets/teraformr/v6-crafting.webp",
+      "bytes": 83836,
+      "sha256": "94dedf64fb3355cd3bbccaa55b568c31e5a34c884cc7472f2ecc02bd672ec4bf",
+      "content_type": "image/webp",
+      "cache_control": "public, max-age=300"
+    },
+    {
+      "path": "rdragon-cryptosocial/assets/teraformr/v6-flora-forest.webp",
+      "bytes": 72552,
+      "sha256": "28cd051e2c5fb760df802c152b2dbbb9e8cf6868cefe4eeea6b87715db58894e",
+      "content_type": "image/webp",
+      "cache_control": "public, max-age=300"
+    },
+    {
+      "path": "rdragon-cryptosocial/assets/teraformr/v6-wildlife-rainforest.webp",
+      "bytes": 70374,
+      "sha256": "9b46ce994296a2901a44f487a86aeb7cf508a298cc34a77fed4eb74de3c2667f",
+      "content_type": "image/webp",
+      "cache_control": "public, max-age=300"
+    },
+    {
+      "path": "rdragon-cryptosocial/assets/verified.webp",
+      "bytes": 666,
+      "sha256": "4731ce62da42de74831f8d6518298eab9a95c1733c5cb35b73d9e205be6dddfb",
+      "content_type": "image/webp",
+      "cache_control": "public, max-age=300"
+    },
+    {
+      "path": "rdragon-cryptosocial/chaserizal-articles.js",
+      "bytes": 419278,
+      "sha256": "325e6709f878e0747c6eb5ff11a713ceea8284fee18b5de584f026ab91e948a0",
+      "content_type": "text/javascript; charset=utf-8",
+      "cache_control": "public, max-age=300"
+    },
+    {
+      "path": "rdragon-cryptosocial/chaserizal-tweets.js",
+      "bytes": 2775,
+      "sha256": "3594a1d5b2295353a43d924992526baf2b4bafe840fcc634aff87a85c93931ba",
+      "content_type": "text/javascript; charset=utf-8",
+      "cache_control": "public, max-age=300"
+    },
+    {
+      "path": "rdragon-cryptosocial/csp-rwallet.js",
+      "bytes": 3238,
+      "sha256": "5f96cd1b955c5d189ae354ef5527946541a67aabbafcabea31651b4092ce9b77",
+      "content_type": "text/javascript; charset=utf-8",
+      "cache_control": "public, max-age=300"
+    },
+    {
+      "path": "rdragon-cryptosocial/engine/answers.json",
+      "bytes": 13870,
+      "sha256": "ed7842790c8f782c0aab311f45967b549423ba3762a37747fadacb695fe9b8a4",
+      "content_type": "application/json; charset=utf-8",
+      "cache_control": "public, max-age=300"
+    },
+    {
+      "path": "rdragon-cryptosocial/engine/intent-card-map.json",
+      "bytes": 1852,
+      "sha256": "f658596e2a0aa360dfaf50592601c2258a8e1093b54385bf8746c65e21f3d3d9",
+      "content_type": "application/json; charset=utf-8",
+      "cache_control": "public, max-age=300"
+    },
+    {
+      "path": "rdragon-cryptosocial/engine/lessons-public.json",
+      "bytes": 219,
+      "sha256": "0c0bf1397219bad1b349e6f101baaa7eee828571139f44dc3460a22d7f64c082",
+      "content_type": "application/json; charset=utf-8",
+      "cache_control": "public, max-age=300"
+    },
+    {
+      "path": "rdragon-cryptosocial/engine/rdragon-card.json",
+      "bytes": 3861,
+      "sha256": "3ce29bc1b23662a593665cf0c31cc7ad251e06a2562da6d42b27d65530525623",
+      "content_type": "application/json; charset=utf-8",
+      "cache_control": "public, max-age=300"
+    },
+    {
+      "path": "rdragon-cryptosocial/engine/rdragon-engine.js",
+      "bytes": 13631,
+      "sha256": "d07bece6e1cce08ccf4a6a3f311ae4e22708da9e8dd6e676daad7a8247266571",
+      "content_type": "text/javascript; charset=utf-8",
+      "cache_control": "public, max-age=300"
+    },
+    {
+      "path": "rdragon-cryptosocial/engine/rdragon-learn.js",
+      "bytes": 11252,
+      "sha256": "4e5d5cf2816ad761357bf83335e23fea5d1774bea5dd16b229856de39c34e68a",
+      "content_type": "text/javascript; charset=utf-8",
+      "cache_control": "public, max-age=300"
+    },
+    {
+      "path": "rdragon-cryptosocial/engine/rdragon-mind.js",
+      "bytes": 17662,
+      "sha256": "9f22ed0cd2b8d478691ca88d5c0b32d1b532181b80b6b032aa9339dbb4a48ad2",
+      "content_type": "text/javascript; charset=utf-8",
+      "cache_control": "public, max-age=300"
+    },
+    {
+      "path": "rdragon-cryptosocial/engine/rdragon-open.js",
+      "bytes": 17134,
+      "sha256": "727c5af3d247fc69b4e209fea9164ad864824a0b26ef9546ffe02ec43c52e137",
+      "content_type": "text/javascript; charset=utf-8",
+      "cache_control": "public, max-age=300"
+    },
+    {
+      "path": "rdragon-cryptosocial/engine/rdragon-prompt.json",
+      "bytes": 2766,
+      "sha256": "551f186b23e80675dd8625f3a6d569d66f6245c5b367e99a804d5e363549d896",
+      "content_type": "application/json; charset=utf-8",
+      "cache_control": "public, max-age=300"
+    },
+    {
+      "path": "rdragon-cryptosocial/engine/rdragon-quick.js",
+      "bytes": 4774,
+      "sha256": "0b1add99af03d23114a4da7c96a2c73662db8a358d3fd9f28248e1f8e19afb5f",
+      "content_type": "text/javascript; charset=utf-8",
+      "cache_control": "public, max-age=300"
+    },
+    {
+      "path": "rdragon-cryptosocial/engine/vendor/nostr-tools.bundle.js",
+      "bytes": 206240,
+      "sha256": "020d320fd16522b4142fe1c42a282a835735396dac5502a6659fcd330d700499",
+      "content_type": "text/javascript; charset=utf-8",
+      "cache_control": "public, max-age=300"
+    },
+    {
+      "path": "rdragon-cryptosocial/krog-post-adapter.js",
+      "bytes": 3640,
+      "sha256": "35887e7152a0c74aab50757878343c92265e1928681b3f57ce0dc9178f9d5d63",
+      "content_type": "text/javascript; charset=utf-8",
+      "cache_control": "public, max-age=300"
+    },
+    {
+      "path": "rdragon-cryptosocial/rassm-backend.rzl.js",
+      "bytes": 13264,
+      "sha256": "21f087253e35e6f9e077c36552e4e9c61c68b294ef7c8c6910db9ecaa51f4bef",
+      "content_type": "text/javascript; charset=utf-8",
+      "cache_control": "public, max-age=300"
+    },
+    {
+      "path": "rdragon-cryptosocial/rassm.js",
+      "bytes": 1411,
+      "sha256": "13b59611d624185c7ce28c4a2cac139c6c605f785657324f9cc43a178bdb67ef",
+      "content_type": "text/javascript; charset=utf-8",
+      "cache_control": "public, max-age=300"
+    },
+    {
+      "path": "rdragon-cryptosocial/rbiosource.js",
+      "bytes": 5001,
+      "sha256": "bf159889c900a3d452d484fbabe136505208eafad481408a4fdd88583ee2b91f",
+      "content_type": "text/javascript; charset=utf-8",
+      "cache_control": "public, max-age=300"
+    },
+    {
+      "path": "rdragon-cryptosocial/rdiag.js",
+      "bytes": 17571,
+      "sha256": "dae04a5d2d33679594312c88db09aaf3fd7004876a18f2a34b3e9096bdf694c9",
+      "content_type": "text/javascript; charset=utf-8",
+      "cache_control": "public, max-age=300"
+    },
+    {
+      "path": "rdragon-cryptosocial/rdragon-bundle-shim.js",
+      "bytes": 9300,
+      "sha256": "6701a2f5f5e8c8d76fc73559a59954914832cca02fd44e0f822f68bf0b4de1b0",
+      "content_type": "text/javascript; charset=utf-8",
+      "cache_control": "public, max-age=300"
+    },
+    {
+      "path": "rdragon-cryptosocial/rdragon-components.js",
+      "bytes": 21284,
+      "sha256": "d915374fded34cbf89ed9f02bd64bcd24afea5efc39246cab0764d53fee9446d",
+      "content_type": "text/javascript; charset=utf-8",
+      "cache_control": "public, max-age=300"
+    },
+    {
+      "path": "rdragon-cryptosocial/rdragon-config.js",
+      "bytes": 6884,
+      "sha256": "72e021ceeb862009705b9b82c7dae54c8e3a62d1748b5cd8d9ef8be3be698d84",
+      "content_type": "text/javascript; charset=utf-8",
+      "cache_control": "public, max-age=300"
+    },
+    {
+      "path": "rdragon-cryptosocial/rdragon-cryptosocial.css",
+      "bytes": 17518,
+      "sha256": "ab99b3fc553095891c09c61754633df75cd18557577389fe4a09aeafbfd45428",
+      "content_type": "text/css; charset=utf-8",
+      "cache_control": "public, max-age=300"
+    },
+    {
+      "path": "rdragon-cryptosocial/rdragon-cryptosocial.js",
+      "bytes": 137099,
+      "sha256": "18c9fd7499b27b37e714e9d707b3cdbdbc80a9dc0e83a77434361594ade0f518",
+      "content_type": "text/javascript; charset=utf-8",
+      "cache_control": "public, max-age=300"
+    },
+    {
+      "path": "rdragon-cryptosocial/rdragon-reply.rzl.js",
+      "bytes": 12953,
+      "sha256": "536808d857da58797b174b85776ab50856dfc7c4c1f4a9d8d90773c7c5910738",
+      "content_type": "text/javascript; charset=utf-8",
+      "cache_control": "public, max-age=300"
+    },
+    {
+      "path": "rdragon-cryptosocial/rfounder.js",
+      "bytes": 7074,
+      "sha256": "584c91ff2ab6360d4619876673ea3ff0beb4ed9e3f20ae162b4c52a622f9f79d",
+      "content_type": "text/javascript; charset=utf-8",
+      "cache_control": "public, max-age=300"
+    },
+    {
+      "path": "rdragon-cryptosocial/rkrypt.rzl.js",
+      "bytes": 112036,
+      "sha256": "c75c0ef4982abbaee7d859b831a5a65d484df2c23a79f96c860ab6281603dbee",
+      "content_type": "text/javascript; charset=utf-8",
+      "cache_control": "public, max-age=300"
+    },
+    {
+      "path": "rdragon-cryptosocial/rlogin-page.js",
+      "bytes": 32133,
+      "sha256": "c9b92065c8b8e41967652bfbe27969d1200f5c6e6715ea85b2c6e9a8d2e3af5f",
+      "content_type": "text/javascript; charset=utf-8",
+      "cache_control": "public, max-age=300"
+    },
+    {
+      "path": "rdragon-cryptosocial/rmail-mailboxes.json",
+      "bytes": 6766,
+      "sha256": "82d4e13f6242cef677ea1b977c7a183d77e60c79b9438da207f218e0c6ac0b4f",
+      "content_type": "application/json; charset=utf-8",
+      "cache_control": "public, max-age=300"
+    },
+    {
+      "path": "rdragon-cryptosocial/rmail-rizal-mail.js",
+      "bytes": 8838,
+      "sha256": "bdc669d648f4a499877d9af2f36a282cc065ace737d09fd4a244f36b724054cf",
+      "content_type": "text/javascript; charset=utf-8",
+      "cache_control": "public, max-age=300"
+    },
+    {
+      "path": "rdragon-cryptosocial/rmail-ui.css",
+      "bytes": 3536,
+      "sha256": "5ec0622fb0c99365e9960542dd470c36442b12d55816b9cdfafa44182c01e500",
+      "content_type": "text/css; charset=utf-8",
+      "cache_control": "public, max-age=300"
+    },
+    {
+      "path": "rdragon-cryptosocial/rmail-ui.js",
+      "bytes": 8900,
+      "sha256": "73dd395b33bc27fc44a91df8bbe500497102b1e5d89c0304a56f2619cb2f8981",
+      "content_type": "text/javascript; charset=utf-8",
+      "cache_control": "public, max-age=300"
+    },
+    {
+      "path": "rdragon-cryptosocial/rplayer.rzl.css",
+      "bytes": 3573,
+      "sha256": "6745ae5f695127d703f54edc53a74c04523291d7113eeb210ad943a938415ac5",
+      "content_type": "text/css; charset=utf-8",
+      "cache_control": "public, max-age=300"
+    },
+    {
+      "path": "rdragon-cryptosocial/rplayer.rzl.js",
+      "bytes": 11694,
+      "sha256": "81ff5888f9bc1abdfabe4aad61bdae3361cbed5edae65194e729ad4d634145d6",
+      "content_type": "text/javascript; charset=utf-8",
+      "cache_control": "public, max-age=300"
+    },
+    {
+      "path": "rdragon-cryptosocial/rpostmenu.css",
+      "bytes": 1703,
+      "sha256": "f1231547c042b297e33f5da8b3d0f6611e6b6a01bcea35f94ed053a326e4d8c7",
+      "content_type": "text/css; charset=utf-8",
+      "cache_control": "public, max-age=300"
+    },
+    {
+      "path": "rdragon-cryptosocial/rpostmenu.js",
+      "bytes": 8700,
+      "sha256": "551785acfa54f5426fa391cbd31eac29a0bb2c973949dbc233403cfb8ae00ebc",
+      "content_type": "text/javascript; charset=utf-8",
+      "cache_control": "public, max-age=300"
+    },
+    {
+      "path": "rdragon-cryptosocial/rpublic-profile.rzl.js",
+      "bytes": 2984,
+      "sha256": "27be34d2bdefb4fa6bd5ade3aa57a97bf1f70465f4cb0745e551ef244baf7d76",
+      "content_type": "text/javascript; charset=utf-8",
+      "cache_control": "public, max-age=300"
+    },
+    {
+      "path": "rdragon-cryptosocial/rrelay.js",
+      "bytes": 11589,
+      "sha256": "c7edc92570871f3ce13b3390bbf9b8fa461edb0cb76818b3a326a760fab9964e",
+      "content_type": "text/javascript; charset=utf-8",
+      "cache_control": "public, max-age=300"
+    },
+    {
+      "path": "rdragon-cryptosocial/rsite-auth.js",
+      "bytes": 4913,
+      "sha256": "9d58f60da6c33d50ae92181daf2cee2922f6d52d7c962c95da8f6691c5a65e40",
+      "content_type": "text/javascript; charset=utf-8",
+      "cache_control": "public, max-age=300"
+    },
+    {
+      "path": "rdragon-cryptosocial/rsocial-rmail.js",
+      "bytes": 9149,
+      "sha256": "f71369bdc15ac59bff73b0cbb965b733535e955babb6b7ac2ac39b6ba3bc5c49",
+      "content_type": "text/javascript; charset=utf-8",
+      "cache_control": "public, max-age=300"
+    },
+    {
+      "path": "rdragon-cryptosocial/rstamp-display.js",
+      "bytes": 5962,
+      "sha256": "d42003e0787d40bf30d6db33edad784a362126991524113ec91f7c5e10657599",
+      "content_type": "text/javascript; charset=utf-8",
+      "cache_control": "public, max-age=300"
+    },
+    {
+      "path": "rdragon-cryptosocial/rstamp-verify.js",
+      "bytes": 5085,
+      "sha256": "302eb5ab03f8fca16af090150041616a03adef25769e3e69ab0c38458675699a",
+      "content_type": "text/javascript; charset=utf-8",
+      "cache_control": "public, max-age=300"
+    },
+    {
+      "path": "rdragon-cryptosocial/rstore.js",
+      "bytes": 3694,
+      "sha256": "267573804547714bf7d51d1af6dbd9ed6c92ca3a1ed0d1ddfbd9e6747da520ca",
+      "content_type": "text/javascript; charset=utf-8",
+      "cache_control": "public, max-age=300"
+    },
+    {
+      "path": "rdragon-cryptosocial/rsync-core.js",
+      "bytes": 34957,
+      "sha256": "0243515c5e4aac15bb23438b9e326e5fb96b110bf90a34839bc4880659eae59a",
+      "content_type": "text/javascript; charset=utf-8",
+      "cache_control": "public, max-age=300"
+    },
+    {
+      "path": "rdragon-cryptosocial/rsync-default-off.js",
+      "bytes": 617,
+      "sha256": "be440d40d030cef21daef44e37ff861dcba876ef017dda523121d8df27567e44",
+      "content_type": "text/javascript; charset=utf-8",
+      "cache_control": "public, max-age=300"
+    },
+    {
+      "path": "rdragon-cryptosocial/rsync-qr.js",
+      "bytes": 29548,
+      "sha256": "929187ba63fa8a556c70aa634a733e4603b504f4e3de20b3a06aad0d5411ba61",
+      "content_type": "text/javascript; charset=utf-8",
+      "cache_control": "public, max-age=300"
+    },
+    {
+      "path": "rdragon-cryptosocial/site-posts.json",
+      "bytes": 9065,
+      "sha256": "a8a99a02b88f38ad6c58c8f3bcedcd7c141c13136dfc9de1c510305823cfcc5f",
+      "content_type": "application/json; charset=utf-8",
+      "cache_control": "public, max-age=300"
+    },
+    {
+      "path": "rdragon-version.json",
+      "bytes": 2420,
+      "sha256": "7736047f12c834c125eb5a499be1ac25a1dd60b02ce20da2f0484978e576d8ec",
+      "content_type": "application/json; charset=utf-8",
+      "cache_control": "public, max-age=300"
+    },
+    {
+      "path": "rdragon-version.json.sig.json",
+      "bytes": 3122,
+      "sha256": "72ea0497aa5de13d6631106289cbf4faca1eb8ca9b275e7f24e17e5b3d4263f1",
+      "content_type": "application/json; charset=utf-8",
+      "cache_control": "public, max-age=300"
+    },
+    {
+      "path": "renjin/0.2.6/DERIVE-WEB-PACK.py",
+      "bytes": 5508,
+      "sha256": "cb70410ff8694316f6937da898b64212d322ca130a725f4dd4fffd0a2c6f1f1e",
+      "content_type": "text/plain; charset=utf-8",
+      "cache_control": "public, max-age=300"
+    },
+    {
+      "path": "renjin/0.2.6/RZL-ENGINE-0.2.6-RSHELL-web.rzl",
+      "bytes": 655441,
+      "sha256": "cf8304617498efbd0cb7af3bae70d32b8d1731ed6bb315bb25f6c44f357dcd0d",
+      "content_type": "text/plain; charset=utf-8",
+      "cache_control": "public, max-age=300"
+    },
+    {
+      "path": "renjin/0.2.6/SHA256SUMS",
+      "bytes": 588,
+      "sha256": "d71fea251613e1c01179df58b9849a7f0dc785d91b7dbd4536cc904968b39efa",
+      "content_type": "application/octet-stream",
+      "cache_control": "public, max-age=300"
+    },
+    {
+      "path": "renjin/0.2.6/index.html",
+      "bytes": 4625,
+      "sha256": "a9a4cdeaa816f0e424b7584dcbc8eb6d5be88e39de31245e6e7707ea2f39b90d",
+      "content_type": "text/html; charset=utf-8",
+      "cache_control": "no-cache"
+    },
+    {
+      "path": "renjin/0.2.6/release.json",
+      "bytes": 1100,
+      "sha256": "d9b207119873fcd859f2231f560e584242af877602eeb0f01a21faa5ef8228af",
+      "content_type": "application/json; charset=utf-8",
+      "cache_control": "public, max-age=300"
+    },
+    {
+      "path": "renjin/0.2.6/run.html",
+      "bytes": 4782,
+      "sha256": "c427617010e0bfc9c8c06e7501a72307680dde68cd558a4fad7fe214e0112958",
+      "content_type": "text/html; charset=utf-8",
+      "cache_control": "no-cache"
+    },
+    {
+      "path": "renjin/0.2.6/rzl-tx-0.1.0-live-826924af.rzlw",
+      "bytes": 35744,
+      "sha256": "826924afcd20515ecac10abac6a9a214e7a9d11136075f4e70625ddb783c51b1",
+      "content_type": "application/octet-stream",
+      "cache_control": "public, max-age=300"
+    },
+    {
+      "path": "renjin/R-SHELL.html",
+      "bytes": 973747,
+      "sha256": "f432489c6311aa3b2cacbeb01aae28d85e4982e826c66ec2d1b232cd4dbc2fab",
+      "content_type": "text/html; charset=utf-8",
+      "cache_control": "no-cache"
+    },
+    {
+      "path": "renjin/RENJIN-TORRENT.html",
+      "bytes": 36921,
+      "sha256": "e468e65ae65ee2ed666ce0529a389a6eaa480a60ace744ceb9c15924840b3eba",
+      "content_type": "text/html; charset=utf-8",
+      "cache_control": "no-cache"
+    },
+    {
+      "path": "renjin/RTOR-INSTALL.md",
+      "bytes": 8216,
+      "sha256": "ce699fbcdd28664a760b6bbcdab85ab4a7745395f944dc9d0c0508103745657d",
+      "content_type": "text/markdown; charset=utf-8",
+      "cache_control": "public, max-age=300"
+    },
+    {
+      "path": "renjin/RZL-ENGINE-0.2.6-RSHELL-web.rzl",
+      "bytes": 655441,
+      "sha256": "cf8304617498efbd0cb7af3bae70d32b8d1731ed6bb315bb25f6c44f357dcd0d",
+      "content_type": "text/plain; charset=utf-8",
+      "cache_control": "public, max-age=300"
+    },
+    {
+      "path": "renjin/apps/R-SHELL-MERGED.html",
+      "bytes": 973756,
+      "sha256": "e0808442d4f93595016fe4aa78958242392b8d366e7ceead4d9cef8bd6f651eb",
+      "content_type": "text/html; charset=utf-8",
+      "cache_control": "no-cache"
+    },
+    {
+      "path": "renjin/apps/SHA256SUMS",
+      "bytes": 470,
+      "sha256": "ff990794a14185cc6d478285d8b51c1728c44a04a06960a2e475951dabe6a2ac",
+      "content_type": "application/octet-stream",
+      "cache_control": "public, max-age=300"
+    },
+    {
+      "path": "renjin/apps/index.html",
+      "bytes": 1780,
+      "sha256": "8e72f3c7047fc738ddd406f4730f800e456045e641ce89d5ee3bd79a7fafcdcd",
+      "content_type": "text/html; charset=utf-8",
+      "cache_control": "no-cache"
+    },
+    {
+      "path": "renjin/growth-log.json",
+      "bytes": 9180,
+      "sha256": "13452178f8c6b8e2a647ac3e5f5cf25f298216ea5f36c3cf26d4b2e33c125b89",
+      "content_type": "application/json; charset=utf-8",
+      "cache_control": "public, max-age=300"
+    },
+    {
+      "path": "renjin/index.html",
+      "bytes": 6684,
+      "sha256": "743b13a9bd0bd63157da3ea58dac7837f3310ef47ebadbd4b8eca8ec5ad1e4d5",
+      "content_type": "text/html; charset=utf-8",
+      "cache_control": "no-cache"
+    },
+    {
+      "path": "renjin/records/KUBO-MANIFEST.md",
+      "bytes": 1974,
+      "sha256": "feae344d62c146583661b3d64bc393618b9168fded6d29daf95b6707e5be00df",
+      "content_type": "text/markdown; charset=utf-8",
+      "cache_control": "public, max-age=300"
+    },
+    {
+      "path": "renjin/records/RENJIN-COMPONENT-RECORD.md",
+      "bytes": 1350,
+      "sha256": "587aa5d93efe30396a598bd7b85c9216fbb61e5fe5aa4777871f6d515757c5d0",
+      "content_type": "text/markdown; charset=utf-8",
+      "cache_control": "public, max-age=300"
+    },
+    {
+      "path": "renjin/records/RENJIN-KUBO-RECORD.md",
+      "bytes": 1276,
+      "sha256": "f3bb2861fd9276fa05124614e5ddc0a70a168d3198181297e1d6e3c7c0d9ca5e",
+      "content_type": "text/markdown; charset=utf-8",
+      "cache_control": "public, max-age=300"
+    },
+    {
+      "path": "renjin/records/RTOR-CLIENT.md",
+      "bytes": 1017,
+      "sha256": "ac8f17315a9be6c69b52baaa6b5a9e9fa8ae552d41ea497561956f96c45b7b4f",
+      "content_type": "text/markdown; charset=utf-8",
+      "cache_control": "public, max-age=300"
+    },
+    {
+      "path": "renjin/records/RTOR-FILE.md",
+      "bytes": 519,
+      "sha256": "555c36f13183069f56de11d8e88d8e58d80c1408226d67854e2936229b70a85f",
+      "content_type": "text/markdown; charset=utf-8",
+      "cache_control": "public, max-age=300"
+    },
+    {
+      "path": "renjin/records/RTOR-GHOSTCHAIN-TRANSPONDER.md",
+      "bytes": 1304,
+      "sha256": "c63a4f81540cf066c7eba9bc2407027e14ba6214294831225908cc0163705276",
+      "content_type": "text/markdown; charset=utf-8",
+      "cache_control": "public, max-age=300"
+    },
+    {
+      "path": "renjin/records/RTOR-RVM-MESH.md",
+      "bytes": 7622,
+      "sha256": "876843e053f1b62ed19462f63331003eb8b444723aecbd2d1daf69b27fd9d7b2",
+      "content_type": "text/markdown; charset=utf-8",
+      "cache_control": "public, max-age=300"
+    },
+    {
+      "path": "renjin/release.json",
+      "bytes": 1100,
+      "sha256": "d9b207119873fcd859f2231f560e584242af877602eeb0f01a21faa5ef8228af",
+      "content_type": "application/json; charset=utf-8",
+      "cache_control": "public, max-age=300"
+    },
+    {
+      "path": "renjin/run.html",
+      "bytes": 4776,
+      "sha256": "3a52cd2ad5498411a84e1ba5d07ccdded39e2631fdae8287bd41e2a0be23c037",
+      "content_type": "text/html; charset=utf-8",
+      "cache_control": "no-cache"
+    },
+    {
+      "path": "renjin/rzl-tx-0.1.0-live-826924af.rzlw",
+      "bytes": 35744,
+      "sha256": "826924afcd20515ecac10abac6a9a214e7a9d11136075f4e70625ddb783c51b1",
+      "content_type": "application/octet-stream",
+      "cache_control": "public, max-age=300"
+    },
+    {
+      "path": "renjin/space-rid.json",
+      "bytes": 809,
+      "sha256": "d158cacdd8298f0e1da872dfda82187540621997011e23fd8412e96e2ca49c7a",
+      "content_type": "application/json; charset=utf-8",
+      "cache_control": "public, max-age=300"
+    },
+    {
+      "path": "rfont-auto.js",
+      "bytes": 5252,
+      "sha256": "95557d48b787137a1936ff7a2815167ff74221ef989c904648764f411fcfedb5",
+      "content_type": "text/javascript; charset=utf-8",
+      "cache_control": "public, max-age=300"
+    },
+    {
+      "path": "rfont.css",
+      "bytes": 3656,
+      "sha256": "5695dd65044a11fd4a49808ebbda2899d259f6bd10b0cef97c48ea43a41ed0f9",
+      "content_type": "text/css; charset=utf-8",
+      "cache_control": "public, max-age=300"
+    },
+    {
+      "path": "rmail/icons/apple-touch-icon.png",
+      "bytes": 59012,
+      "sha256": "8f97b862c817d13c1f8985039134f3ed530c6c59cb0317ebde78ed2657990d12",
+      "content_type": "image/png",
+      "cache_control": "public, max-age=300"
+    },
+    {
+      "path": "rmail/icons/favicon-32.png",
+      "bytes": 2796,
+      "sha256": "e68e6c7b109cfc191b4155bb14fe5bc28a358d9e74d5bdda5cc918936fff810a",
+      "content_type": "image/png",
+      "cache_control": "public, max-age=300"
+    },
+    {
+      "path": "rmail/icons/icon-192.png",
+      "bytes": 65718,
+      "sha256": "73103b067b567ea923f6c074d46a41237c2db34407dd39767b9f32e5b7e0b521",
+      "content_type": "image/png",
+      "cache_control": "public, max-age=300"
+    },
+    {
+      "path": "rtor/README.md",
+      "bytes": 7476,
+      "sha256": "0e4b0e310c29191206c520018690e1c81a657bb6b2f65f4357739ff3c7e05514",
+      "content_type": "text/markdown; charset=utf-8",
+      "cache_control": "public, max-age=300"
+    },
+    {
+      "path": "rtor/feed.json",
+      "bytes": 54177,
+      "sha256": "803c84e9cb6ce9e57b90bcbe3089debbac620d9e435af99a7ef374b741c461e4",
+      "content_type": "application/json; charset=utf-8",
+      "cache_control": "no-cache"
+    },
+    {
+      "path": "rtor/feed.json.sig.json",
+      "bytes": 5914,
+      "sha256": "ca1826710ba13ca9e1193b23d2edc932b4dfb3855b3692c64cf08e76c7a52ce7",
+      "content_type": "application/json; charset=utf-8",
+      "cache_control": "no-cache"
+    },
+    {
+      "path": "rtor/ghost-button.canonical-20261210.html",
+      "bytes": 2264,
+      "sha256": "b6069e971d5cdbf01ff71be93e94b5f2a5c4b8fa3b13d3fef14e24ca287870b4",
+      "content_type": "text/html; charset=utf-8",
+      "cache_control": "no-cache"
+    },
+    {
+      "path": "rtor/ghostkey.json",
+      "bytes": 6569,
+      "sha256": "380479169a56d8f853c237eba5b5fa19b4f7b286d0460ffef22d1beff61cdee5",
+      "content_type": "application/json; charset=utf-8",
+      "cache_control": "no-cache"
+    },
+    {
+      "path": "rtor/ghostkey.json.sig.json",
+      "bytes": 402,
+      "sha256": "ebeb84786146808521803c08a2cc704326f8acb84da5cede57115767fe8e9f9c",
+      "content_type": "application/json; charset=utf-8",
+      "cache_control": "public, max-age=300"
+    },
+    {
+      "path": "rtor/index.html",
+      "bytes": 14612,
+      "sha256": "0f4e0c0f91521cf3b20fee0b43984a4efdcab6f2109f2158e76c432d20bcabdc",
+      "content_type": "text/html; charset=utf-8",
+      "cache_control": "no-cache"
+    },
+    {
+      "path": "rtor/join/index.html",
+      "bytes": 5915,
+      "sha256": "d6e28e960c645ebe7609048f61f5fc3e2a48a59cb38eb4b168aaaf5a825fafa9",
+      "content_type": "text/html; charset=utf-8",
+      "cache_control": "no-cache"
+    },
+    {
+      "path": "rtor/owner-commands.json",
+      "bytes": 12783,
+      "sha256": "82c70cfc239d66b4856b1be3b2cce49f40c3eb37683e8846ebc29ebe76aab70f",
+      "content_type": "application/json; charset=utf-8",
+      "cache_control": "public, max-age=300"
+    },
+    {
+      "path": "rtor/policy/owner-command-is-signature.json",
+      "bytes": 508,
+      "sha256": "e8e4944dad4ba90f9fda47499d91153732fc536f09e5868409d0bda7329a7cb5",
+      "content_type": "application/json; charset=utf-8",
+      "cache_control": "public, max-age=300"
+    },
+    {
+      "path": "rtor/policy/owner-command-is-signature.json.sig.json",
+      "bytes": 341,
+      "sha256": "8ff6b8f79ca2e5f9c423db466a678e7d9dba0fbbde9290175f8c0c64481a3087",
+      "content_type": "application/json; charset=utf-8",
+      "cache_control": "public, max-age=300"
+    },
+    {
+      "path": "rtor/rmail-drop/index.html",
+      "bytes": 1969,
+      "sha256": "e989804349460ae1983838fc19ad3454b314a4ba8e2fdcad42def2ea22d025ba",
+      "content_type": "text/html; charset=utf-8",
+      "cache_control": "no-cache"
+    },
+    {
+      "path": "rtor/rmail-drop/rmail-drop.js",
+      "bytes": 13328,
+      "sha256": "f5fb8ef85c71db231400722467b1f114376d628273c35e21428354390fa0e1b9",
+      "content_type": "text/javascript; charset=utf-8",
+      "cache_control": "public, max-age=300"
+    },
+    {
+      "path": "rtor/rtor-devices.json",
+      "bytes": 247,
+      "sha256": "43e7948383d95196853fd13d279bb651790176421c6a24ded196e684ea1f0c7a",
+      "content_type": "application/json; charset=utf-8",
+      "cache_control": "public, max-age=300"
+    },
+    {
+      "path": "rtor/rtor-feeds.js",
+      "bytes": 5715,
+      "sha256": "89095f601363b018636456acfd0fb9faa4e0d75cd72750625b3bc1def22082b3",
+      "content_type": "text/javascript; charset=utf-8",
+      "cache_control": "public, max-age=300"
+    },
+    {
+      "path": "rtor/rtor-verify.js",
+      "bytes": 19867,
+      "sha256": "07f0d3ffee74987ac5d7da114e493d9e5303f33e4a9b414e423d5281ca7ac3c9",
+      "content_type": "text/javascript; charset=utf-8",
+      "cache_control": "public, max-age=300"
+    },
+    {
+      "path": "rtor/seed.json",
+      "bytes": 11184,
+      "sha256": "2dd85f7ee5448e5a8b2313a8cae2b4a5a3cd30d21fb5317f87b5fde23788540f",
+      "content_type": "application/json; charset=utf-8",
+      "cache_control": "no-cache"
+    },
+    {
+      "path": "rtor/tracker-status.json",
+      "bytes": 1178,
+      "sha256": "96da6b42ee133102ca7a8d680ac42747cf6a09713c85fb0a08554ea19c87ce3a",
+      "content_type": "application/json; charset=utf-8",
+      "cache_control": "no-cache"
+    },
+    {
+      "path": "rtrackr/data/SHA256SUMS",
+      "bytes": 808,
+      "sha256": "23a73aceeddac57720ee1fa58fb0d5460205fc27f4e395f27b8ab20bd9e026ef",
+      "content_type": "application/octet-stream",
+      "cache_control": "public, max-age=300"
+    },
+    {
+      "path": "rtrackr/data/economy-rates.json",
+      "bytes": 3254,
+      "sha256": "a400608635b3030ecca04c91b52d1b6231316502c5379b6598a79420d94fd418",
+      "content_type": "application/json; charset=utf-8",
+      "cache_control": "public, max-age=300"
+    },
+    {
+      "path": "rtrackr/data/economy-rates.json.sig.json",
+      "bytes": 338,
+      "sha256": "6fa03340c099163a7e2d9f31347560ee25bef2fe169cf3337b472f159ff22955",
+      "content_type": "application/json; charset=utf-8",
+      "cache_control": "public, max-age=300"
+    },
+    {
+      "path": "rtrackr/data/pairs.json",
+      "bytes": 1798,
+      "sha256": "c28f8a27fc1e21e40fa96f7bb098f131b25052670fb6dcc1055a10dd0c985067",
+      "content_type": "application/json; charset=utf-8",
+      "cache_control": "public, max-age=300"
+    },
+    {
+      "path": "rtrackr/data/pools.json",
+      "bytes": 1363,
+      "sha256": "018dbad9390cd88238365a879a7228a5419e2926a735785a24a0edc60ebb28a3",
+      "content_type": "application/json; charset=utf-8",
+      "cache_control": "public, max-age=300"
+    },
+    {
+      "path": "rtrackr/data/rgamechain-listings.json",
+      "bytes": 2248,
+      "sha256": "f06bdfbc4bafb68fd1e5297ea5efe6bd73e0f3b69b995b31b3508e9107295648",
+      "content_type": "application/json; charset=utf-8",
+      "cache_control": "public, max-age=300"
+    },
+    {
+      "path": "rtrackr/data/rgamechain.json",
+      "bytes": 5737,
+      "sha256": "d686fabe1fd0bfe0799ec8cb477bb1b1821b5c8a5c0c45670d1150fb4008900a",
+      "content_type": "application/json; charset=utf-8",
+      "cache_control": "public, max-age=300"
+    },
+    {
+      "path": "rtrackr/data/rghostchain.json",
+      "bytes": 6958342,
+      "sha256": "1569433555607fd79c9c27636d0e902304355a756141ef129ffe15f99be1ab4b",
+      "content_type": "application/json; charset=utf-8",
+      "cache_control": "no-cache"
+    },
+    {
+      "path": "rtrackr/data/rghostchain.json.sig.json",
+      "bytes": 877,
+      "sha256": "385f9037b88fb5dfe4d09037501072f3401ecec69c9dd542be8948050e020517",
+      "content_type": "application/json; charset=utf-8",
+      "cache_control": "public, max-age=300"
+    },
+    {
+      "path": "rtrackr/data/rtoken.json",
+      "bytes": 10385,
+      "sha256": "a7b44d624d5212731aa7bbed1d4af1c2714e7c7349405537e68cc8bb5003483d",
+      "content_type": "application/json; charset=utf-8",
+      "cache_control": "public, max-age=300"
+    },
+    {
+      "path": "rtrackr/data/rtoken.json.sig.json",
+      "bytes": 325,
+      "sha256": "93d353ae3fd0d0fd33612fa8dc22b1263d44343da516ca5214675d5831dc6c37",
+      "content_type": "application/json; charset=utf-8",
+      "cache_control": "public, max-age=300"
+    },
+    {
+      "path": "rtrackr/data/rtor-assm.json",
+      "bytes": 11480,
+      "sha256": "101cfba8d59e6951413662bd925d515372fd22879600331cafea589841ad0762",
+      "content_type": "application/json; charset=utf-8",
+      "cache_control": "public, max-age=300"
+    },
+    {
+      "path": "rtrackr/data/rtor-live.json",
+      "bytes": 943058,
+      "sha256": "6a549916e7e3b0c43080c54f687bdfd6adfb8e87939e2ec50924af460df83cac",
+      "content_type": "application/json; charset=utf-8",
+      "cache_control": "public, max-age=300"
+    },
+    {
+      "path": "rtrackr/data/token-pool.json",
+      "bytes": 2803,
+      "sha256": "dc382c767f04fdb5efb283e0abaa23937e71866a1d7190fc7477ded32c80369d",
+      "content_type": "application/json; charset=utf-8",
+      "cache_control": "public, max-age=300"
+    },
+    {
+      "path": "rtrackr/data/token-pool.json.sig.json",
+      "bytes": 332,
+      "sha256": "129b9a4a5a693e9ebc03dd8330cf3775f29f4fffc46d7d2b8791998cfbf5a502",
+      "content_type": "application/json; charset=utf-8",
+      "cache_control": "public, max-age=300"
+    },
+    {
+      "path": "rtrackr/data/token-wallets.json",
+      "bytes": 3176,
+      "sha256": "9d253cda0515db79912f83450de410e638108d4f4a3de4cbc149acd9754d228e",
+      "content_type": "application/json; charset=utf-8",
+      "cache_control": "public, max-age=300"
+    },
+    {
+      "path": "rtrackr/data/wallets.json",
+      "bytes": 2276,
+      "sha256": "d5e34e569654175ac529410ee9584e28bfd3b1bafb5d3d7fedcebbee93479025",
+      "content_type": "application/json; charset=utf-8",
+      "cache_control": "public, max-age=300"
+    },
+    {
+      "path": "rtrackr/ghostchain-loader.js",
+      "bytes": 18223,
+      "sha256": "bbeebde16dceed16f61bd05726dbfc6a4325c1e5b457e737271c57fd92ba513f",
+      "content_type": "text/javascript; charset=utf-8",
+      "cache_control": "public, max-age=300"
+    },
+    {
+      "path": "rtrackr/index.html",
+      "bytes": 2084,
+      "sha256": "94e76d6872a9716479e4e8f0bb429cc8ec850a0339492254ac0145894ddbb062",
+      "content_type": "text/html; charset=utf-8",
+      "cache_control": "no-cache"
+    },
+    {
+      "path": "rtrackr/rtor-assm.js",
+      "bytes": 5359,
+      "sha256": "1a52262d1ced6ba78d5498ea8e95e119a654b27d577db62e414a51bc682e2fee",
+      "content_type": "text/javascript; charset=utf-8",
+      "cache_control": "public, max-age=300"
+    },
+    {
+      "path": "rtrackr/rtor-live.js",
+      "bytes": 12440,
+      "sha256": "d82d732b4fca42e432666a36f748dbf64d107793e12307d2fc8fae0c860ba4ac",
+      "content_type": "text/javascript; charset=utf-8",
+      "cache_control": "public, max-age=300"
+    },
+    {
+      "path": "rtrackr/rtor/index.html",
+      "bytes": 1429,
+      "sha256": "832c9641815e52486a19d65e1e6a016cd6077a357e748dd365d76555cb61d0e3",
+      "content_type": "text/html; charset=utf-8",
+      "cache_control": "no-cache"
+    },
+    {
+      "path": "rtrackr/rtrackr-game.js",
+      "bytes": 6397,
+      "sha256": "d67cdfe34971233df2793893936bce9f454383b8c43033d8d115f9ec245f8720",
+      "content_type": "text/javascript; charset=utf-8",
+      "cache_control": "public, max-age=300"
+    },
+    {
+      "path": "rtrackr/rtrackr.css",
+      "bytes": 6367,
+      "sha256": "1b87ab2c8c4e7890296f6269730e969e1014de09266a647c815e3fa5f07b524b",
+      "content_type": "text/css; charset=utf-8",
+      "cache_control": "public, max-age=300"
+    },
+    {
+      "path": "rtrackr/rtrackr.js",
+      "bytes": 33913,
+      "sha256": "ed1cc36df591b7868c1e3205582b69c2912d0c214dd4ee82f1f0ea2be646f700",
+      "content_type": "text/javascript; charset=utf-8",
+      "cache_control": "public, max-age=300"
+    },
+    {
+      "path": "rwallet/RWALLET.version",
+      "bytes": 6,
+      "sha256": "800cf1c0392b24de7c0a1c6ea6778ecb433dec71c49a150bce96a98477527b2f",
+      "content_type": "application/octet-stream",
+      "cache_control": "public, max-age=300"
+    },
+    {
+      "path": "rwallet/avatar.jpg",
+      "bytes": 2541,
+      "sha256": "d06b7e1db4ad3aa30d3e1a0492123ad767986a08f94e40397f2ae1b92f84f276",
+      "content_type": "image/jpeg",
+      "cache_control": "public, max-age=300"
+    },
+    {
+      "path": "rwallet/banner.jpg",
+      "bytes": 31694,
+      "sha256": "168ed33d39977565b6b74044cc7c30734d0abf0c3f81b849ef79d3ced2cecddf",
+      "content_type": "image/jpeg",
+      "cache_control": "public, max-age=300"
+    },
+    {
+      "path": "rwallet/data/trusted-devices.json",
+      "bytes": 3556,
+      "sha256": "2f1c032d17886492c79e01ef44766fc972b6b7814a1a56726af2372f59f05860",
+      "content_type": "application/json; charset=utf-8",
+      "cache_control": "public, max-age=300"
+    },
+    {
+      "path": "rwallet/data/trusted-devices.json.sha256",
+      "bytes": 87,
+      "sha256": "4ed5d81df1a94c54d651aeded3e5d0cef29c4a84e88f2ec14e51fb8978f8c86a",
+      "content_type": "text/plain; charset=utf-8",
+      "cache_control": "public, max-age=300"
+    },
+    {
+      "path": "rwallet/index.html",
+      "bytes": 2498,
+      "sha256": "d2684aeede17fda181c44078be9115b8b832d78684adbd7479b2078dc3bef208",
+      "content_type": "text/html; charset=utf-8",
+      "cache_control": "no-cache"
+    },
+    {
+      "path": "rwallet/rgen-assets.js",
+      "bytes": 2973,
+      "sha256": "1bdbb380fce1db8366bec1eaef635280e676bf7db26531777ef3bdc262827a10",
+      "content_type": "text/javascript; charset=utf-8",
+      "cache_control": "public, max-age=300"
+    },
+    {
+      "path": "rwallet/rgenerator/rgenerator-ridtags.js",
+      "bytes": 4722,
+      "sha256": "2c34c6338ec24ac9a680c4c1ad4069cc6478cbd18d63a708f10ebebae79bbf9d",
+      "content_type": "text/javascript; charset=utf-8",
+      "cache_control": "public, max-age=300"
+    },
+    {
+      "path": "rwallet/rgenerator/rid.js",
+      "bytes": 2833,
+      "sha256": "232cc507949bc002e90938ff1057722970f8dfa39f02302793b72ecb630bac40",
+      "content_type": "text/javascript; charset=utf-8",
+      "cache_control": "public, max-age=300"
+    },
+    {
+      "path": "rwallet/rghostchain-view.js",
+      "bytes": 3368,
+      "sha256": "d595bcb7f4fe0869b5bff811787250f09a90cf2d3db38807961e415b6c97022a",
+      "content_type": "text/javascript; charset=utf-8",
+      "cache_control": "public, max-age=300"
+    },
+    {
+      "path": "rwallet/rghostkey-api.js",
+      "bytes": 5156,
+      "sha256": "a72ceb6be660cbaa3d3e9dab8b39d7ebf7aa19c026f21ff839529822dd376107",
+      "content_type": "text/javascript; charset=utf-8",
+      "cache_control": "public, max-age=300"
+    },
+    {
+      "path": "rwallet/rid-link.js",
+      "bytes": 667,
+      "sha256": "c3b6e9b34f85312c3544a8b645f144f20ebea82bcac8046fdc46fe76339817f3",
+      "content_type": "text/javascript; charset=utf-8",
+      "cache_control": "public, max-age=300"
+    },
+    {
+      "path": "rwallet/rmint-gate.js",
+      "bytes": 5240,
+      "sha256": "43ffefbbf095f9a4fa56473fdc9df2875b75fe5b464ef2cbb3fa1783dca0ce53",
+      "content_type": "text/javascript; charset=utf-8",
+      "cache_control": "public, max-age=300"
+    },
+    {
+      "path": "rwallet/rmint-onetap.js",
+      "bytes": 9334,
+      "sha256": "d911ac2c94d4b8319b29acdbf537e14b84893387a5f4cedde24bfe7559cc6f08",
+      "content_type": "text/javascript; charset=utf-8",
+      "cache_control": "public, max-age=300"
+    },
+    {
+      "path": "rwallet/rmint-press.js",
+      "bytes": 7081,
+      "sha256": "9715a73cc8864aa8c9426957724336965d5373a94c4df7385a33980a36db18b1",
+      "content_type": "text/javascript; charset=utf-8",
+      "cache_control": "public, max-age=300"
+    },
+    {
+      "path": "rwallet/rmint-session.js",
+      "bytes": 6016,
+      "sha256": "206730f71facf8c4d19dc6983149652e05c35c602df5348354fb1ba27f574a3f",
+      "content_type": "text/javascript; charset=utf-8",
+      "cache_control": "public, max-age=300"
+    },
+    {
+      "path": "rwallet/rmint-transport.js",
+      "bytes": 8500,
+      "sha256": "6a11e09c4189e4774dfb0eeb629cdd4a87cd27b75b6634e8677b6c4932a3cade",
+      "content_type": "text/javascript; charset=utf-8",
+      "cache_control": "public, max-age=300"
+    },
+    {
+      "path": "rwallet/rtrackr-button.js",
+      "bytes": 669,
+      "sha256": "c9b95346f04cc86dd4acbecdc92dadc2151c0c68eb2a62f4e67b61195c0a7e27",
+      "content_type": "text/javascript; charset=utf-8",
+      "cache_control": "public, max-age=300"
+    },
+    {
+      "path": "rwallet/rwallet-assmkit-adapter.js",
+      "bytes": 1841,
+      "sha256": "fb2e73ce6d13b5fbec27c7a1d7d309041ea0bd66b6b5de6171ba361a8888582e",
+      "content_type": "text/javascript; charset=utf-8",
+      "cache_control": "public, max-age=300"
+    },
+    {
+      "path": "rwallet/rwallet-drift.js",
+      "bytes": 2756,
+      "sha256": "2d94b1941308f9ca50b96f392d40eafede81dc5eb3eb03348e76de6b9a5b3c1b",
+      "content_type": "text/javascript; charset=utf-8",
+      "cache_control": "public, max-age=300"
+    },
+    {
+      "path": "rwallet/rwallet-ghost.css",
+      "bytes": 4643,
+      "sha256": "9d2f033c5bae94960210cfe14136d5d4eba2e5179e829f72e6275d365d42095c",
+      "content_type": "text/css; charset=utf-8",
+      "cache_control": "public, max-age=300"
+    },
+    {
+      "path": "rwallet/rwallet-ghost.js",
+      "bytes": 14245,
+      "sha256": "fe9f56399f39da7edcb7e3e7276630ce7ab60bdbf614616dbbfc03bf8aabf457",
+      "content_type": "text/javascript; charset=utf-8",
+      "cache_control": "public, max-age=300"
+    },
+    {
+      "path": "rwallet/rwallet-ghost2.css",
+      "bytes": 31053,
+      "sha256": "146ed18c28f191b107aa969d00e13872142480d61581db0232ac0805476273a8",
+      "content_type": "text/css; charset=utf-8",
+      "cache_control": "public, max-age=300"
+    },
+    {
+      "path": "rwallet/rwallet-ghost2.js",
+      "bytes": 24947,
+      "sha256": "7220b13cf5acf07d8e15370802447e0baecac6f04e6db5d4c009b809234e1a03",
+      "content_type": "text/javascript; charset=utf-8",
+      "cache_control": "public, max-age=300"
+    },
+    {
+      "path": "rwallet/rwallet-intent.js",
+      "bytes": 4651,
+      "sha256": "e31113ae53f6807617258458f4285a582189fef6d5b51c6ccb922946181753f9",
+      "content_type": "text/javascript; charset=utf-8",
+      "cache_control": "public, max-age=300"
+    },
+    {
+      "path": "rwallet/rwallet-linked.js",
+      "bytes": 5739,
+      "sha256": "78311e78db7cb135fec36959d7a84570c954282609eed3b6eafe9db991d0ce04",
+      "content_type": "text/javascript; charset=utf-8",
+      "cache_control": "public, max-age=300"
+    },
+    {
+      "path": "rwallet/rwallet-pair.js",
+      "bytes": 7328,
+      "sha256": "79e216a71efd7b84ac9616ccd864c6271b8bd530144d00f7fa57932c3ff1b17f",
+      "content_type": "text/javascript; charset=utf-8",
+      "cache_control": "public, max-age=300"
+    },
+    {
+      "path": "rwallet/rwallet-rmail-card.js",
+      "bytes": 2174,
+      "sha256": "c7a44176d15df5434e48d3bcbfb1d96338fd9fe742467ff5554cb21ea8f3fbbd",
+      "content_type": "text/javascript; charset=utf-8",
+      "cache_control": "public, max-age=300"
+    },
+    {
+      "path": "rwallet/rwallet-rtdata-embed.js",
+      "bytes": 13676,
+      "sha256": "a5f1e0ed1544f38870c9f7d464a05d10b7cc9d11d310ae6f856a7f16400de16d",
+      "content_type": "text/javascript; charset=utf-8",
+      "cache_control": "public, max-age=300"
+    },
+    {
+      "path": "rwallet/rwallet-rtdata.js",
+      "bytes": 2806,
+      "sha256": "32be43d495181d198b20e89f67f238177504eb33dc322747228cc2dd46a8963a",
+      "content_type": "text/javascript; charset=utf-8",
+      "cache_control": "public, max-age=300"
+    },
+    {
+      "path": "rwallet/rwallet-unified.js",
+      "bytes": 14302,
+      "sha256": "db00af6e4045a4f4ff3a8d8b9321805f98fb597e6883a795250f25eeb642c6b4",
+      "content_type": "text/javascript; charset=utf-8",
+      "cache_control": "public, max-age=300"
+    },
+    {
+      "path": "signals/index.html",
+      "bytes": 45794,
+      "sha256": "461d14700e5ce3f3fd921c98de70aaec6b74382c2c249010ea9af85b2b6f8e44",
+      "content_type": "text/html; charset=utf-8",
+      "cache_control": "no-cache"
+    },
+    {
+      "path": "simple-login/index.html",
+      "bytes": 25515,
+      "sha256": "c10fd31501d1a3db007821a903579179cdc624d514df93c9fd6fd3f7f1f27c63",
+      "content_type": "text/html; charset=utf-8",
+      "cache_control": "no-cache"
+    },
+    {
+      "path": "site-root.js",
+      "bytes": 6161,
+      "sha256": "b2e8c054b7b7309f35bb29abf9339765ce146161c112d1b780de1dc908d2b7b7",
+      "content_type": "text/javascript; charset=utf-8",
+      "cache_control": "public, max-age=300"
+    },
+    {
+      "path": "sw-precache.json",
+      "bytes": 8197,
+      "sha256": "fbb43645c9a4d792153a1dea873400b1f479837256c7f21d8ba822b1bb76f494",
+      "content_type": "application/json; charset=utf-8",
+      "cache_control": "no-cache"
+    },
+    {
+      "path": "sw-register.js",
+      "bytes": 729,
+      "sha256": "71f37852dcf33bee61ede0308a921f9c1f1dd9532249d58a4fb3e0b3ba829834",
+      "content_type": "text/javascript; charset=utf-8",
+      "cache_control": "public, max-age=300"
+    },
+    {
+      "path": "sw.js",
+      "bytes": 2436,
+      "sha256": "febf4b97f07f3dee3f9edd15893b00dbd8bbaee9f5ed3739d3cd27740adc4288",
+      "content_type": "text/javascript; charset=utf-8",
+      "cache_control": "no-cache"
+    },
+    {
+      "path": "tests/diag-profile/diag-import-ui.js",
+      "bytes": 4275,
+      "sha256": "9fd9f206607c9e2c00be0ade85c3eb47aaab3c4b542213dafbf9ab330009f479",
+      "content_type": "text/javascript; charset=utf-8",
+      "cache_control": "public, max-age=300"
+    },
+    {
+      "path": "thundr-float/macos/appcast.json",
+      "bytes": 663,
+      "sha256": "14dc0dbaaf114a375529a62f7f1d501a017eda0d1f00e7f498b3970b50135e85",
+      "content_type": "application/json; charset=utf-8",
+      "cache_control": "public, max-age=300"
+    },
+    {
+      "path": "torrent/index.html",
+      "bytes": 67971,
+      "sha256": "7df1f93747e0517287502a19661e62c0b266f0f56ca09d73ab3e05080e29127b",
+      "content_type": "text/html; charset=utf-8",
+      "cache_control": "no-cache"
+    }
+  ]
+}
