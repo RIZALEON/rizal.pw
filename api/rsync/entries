@@ -1,9 +1,9 @@
 {
   "version": 1,
   "mode": "static",
-  "updated": "2026-12-11T21:48:42Z",
-  "live": "https://city-harry-hamburg-baking.trycloudflare.com",
-  "note": "static discovery. live is the ASSM-RSYNC API (last 24h of entries). Authorization of the dated entry is owner-command (pt59u Go), not a cryptographic signature. | 2026-11-21 pt253u: infused with ASSM/RTOR link details (live URL refreshed, ЯID, devices, profile sha, RTOR space neo.assm ЯID-0027-Z3N5, sync info). Nothing removed. | 2026-11-21 12:36 MT pt257u correction: RTOR is a decentralized mesh of equal peers, not Neo-centric; role/state wording updated, old wording kept in superseded_wording.",
+  "updated": "2026-12-12T21:52:00Z",
+  "live": null,
+  "note": "static discovery. live is the ASSM-RSYNC API (last 24h of entries). Authorization of the dated entry is owner-command (pt59u Go), not a cryptographic signature. | 2026-11-21 pt253u: infused with ASSM/RTOR link details (live URL refreshed, ЯID, devices, profile sha, RTOR space neo.assm ЯID-0027-Z3N5, sync info). Nothing removed. | 2026-11-21 12:36 MT pt257u correction: RTOR is a decentralized mesh of equal peers, not Neo-centric; role/state wording updated, old wording kept in superseded_wording. | 2026-12-12 pt294u Go: retired dead public quick-tunnel live URL (live=null); zero-public-tunnel lanes (RTOR peer mesh + RSCALE + RSYNC Track 2/3/4) added under lanes. | 2026-12-12 t336u Go: removed all retired tunnel URLs and tunnel wording; live, live_base are null; transport is LAN ASSM-RSYNC + RTOR / RSCALE / GHOSTCHAIN / RSYNC.",
   "rtor_feed": "/rtor/feed.json",
   "entries_path": "/api/rsync/entries",
   "entries": [
@@ -46,98 +46,7 @@
       "note": "Correction: RTOR runs decentralized on every device; all peers equal. Wording only; no ASSM ID or entry removed. Not a cryptographic signature."
     }
   ],
-  "live_history": [
-    {
-      "url": "https://trails-sheet-skirt-travis.trycloudflare.com",
-      "until": "2026-11-21T18:38:39Z",
-      "state": "superseded (quick tunnel restarted)"
-    },
-    {
-      "url": "https://mixer-morris-feel-purpose.trycloudflare.com",
-      "until": "2026-11-27T17:40:59Z",
-      "state": "superseded (quick tunnel restarted)"
-    },
-    {
-      "url": "https://understand-twenty-oval-there.trycloudflare.com",
-      "until": "2026-11-28T17:43:37Z",
-      "state": "superseded (quick tunnel restarted)"
-    },
-    {
-      "url": "https://become-sometimes-remark-visitor.trycloudflare.com",
-      "until": "2026-12-02T02:09:22Z",
-      "state": "superseded (quick tunnel restarted)"
-    },
-    {
-      "url": "https://dream-why-jury-normally.trycloudflare.com",
-      "until": "2026-12-02T13:14:15Z",
-      "state": "superseded (quick tunnel restarted)"
-    },
-    {
-      "url": "https://reduction-component-bandwidth-visible.trycloudflare.com",
-      "until": "2026-12-02T22:31:43Z",
-      "state": "superseded (quick tunnel restarted)"
-    },
-    {
-      "url": "https://upcoming-joins-dev-historic.trycloudflare.com",
-      "until": "2026-12-02T23:54:31Z",
-      "state": "superseded (quick tunnel restarted)"
-    },
-    {
-      "url": "https://schools-confidentiality-linked-certainly.trycloudflare.com",
-      "until": "2026-12-03T06:16:50Z",
-      "state": "superseded (quick tunnel restarted)"
-    },
-    {
-      "url": "https://porcelain-athletics-rendering-domain.trycloudflare.com",
-      "until": "2026-12-03T12:18:02Z",
-      "state": "superseded (quick tunnel restarted)"
-    },
-    {
-      "url": "https://incredible-qualifying-pill-driver.trycloudflare.com",
-      "until": "2026-12-03T20:29:04Z",
-      "state": "superseded (quick tunnel restarted)"
-    },
-    {
-      "url": "https://dozen-neon-consumer-focused.trycloudflare.com",
-      "until": "2026-12-03T23:35:12Z",
-      "state": "superseded (quick tunnel restarted)"
-    },
-    {
-      "url": "https://luke-stops-presents-researcher.trycloudflare.com",
-      "until": "2026-12-07T01:28:26Z",
-      "state": "superseded (quick tunnel restarted)"
-    },
-    {
-      "url": "https://cons-declare-len-model.trycloudflare.com",
-      "until": "2026-12-10T03:48:26Z",
-      "state": "superseded (quick tunnel restarted)"
-    },
-    {
-      "url": "https://scholar-estate-appliances-winter.trycloudflare.com",
-      "until": "2026-12-10T14:41:30Z",
-      "state": "superseded (quick tunnel restarted)"
-    },
-    {
-      "url": "https://hash-camps-jacksonville-incoming.trycloudflare.com",
-      "until": "2026-12-10T15:41:10Z",
-      "state": "superseded (quick tunnel restarted)"
-    },
-    {
-      "url": "https://choir-flood-restore-love.trycloudflare.com",
-      "until": "2026-12-11T04:35:55Z",
-      "state": "superseded (quick tunnel restarted)"
-    },
-    {
-      "url": "https://mysql-cause-transaction-calculation.trycloudflare.com",
-      "until": "2026-12-11T05:44:38Z",
-      "state": "superseded (quick tunnel restarted)"
-    },
-    {
-      "url": "https://invention-sprint-candles-avoid.trycloudflare.com",
-      "until": "2026-12-11T21:48:42Z",
-      "state": "superseded (quick tunnel restarted)"
-    }
-  ],
+  "live_history": [],
   "assm": {
     "service": "assm-rsync",
     "version": "1.0.0",
@@ -154,8 +63,9 @@
       "entries": "/api/rsync/entries",
       "password_params": "/api/rsync/password/params?user=@chaserizal"
     },
-    "live_base": "https://mixer-morris-feel-purpose.trycloudflare.com",
-    "origin": "Neo loopback 127.0.0.1:8752 via cloudflared quick tunnel"
+    "live_base": null,
+    "origin": "LAN ASSM-RSYNC on each peer (Neo 192.168.0.113:8752); peers exchange via RTOR / RSCALE / GHOSTCHAIN / RSYNC",
+    "trusted_devices_note": "static snapshot said 6; Neo ASSM-RSYNC /health reports 10 (2026-12-12)"
   },
   "rtor": {
     "space": {
@@ -358,5 +268,12 @@
       }
     ],
     "rtor.sync.mode_11:38": "import into RTOR when the profile sha changes, read back via /api/library/raw, seed drops + subscribers"
+  },
+  "lanes": {
+    "policy": "zero public tunnels: RTOR decentralized peer mesh (equal peers, bidirectional) + RSCALE failover + GHOSTCHAIN + RSYNC; no public tunnel relays, Tailscale or WireGuard",
+    "track2": "gh dropbox poller io.rlab.rbridge-dropbox-poller (30 s)",
+    "track3": "own write receiver io.rlab.rbridge-write-receiver :8799",
+    "track4": "auto-drain outbox",
+    "local_assm": "ASSM-RSYNC 127.0.0.1:8752 on each peer; peers exchange via RTOR, not a public tunnel"
   }
 }
