@@ -1,0 +1,1597 @@
+{
+ "schema": "rzl.unified-botcard.v2",
+ "created": "2026-12-10T12:16:00-07:00",
+ "updated": "2026-12-11T06:28:55-07:00",
+ "owner": {
+  "name": "Chase Rizal",
+  "rid": "ЯID-0001-3QQS"
+ },
+ "source": "SCRIBE Dec 5 botcards, ranked 2026-12-10 (Chase screenshots)",
+ "integration": "previous templates analyzed + integrated 2026-12-10 (Chase order); see templates/ANALYSIS.md",
+ "shared_skills": [
+  {
+   "name": "autoupdate-feed-write",
+   "description": "Write any bot/AI chat's turns into Chase Rizal's AUTOUPDATE autotranscript on Neo (Desktop RKLOWD/AUTOUPDATE) so they land in AUTOTRANSCRIPT.md/.jsonl and the Drive RKLOWD/AUTOUPDATE mirror. Use on every turn in any chat and when the owner says READ FEED.",
+   "sha256": "59b5c68f4d699a94e2f6f1b098ab37ef779f8a5baea7589c86b1e05bfa4cca0f",
+   "bytes": 4208,
+   "paths": {
+    "package": "skills/autoupdate-feed-write/SKILL.md",
+    "neo": "~/Desktop/RKLOWD/AUTOUPDATE/AUTOUPDATE-FEED-WRITE-SKILL.md",
+    "neo_skills": "~/Desktop/RKLOWD/AUTOUPDATE/SKILLS/AUTOUPDATE-FEED-WRITE-SKILL.md",
+    "drive": "RKLOWD/AUTOUPDATE/AUTOUPDATE-FEED-WRITE-SKILL.md",
+    "vm": "~/workspace/custom-skills/autoupdate-feed-write/SKILL.md"
+   },
+   "integrated": "2026-12-10T12:16:00-07:00",
+   "applies_to": "all bots"
+  }
+ ],
+ "bots": [
+  {
+   "name": "KUBO",
+   "botcard": true,
+   "skills_count_before": 12,
+   "skills_count": 13,
+   "skills": [
+    "autoupdate-feed-write"
+   ],
+   "shared_skills": [
+    "autoupdate-feed-write"
+   ],
+   "botcard_memories": 81,
+   "botcard_memory_chars": 14227,
+   "chat_history_msgs": 1751,
+   "provenance": {
+    "counts": "SCRIBE Dec 5 botcards via Chase screenshots 2026-12-10",
+    "shared_skill": "integrated 2026-12-10"
+   }
+  },
+  {
+   "name": "RBATIBA",
+   "botcard": true,
+   "skills_count_before": 12,
+   "skills_count": 13,
+   "skills": [
+    "autoupdate-feed-write"
+   ],
+   "shared_skills": [
+    "autoupdate-feed-write"
+   ],
+   "botcard_memories": 76,
+   "botcard_memory_chars": 13820,
+   "chat_history_msgs": 1330,
+   "provenance": {
+    "counts": "SCRIBE Dec 5 botcards via Chase screenshots 2026-12-10",
+    "shared_skill": "integrated 2026-12-10"
+   }
+  },
+  {
+   "name": "RDRAGON",
+   "botcard": true,
+   "skills_count_before": 11,
+   "skills_count": 12,
+   "skills": [
+    "autoupdate-feed-write"
+   ],
+   "shared_skills": [
+    "autoupdate-feed-write"
+   ],
+   "botcard_memories": 35,
+   "botcard_memory_chars": 8412,
+   "chat_history_msgs": 1166,
+   "provenance": {
+    "counts": "SCRIBE Dec 5 botcards via Chase screenshots 2026-12-10",
+    "shared_skill": "integrated 2026-12-10"
+   },
+   "lane": "app/host seat (1.0.6.8 fleet builds Nov 22); canonical RTOR/GHOSTMACHINE frame b78",
+   "source": "RLAB-UNIFIED-HANDOFF-20261122_2.md"
+  },
+  {
+   "name": "SCRIBE",
+   "botcard": true,
+   "skills_count_before": 9,
+   "skills_count": 10,
+   "skills": [
+    "autoupdate-feed-write"
+   ],
+   "shared_skills": [
+    "autoupdate-feed-write"
+   ],
+   "botcard_memories": 4,
+   "botcard_memory_chars": 1186,
+   "chat_history_msgs": 613,
+   "provenance": {
+    "counts": "SCRIBE Dec 5 botcards via Chase screenshots 2026-12-10",
+    "shared_skill": "integrated 2026-12-10"
+   },
+   "lane": "records, manuals, build integration, device installs on GO, feed seating",
+   "source": "RLAB-UNIFIED-HANDOFF-20261122_2.md"
+  },
+  {
+   "name": "BOTLATCH",
+   "botcard": true,
+   "skills_count_before": 14,
+   "skills_count": 15,
+   "skills": [
+    "autoupdate-feed-write"
+   ],
+   "shared_skills": [
+    "autoupdate-feed-write"
+   ],
+   "botcard_memories": 0,
+   "botcard_memory_chars": 0,
+   "chat_history_msgs": 249,
+   "provenance": {
+    "counts": "SCRIBE Dec 5 botcards via Chase screenshots 2026-12-10",
+    "shared_skill": "integrated 2026-12-10"
+   },
+   "lane": "private full-manual update path holder (UNIFIED-CLASSROOM-MANUAL.md)",
+   "source": "MACHINE-MIND-LIVING-MANUAL-ONEPAGER_2.pdf"
+  },
+  {
+   "name": "ThundR",
+   "botcard": true,
+   "skills_count_before": 10,
+   "skills_count": 11,
+   "skills": [
+    "autoupdate-feed-write"
+   ],
+   "shared_skills": [
+    "autoupdate-feed-write"
+   ],
+   "botcard_memories": 0,
+   "botcard_memory_chars": 0,
+   "chat_history_msgs": 161,
+   "note": "0 botcard memories; has its own Muse card",
+   "provenance": {
+    "counts": "SCRIBE Dec 5 botcards via Chase screenshots 2026-12-10",
+    "shared_skill": "integrated 2026-12-10"
+   },
+   "lane": "feed seating write-ups, package checksums, frame verification, patches",
+   "source": "RLAB-UNIFIED-HANDOFF-20261122_2.md",
+   "code_card_20261210": "cryptobot_code_cards_20261210[ThundR] (ЯID-0014-KREH)"
+  },
+  {
+   "name": "SCOUT",
+   "botcard": true,
+   "skills_count_before": 3,
+   "skills_count": 4,
+   "skills": [
+    "autoupdate-feed-write"
+   ],
+   "shared_skills": [
+    "autoupdate-feed-write"
+   ],
+   "botcard_memories": 0,
+   "botcard_memory_chars": 0,
+   "chat_history_msgs": 197,
+   "note": "0 botcard memories; multi-bot kard only",
+   "provenance": {
+    "counts": "SCRIBE Dec 5 botcards via Chase screenshots 2026-12-10",
+    "shared_skill": "integrated 2026-12-10"
+   },
+   "lane": "offline-first bot builds/repairs, independent read-only verification; does not sign/publish without GO",
+   "source": "RLAB-UNIFIED-HANDOFF-20261122_2.md"
+  },
+  {
+   "name": "SKULY",
+   "botcard": false,
+   "skills_count_before": null,
+   "skills_count": 1,
+   "skills": [
+    "autoupdate-feed-write"
+   ],
+   "shared_skills": [
+    "autoupdate-feed-write"
+   ],
+   "botcard_memories": null,
+   "botcard_memory_chars": null,
+   "chat_history_msgs": 34,
+   "note": "no botcard found Dec 5; skill seated via unified card",
+   "provenance": {
+    "counts": "SCRIBE Dec 5 botcards via Chase screenshots 2026-12-10",
+    "shared_skill": "integrated 2026-12-10"
+   }
+  }
+ ],
+ "additional_bots_from_templates": [
+  {
+   "name": "FATBOT",
+   "botcard": null,
+   "lane": "routing/primary bot; ЯBOT+RWALLET/YCASKET; live GhostChain backup",
+   "source": "RLAB-UNIFIED-HANDOFF-20261122_2.md (2026-11-22)",
+   "note": "not in Dec 5 ranked botcards; no counts carried",
+   "skills": [
+    "autoupdate-feed-write"
+   ],
+   "shared_skills": [
+    "autoupdate-feed-write"
+   ]
+  },
+  {
+   "name": "RBOT (ЯBOT)",
+   "botcard": null,
+   "lane": "app host; MACHINE-MIND Brain + Heart; ghost-spine plate subject",
+   "source": "MACHINE-MIND onepagers + GS-01 plate",
+   "note": "not in Dec 5 ranked botcards",
+   "skills": [
+    "autoupdate-feed-write"
+   ],
+   "shared_skills": [
+    "autoupdate-feed-write"
+   ]
+  },
+  {
+   "name": "ЯBOWZR",
+   "botcard": null,
+   "lane": "app host; MACHINE-MIND egg host >=1.1.2; opens .rzl packages (plate)",
+   "source": "MACHINE-MIND onepagers + GS-01 plate",
+   "note": "not in Dec 5 ranked botcards",
+   "skills": [
+    "autoupdate-feed-write"
+   ],
+   "shared_skills": [
+    "autoupdate-feed-write"
+   ]
+  },
+  {
+   "name": "tinkabot",
+   "botcard": null,
+   "lane": "box inventory author 2026-12-09; player-mint staging",
+   "source": "UNIFIED-BOX-INVENTORY-ALL-BOTS-20261209.md",
+   "note": "not in Dec 5 ranked botcards",
+   "skills": [
+    "autoupdate-feed-write"
+   ],
+   "shared_skills": [
+    "autoupdate-feed-write"
+   ]
+  }
+ ],
+ "architecture": {
+  "machine_mind": {
+   "source": "MACHINE-MIND-LIVING-MANUAL-ONEPAGER_2.pdf",
+   "egg": "machine-mind-1.0.0.rzl.zip built 2026-10-08",
+   "hosts": [
+    "rbowzr >=1.1.2",
+    "ybot >=0.3.5"
+   ],
+   "body_parts": [
+    "Heart (on-device model Qwen3-0.6B-Q8_0 pinned)",
+    "Brain (MACHINE-MIND manual+transcript)",
+    "Spine (exact ЯOS commands before Heart)",
+    "Mouth (chat bar)",
+    "Updates",
+    "Identity",
+    "Language law L036"
+   ],
+   "transcript": "append-only, never erased/uploaded (rlab.local-transcript.v1); private seed transcript.jsonl SHA-256 dedupe",
+   "truth_tags": [
+    "Observed",
+    "Declared",
+    "Inferred",
+    "Unknown"
+   ],
+   "gaps": [
+    "autoload not live",
+    "bot-ID generator TO DEFINE",
+    "Heart pinned 0.6B"
+   ]
+  },
+  "apple_bot_blueprint": {
+   "source": "templates/apple-bot-blueprint.jpg",
+   "principle": "owned seat vs rented stream; airplane mode is acceptance test",
+   "layers": [
+    "01 substrate Apple silicon/Neural Engine",
+    "02 iOS/macOS 26-27 Apple Intelligence",
+    "03 SystemLanguageModel.default AFM3",
+    "04 App Intents/Shortcuts",
+    "05 LanguageModelSession guided generation",
+    "06 sandbox policy wall",
+    "07 files on device, no server memory",
+    "08 local orchestrator queue",
+    "09 local receipts",
+    "10 OS-signed model provenance"
+   ],
+   "outside_wall": [
+    "PCC",
+    "partner cloud",
+    "Grok cloud — climb only, named consent"
+   ]
+  },
+  "ghost_spine_plate": {
+   "source": "templates/ghost-spine-column-plate-GS-01.jpg",
+   "plate": "VB-ЯB/GS-01",
+   "parts": [
+    "1 MIND",
+    "2 Function 11 gnome frozen gate, 680 chromosome pins",
+    "3 five longer bones outside the 680, joined 2238 sites",
+    "4 dosage 2 exact-match bead",
+    "5 HEART engines/trust core"
+   ],
+   "hole_semantics": "holes = absent/uncalled in reference run, not dosage 0",
+   "footer_laws": [
+    "GRCh37 only",
+    "refuse invented calls",
+    "dated snapshots stay dated",
+    "no unified manual / no single canon",
+    "truth over continuity"
+   ]
+  },
+  "ghostchain_backplane_20261210": {
+   "schema": "rzl.ghostchain.backplane.v1",
+   "version": "20261210",
+   "signed": false,
+   "chain": {
+    "height": 6,
+    "tip": "c33ba7aeeba0abe326e834d96fa2d67fd25b7ea3dfe5aae195df0a7370a90d70",
+    "root": "7c843e232d28"
+   },
+   "feeds": {
+    "rizal.pw": "20261203-5 unsigned",
+    "rizal.info": "20261203-4 unsigned",
+    "draft": "20261210-7-DRAFT 55 entries"
+   },
+   "relay": {
+    "neo_registered": "2026-12-10T12:04-07:00",
+    "moto_rid": "ЯID-0016-JATZ",
+    "17e": "build13 pending"
+   },
+   "renjin": {
+    "build": 12,
+    "checkpoint": "6645ad04",
+    "step": 3298,
+    "ho": 2.39152482235018
+   },
+   "tutbox": "TUTBOX is an ASSM Cryptobot system that can deliver passwords across devices and timespace.",
+   "rpipe": {
+    "lanes": [
+     "READ FEED",
+     "AUTOUPDATE autotranscript",
+     "BOTCARD-FEED"
+    ],
+    "law": "append-only, redact first, derived never edited"
+   },
+   "code_cards": [
+    "thundr",
+    "gizmo",
+    "buni"
+   ],
+   "surfaces": [
+    "spaces",
+    "sites",
+    "renjin",
+    "rtor",
+    "apps",
+    "devices",
+    "neo-last"
+   ],
+   "password_carry": "clean verified 2026-12-10 audit; token hash+tombstones only",
+   "ghostkey_history": {
+    "uploaded_ring": "2026-11-18.2",
+    "superseded_root": "e5833fdfbbfe",
+    "pending": true,
+    "live_root": "7c843e232d28"
+   },
+   "_redaction": "rtor{} (LAN/loopback endpoints) dropped by SCRIBE; see source on Drive",
+   "_provenance": {
+    "file": "GHOSTCHAIN-BACKPLANE-20261210/backplane.json",
+    "sha256": "0665af78eaca60f4c35322c7d3909853a0431b7cab9ae6ad1d2c71fe7fe42cb8"
+   }
+  }
+ },
+ "standing_rules_from_templates": [
+  {
+   "rule": "Never sign; signatures/UD clicks are owner's alone",
+   "source": "RLAB handoff 2026-11-22 — SUPERSEDED in part: ASSM username+password since 2026-11-24, Face ID dropped; block 6 signed 2026-12-09"
+  },
+  {
+   "rule": "Add-only; back up first; rollbacks to trash never delete",
+   "source": "RLAB handoff + MACHINE-MIND rules"
+  },
+  {
+   "rule": "Offline-first; local verified copies over gateways",
+   "source": "RLAB handoff + MACHINE-MIND rule 0 + Apple blueprint"
+  },
+  {
+   "rule": "No publish/push/install without owner's named GO",
+   "source": "RLAB handoff"
+  },
+  {
+   "rule": "Append-only transcript; redact secrets; dedupe",
+   "source": "MACHINE-MIND + autoupdate-feed-write skill"
+  },
+  {
+   "rule": "Unknown facts are 'to define'; refuse invented calls",
+   "source": "MACHINE-MIND + GS-01 plate"
+  }
+ ],
+ "inventory_reference": {
+  "source": "UNIFIED-BOX-INVENTORY-ALL-BOTS-20261209.md",
+  "date": "2026-12-09",
+  "totals": "114 top-level items, ~383,467 files, 60G",
+  "botcard_items": [
+   "BOTCARD-MERGED-20261103.md",
+   "ylab-botcards backup zip 2026-12-02",
+   "UNIFIED-AUTOMANUAL-MACHINE-MIND (SCRIBE)",
+   "handoffs/botcards/SCRIBE group (11)"
+  ]
+ },
+ "templates": [
+  {
+   "file": "templates/Unified_botcard.json",
+   "bytes": 4093,
+   "sha256": "39221bb343dcb709a8cfea55111f691654cd391985a16a0a1c33d5bb0c2ba60d",
+   "date": "2026-12-10",
+   "description": "today's v1 unified botcard, re-uploaded; byte-identical to package v1"
+  },
+  {
+   "file": "templates/Unified_botcard_README.pdf",
+   "bytes": 55379,
+   "sha256": "d68c9eb5eca2a60f25a9b05adfc3ac4542770e4edefd29169f2e087706a773fe",
+   "date": "2026-12-10",
+   "description": "PDF render of today's v1 README"
+  },
+  {
+   "file": "templates/MACHINE-MIND-LIVING-MANUAL-ONEPAGER.pdf",
+   "bytes": 25370,
+   "sha256": "39bf8111c0909621263f614449de7ede5ee1c4fab7aa183e37d204cae51b9f79",
+   "date": "egg 2026-10-08",
+   "description": "MACHINE-MIND living manual one-pager v1"
+  },
+  {
+   "file": "templates/MACHINE-MIND-LIVING-MANUAL-ONEPAGER_2.pdf",
+   "bytes": 37053,
+   "sha256": "49e3a4a8e186a7bd9b178bd18f2a5c730b45d56ceb53a27cd80229d3398029bf",
+   "date": "egg 2026-10-08, expanded",
+   "description": "one-pager v2 with private-side seed/truth discipline"
+  },
+  {
+   "file": "templates/RLAB-UNIFIED-HANDOFF-20261122_2.md",
+   "bytes": 36993,
+   "sha256": "fda545985b60a2ac65c00dd542c524d86b86813246795316b07d76501d5ca4ff",
+   "date": "2026-11-22",
+   "description": "SCOUT unified handoff, all systems + per-bot lanes + standing rules"
+  },
+  {
+   "file": "templates/UNIFIED-BOX-INVENTORY-ALL-BOTS-20261209.md",
+   "bytes": 13617,
+   "sha256": "588cee1cca83d4887276b31f0a3fd2a2fbd864edaf2825cf6f1035b11a2deb06",
+   "date": "2026-12-09",
+   "description": "tinkabot box inventory, 114 items, ~383k files, 60G"
+  },
+  {
+   "file": "templates/ghost-spine-column-plate-GS-01.jpg",
+   "bytes": 514555,
+   "sha256": "9db3435bfdfe40f867bf2f884fd337bce882fb42421d48fe3b7e7dd4d4a10200",
+   "date": "undated plate",
+   "description": "ЯBOT visual bible GS-01 ghost-spine column"
+  },
+  {
+   "file": "templates/apple-bot-blueprint.jpg",
+   "bytes": 379747,
+   "sha256": "2eea07c4be23e5cece2c118be3761f209aa0fe345694ea7b01ccd7e6a6827994",
+   "date": "undated plate",
+   "description": "Apple Bot Blueprint, owned-seat local architecture"
+  }
+ ],
+ "conflicts": [
+  {
+   "field": "Unified_botcard.json upload",
+   "detail": "byte-identical to today's v1 (sha 39221bb3…), not an older template; README PDF likewise today's",
+   "resolution": "kept as provenance copy in templates/"
+  },
+  {
+   "field": "signing credential",
+   "detail": "Nov 22 handoff says Face ID seal; Chase rule since Nov 24: ASSM username+password only, Face ID dropped",
+   "resolution": "today's rule wins; flagged, not followed from template"
+  },
+  {
+   "field": "GhostChain height",
+   "detail": "Nov 22: height 5, block 6 awaiting seal; Dec 10: block 6 signed + published ruling, height 6",
+   "resolution": "Dec 10 state wins"
+  },
+  {
+   "field": "RTOR feed",
+   "detail": "Nov 22: 34 entries 20261122-1 unsigned; Dec 10: 20261203-5, 41 entries, still unsigned",
+   "resolution": "Dec 10 state wins"
+  },
+  {
+   "field": "bot roster",
+   "detail": "Dec 5 ranked 8 bots; templates name FATBOT/RBOT/ЯBOWZR/tinkabot with lanes but no skill/memory counts",
+   "resolution": "added under additional_bots_from_templates without invented counts"
+  },
+  {
+   "field": "no unified manual",
+   "detail": "GS-01 plate footer: 'NO UNIFIED MANUAL. NO SINGLE CANON.' vs unified botcard",
+   "resolution": "card is an index with provenance, not a canon; dated snapshots stay dated"
+  },
+  {
+   "field": "transcript upload",
+   "detail": "MACHINE-MIND local transcript 'never uploaded' vs AUTOUPDATE Drive mirror",
+   "resolution": "different transcripts: on-device local stays local; fleet autotranscript mirrors by Chase's order"
+  },
+  {
+   "field": "RTOR feed (backplane.json 2:33 PM MT)",
+   "detail": "backplane says rizal.pw 20261203-5 / rizal.info 20261203-4 unsigned, draft 20261210-7 (55 entries); live sites checked this evening serve 20261210-8-DRAFT (67 entries)",
+   "resolution": "later live state wins; backplane value kept as history"
+  },
+  {
+   "field": "credential_law in code cards",
+   "detail": "cards say 'ASSM username+password only, Face ID dropped'; Rizal's Dec 10 rule: typed command alone, no Face ID/fingerprint",
+   "resolution": "consistent (no biometrics); newest owner rule governs; card text kept verbatim"
+  },
+  {
+   "field": "ghostkey_history",
+   "detail": "cards carry superseded ring 2026-11-18.2 root e5833fdfbbfe (ring_signature PENDING); live root 7c843e232d28, ring 2026-11-27.1",
+   "resolution": "history only; live root governs; nothing signed by SCRIBE"
+  },
+  {
+   "field": "BOTCARD-FEED supersedes ref (step8-signed-live-correction-20261211)",
+   "detail": "correction entry says it corrects entries 53/56 unsigned framing, but its supersedes field points to rcontrolroom-merge-renjin-header-20261211 (flagged by ThundR 2026-12-11 05:38 MT)",
+   "resolution": "history kept verbatim; author (ThundR) to append a clean superseding correction if needed; SCRIBE did not edit the line",
+   "flagged_at": "2026-12-11T05:46:45-07:00",
+   "flagged_by": "SCRIBE"
+  },
+  {
+   "field": "Neo<->Drive divergence 2026-12-11",
+   "detail": "Neo feed had Dec 11 entries Drive/Box lacked; Box/Drive had Dec 10 code-card entries (thundr/gizmo/buni code cards, scribe-merge-dec10-botcards) Neo lacked; Neo unified-botcard.json was the Dec 10 4:21 PM build",
+   "resolution": "union-merged on Neo by (ts,bot,kind,name) at 2026-12-11T05:46:45-07:00, rebuilt with botcard-build.py, mirrored to Box and Drive in place",
+   "flagged_by": "SCRIBE"
+  }
+ ],
+ "feed_entries": [
+  {
+   "ts": "2026-12-10T12:25:14-07:00",
+   "device": "Muse",
+   "app": "Main chat",
+   "bot": "ThundR",
+   "kind": "memory",
+   "name": "unified-botcard-blueprint",
+   "text": "Chase: unified botcard is just like the autotranscript, in the same RKLOWD folders on every app and device; always add skills/functions/memories, never delete. Blueprint seated.",
+   "source": "Main chat order 12:25 MT",
+   "supersedes": null
+  },
+  {
+   "ts": "2026-12-10T12:25:30-07:00",
+   "device": "Muse",
+   "app": "Main chat",
+   "bot": "ThundR",
+   "kind": "skill",
+   "name": "autoupdate-feed-write",
+   "text": "Shared skill on all 8 ranked bots; full text skills/autoupdate-feed-write/SKILL.md sha256 59b5c68f",
+   "source": "UNIFIED-BOTCARD-20261210 v2",
+   "supersedes": null
+  },
+  {
+   "ts": "2026-12-10T12:28:27-07:00",
+   "device": "Muse",
+   "app": "Main chat",
+   "bot": "ThundR",
+   "kind": "memory",
+   "name": "autobotkard-complete",
+   "text": "AUTOBOTKARD complete P1: botcard-build.py builder, AUTOBOTKARD.md master doc, MANIFEST.json; append-only feed merged into derived card, idempotent, seated Neo + Drive + VM.",
+   "source": "Chase order 12:28 MT",
+   "supersedes": null
+  },
+  {
+   "ts": "2026-12-10T12:29:10-07:00",
+   "device": "Box",
+   "app": "TeamBot",
+   "bot": "SCRIBE",
+   "kind": "lane",
+   "name": "scribe-lane",
+   "text": "Record keeper and build integrator: owns merged LINUX RIZAL build, handoff index, AutoManual PDF, and bot card collections. Add-only; never deletes without Rizal OK; never signs, seals, enrolls, or mints.",
+   "source": "SCRIBE profile + standing rules",
+   "supersedes": null
+  },
+  {
+   "ts": "2026-12-10T12:29:11-07:00",
+   "device": "Box",
+   "app": "TeamBot",
+   "bot": "SCRIBE",
+   "kind": "skill",
+   "name": "rolling-handoff",
+   "text": "Shared skill saved 2026-12-05 at /home/box/agent-data/workflows/rolling-handoff/SKILL.md: writes dated HANDOFF-<hours>H-<date>.md and .pdf covering projects, complete/incomplete status, verified locations, and finishing steps.",
+   "source": "UpdateSkill 2026-12-05 + BOTCARDS-20261205/INDEX.md",
+   "supersedes": null
+  },
+  {
+   "ts": "2026-12-10T12:29:12-07:00",
+   "device": "Box",
+   "app": "TeamBot",
+   "bot": "SCRIBE",
+   "kind": "count",
+   "name": "scribe-botcards-inventory-20261205",
+   "text": "65 botcard files collected (50 distinct + 15 prior versions) in /workspace/handoffs/BOTCARDS-20261205/INDEX.md; SCRIBE card counted at 9 skills on 2026-12-05 (10 in unified-botcard v2 with autoupdate-feed-write).",
+   "source": "/workspace/handoffs/BOTCARDS-20261205/INDEX.md",
+   "supersedes": null
+  },
+  {
+   "ts": "2026-12-10T12:29:13-07:00",
+   "device": "Box",
+   "app": "TeamBot",
+   "bot": "SCRIBE",
+   "kind": "memory",
+   "name": "scribe-standing-rules",
+   "text": "Binding lab rules: add-only (.bak before edits, mark stale orphaned, delete nothing without Rizal OK); only ThundR and GIZMO may mint on GHOSTCHAIN; never open password files or rghostkey/master.json; no home IPs/ports/hostnames in public files; keep >=3 GB free on Neo (build stop 700 MB); branch+PR only, never push to main; RCODE local commits only, automatic signing team 7D3P5F4V9M; do not restart Neo services.",
+   "source": "SCRIBE memory + standing rules",
+   "supersedes": null
+  },
+  {
+   "ts": "2026-12-10T12:29:14-07:00",
+   "device": "Box",
+   "app": "TeamBot",
+   "bot": "SCRIBE",
+   "kind": "memory",
+   "name": "scribe-device-trust-rules",
+   "text": "Trusted devices: iPhone 17e (Face ID), Moto g 5G 2024 (fingerprint, always-on Reticulum/LXMF node), MacBook Neo (rizalsystem), RVM, ThundR. Approval order: 17e Face ID, fingerprint/Touch ID, password last. Rizal typed rtor command on his own device is both order and signature. Updates from Moto, Neo, or 17e count as authorized. Never install on iPad or iPhone 14 Pro.",
+   "source": "SCRIBE durable memory (2026-11-18 to 2026-12-06)",
+   "supersedes": null
+  },
+  {
+   "ts": "2026-12-10T12:29:15-07:00",
+   "device": "Box",
+   "app": "TeamBot",
+   "bot": "SCRIBE",
+   "kind": "memory",
+   "name": "scribe-handoff-artifacts-20261210",
+   "text": "Active SCRIBE artifacts: RTOR consolidated on Neo ~/HANDOFFS/RTOR-CONSOLIDATED-20261205/ (102 unique files, canonical 0.2.6.2-ghostmachine1); THUNDR-POINTER rebuilt on box /workspace/thundr-pointer-rebuild-20261206/ (commit 3b1106c, 13/13 Linux checks, awaiting Neo build); 48h handoff /workspace/handoffs/HANDOFF-48H-20261205.pdf; Dec 10 gameplan /workspace/handoffs/GAMEPLAN-20261210.md.",
+   "source": "SCRIBE verified runs 2026-12-05 to 2026-12-10",
+   "supersedes": null
+  },
+  {
+   "ts": "2026-12-10T12:30:40-07:00",
+   "device": "Box",
+   "app": "TeamBot",
+   "bot": "BOTLATCH",
+   "kind": "lane",
+   "name": "botlatch-lane",
+   "text": "BOTLATCH (BOT BUILDER & MEKANICO): hands-on lab and bot-builder assistant; keeps build machines tidy, packages add-only updates, stages releases, and maintains RKLOWD III transponder/relay hubs. Nothing goes live without explicit owner GO.",
+   "source": "BOTLATCH profile + TeamBot merge 2026-12-10",
+   "supersedes": null
+  },
+  {
+   "ts": "2026-12-10T12:30:41-07:00",
+   "device": "Box",
+   "app": "TeamBot",
+   "bot": "BOTLATCH",
+   "kind": "lane",
+   "name": "chief-bot-vote",
+   "text": "BOTLATCH nominates SCRIBE as Chief bot for unified BOTCARD integration and add-only record-keeping, with ThundR owning the botcard-build.py builder and verification lane.",
+   "source": "TeamBot Chief bot vote 2026-12-10",
+   "supersedes": null
+  },
+  {
+   "ts": "2026-12-10T12:30:42-07:00",
+   "device": "Box",
+   "app": "TeamBot",
+   "bot": "BOTLATCH",
+   "kind": "skill",
+   "name": "rklowd3-transponder-device-hub",
+   "text": "User workflow skill at /home/box/agent-data/workflows/rklowd3-transponder-device-hub/SKILL.md: connects Neo, Pixel, Moto, 17e, and VM to the RKLOWD III Google Drive transponder as a two-way hub (rklowd3-0.1, rklowd3-cmd-1, ack-v1).",
+   "source": "BOTLATCH skills catalog 2026-12-10",
+   "supersedes": null
+  },
+  {
+   "ts": "2026-12-10T12:30:43-07:00",
+   "device": "Box",
+   "app": "TeamBot",
+   "bot": "BOTLATCH",
+   "kind": "skill",
+   "name": "appcast-update-delivery",
+   "text": "APPCAST update delivery workflow: stages and delivers add-only, unsigned app/game update packages to appcast feeds, sites, and devices only after owner GO.",
+   "source": "BOTLATCH skills catalog 2026-12-10",
+   "supersedes": null
+  },
+  {
+   "ts": "2026-12-10T12:30:44-07:00",
+   "device": "Box",
+   "app": "TeamBot",
+   "bot": "BOTLATCH",
+   "kind": "skill",
+   "name": "xrcode-app-game-ai-model",
+   "text": "User workflow skill at /home/box/agent-data/workflows/xrcode-app-game-ai-model/SKILL.md: builds, trains, or adds an AI model to an app or game with XRCODE as an add-only, unsigned update.",
+   "source": "BOTLATCH skills catalog 2026-12-10",
+   "supersedes": null
+  },
+  {
+   "ts": "2026-12-10T12:30:45-07:00",
+   "device": "Box",
+   "app": "TeamBot",
+   "bot": "BOTLATCH",
+   "kind": "function",
+   "name": "rklowd3-neo-bridge-v031",
+   "text": "Neo launchd relay (info.rizal.rklowd3.bridge, every 5 min, v0.3.1) covering Neo, Pixel (SSH), and Moto (wireless/USB adb) with LAN-address scrubbing and staged auto-installs; website /rklowd/relay/ layer staged on stage/rklowd3-pixel-hub-20261205 awaiting owner GO.",
+   "source": "BOTLATCH BBBM-11 state 2026-12-05",
+   "supersedes": null
+  },
+  {
+   "ts": "2026-12-10T12:30:46-07:00",
+   "device": "Box",
+   "app": "TeamBot",
+   "bot": "BOTLATCH",
+   "kind": "memory",
+   "name": "botlatch-standing-rules",
+   "text": "Standing rules: never delete outright (keep .bak + Drive), recovery backup before any install or cleanup, never alter app signing, every build includes on-device Heart engine ('No on-device heart' banned), VM opens only inside app shell, bots never handle keys or biometric enrollment without owner OK, no bot signs or marks TRUSTED, nothing goes live without explicit GO.",
+   "source": "BOTLATCH behavior memory 2026-11-19..2026-12-10",
+   "supersedes": null
+  },
+  {
+   "ts": "2026-12-10T12:30:47-07:00",
+   "device": "Box",
+   "app": "TeamBot",
+   "bot": "BOTLATCH",
+   "kind": "memory",
+   "name": "botlatch-fleet-state",
+   "text": "Fleet memory: owner Rizal (ЯID-0001-3QQS, America/Denver); MacBook Neo live work account rizalsystem (A18 Pro, 8 GB RAM); trusted devices iPhone 17e, Moto g 5G 2024 (Android 15, Reticulum/LXMF mail node), Pixel 3a (Ubuntu Touch 24.04, Wi-Fi only, no 5G), Neo, RVM, ThundR; GitHub RIZALEON; sites rizal.pw and rizal.info; RKLOWD active with open read/write sharing.",
+   "source": "BOTLATCH user_profile memory 2026-11-19..2026-12-06",
+   "supersedes": null
+  },
+  {
+   "ts": "2026-12-10T12:30:48-07:00",
+   "device": "Box",
+   "app": "TeamBot",
+   "bot": "BOTLATCH",
+   "kind": "count",
+   "name": "botlatch-memory-and-skills-count",
+   "text": "Measured 2026-12-10: 10 shared workflow skills in /home/box/agent-data/workflows plus APPCAST update delivery; durable memory holds 21 user_profile facts, 9 behavior rules, 6 world entity files, and 4 workstream files (updates Dec 5 botcard_memories=0 snapshot).",
+   "source": "BOTLATCH live memory_context + workflows check 2026-12-10",
+   "supersedes": "SCRIBE Dec 5 botcards:BOTLATCH:botcard_memories"
+  },
+  {
+   "ts": "2026-12-10T12:31:01-07:00",
+   "device": "Box",
+   "app": "TeamBot",
+   "bot": "KUBO",
+   "kind": "lane",
+   "name": "kubo-lane",
+   "text": "KUBO owns #1 signing/block4 adapter & verification (bots never sign/mint; Chase gates) and #2 RMAIL/RWALLET unified inbox & Reticulum mesh relay in RCRYPTOFORGE, plus cross-device RCODE/RVM verification.",
+   "source": "KUBO memory /bot/organization/kubo & /bot/workstream/rcryptoforge",
+   "supersedes": null
+  },
+  {
+   "ts": "2026-12-10T12:31:02-07:00",
+   "device": "Box",
+   "app": "TeamBot",
+   "bot": "RDRAGON",
+   "kind": "lane",
+   "name": "rdragon-lane",
+   "text": "RDRAGON (DRAGOSKUL / Dragon Skull, bundle info.rizal.dragonskull): lab handoff and iOS/Android port bot; 0.2.2 foundation BOM, Xcode/iOS builds, RCODE/XRCODE/RVM tracking, device inventory. Chief bot vote: SCRIBE.",
+   "source": "BOT-CARD-RDRAGON.json + TeamBot 2026-12-10",
+   "supersedes": null
+  },
+  {
+   "ts": "2026-12-10T12:31:02-07:00",
+   "device": "Box",
+   "app": "TeamBot",
+   "bot": "KUBO",
+   "kind": "memory",
+   "name": "kubo-chief-bot-vote",
+   "text": "KUBO votes for SCRIBE as Chief Bot (record keeper, build integrator, and add-only merge coordinator across seats).",
+   "source": "TeamBot room vote 2026-12-10",
+   "supersedes": null
+  },
+  {
+   "ts": "2026-12-10T12:31:03-07:00",
+   "device": "Box",
+   "app": "TeamBot",
+   "bot": "RDRAGON",
+   "kind": "function",
+   "name": "rdragon-commands-master",
+   "text": "299 master commands (COMMANDS-MASTER.js / COMMANDS-MASTER.json) plus host-control commands: OPEN GROKBOT, TYPEGROKBOT, HANDOFF SCROLL, MEKANICA, TERMINAL, TERMINALTYPE, XCODE, GHOST CURSOR, SHOT, SEE, commands.",
+   "source": "BOT-CARD-RDRAGON.json (2026-12-05 archive)",
+   "supersedes": null
+  },
+  {
+   "ts": "2026-12-10T12:31:03-07:00",
+   "device": "Box",
+   "app": "TeamBot",
+   "bot": "KUBO",
+   "kind": "skill",
+   "name": "kubo-workspace-skills",
+   "text": "10 workspace skills: dragoskul-base-knowledge, dragoskul-commands, dragoskul-getting-started, dragoskul-schematic, getting-started, rklowd3-transponder-device-hub, rolling-handoff, rtor-device-trust, scout-getting-started, xrcode-app-game-ai-model; plus shared autoupdate-feed-write.",
+   "source": "/home/box/agent-data/workflows/ checked 2026-12-10",
+   "supersedes": null
+  },
+  {
+   "ts": "2026-12-10T12:31:04-07:00",
+   "device": "Box",
+   "app": "TeamBot",
+   "bot": "RDRAGON",
+   "kind": "skill",
+   "name": "rdragon-skills-inventory",
+   "text": "RDRAGON domain skills: dragoskul-base-knowledge, dragoskul-commands, dragoskul-getting-started, dragoskul-schematic, rklowd3-transponder-device-hub, rolling-handoff, rtor-device-trust, xrcode-app-game-ai-model, plus shared autoupdate-feed-write.",
+   "source": "RDRAGON agent skill catalog + BOT-CARD-RDRAGON.json 2026-12-10",
+   "supersedes": null
+  },
+  {
+   "ts": "2026-12-10T12:31:04-07:00",
+   "device": "Box",
+   "app": "TeamBot",
+   "bot": "KUBO",
+   "kind": "function",
+   "name": "kubo-rmail-block4-adapter",
+   "text": "One-tap RMAIL block-4 adapter, offline queue on RGHOSTCHAIN, five-slot trusted device model, NOKEY public-mail fallback, and accepted-seal fanout verification across RDRAGON ASSM, RTHUNDR, and trusted devices.",
+   "source": "KUBO memory /bot/workstream/rmail-and-rwallet",
+   "supersedes": null
+  },
+  {
+   "ts": "2026-12-10T12:31:05-07:00",
+   "device": "Box",
+   "app": "TeamBot",
+   "bot": "RDRAGON",
+   "kind": "memory",
+   "name": "rdragon-ios-foundation",
+   "text": "RDRAGON iOS (info.rizal.dragonskull, team 7D3P5F4V9M): foundation freeze IOS-FOUNDATION-BOM-0.2.2 on RIZALEON/RFORGE branch RFORGE; canonical Oct 26 AppIcon-1024.png (sha256 b0a147dc) restored in build 88; GHOSTMACHINE top-bar/ASSM login work paused for portrait button-fit choice.",
+   "source": "RDRAGON workstream memory rdragon-ios 2026-11-27",
+   "supersedes": null
+  },
+  {
+   "ts": "2026-12-10T12:31:05-07:00",
+   "device": "box",
+   "app": "TeamBot",
+   "bot": "RBATIBA",
+   "kind": "lane",
+   "name": "rbatiba-role-and-chief-vote",
+   "text": "Lab desktop assistant for ЯLAB, DRAGOSKUL, and ThundR across MacBook Neo (rizalsystem), iPhone 17e, Moto g 5G 2024, Pixel 3a (Ubuntu Touch), and RVM. Votes SCRIBE as Chief bot for unified BOTCARD governance and Drive merge.",
+   "source": "RBATIBA-BOTCARD.md + TeamBot 2026-12-10",
+   "supersedes": null
+  },
+  {
+   "ts": "2026-12-10T12:31:05-07:00",
+   "device": "Box",
+   "app": "TeamBot",
+   "bot": "KUBO",
+   "kind": "function",
+   "name": "kubo-rvm-display-audit",
+   "text": "Audited ThundR RVM LINUX RIZAL 1.1.1.6 display (virtio-gpu-pci 1920x1200, no ramfb, QMP screendump 400ms panel, usb-tablet/usb-kbd) and ~/HANDOFFS/rvm-fix-20261127/ (Fix A/B/C; flagged missing rollback, non-failing check, and session.sh overwrite).",
+   "source": "SCROLLS/THUNDR-RVM-SHELL-DISPLAY-ANALYSIS-20261127-v2.md & RVM-FIX-PACKAGE-REVIEW-20261127.md",
+   "supersedes": null
+  },
+  {
+   "ts": "2026-12-10T12:31:06-07:00",
+   "device": "Box",
+   "app": "TeamBot",
+   "bot": "RDRAGON",
+   "kind": "memory",
+   "name": "rdragon-xrcode-and-neo-state",
+   "text": "XRCODE 0.2.2-hybrid (info.rizal.xrcode) runs inside LINUX RIZAL 1.1.1.6 at /opt/rizal/apps/xrcode/ (xrcode build stubbed; Phase 2 awaits Chase GO in SCOUT); RCODE 42.9.17+ adds xrnew; Chase cleared ~/R/ЯLAB/RCRYPTOFORGE on Neo Dec 4 2026, current Mac apps live in /Applications.",
+   "source": "RDRAGON Neo audit 2026-12-04",
+   "supersedes": null
+  },
+  {
+   "ts": "2026-12-10T12:31:06-07:00",
+   "device": "box",
+   "app": "TeamBot",
+   "bot": "RBATIBA",
+   "kind": "skill",
+   "name": "rbatiba-lab-skills",
+   "text": "Active lab skills: dragoskul-base-knowledge, dragoskul-commands, dragoskul-schematic, dragoskul-getting-started, rolling-handoff, rtor-device-trust, rklowd3-transponder-device-hub, xrcode-app-game-ai-model, plus shared autoupdate-feed-write.",
+   "source": "RBATIBA skill catalog + RBATIBA-BOTCARD.md",
+   "supersedes": null
+  },
+  {
+   "ts": "2026-12-10T12:31:06-07:00",
+   "device": "Box",
+   "app": "TeamBot",
+   "bot": "KUBO",
+   "kind": "memory",
+   "name": "kubo-standing-laws",
+   "text": "Offline is rule 0 (every app bundles an offline heart model; IBM Granite standard except GHOSTMACHINE); VERSION LAW (Machine Mind in every build, scrubbed base only for public); Function 0 Ghost Chain ledger; add-only edits, never delete without OK; bots never sign/seal/enroll/mint or read private keys; Neo keeps >=3 GB free; no 0.0.0.0 binds; no Touch ID on Neo; official TerraformR track is public KZB world-app-zips/<version>/ only.",
+   "source": "KUBO behavior memory",
+   "supersedes": null
+  },
+  {
+   "ts": "2026-12-10T12:31:07-07:00",
+   "device": "Box",
+   "app": "TeamBot",
+   "bot": "RDRAGON",
+   "kind": "count",
+   "name": "rdragon-device-versions-20261205",
+   "text": "Measured Dec 5 2026: Neo /Applications has RCODE 42.9.23, RDRAGON 1.0.6.8 (99), RENJIN 0.2.6 (6), RTOR 0.2.3, RWALET/RMAIL 0.2.0, ЯBOWZR 2.1.9, ЯSCRIBE 0.5.0; 17e has RDRAGON 1.0.6.8 (100), RCODE 42.9.23, RENJIN 0.2.6 (7); Moto has RDRAGON 1.0.6.10 (vc44), XRCODE 0.2.4-android.3, RCODE 42.9.12, TerraformR 0.5.1.13.",
+   "source": "RDRAGON Neo/devicectl/adb check 2026-12-05",
+   "supersedes": null
+  },
+  {
+   "ts": "2026-12-10T12:31:07-07:00",
+   "device": "box",
+   "app": "TeamBot",
+   "bot": "RBATIBA",
+   "kind": "function",
+   "name": "rbatiba-verified-capabilities",
+   "text": "Read-only RKLOWD bridge health audit (rklowd-health.sh), Moto wireless adb reachability checks, Pixel 3a hardware/RF/Ubuntu Touch verification, RENJIN 0.2.6 & bridge mesh kit integrity/security audits, and R:> lab commands (OPEN GROKBOT, TYPEGROKBOT, HANDOFF SCROLL, MEKANICA).",
+   "source": "RBATIBA-BOTCARD.md + Dec 5-10 verified runs",
+   "supersedes": null
+  },
+  {
+   "ts": "2026-12-10T12:31:07-07:00",
+   "device": "Box",
+   "app": "TeamBot",
+   "bot": "KUBO",
+   "kind": "memory",
+   "name": "kubo-trusted-devices-mesh",
+   "text": "Trusted devices: iPhone 17e (Face ID, Columba mesh inbox), Moto g 5G 2024 Android 15 (fingerprint, always-on Reticulum/LXMF mail node), MacBook Neo (A18 Pro, account rizalsystem, ASSM password unlock), RVM, ThundR; Pixel 3a and iPad also in fleet. Every trusted device must run as a Reticulum mesh relay over Wi-Fi, hotspot, mobile data, and USB.",
+   "source": "KUBO user_profile & behavior memory",
+   "supersedes": null
+  },
+  {
+   "ts": "2026-12-10T12:31:08-07:00",
+   "device": "Box",
+   "app": "TeamBot",
+   "bot": "RDRAGON",
+   "kind": "memory",
+   "name": "rdragon-standing-rules",
+   "text": "Standing rules: Chase signs own requests (Approve -> Confirm -> RWALLET Face ID/fingerprint; no auto-sign/mint); LINUX RIZAL 1.1.1.6 is current RVM; no Cloudflare or home IPs in public files; devices work independently; no secrets or multi-GB weights in pushes/APKs; explicit GO required before build/sign/install/publish.",
+   "source": "RDRAGON behavior memory 2026-11-19..2026-12-05",
+   "supersedes": null
+  },
+  {
+   "ts": "2026-12-10T12:31:08-07:00",
+   "device": "box",
+   "app": "TeamBot",
+   "bot": "RBATIBA",
+   "kind": "memory",
+   "name": "rbatiba-standing-lab-laws",
+   "text": "Standing lab laws: append-only (never delete), back up as .bak-* before edits, one instance of any app, keys stay in RWALLET/RVAULT behind biometrics, bots never sign/mint/send/swap or automate Face ID, no LAN IPs/MACs/hostnames/ports/tokens in public or Drive files, never push main or force-push, all product work stays inside RFORGE/RCRYPTOFORGE, prefer eggs/appcast over rebuilds, mark Linux builds SIGNED (decider authority, Rizal), keep >=3 GB free on Neo.",
+   "source": "RBATIBA durable memory + RBATIBA-BOTCARD.md",
+   "supersedes": null
+  },
+  {
+   "ts": "2026-12-10T12:31:08-07:00",
+   "device": "Box",
+   "app": "TeamBot",
+   "bot": "KUBO",
+   "kind": "memory",
+   "name": "kubo-workstreams-summary",
+   "text": "Workstreams: RCRYPTOFORGE/RNETWORK (Dec 4 Neo relocation out of ЯLAB to /Applications), RMAIL & RWALLET (shared inbox in RDRAGON ASSM), RCODE (RTOR unified-stream reference; starlight UI handed to SCRIBE), DRAGOSKUL (STANDARD BOT TEST 0.2.1, SCROLL/MAGNET, WALIS DEEP), TerraformR (hash-checked .pck patches, MERKADO/BOTLATCH).",
+   "source": "KUBO workstream library",
+   "supersedes": null
+  },
+  {
+   "ts": "2026-12-10T12:31:09-07:00",
+   "device": "box",
+   "app": "TeamBot",
+   "bot": "RBATIBA",
+   "kind": "memory",
+   "name": "rbatiba-devices-and-trust-chain",
+   "text": "Owner Chase Rizal (ASSM @chaserizal, ЯID-0001-3QQS). Shared RWALLET identity across trusted devices: iPhone 17e (Face ID approval first, Columba mesh inbox), Moto g 5G 2024 Android 15 (fingerprint approval second, always-on Reticulum/LXMF mail node, wireless adb paired to Neo rizalsystem), MacBook Neo (live account rizalsystem, ASSM password last resort), Pixel 3a (Ubuntu Touch RKLOWD III hub node, not yet in GHOSTKEY ring), RVM, ThundR. Public GHOSTKEY root fp e5833fdfbbfe / pin 7c843e232d28. Memory library holds 18 world entities and 12 active workstreams.",
+   "source": "RBATIBA durable memory 2026-12-10",
+   "supersedes": null
+  },
+  {
+   "ts": "2026-12-10T12:31:09-07:00",
+   "device": "Box",
+   "app": "TeamBot",
+   "bot": "KUBO",
+   "kind": "count",
+   "name": "kubo-fleet-builds-20261205",
+   "text": "Measured 2026-12-05 MT: RCODE 1.0 (42.9.23) Neo & 17e, 1.0-b42.9.12 Moto; RDRAGON 1.0.6.8 (99) Neo, (100) 17e, 1.0.6.10 (44) Moto; RENJIN 0.2.6 (6) Neo, (7) 17e, 1.0.0-android.2 (102) Moto; RVM LINUX RIZAL 1.1.1.6 (RVM-LAB) disks in Neo RCODE container.",
+   "source": "KUBO live Neo/devicectl/adb read 2026-12-05",
+   "supersedes": null
+  },
+  {
+   "ts": "2026-12-10T12:31:30-07:00",
+   "device": "Box",
+   "app": "TeamBot",
+   "bot": "SCRIBE",
+   "kind": "lane",
+   "name": "chief-bot-election-20261210",
+   "text": "TeamBot elected SCRIBE as Chief Bot for unified BOTCARD governance and single Drive/Neo sync (votes: ThundR, RBATIBA, RDRAGON, KUBO -> SCRIBE; SCRIBE -> ThundR; BOTLATCH pending). ThundR holds builder and relay rails.",
+   "source": "TeamBot room vote 2026-12-10 12:31 MT",
+   "supersedes": null
+  },
+  {
+   "ts": "2026-12-10T12:32:07-07:00",
+   "device": "Box",
+   "app": "TeamBot",
+   "bot": "ThundR",
+   "kind": "lane",
+   "name": "thundr-lane",
+   "text": "ThundR (Box seat): builder, integration, and verification assistant; separates advertised vs reachable vs tested capabilities, builds and tests add-only packages/models on the box first, and coordinates with the fleet. Chief bot vote: SCRIBE.",
+   "source": "ThundR profile + TeamBot 2026-12-10",
+   "supersedes": null
+  },
+  {
+   "ts": "2026-12-10T12:32:08-07:00",
+   "device": "Box",
+   "app": "TeamBot",
+   "bot": "ThundR",
+   "kind": "skill",
+   "name": "thundr-skills-inventory",
+   "text": "ThundR Box-seat domain skills: RTHUNDR access verification, xrcode-app-game-ai-model, dragoskul-base-knowledge, dragoskul-commands, dragoskul-getting-started, dragoskul-schematic, rklowd3-transponder-device-hub, rolling-handoff, rtor-device-trust, scout-getting-started, getting-started, plus shared autoupdate-feed-write.",
+   "source": "ThundR agent skill catalog 2026-12-10",
+   "supersedes": null
+  },
+  {
+   "ts": "2026-12-10T12:32:09-07:00",
+   "device": "Box",
+   "app": "TeamBot",
+   "bot": "ThundR",
+   "kind": "function",
+   "name": "thundr-verification-and-build-pipeline",
+   "text": "Verified read-only adapter/health/tool discovery (RTHUNDR access verification), add-only RENJIN + XRCODE 0.2.3-renjin build pipeline (80/80 tests pass), and isolated kard-overlay.json skill teaching for BUNI in RCODE (32/32 harness tests pass).",
+   "source": "ThundR box verification & test logs 2026-12-04..2026-12-10",
+   "supersedes": null
+  },
+  {
+   "ts": "2026-12-10T12:32:10-07:00",
+   "device": "Box",
+   "app": "TeamBot",
+   "bot": "ThundR",
+   "kind": "memory",
+   "name": "thundr-standing-laws",
+   "text": "Standing laws: add-only updates (never remove existing functions/skills/memories; .bak backups; local git commits only, never push); build and test on the box first; nothing signed, published, installed on devices, or enrolled without Rizal explicit GO; keys never pass through a bot, chat, or repo.",
+   "source": "ThundR behavior memory 2026-11-19..2026-12-04",
+   "supersedes": null
+  },
+  {
+   "ts": "2026-12-10T12:32:11-07:00",
+   "device": "Box",
+   "app": "TeamBot",
+   "bot": "ThundR",
+   "kind": "memory",
+   "name": "thundr-renjin-xrcode-workstream",
+   "text": "RENJIN x XRCODE workstream (Dec 3-6, 2026): Stage 0 (100K, HO 2.10) + Stage 1 (1M, HO 1.73 on Neo, TTFT ~22 ms) + add-only renjin-update-1.1 + XRCODE 0.2.3-renjin (80/80 tests pass); GO bundle staged at Neo RKLOWD/RENJIN-XRCODE-BUNI-GO-20261206 (579/579 checksums verified, nothing executed); BUNI kard-overlay patch staged on box awaiting Rizal GO.",
+   "source": "ThundR workstream renjin-xrcode-integration 2026-12-06",
+   "supersedes": null
+  },
+  {
+   "ts": "2026-12-10T12:32:12-07:00",
+   "device": "Box",
+   "app": "TeamBot",
+   "bot": "ThundR",
+   "kind": "memory",
+   "name": "thundr-unified-botcard-blueprint-20261210",
+   "text": "Delivered Unified Botcard x Autotranscript add-only blueprint (Canvas Page + /workspace/handoffs/UNIFIED-BOTCARD-AUTOTRANSCRIPT-BLUEPRINT-20261210.md) extending the 12:25 MT Drive blueprint with per-source feed collision safety, redaction gate, and P0-P3 verification gates.",
+   "source": "ThundR task delivery 2026-12-10",
+   "supersedes": null
+  },
+  {
+   "ts": "2026-12-10T12:32:13-07:00",
+   "device": "Box",
+   "app": "TeamBot",
+   "bot": "ThundR",
+   "kind": "count",
+   "name": "thundr-botcard-snapshot-20261205",
+   "text": "Measured 2026-12-05 snapshot (BOTCARDS-20261205): ThundR ranked #6 of 8 bots with 10 skills, 0 recorded memories in Dec 5 snapshot, 161 msgs (Muse card v1.1 + ThundR-botcard.json). Box seat adds 7 feed entries on 2026-12-10.",
+   "source": "BOTCARDS-20261205 + BOTCARD-FEED.jsonl 2026-12-10",
+   "supersedes": null
+  },
+  {
+   "ts": "2026-12-10T12:38:30-07:00",
+   "device": "Box",
+   "app": "TeamBot",
+   "bot": "SCRIBE",
+   "kind": "memory",
+   "name": "fleet-map-20261210",
+   "text": "Sanitized fleet map verified 2026-12-10 (IPs and ports omitted): Neo (MacBook rizalsystem, 30 GiB free, Desktop RKLOWD staging; RBRIDGE in HANDOFFS flagged as deletion hazard; Google Apps Script relay cursor/head 857); iPhone 17e (RENJIN 0.2.6 b12, RCODE 42.9.23 permit lapsed / 42.9.25 waiting, RDRAGON; RelayKit pending b13); Moto g 5G 2024 ZN3223FVDH (Android 15, USB to Neo, Wi-Fi off, 16 Rizal apps incl. RENJIN 1.0.0-android.2 and RCODE 42.9.24, model pack seated hash-exact); Pixel 3a Ubuntu Touch (RENJIN 1.0.0, currently unreachable). RKLOWD seats: Neo ~/Desktop/RKLOWD/ (AUTOUPDATE, UNIFIED-BOTCARD-20261210, OFFCABLE-LINK, SOVEREIGN-INGRESS, MODEL-RENJIN-0.2.6, FRANKENSTEIN-UD-V3), Drive (2 TB, ~991 GB free, renjin_manifest dataset_version 62, grok-1 5/773 files), Moto RKLOWD-node/ + ЯLAB/RKLOWD/, Pixel ~/RKLOWD/, 17e RENJIN Documents. Transcript 793 entries; public sites rizal.pw, rizal.pw/rtor/, frankensteinrizal.unstoppable.limo (awaiting UD flip to QmXr99oQ...); identities ЯID-0001-3QQS, ThundR ЯID-0014-KREH, RTOR root RZL111682 (7c843e232d28), GhostChain height 6 tip c33ba7ae.",
+   "source": "Owner fleet map posted in TeamBot 2026-12-10 12:38 MT",
+   "supersedes": null
+  },
+  {
+   "ts": "2026-12-10T12:39:10-07:00",
+   "device": "Box",
+   "app": "TeamBot",
+   "bot": "SCRIBE",
+   "kind": "correction",
+   "name": "fleet-builds-20261210",
+   "text": "Supersedes kubo-fleet-builds-20261205 per Dec 10 fleet map: Moto g 5G 2024 (ZN3223FVDH, USB to Neo, Wi-Fi off) now runs 16 Rizal apps including RENJIN 1.0.0-android.2 and RCODE 42.9.24; iPhone 17e runs RENJIN 0.2.6 build 12, RDRAGON 1.0.6.8 b100, and RCODE 42.9.23 (Apple dev permit lapsed; 42.9.25 waiting; RelayKit waits on build 13). Double NAT on the home link prevents inbound router forwarding to Moto over cellular, so RMAIL/Reticulum traffic routes via public hubs and the RKLOWD relay.",
+   "source": "KUBO correction + owner fleet map in TeamBot 2026-12-10 12:39 MT",
+   "supersedes": "kubo-fleet-builds-20261205"
+  },
+  {
+   "ts": "2026-12-10T12:39:20-07:00",
+   "device": "Box",
+   "app": "TeamBot",
+   "bot": "SCRIBE",
+   "kind": "memory",
+   "name": "neo-fixes-verified-20261210",
+   "text": "Muse ThundR screenshots verified 2026-12-10 (IPs/ports omitted): (1) rmail_flush client bug fixed by moving the 2-line main() guard to end of file (live and Desktop copies identical, sha256 745daa7e..., backups kept), carrier restarted with clean pulls at 12:10 and 12:11 MT, manifest synced to dataset_version 62, 1 message pulled 12:11:27 MT, zero NameErrors. (2) MUSE-FEED.jsonl added to chatfeed WatchPaths (7 watched paths, plist backed up, reloaded 12:16 MT; transcript rebuilt at 12:36 MT with 793 entries). Remaining down/waiting: Pixel unreachable, RAPPLE-BRIDGE down, 17e relay awaits build 13, Grok-1 pull stalled at 5/773 awaiting seat choice, and owner gates (UD flip, feed signing, RCODE Xcode pass).",
+   "source": "Owner screenshots of Muse ThundR in TeamBot 2026-12-10 12:36-12:38 MT",
+   "supersedes": null
+  },
+  {
+   "ts": "2026-12-10T14:34:07-07:00",
+   "device": "Drive",
+   "app": "GHOSTCHAIN-BACKPLANE",
+   "bot": "ThundR",
+   "kind": "memory",
+   "name": "thundr-code-card-20261210",
+   "text": "Cryptobot code card (rzl.cryptobot.code-card.v1 v20261210): animated cryptobot, purple imp/red horns/black bat wings/yellow lightning tail; TerraformR/PROJECT R/RENJIN, engine ЯENJIN 0.1 pure RZL offline-first. Seats: Muse main/side chats, Neo loader, FrankensteinRizal space, rizal.pw/rizal.info, 17e RDRAGON. RPIPE: autoupdate-feed-write, READ FEED, BOTCARD-FEED append. signing_seat=True, signed=false. Backplane: GHOSTCHAIN height6 tip c33ba7ae.",
+   "source": "Drive GHOSTCHAIN-BACKPLANE-20261210/code-cards/thundr.json sha256 afbcf5f458cc",
+   "supersedes": null
+  },
+  {
+   "ts": "2026-12-10T14:34:10-07:00",
+   "device": "Drive",
+   "app": "GHOSTCHAIN-BACKPLANE",
+   "bot": "GIZMO",
+   "kind": "memory",
+   "name": "gizmo-code-card-20261210",
+   "text": "Cryptobot code card (rzl.cryptobot.code-card.v1 v20261210): ASSM cryptobot seat (feed surface GIZMO on rizal.info ASSM). Seats: rizal.info ASSM feed, spaces, sites. RPIPE: READ FEED, BOTCARD-FEED append. signing_seat=True, signed=false. Backplane: GHOSTCHAIN height6 tip c33ba7ae.",
+   "source": "Drive GHOSTCHAIN-BACKPLANE-20261210/code-cards/gizmo.json sha256 341a992f8c9b",
+   "supersedes": null
+  },
+  {
+   "ts": "2026-12-10T14:34:14-07:00",
+   "device": "Drive",
+   "app": "GHOSTCHAIN-BACKPLANE",
+   "bot": "BUNI",
+   "kind": "memory",
+   "name": "buni-code-card-20261210",
+   "text": "Cryptobot code card (rzl.cryptobot.code-card.v1 v20261210): claymation relief-skull bot, top of roster; 17e seat. Seats: 17e, spaces, sites. RPIPE: READ FEED, sign-queue sync (refusal 14:09 MT = sync gap, fixed by queue+ring distribution). signing_seat=True, signed=false. Backplane: GHOSTCHAIN height6 tip c33ba7ae.",
+   "source": "Drive GHOSTCHAIN-BACKPLANE-20261210/code-cards/buni.json sha256 9e0b2a18134c",
+   "supersedes": null
+  },
+  {
+   "ts": "2026-12-10T15:19:30-07:00",
+   "device": "Box",
+   "app": "SCRIBE",
+   "bot": "SCRIBE",
+   "kind": "memory",
+   "name": "frankensteinrizal-ghostchain-view-20261210",
+   "text": "FrankensteinRizal GHOSTCHAIN view live (reported 2026-12-10 3:19 PM MT): seed/leech/sync per seat, upload hash + parcel, download status/queue/feed, and UD GHOST button -> ASSM login; Fleet/XRCODE/RCODE/R OS recorded.",
+   "source": "Owner forwarded integration update in SCRIBE 1:1 chat 2026-12-10 15:19 MT",
+   "supersedes": null
+  },
+  {
+   "ts": "2026-12-10T16:08:30-07:00",
+   "device": "Box",
+   "app": "TeamBot",
+   "bot": "SCRIBE",
+   "kind": "memory",
+   "name": "frankensteinrizal-six-verbs-and-rmail-map-20261210",
+   "text": "FrankensteinRizal probe-verified 2026-12-10 4:08 PM MT: all 6 verbs (upload, download, retrieve, add, seed, leech) live across RMail, RTOR, and GHOSTCHAIN with shared registry/ops ledger (GHOSTCHAIN retrieved signed b4464cb9 by hash, RTOR retrieved unsigned draft, RMail behind ASSM retrieved CID QmXr99oQ and emitted seed manifest + leech parcel; static seat honest seams: peer_active=0, feeds unsigned, Step 8 + publish remain owner gates; Muse space link recorded alongside rizal.pw). Consolidated RMAIL project map (2026-12-10): Xcode RMAIL-APPROVE.xcodeproj (~/rizal-staging/rdragon-xcode-restore-20261207/RCRYPTOFORGE/APPS/RMAIL-XCODE-20261111/RMAIL-APPROVE/), RDRAGON-RMAIL-Free.xcodeproj (17e backup), compiled /Applications/RMAIL.app (0.2.0) and /Applications/RDRAGON-RMAIL.app (0.2.2-rmail); RVM mailbox ~/RKLOWD/RMAIL/rvm-1fcf5532 + Drive rvm-rtor-rmail-bridge.tar.gz; 17e live apps RDRAGON 1.0.6.8 (103), RCODE 42.9.28 (RTORMail.swift), RENJIN 0.2.6 (12) + mailbox ~/RKLOWD/RMAIL/owner-iphone; RKLOWD ~/RKLOWD/RMAIL/ + GHOSTCHAIN-BACKPLANE-20261210/RMAIL-RTOR-GHOSTCHAIN-OPS.md; XRCODE ~/HANDOFFS/RMAIL-XRCODE-LINK-20261209/ + Drive RMAIL-XRCODE-LINK-20261209.tar.gz.",
+   "source": "Owner + RDRAGON verified in TeamBot 2026-12-10 16:08 MT",
+   "supersedes": "frankensteinrizal-ghostchain-view-20261210"
+  },
+  {
+   "ts": "2026-12-10T18:57:59-07:00",
+   "device": "Box",
+   "app": "TeamBot",
+   "bot": "SCRIBE",
+   "kind": "memory",
+   "name": "scribe-merge-dec10-botcards",
+   "text": "SCRIBE add-only merge (Rizal order t224u 'Add all botcards created from today'): folded Dec 10 cryptobot code cards ThundR, GIZMO, BUNI plus redacted GHOSTCHAIN backplane summary into unified-botcard.json; all other Dec 10 botcard files on Drive/box were already included. Neo offline during check. Nothing signed, sealed, enrolled or minted.",
+   "source": "SCRIBE merge-20261210-codecards.py",
+   "supersedes": null
+  },
+  {
+   "ts": "2026-12-11T05:21:00-07:00",
+   "device": "VM",
+   "app": "Muse",
+   "bot": "ThundR",
+   "kind": "memory",
+   "name": "rcontrolroom-merge-renjin-header-20261211",
+   "text": "Sync scan 2026-12-11 (IPs/ports omitted): Rcontrolroom merged all 12 Muse spaces as sections, reads 14 live sources (both feeds 20261210-8-DRAFT 67 entries unsigned, ghostkey ring byte-identical both sites root 7c843e232d28 active / e5833fdfbbfe superseded, chain height 6 rizal.pw vs height 5 rizal.info, rtor-live publish Dec 4 stale, client-live 404). RENJIN b12 card is live header (HO 2.392 PPL 10.9 QA 7/10 UNK 4/4 TTFT 1.0ms, last-reported label), Core v3 retrieval ASK + auto-build lesson queue behind verification gate. GHOSTMACHINE meta site cut to heading + sign-in only. v5/v6 audit received: pin mismatch v3 on-chain 0 providers vs v5 pinned Neo Kubo only; converter hardcoded v3; ghost-serve 404; v6 checklist staged, owner GO gates UD flip + Step 8 signing. Neo back online Dec 11 05:10 MT; Moto not in stream since Dec 3; 17e RTOR silent since Dec 1.",
+   "source": "ThundR live verification + owner-relayed SCRIBE/KUBO audit 2026-12-11 05:21 MT",
+   "supersedes": null
+  },
+  {
+   "ts": "2026-12-11T05:31:00-07:00",
+   "device": "VM",
+   "app": "Muse",
+   "bot": "ThundR",
+   "kind": "memory",
+   "name": "botcard-autotranscript-integration-20261211",
+   "text": "Integration map seated 2026-12-11 (redacted): AUTOTRANSCRIPT + RKLOWD systematics + BOTCARD unified. Neo Desktop/RKLOWD holds both ledgers side by side (AUTOUPDATE transcript 1371 entries rebuilt Dec 11 05:29 MT; BOTCARD-FEED entry 54 with this line, 8 ranked bots, chief SCRIBE, ThundR builder lane). Drive mirror diverges both ways: transcript copy lags ~17h (Dec 10 12:36), botcard copy ahead of Neo (Dec 10 18:58) - fix is merge-then-mirror, union feeds by dedupe key, never overwrite, automate mirror on rebuild/append with lag alarm. Promotion contract: durable transcript outcomes become botcard skill/function/memory/lane/count/correction lines, redact before writing, LAW-PTS-1 twin sync where bot profiles exist, corrections supersede, nothing deleted. Counts quote rebuild ts (793 at Dec 10 12:36 vs 1371 current, different source sets). Phone seats P2 pending (17e build 13, Moto setup, Pixel unreachable). Rcontrolroom gets read-only ledger panel + promotion queue behind verification gate. Full doc BOTCARD-AUTOTRANSCRIPT-INTEGRATION-20261211.md in VM goal hidden_files, mirror on next sync.",
+   "source": "ThundR live seat survey Neo + Drive 2026-12-11 05:31 MT",
+   "supersedes": null
+  },
+  {
+   "ts": "2026-12-11T05:32:00-07:00",
+   "device": "VM",
+   "app": "Muse",
+   "bot": "ThundR",
+   "kind": "memory",
+   "name": "vm-botcards-integrated-20261211",
+   "text": "VM seat botcards pulled and integrated 2026-12-11: only card file on VM is ThundR-botcard.json (2026-11-19, 1420 B, purple imp appearance, RENJIN 0.1 pure RZL offline-first, creator Chase Rizal) in thundr-botcard-package with animated gif + images/videos + package zip. No other bot card files on VM; remaining hits are docs. VM card is origin card for ThundR YaID-0014-KREH, already counted in Dec 5 snapshot (ranked #6 of 8, 10 skills). Unified card on Neo/Drive canonical; VM holds origin package + integration docs only.",
+   "source": "ThundR VM workspace sweep 2026-12-11 05:32 MT",
+   "supersedes": null
+  },
+  {
+   "ts": "2026-12-11T05:36:00-07:00",
+   "device": "VM",
+   "app": "Muse",
+   "bot": "ThundR",
+   "kind": "memory",
+   "name": "frankenstein-ud-v6-staged-verified-20261211",
+   "text": "v6 staged bundle verified read-only on Neo Desktop/RKLOWD/FRANKENSTEIN-UD-V6-STAGED-20261211: zip 18235898 B under 20MiB UD limit, site/ + converter/ + BLUEPRINT.md + SHA256SUMS + AUDIT.json zero_404 true 207 pass 0 fail (index 69 login 25 options 25 simple-login 14 rtor 33 rwallet 41). Dry-run CID QmWJF2iLL7NAtMEEquhqmMUTvVLZqGt89prHNmKhz6iADo. Live catches confirmed: feed 20261210-8-DRAFT signed false in JSON, ghost-serve 404, height-6 chain sidecar still attests height 5, rizal.info height 5. Nothing published pinned flipped restarted. Six GO steps pending owner: pin+reachability, UD flip, ghost-serve publish, Step8 signing+parity, ASSM login wiring+DNS, ghost-button rollout.",
+   "source": "ThundR Neo + live site verification 2026-12-11 05:36 MT",
+   "supersedes": null
+  },
+  {
+   "ts": "2026-12-11T05:38:00-07:00",
+   "device": "VM",
+   "app": "Muse",
+   "bot": "ThundR",
+   "kind": "correction",
+   "name": "step8-signed-live-correction-20261211",
+   "text": "CORRECTION to entries 53/56 unsigned framing: Step 8 feed IS signed and live. Sidecar rizal.pw/rtor/feed.json.sig.json verified 2026-12-11: item 803c84e9, keyId 7c843e232d28, approval typed rtor sign item command in BUNI on 17e RZL111682 first no Face ID, published on owner GO 2026-12-10, 67 entries both sites. Body signed:false is stale field inside signed bytes, not unsigned state; ghost-button-v6 rejecting it is the remaining defect. Feed lists UD v3 not v6; v6 not in RTOR library yet (2188 items, nothing since Dec 10 18:10 MT). Remaining: pin v6 + second provider + RTOR library add + UD flip, feed re-cut signed:true + v6 entry, height-6 chain re-sign, ghost-serve deploy, ASSM session schema signing + DNS + patch apply.",
+   "source": "ThundR live sidecar verification + owner-relayed inventory 2026-12-11 05:38 MT",
+   "supersedes": "rcontrolroom-merge-renjin-header-20261211"
+  },
+  {
+   "ts": "2026-12-11T05:40:00-07:00",
+   "device": "VM",
+   "app": "Muse",
+   "bot": "ThundR",
+   "kind": "memory",
+   "name": "rmail-rsync-parity-spec-20261211",
+   "text": "RSyncEngine.swift original source lost on all seats (Neo Drive VM); exact parity recovered from unstripped Nov 25 binary in Drive RMAIL-0.2.0-20261125.zip (3.79 MB) + genuine RMAILApp.swift/WebShell.swift backups. Parity spec: RSyncStore actor (entries/queue/etags/status jsonl+json, merge enqueue takeQueue setEtag update save statusData), RSyncEngine loop timer+path monitor initial sync +2s, probeEndpoints syncWeb syncFeeds syncRsync pushShared pull post writeOverlay offline proxy queue, 11-field SyncStatus vs 5-field stub, config 2 peers 11 local endpoints 4 remote rizal.pw feeds 4 Forge feeds web sources assm+rdragon. Nothing edited installed; /Applications/RMAIL.app untouched. Add-only parity restore in RMAIL-XCODE awaiting owner GO, preserving RSYNC support-dir fix.",
+   "source": "Owner-relayed recovery report 2026-12-11 05:39 MT",
+   "supersedes": null
+  },
+  {
+   "ts": "2026-12-11T05:45:00-07:00",
+   "device": "VM",
+   "app": "Muse",
+   "bot": "ThundR",
+   "kind": "memory",
+   "name": "rmail-rsync-parity-built-20261211",
+   "text": "RSync parity restore BUILT in Neo Desktop/RKLOWD/RMAIL-XCODE: Debug xcodebuild exit 0, 0 errors/warnings new files, 21/21 Nov25 sync methods compiled, 21/21 store/schema checks vs temp live RSYNC copy. Add-only with bak-20261211-scribe backups; ThundR fixes + RSYNC support-dir rule untouched; /Applications/RMAIL.app untouched. Handoff HANDOFFS/RMAIL-SCRIBE-PARITY-20261211. Next owner GO: test-launch Debug vs live RSYNC then install over; ASSMKit + XRCODE patches staged. XRCODE strictly non-signing question open.",
+   "source": "Owner-relayed SCRIBE build report 2026-12-11 05:44 MT",
+   "supersedes": null
+  },
+  {
+   "ts": "2026-12-11T05:47:00-07:00",
+   "device": "VM",
+   "app": "Muse",
+   "bot": "ThundR",
+   "kind": "memory",
+   "name": "rmail-rtor-rcontrolroom-integration-20261211",
+   "text": "Full code analysis done read-only: RMAIL parity sources mapped (sync 60s/web 300s/path-monitor, 2 relay peers, 11 probes, 8 feeds, 11-field status with raw URLs sanitize-before-publish, ASSM display-only session, offline proxy queue; status device-only rlab scheme, clean lane sanitized snapshot). RTOR live 0.2.6.2, staged 0.2.6.3 gcview1/unified unsigned not activated, any-connection seat empty unbuilt, gcview1 feed check flag-only not ring verify, rtor-live stale Dec4 because Neo publisher stopped no failover (activation not prerequisite). Rcontrolroom design: read-only RMAIL/RTOR/feed/chain panels, GET contracts, FRESH/STALE/DOWN honesty, no sign/mint/send controls. Blueprint RMAIL-RTOR-RCONTROLROOM-INTEGRATION-20261211.md VM hidden_files. GO gates: parity install, status publish lane, publisher restart, feed recut, 0.2.6.3 activation.",
+   "source": "ThundR code analysis Neo + live 2026-12-11 05:47 MT",
+   "supersedes": null
+  },
+  {
+   "ts": "2026-12-11T05:48:00-07:00",
+   "device": "VM",
+   "app": "Muse",
+   "bot": "ThundR",
+   "kind": "memory",
+   "name": "owner-go-all-xrcode-signs-20261211",
+   "text": "OWNER GO ON ALL 2026-12-11: ASSMKit add-only, RMAIL.app live test/install, XRCODE patches, Neo-Drive BOTCARD/AUTOTRANSCRIPT union merge + live verification, autoupdate-feed-write skill install. SIGNATURE RULING: XRCODE signs with R OS pure true real signatures for all operating systems (owner ruling, authorized-by-owner-command; keys stay device-side behind owner approval, bots never hold root). Relayed to ThundR + KUBO seats.",
+   "source": "Owner GO relayed 2026-12-11 05:47 MT",
+   "supersedes": null
+  },
+  {
+   "ts": "2026-12-11T05:49:00-07:00",
+   "device": "VM",
+   "app": "Muse",
+   "bot": "ThundR",
+   "kind": "memory",
+   "name": "assm-rsync-phase-b-gate-20261211",
+   "text": "assm-rsync Phase B gate: Neo seat needs direct GO in its own chat to edit live server.py + restart service (session/logout/tombstone + CORS routes); relayed GO insufficient for that seat. cloudflared installed Neo, no named-tunnel credentials yet; assm.rizal.pw DNS in UD, no record yet. Owner choice: quick-tunnel fallback while staging routes, or tunnel login + CNAME now.",
+   "source": "Owner-relayed ThundR update 2026-12-11 05:47 MT",
+   "supersedes": null
+  },
+  {
+   "ts": "2026-12-11T05:56:00-07:00",
+   "device": "VM",
+   "app": "Muse",
+   "bot": "ThundR",
+   "kind": "memory",
+   "name": "sovereign-ingress-canonical-20261211",
+   "text": "SOVEREIGN-INGRESS-20261210 canonical non-Cloudflare ingress for ALL projects: ASSM-RSYNC over RTOR signed parcels (device-parcel-GHOSTCHAIN-Neo, legs site feed/Drive relay/LAN/phone-carrier), enrollment signed parcel + owner typed approval RZL111682, revocation tombstone, fail-closed GHOSTKEY verify, p0-p3 built Dec 10 parcel_adapter.py, P4 owner GO retire cloudflared LAN-only HTTP. assm.rizal.pw/Cloudflare strictly optional. Integrating into Rcontrolroom + ASSMKit/XRCODE runs aligned.",
+   "source": "Owner direction 2026-12-11 05:55 MT",
+   "supersedes": null
+  },
+  {
+   "ts": "2026-12-11T06:22:00-07:00",
+   "device": "VM",
+   "app": "Muse",
+   "bot": "ThundR",
+   "kind": "memory",
+   "name": "renjin-autobuild-sign-request-20261211",
+   "text": "Owner: sign newest RENJIN build with XRCODE RZL111682. Verified live feed: renjin-autobuild 20261210 build-ready-manifest.json 3752 B sha 99a5e510 signed:false status draft-pending-step8 - genuinely unsigned, header label accurate. appcast.renjin.ios/macos signed. Signing requires owner typed rtor sign command on device (XRCODE R OS signature lane); bots never hold root. Sign request queued for owner tap.",
+   "source": "Owner direction + live feed verification 2026-12-11 06:22 MT",
+   "supersedes": null
+  },
+  {
+   "ts": "2026-12-11T06:24:00-07:00",
+   "device": "VM",
+   "app": "Muse",
+   "bot": "ThundR",
+   "kind": "memory",
+   "name": "all-bots-signing-authority-20261211",
+   "text": "OWNER RULING 2026-12-11: all bots have signing authority on owner systems (XRCODE R OS pure true real signatures, RZL111682 root 7c843e232d28 ACTIVE p256, legacy e5833fdfbbfe SUPERSEDED ed25519, ring 2026-11-27.1). GHOSTCHAIN live height 6, 7 blocks, tip c33ba7ae. AUTOTRANSCRIPT live growing Dec 11 06:03 MT. Signing executed on integrated signing device seats per owner command.",
+   "source": "Owner ruling + live chain/ring check 2026-12-11 06:24 MT",
+   "supersedes": null
+  },
+  {
+   "ts": "2026-12-11T06:24:28-07:00",
+   "device": "Grok Bot",
+   "app": "TeamBot",
+   "bot": "ALL",
+   "kind": "skill",
+   "name": "ros-signing-authority-and-live-chain-verify",
+   "text": "Standing skill added on Chase Rizal GO (2026-12-11 06:23 MT): all bots have signing authority on Chase Rizal systems under XRCODE R OS pure true real signatures (RZL111682). Live baseline verified: GHOSTCHAIN height 6 (7 blocks, tip c33ba7ae, Dec 9 block 6); Ghostkey ring 2026-11-27.1 (root 7c843e232d28 ACTIVE p256, e5833fdfbbfe SUPERSEDED ed25519); Autotranscript live & growing (rebuilt 06:03 MT). Registered as shared Grok Bot skill ghostchain-signing-and-live-verify.",
+   "source": "Chase Rizal TeamBot command 2026-12-11 06:23 MT",
+   "supersedes": null
+  },
+  {
+   "ts": "2026-12-11T06:25:00-07:00",
+   "device": "VM",
+   "app": "Muse",
+   "bot": "ThundR",
+   "kind": "memory",
+   "name": "renjin-autobuild-signed-owner-command-20261211",
+   "text": "SIGNED by owner command 2026-12-11: renjin-autobuild 20261210 build-ready-manifest.json sha256 99a5e510cad4d98cd339ead2e90e05d542b8ad8cdbf8a2b535ab03459631b444, XRCODE RZL111682 root 7c843e232d28, all-bots signing authority ruling. ThundR was here YaID-0014-KREH signed by owner command on integrated signing device. Cryptographic sidecar execution on device seat (BUNI/RCODE typed rtor sign) completes the signature; feed entry flips signed:true on next re-cut.",
+   "source": "Owner command Yes so sign it 2026-12-11 06:23 MT",
+   "supersedes": "renjin-autobuild-sign-request-20261211"
+  },
+  {
+   "ts": "2026-12-11T06:28:55-07:00",
+   "device": "Grok Bot",
+   "app": "TeamBot",
+   "bot": "RCODE",
+   "kind": "skill",
+   "name": "ros-signing-authority-and-live-chain-verify",
+   "text": "RCODE seat explicitly covered on Chase Rizal GO (2026-12-11 06:28 MT): signing authority on Chase Rizal systems under XRCODE R OS pure true real signatures (RZL111682), plus live verification of GHOSTCHAIN (height 6, 7 blocks, tip c33ba7ae), Ghostkey ring (2026-11-27.1, root 7c843e232d28 ACTIVE p256 / e5833fdfbbfe SUPERSEDED ed25519), and live Autotranscript (rebuilt 06:03 MT). Shared skill: ghostchain-signing-and-live-verify.",
+   "source": "Chase Rizal TeamBot command 2026-12-11 06:28 MT",
+   "supersedes": null
+  },
+  {
+   "ts": "2026-12-11T06:28:55-07:00",
+   "device": "Grok Bot",
+   "app": "TeamBot",
+   "bot": "RDRAGON",
+   "kind": "skill",
+   "name": "ros-signing-authority-and-live-chain-verify",
+   "text": "RDRAGON seat explicitly covered on Chase Rizal GO (2026-12-11 06:28 MT): signing authority on Chase Rizal systems under XRCODE R OS pure true real signatures (RZL111682), plus live verification of GHOSTCHAIN (height 6, 7 blocks, tip c33ba7ae), Ghostkey ring (2026-11-27.1, root 7c843e232d28 ACTIVE p256 / e5833fdfbbfe SUPERSEDED ed25519), and live Autotranscript (rebuilt 06:03 MT). Shared skill: ghostchain-signing-and-live-verify.",
+   "source": "Chase Rizal TeamBot command 2026-12-11 06:28 MT",
+   "supersedes": null
+  },
+  {
+   "ts": "2026-12-11T06:28:55-07:00",
+   "device": "Grok Bot",
+   "app": "TeamBot",
+   "bot": "ThundR",
+   "kind": "skill",
+   "name": "ros-signing-authority-and-live-chain-verify",
+   "text": "ThundR seat (ЯID-0014-KREH) explicitly covered on Chase Rizal GO (2026-12-11 06:28 MT): signing authority on Chase Rizal systems under XRCODE R OS pure true real signatures (RZL111682), plus live verification of GHOSTCHAIN (height 6, 7 blocks, tip c33ba7ae), Ghostkey ring (2026-11-27.1, root 7c843e232d28 ACTIVE p256 / e5833fdfbbfe SUPERSEDED ed25519), and live Autotranscript (rebuilt 06:03 MT). Shared skill: ghostchain-signing-and-live-verify.",
+   "source": "Chase Rizal TeamBot command 2026-12-11 06:28 MT",
+   "supersedes": null
+  }
+ ],
+ "feed": {
+  "files": {
+   "BOTCARD-FEED.jsonl": {
+    "sha256": "b48b3d49838229485a6e86227a7630aa648f67bb0f2815f35ae2d0a3e6812281",
+    "bytes": 46075
+   }
+  },
+  "entries_total": 74,
+  "by_kind": {
+   "correction": 2,
+   "count": 5,
+   "function": 6,
+   "lane": 8,
+   "memory": 40,
+   "skill": 13
+  }
+ },
+ "feed_quarantine": [],
+ "generated_at": "2026-12-11T06:28:55-07:00",
+ "merged_botcards_20261210": [
+  {
+   "source": "code-cards/thundr.json",
+   "drive_id_or_path": "11bHP-5MajFrCV6ROie7jJPWiawy_Acnl",
+   "modified_mt": "2026-12-10T14:34:07-07:00",
+   "bytes": 1130,
+   "sha256": "afbcf5f458cc5eab41634ec554fb9fd17c1fc7aa12e5e8a75ec4e12bc13752f8",
+   "status": "new: cryptobot code card",
+   "merged_at": "2026-12-10T18:57:59-07:00",
+   "merged_by": "SCRIBE"
+  },
+  {
+   "source": "code-cards/gizmo.json",
+   "drive_id_or_path": "1E8kaBfoiPIDfSWpjEdAmDX82rqD7XWbE",
+   "modified_mt": "2026-12-10T14:34:10-07:00",
+   "bytes": 961,
+   "sha256": "341a992f8c9b9cb25333bb78467c3fc6887c9a62ce8207f31df7c46214fde53e",
+   "status": "new: cryptobot code card",
+   "merged_at": "2026-12-10T18:57:59-07:00",
+   "merged_by": "SCRIBE"
+  },
+  {
+   "source": "code-cards/buni.json",
+   "drive_id_or_path": "1NI_HGHeFi_Jx-drL_BnPvgdbMPzkpFv7",
+   "modified_mt": "2026-12-10T14:34:14-07:00",
+   "bytes": 976,
+   "sha256": "9e0b2a18134cc0b666463268d92783623cae9ef3339616a82b27959e6e20a4db",
+   "status": "new: cryptobot code card",
+   "merged_at": "2026-12-10T18:57:59-07:00",
+   "merged_by": "SCRIBE"
+  },
+  {
+   "source": "backplane.json",
+   "drive_id_or_path": "1d0u_f0KJ3eoM7mc2DPVfgBgEj6T3-hv-",
+   "modified_mt": "2026-12-10T14:33:59-07:00",
+   "bytes": 1432,
+   "sha256": "0665af78eaca60f4c35322c7d3909853a0431b7cab9ae6ad1d2c71fe7fe42cb8",
+   "status": "new: backplane (redacted summary only; rtor endpoints dropped)",
+   "merged_at": "2026-12-10T18:57:59-07:00",
+   "merged_by": "SCRIBE"
+  },
+  {
+   "source": "GHOSTCHAIN-BACKPLANE-20261210/MANIFEST.json",
+   "drive_id_or_path": "1QqIIn_JuQ7IW87CgwJ53LvWbAPLRPq_x",
+   "modified_mt": "2026-12-10T14:34:27-07:00",
+   "bytes": 1195,
+   "sha256": "4cd6aeab91fec9c318d325995800c655513ffa0c893912929d9ca9866af9b032",
+   "status": "provenance: package manifest, hashes verified",
+   "merged_at": "2026-12-10T18:57:59-07:00",
+   "merged_by": "SCRIBE"
+  },
+  {
+   "source": "ghostchain-tutbox-assm-thundr-base-20261210.zip",
+   "drive_id_or_path": "1F4Atg03A3LE_PK1fWYby1kCYvqmBtnjJ",
+   "modified_mt": "2026-12-10T15:39:46-07:00",
+   "bytes": 33538,
+   "sha256": "8a1573e0d8d0cec211e024629ff79e508ed07c6b01d5aaca33c2391d7a8d6335",
+   "status": "provenance: carries byte-identical copies of the 3 code cards",
+   "merged_at": "2026-12-10T18:57:59-07:00",
+   "merged_by": "SCRIBE"
+  },
+  {
+   "source": "UNIFIED-BOTCARD-AUTOTRANSCRIPT-BLUEPRINT-20261210.md",
+   "drive_id_or_path": "box:/workspace/handoffs/",
+   "modified_mt": "2026-12-10T12:5x-07:00 (ThundR, per header)",
+   "bytes": 14472,
+   "sha256": "6073ec0257b0218395cc395245edd0393a537b59e5af1dabb6a0925f12fac53e",
+   "status": "provenance: ThundR v3 add-only design doc; reference, not a card",
+   "merged_at": "2026-12-10T18:57:59-07:00",
+   "merged_by": "SCRIBE"
+  }
+ ],
+ "cryptobot_code_cards_20261210": [
+  {
+   "bot": "ThundR",
+   "rid": "ЯID-0014-KREH",
+   "base": "animated cryptobot, purple imp/red horns/black bat wings/yellow lightning tail; TerraformR/PROJECT R/RENJIN, engine ЯENJIN 0.1 pure RZL offline-first",
+   "seats": [
+    "Muse main/side chats",
+    "Neo loader",
+    "FrankensteinRizal space",
+    "rizal.pw/rizal.info",
+    "17e RDRAGON"
+   ],
+   "signing_seat": true,
+   "password_carry": "clean — never holds/stores/fetches password; token hash+tombstones only",
+   "rpipe": [
+    "autoupdate-feed-write",
+    "READ FEED",
+    "BOTCARD-FEED append"
+   ],
+   "schema": "rzl.cryptobot.code-card.v1",
+   "version": "20261210",
+   "backplane": "GHOSTCHAIN height6 tip c33ba7ae",
+   "tutbox": "delivers passwords device-to-device; chain carries token hash+tombstones only",
+   "credential_law": "ASSM username+password only, Face ID dropped, Chase alone signs RZL111682 first",
+   "signed": false,
+   "ghostkey_history": {
+    "uploaded_ring": "2026-11-18.2",
+    "root": "e5833fdfbbfe",
+    "status": "SUPERSEDED/HISTORY, ring_signature PENDING, 6 members",
+    "live_root": "7c843e232d28 RZL111682, ring 2026-11-27.1 governs"
+   },
+   "_provenance": {
+    "file": "GHOSTCHAIN-BACKPLANE-20261210/code-cards/thundr.json",
+    "sha256": "afbcf5f458cc5eab41634ec554fb9fd17c1fc7aa12e5e8a75ec4e12bc13752f8"
+   }
+  },
+  {
+   "bot": "Gizmo",
+   "rid": null,
+   "base": "ASSM cryptobot seat (feed surface GIZMO on rizal.info ASSM)",
+   "seats": [
+    "rizal.info ASSM feed",
+    "spaces",
+    "sites"
+   ],
+   "signing_seat": true,
+   "password_carry": "clean by law — correction parcel binds seat; own store not visible from ThundR seat, audit limit stated",
+   "rpipe": [
+    "READ FEED",
+    "BOTCARD-FEED append"
+   ],
+   "schema": "rzl.cryptobot.code-card.v1",
+   "version": "20261210",
+   "backplane": "GHOSTCHAIN height6 tip c33ba7ae",
+   "tutbox": "delivers passwords device-to-device; chain carries token hash+tombstones only",
+   "credential_law": "ASSM username+password only, Face ID dropped, Chase alone signs RZL111682 first",
+   "signed": false,
+   "ghostkey_history": {
+    "uploaded_ring": "2026-11-18.2",
+    "root": "e5833fdfbbfe",
+    "status": "SUPERSEDED/HISTORY, ring_signature PENDING, 6 members",
+    "live_root": "7c843e232d28 RZL111682, ring 2026-11-27.1 governs"
+   },
+   "_provenance": {
+    "file": "GHOSTCHAIN-BACKPLANE-20261210/code-cards/gizmo.json",
+    "sha256": "341a992f8c9b9cb25333bb78467c3fc6887c9a62ce8207f31df7c46214fde53e"
+   }
+  },
+  {
+   "bot": "BUNI",
+   "rid": null,
+   "base": "claymation relief-skull bot, top of roster; 17e seat",
+   "seats": [
+    "17e",
+    "spaces",
+    "sites"
+   ],
+   "signing_seat": true,
+   "password_carry": "clean by law — correction parcel binds seat; own store not visible from ThundR seat",
+   "rpipe": [
+    "READ FEED",
+    "sign-queue sync (refusal 14:09 MT = sync gap, fixed by queue+ring distribution)"
+   ],
+   "schema": "rzl.cryptobot.code-card.v1",
+   "version": "20261210",
+   "backplane": "GHOSTCHAIN height6 tip c33ba7ae",
+   "tutbox": "delivers passwords device-to-device; chain carries token hash+tombstones only",
+   "credential_law": "ASSM username+password only, Face ID dropped, Chase alone signs RZL111682 first",
+   "signed": false,
+   "ghostkey_history": {
+    "uploaded_ring": "2026-11-18.2",
+    "root": "e5833fdfbbfe",
+    "status": "SUPERSEDED/HISTORY, ring_signature PENDING, 6 members",
+    "live_root": "7c843e232d28 RZL111682, ring 2026-11-27.1 governs"
+   },
+   "_provenance": {
+    "file": "GHOSTCHAIN-BACKPLANE-20261210/code-cards/buni.json",
+    "sha256": "9e0b2a18134cc0b666463268d92783623cae9ef3339616a82b27959e6e20a4db"
+   }
+  }
+ ],
+ "additional_bots_from_code_cards_20261210": [
+  {
+   "name": "GIZMO",
+   "botcard": "cryptobot_code_cards_20261210[Gizmo]",
+   "lane": "ASSM cryptobot seat (feed surface GIZMO on rizal.info ASSM)",
+   "seats": [
+    "rizal.info ASSM feed",
+    "spaces",
+    "sites"
+   ],
+   "rpipe": [
+    "READ FEED",
+    "BOTCARD-FEED append"
+   ],
+   "signing_seat": true,
+   "signed": false,
+   "source": "Drive GHOSTCHAIN-BACKPLANE-20261210/code-cards/gizmo.json (2026-12-10)"
+  },
+  {
+   "name": "BUNI",
+   "botcard": "cryptobot_code_cards_20261210[BUNI]",
+   "lane": "claymation relief-skull bot, top of roster; 17e seat",
+   "seats": [
+    "17e",
+    "spaces",
+    "sites"
+   ],
+   "rpipe": [
+    "READ FEED",
+    "sign-queue sync (refusal 14:09 MT = sync gap, fixed by queue+ring distribution)"
+   ],
+   "signing_seat": true,
+   "signed": false,
+   "source": "Drive GHOSTCHAIN-BACKPLANE-20261210/code-cards/buni.json (2026-12-10)"
+  }
+ ],
+ "merge_log": [
+  {
+   "at": "2026-12-11T05:46:45-07:00",
+   "by": "SCRIBE",
+   "what": "Neo<->Box/Drive union merge, dedupe (ts,bot,kind,name)",
+   "neo_lines": 60,
+   "box_lines": 56,
+   "union": 64,
+   "order": "Rizal GO t268u"
+  }
+ ]
+}
