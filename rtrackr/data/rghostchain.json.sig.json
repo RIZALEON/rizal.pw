@@ -1,23 +1,48 @@
 {
- "approval": "command (typed `rtor sign all 937aa542`)",
+ "approval": "command (typed `rtor sign item 15694335`)",
+ "height": 6,
  "id": "rtrackr.rghostchain",
  "keyId": "7c843e232d28",
  "kind": "data",
  "label": "ASSM GHOSTMACHINE @chaserizal INDIGHOST KEY RZL111682",
+ "message": "rlab-update-v1\ndata\nrtrackr.rghostchain\nsha-156943355560\nrghostchain.json\n6958342\n1569433555607fd79c9c27636d0e902304355a756141ef129ffe15f99be1ab4b",
  "name": "rghostchain.json",
- "rootP256": "MEUCIBbmMlMkGYjddBDDiRNT5JNKrmsPHcRoQVXKTr48WduUAiEAlIER6aXvbkmvf46/cpxwMpeP/QVG8I2wH0mVFj5bStg=",
- "sha256": "d55fcd36b299726b8558be49dcf9d690e4f71de9accedfac66d6092826b63d1d",
- "signedAt": "2026-12-02T06:14:38Z",
- "size": 6956800,
- "version": "sha-d55fcd36b299",
+ "nonce": "73aabc98691e7d1ad9eabf687364e5ad",
+ "note": "Step 8 (2026-12-11) signed on the 17e by Rizal's typed command; verified on the Neo against pinned root 7c843e232d28 (rtor_verify VERIFIED ok) and published as-signed. Bots never sign.",
  "previous_sidecar": {
-  "kind": "data",
+  "approval": "command (typed `rtor sign all 937aa542`)",
   "id": "rtrackr.rghostchain",
-  "version": "sha-72fdf4a69a78",
+  "keyId": "7c843e232d28",
+  "kind": "data",
+  "label": "ASSM GHOSTMACHINE @chaserizal INDIGHOST KEY RZL111682",
   "name": "rghostchain.json",
-  "size": 6950529,
-  "sha256": "72fdf4a69a784e22124eabe9ae8b41a60972a83834280947311fff1196732e70",
-  "ed25519": "64L+0W4+6NovnGSxgqYvzWK8eaEQ0Jjz/6hfpLAuwBfnDk/jY5efmE6P0g0RpReHLwVpoktWqN1xEuBkdoiADA==",
-  "keyId": "e5833fdfbbfe"
- }
+  "previous_sidecar": {
+   "ed25519": "64L+0W4+6NovnGSxgqYvzWK8eaEQ0Jjz/6hfpLAuwBfnDk/jY5efmE6P0g0RpReHLwVpoktWqN1xEuBkdoiADA==",
+   "id": "rtrackr.rghostchain",
+   "keyId": "e5833fdfbbfe",
+   "kind": "data",
+   "name": "rghostchain.json",
+   "sha256": "72fdf4a69a784e22124eabe9ae8b41a60972a83834280947311fff1196732e70",
+   "size": 6950529,
+   "version": "sha-72fdf4a69a78"
+  },
+  "rootP256": "MEUCIBbmMlMkGYjddBDDiRNT5JNKrmsPHcRoQVXKTr48WduUAiEAlIER6aXvbkmvf46/cpxwMpeP/QVG8I2wH0mVFj5bStg=",
+  "sha256": "d55fcd36b299726b8558be49dcf9d690e4f71de9accedfac66d6092826b63d1d",
+  "signedAt": "2026-12-02T06:14:38Z",
+  "size": 6956800,
+  "version": "sha-d55fcd36b299"
+ },
+ "previous_sidecar_signs": {
+  "height": 5,
+  "sha256": "d55fcd36b299726b8558be49dcf9d690e4f71de9accedfac66d6092826b63d1d",
+  "size": 6956800
+ },
+ "published": true,
+ "rootP256": "MEQCIBsoo+2V2Z2J682OQgQodbIp5T7IsBkpMEby7aPHoXkiAiBCPlHNVzxHrzDki1ddsy1cdos76NA9gYpfSHF2cjmr9Q==",
+ "sha256": "1569433555607fd79c9c27636d0e902304355a756141ef129ffe15f99be1ab4b",
+ "signed": true,
+ "signedAt": "2026-12-12T02:39:57Z",
+ "size": 6958342,
+ "tip": "c33ba7aeeba0abe326e834d96fa2d67fd25b7ea3dfe5aae195df0a7370a90d70",
+ "version": "sha-156943355560"
 }
