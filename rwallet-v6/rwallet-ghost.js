@@ -13,6 +13,10 @@ function bal(){var D=window.RWALLET_RTDATA,w={addresses:[]};
   return{w:w,rtoken:D.amt(D.rtokenTotal),rcoin:D.miss(D.rcoin)?"—":D.amt(D.rcoin),rate:D.rateText};
  }
  var U=window.RWALLET_UNIFIED;if(U)w={addresses:U.addresses().map(function(a){return{name:a.name,chain:a.chain,balance:a.balance==null?null:String(a.balance)+' '+(a.unit||'')}})};
+ /* 20261211 SCRIBE 0.1.6 merge (Rizal pt132u): overlay local-ledger fallback kept (walletView + RDRAGON_CSP / rdragon.csp.v2) */
+if(!(w.addresses||[]).length){try{var WV=R()&&R().walletView&&R().walletView();if(WV&&(WV.addresses||[]).length)w=WV}catch(e){}}
+var rdg=(function(){try{return (JSON.parse(localStorage.getItem('rdragon.csp.v2'))||{}).rdg}catch(e){}})()||(window.RDRAGON_CSP&&RDRAGON_CSP.rdg)||null;
+if(rdg!=null)return{w:w,rdg:rdg,rtoken:String(rdg),rcoin:"—",rate:"local ledger · "+(w.addresses||[]).length+" public address(es) · no keys held"};
  return{w:w,rtoken:"—",rcoin:"—",rate:"100 R coins = 1 R token"}}
 function log(t){var l=document.querySelector('.rw-log');if(l)l.textContent='R:\\RWALLET> '+t+'\n'+l.textContent}
 function run(id){var U=window.RWALLET_UNIFIED;if(!U){log('unified registry not loaded');return}return U.run(id).then(function(r){var o=r.out;log((r.status==='casket-preview'?'⚿ ЯCASKET approval request (preview) · '+o.cmd:r.status+' · '+id)+'\n'+(typeof o==='string'?o:JSON.stringify(o,null,1)));return r})}

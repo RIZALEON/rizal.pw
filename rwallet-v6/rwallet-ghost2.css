@@ -33,7 +33,7 @@
 .rw2 /* big button */
 .press{display:flex;justify-content:center;padding:18px 0 10px}
 .rw2 .big{width:210px;height:210px;border-radius:50%;border:2px solid var(--gm-fg);background:radial-gradient(circle at 50% 40%,#0d2a07,#000 70%);
- color:var(--gm-fg);font:700 15px var(--gm-font);letter-spacing:2px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;
+ color:var(--gm-fg);font:700 15px var(--gm-font,"RIZAL Mono",RIZAL,RFONT,"Noto Sans Tagalog","Noto Sans Mayan Numerals","BabelStone Mayan Numerals",Menlo,monospace);letter-spacing:2px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;
  box-shadow:0 0 0 6px #000,0 0 0 7px var(--gm-ac),0 0 36px #39ff1455,inset 0 0 30px #39ff1422;cursor:pointer;position:relative}
 .rw2 .big .ya{font-size:64px;line-height:1;color:#fff;text-shadow:0 0 14px var(--gm-fg)}
 .rw2 .big small{font-weight:400;font-size:10.5px;color:var(--gm-dim);letter-spacing:.5px}
@@ -72,8 +72,8 @@
 .rw2 .meth.sel{border-color:var(--gm-fg);color:var(--gm-fg);background:#0b1f06}
 .rw2 .meth.fb{border-color:var(--gm-ac);color:var(--gm-ac2)}
 .rw2 .meth.na{opacity:.35;text-decoration:line-through}
-.rw2 .pw{width:100%;border:1px solid var(--gm-ac);background:#000;color:#fff;border-radius:10px;padding:10px;font:13px var(--gm-font);margin-top:4px}
-.rw2 .btn{display:block;width:100%;margin-top:10px;padding:12px;border-radius:12px;border:1px solid var(--gm-fg);background:#0b1f06;color:var(--gm-fg);font:600 13px var(--gm-font);text-align:center;letter-spacing:1px}
+.rw2 .pw{width:100%;border:1px solid var(--gm-ac);background:#000;color:#fff;border-radius:10px;padding:10px;font:13px var(--gm-font,"RIZAL Mono",RIZAL,RFONT,"Noto Sans Tagalog","Noto Sans Mayan Numerals","BabelStone Mayan Numerals",Menlo,monospace);margin-top:4px}
+.rw2 .btn{display:block;width:100%;margin-top:10px;padding:12px;border-radius:12px;border:1px solid var(--gm-fg);background:#0b1f06;color:var(--gm-fg);font:600 13px var(--gm-font,"RIZAL Mono",RIZAL,RFONT,"Noto Sans Tagalog","Noto Sans Mayan Numerals","BabelStone Mayan Numerals",Menlo,monospace);text-align:center;letter-spacing:1px}
 .rw2 .btn.ghost{background:#000;border-color:var(--gm-line);color:#aaa}
 .rw2 .btn.warn{background:#1f060c;border-color:var(--gm-warn);color:var(--gm-warn)}
 .rw2 .kv{display:grid;grid-template-columns:110px 1fr;gap:4px 8px;font-size:11.5px;margin-top:10px}
@@ -147,7 +147,7 @@
 .rw2 .devs span{color:var(--gm-fg)}
 .rw2 .devs i{font-style:normal;color:var(--gm-ac2)}
 .rw2 .sess{color:var(--gm-fg)}
-.rw2 .altbtn{display:block;margin-top:8px;padding:11px;border-radius:12px;border:1px solid var(--gm-ac);color:var(--gm-ac2);text-align:center;font:600 12.5px var(--gm-font);background:#0d0418}
+.rw2 .altbtn{display:block;margin-top:8px;padding:11px;border-radius:12px;border:1px solid var(--gm-ac);color:var(--gm-ac2);text-align:center;font:600 12.5px var(--gm-font,"RIZAL Mono",RIZAL,RFONT,"Noto Sans Tagalog","Noto Sans Mayan Numerals","BabelStone Mayan Numerals",Menlo,monospace);background:#0d0418}
 .rw2 .tabs{display:flex;gap:16px;padding:10px 16px 0;border-bottom:1px solid var(--gm-line)}
 .rw2 .tabs span{padding-bottom:7px;color:#888;font-size:12px}
 .rw2 .tabs span.a{color:var(--gm-fg);border-bottom:2px solid var(--gm-fg)}
@@ -186,13 +186,13 @@
 .rw2 .netsel{display:flex;gap:6px;justify-content:center;margin:6px 0}
 .rw2 .setrow{display:flex;justify-content:space-between;align-items:center;margin:0 16px;padding:10px 0;border-bottom:1px dashed #222;font-size:12px}
 .rw2 .setrow em{font-style:normal;color:var(--gm-fg);font-size:11px}
-.rw2 .logout{margin:16px;padding:12px;border-radius:12px;border:1px solid var(--gm-warn);color:var(--gm-warn);text-align:center;font:600 13px var(--gm-font);background:#1f060c}
+.rw2 .logout{margin:16px;padding:12px;border-radius:12px;border:1px solid var(--gm-warn);color:var(--gm-warn);text-align:center;font:600 13px var(--gm-font,"RIZAL Mono",RIZAL,RFONT,"Noto Sans Tagalog","Noto Sans Mayan Numerals","BabelStone Mayan Numerals",Menlo,monospace);background:#1f060c}
 @keyframes rw2b{50%{opacity:0}}
-.rw2{position:relative;background:#000;color:var(--gm-tx);font:13px/1.45 var(--gm-font);-webkit-font-smoothing:antialiased;width:100%;max-width:430px;min-height:640px;margin:0 auto;overflow:hidden;padding-bottom:70px}
+.rw2{position:relative;background:#000;color:var(--gm-tx);font:13px/1.45 var(--gm-font,"RIZAL Mono",RIZAL,RFONT,"Noto Sans Tagalog","Noto Sans Mayan Numerals","BabelStone Mayan Numerals",Menlo,monospace);-webkit-font-smoothing:antialiased;width:100%;max-width:430px;min-height:640px;margin:0 auto;overflow:hidden;padding-bottom:70px}
 .rw2 .app{width:100%}
 .rw2 .foot::after{animation:rw2b 1s steps(1) infinite}
 .rw2 .big{border:2px solid var(--gm-fg)}
-.rw2 button.big,.rw2 button.btn,.rw2 button.altbtn,.rw2 button.logout,.rw2 button.addw{font-family:var(--gm-font);cursor:pointer;width:auto}
+.rw2 button.big,.rw2 button.btn,.rw2 button.altbtn,.rw2 button.logout,.rw2 button.addw{font-family:var(--gm-font,"RIZAL Mono",RIZAL,RFONT,"Noto Sans Tagalog","Noto Sans Mayan Numerals","BabelStone Mayan Numerals",Menlo,monospace);cursor:pointer;width:auto}
 .rw2 button.btn,.rw2 button.altbtn,.rw2 button.logout{width:100%}
 .rw2 .nav span,.rw2 .tabs span,.rw2 .chip[data-a],.rw2 .tile,.rw2 .wl[data-a],.rw2 .pn .acts div{cursor:pointer}
 .rw2 .msg{text-align:center;font-size:11px;color:var(--gm-gold);min-height:16px;padding:2px 16px}
@@ -205,14 +205,14 @@
 @media (max-width:420px){.rw2{max-width:100%}.rw2 .big{width:180px;height:180px}}
 .rw2 .app{min-height:0;background:transparent}
 /* beat legacy "#rw button" rules inside the v2 screen */
-#rw .rw2 button.big{width:200px;height:200px;padding:0;border-radius:50%;border:2px solid var(--gm-fg);background:radial-gradient(circle at 50% 40%,#0d2a07,#000 70%);color:var(--gm-fg);font:700 15px var(--gm-font);letter-spacing:2px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px}
+#rw .rw2 button.big{width:200px;height:200px;padding:0;border-radius:50%;border:2px solid var(--gm-fg);background:radial-gradient(circle at 50% 40%,#0d2a07,#000 70%);color:var(--gm-fg);font:700 15px var(--gm-font,"RIZAL Mono",RIZAL,RFONT,"Noto Sans Tagalog","Noto Sans Mayan Numerals","BabelStone Mayan Numerals",Menlo,monospace);letter-spacing:2px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px}
 #rw .rw2 button.big.lock{border-color:var(--gm-warn);color:var(--gm-warn);background:radial-gradient(circle at 50% 40%,#2a0710,#000 70%)}
 #rw .rw2 button.big.q{border-color:var(--gm-gold);color:var(--gm-gold)}
-#rw .rw2 button.btn{padding:12px;border-radius:12px;border:1px solid var(--gm-fg);background:#0b1f06;color:var(--gm-fg);font:600 13px var(--gm-font);margin-top:10px}
+#rw .rw2 button.btn{padding:12px;border-radius:12px;border:1px solid var(--gm-fg);background:#0b1f06;color:var(--gm-fg);font:600 13px var(--gm-font,"RIZAL Mono",RIZAL,RFONT,"Noto Sans Tagalog","Noto Sans Mayan Numerals","BabelStone Mayan Numerals",Menlo,monospace);margin-top:10px}
 #rw .rw2 button.btn.ghost{background:#000;border-color:var(--gm-line);color:#aaa}
-#rw .rw2 button.altbtn{padding:11px;border-radius:12px;border:1px solid var(--gm-ac);color:var(--gm-ac2);background:#0d0418;font:600 12.5px var(--gm-font);margin-top:8px}
-#rw .rw2 button.logout{margin:16px;width:calc(100% - 32px);padding:12px;border-radius:12px;border:1px solid var(--gm-warn);color:var(--gm-warn);background:#1f060c;font:600 13px var(--gm-font)}
-#rw .rw2 button.addw{width:calc(100% - 32px);margin:12px 16px;padding:11px;border-radius:12px;border:1px dashed var(--gm-ac);color:var(--gm-ac2);background:#000;font:12.5px var(--gm-font)}
+#rw .rw2 button.altbtn{padding:11px;border-radius:12px;border:1px solid var(--gm-ac);color:var(--gm-ac2);background:#0d0418;font:600 12.5px var(--gm-font,"RIZAL Mono",RIZAL,RFONT,"Noto Sans Tagalog","Noto Sans Mayan Numerals","BabelStone Mayan Numerals",Menlo,monospace);margin-top:8px}
+#rw .rw2 button.logout{margin:16px;width:calc(100% - 32px);padding:12px;border-radius:12px;border:1px solid var(--gm-warn);color:var(--gm-warn);background:#1f060c;font:600 13px var(--gm-font,"RIZAL Mono",RIZAL,RFONT,"Noto Sans Tagalog","Noto Sans Mayan Numerals","BabelStone Mayan Numerals",Menlo,monospace)}
+#rw .rw2 button.addw{width:calc(100% - 32px);margin:12px 16px;padding:11px;border-radius:12px;border:1px dashed var(--gm-ac);color:var(--gm-ac2);background:#000;font:12.5px var(--gm-font,"RIZAL Mono",RIZAL,RFONT,"Noto Sans Tagalog","Noto Sans Mayan Numerals","BabelStone Mayan Numerals",Menlo,monospace)}
 #rw{width:auto}
 
 /* ---- 0.1.2 · 20261109 · R:\SOCIAL button standard (Rizal t54u screenshot). ADD-ONLY overrides, appended; nothing above removed.
@@ -337,7 +337,7 @@ body > button#go{min-height:44px;width:min(100%,360px)}
 .rw2 .reqacts .mint1{grid-column:1/-1;border-color:var(--gm-ac);color:var(--gm-ac2)}
 .rw2 .reqacts .mint1 b{display:block;letter-spacing:.08em}
 .rw2 .reqacts .mint1 small{display:block;color:var(--gm-dim);font-size:10px;margin-top:2px}
-.rw2 .rw2q{width:100%;box-sizing:border-box;background:#000;border:1px solid var(--gm-line);color:var(--gm-fg);border-radius:8px;padding:8px;font:12px var(--gm-font);margin:6px 0}
+.rw2 .rw2q{width:100%;box-sizing:border-box;background:#000;border:1px solid var(--gm-line);color:var(--gm-fg);border-radius:8px;padding:8px;font:12px var(--gm-font,"RIZAL Mono",RIZAL,RFONT,"Noto Sans Tagalog","Noto Sans Mayan Numerals","BabelStone Mayan Numerals",Menlo,monospace);margin:6px 0}
 .rw2 .fns .fnlist{max-height:280px;overflow:auto}
 .rw2 .csp-rwx .rs-card{border:1px solid var(--gm-fg);background:#0a0a0a;padding:10px;margin:0}
 .rw2 .csp-rwx .rs-h{color:var(--gm-fg);letter-spacing:.08em;font-size:11px;margin-bottom:8px}
