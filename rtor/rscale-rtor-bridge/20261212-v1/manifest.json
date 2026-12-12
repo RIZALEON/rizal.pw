@@ -1,0 +1,228 @@
+{
+ "schema": "rzl.rtor.bridge-manifest.v1",
+ "id": "rscale-rtor-bridge",
+ "version": "20261212-v1",
+ "name": "rscale-rtor-bridge-20261212.rzl.zip",
+ "size": 98710,
+ "sha256": "2f6846314788eb0de86471d6a6f4fa25f889327d4a98e658463a80fb99b5c1a8",
+ "files_count": 35,
+ "urls": {
+  "rizal.pw": "https://rizal.pw/rtor/rscale-rtor-bridge/20261212-v1/rscale-rtor-bridge-20261212.rzl.zip",
+  "rizal.info": "https://rizal.info/rtor/rscale-rtor-bridge/20261212-v1/rscale-rtor-bridge-20261212.rzl.zip"
+ },
+ "rtor": {
+  "magnet": "magnet:?xt=urn:sha256:2f6846314788eb0de86471d6a6f4fa25f889327d4a98e658463a80fb99b5c1a8&dn=rscale-rtor-bridge-20261212.rzl.zip&tr=https%3A%2F%2Frizal.pw%2Frtrackr&xl=98710",
+  "node": "neo rtor-ghostchain 0.2.6.4 (seeding since 2026-12-12T09:56:02-07:00)",
+  "webseed": "https://rizal.pw/rtor/rscale-rtor-bridge/20261212-v1/rscale-rtor-bridge-20261212.rzl.zip"
+ },
+ "routing": {
+  "order": [
+   "17e",
+   "moto",
+   "pixel",
+   "space",
+   "neo"
+  ],
+  "neo": "optional peer, catches up when it wakes"
+ },
+ "rbridgekit": {
+  "package": "RBridgeKit",
+  "platforms": [
+   "iOS 16",
+   "macOS 13"
+  ],
+  "archive": "RBridgeKit-20261212.zip",
+  "size": 57002,
+  "sha256": "83d1499f3074fc966dc411b6abb86a318131b8681f4cc7a4cf37da33e6f26360",
+  "note": "compiled into RENJIN, RCODE and RDRAGON on 17e; archive not published here"
+ },
+ "lanes": {
+  "read": [
+   "HTTPS GET rizal.pw / rizal.info (GitHub Pages, any network)",
+   "RTOR magnet urn:sha256 (verify sha256 before use)"
+  ],
+  "write": "no public write receiver yet: the Neo RTOR node and publish endpoint listen on 127.0.0.1 only, and rizal.pw has no MX record. Writes from 17e off-LAN queue in its Crypto Dropbox outbox and drain on the next LAN/USB contact or via a GO-approved lane."
+ },
+ "signed": false,
+ "keyId": "7c843e232d28",
+ "status": "unsigned (GHOSTKEY signature PENDING; RTOR_VERIFY refuses this item until <url>.sig.json is published)",
+ "authorization": "decider-go t255u/t256u 2026-12-12 (publish, not sign)",
+ "cloudflare": "none",
+ "files": [
+  {
+   "path": "rscale-rtor-bridge/PHONE-FIRST-QUICKSTART.md",
+   "size": 3834,
+   "sha256": "f5c53f05ca364599d4ab02bd4ee760ada6cacf3d51fb0e6283adc4fb1d7512a4"
+  },
+  {
+   "path": "rscale-rtor-bridge/README.md",
+   "size": 5071,
+   "sha256": "ef52a381dccc27367ae5fe8a970e191df2f2fafb4d40ba9b8ac2778c461d5c13"
+  },
+  {
+   "path": "rscale-rtor-bridge/bridge/CRYPTOBOTORKRAWLER-REGISTRATION.md",
+   "size": 5416,
+   "sha256": "ad88d325ddc4688473240541799cbf26c614d3f1639151f011a12a372bb2bf09"
+  },
+  {
+   "path": "rscale-rtor-bridge/bridge/INTEGRATION-MATRIX-NOW.md",
+   "size": 11661,
+   "sha256": "400bbee55c6f1bd85288da0980a66cb0ca58fe060568ddf442fbc00eea00c17e"
+  },
+  {
+   "path": "rscale-rtor-bridge/bridge/RSCALE-RTOR-BRIDGE-SPEC.md",
+   "size": 17175,
+   "sha256": "985d8673c13657d5e8d7d0e225c9b7b62cbff795ea74229ed0be2d5c493c786e"
+  },
+  {
+   "path": "rscale-rtor-bridge/bridge/rbridge_validator.py",
+   "size": 40809,
+   "sha256": "c676ccc9b8d7a026ee7321a059f0d2300977699a60ec91c2dca2eae2d0bb9336"
+  },
+  {
+   "path": "rscale-rtor-bridge/bridge/test_rbridge_validator.py",
+   "size": 16712,
+   "sha256": "6cc25d814d1ca650f3bb50fc58206d6d9683d8410b11b8d0179865f232e4354d"
+  },
+  {
+   "path": "rscale-rtor-bridge/dropbox/LANES.md",
+   "size": 2244,
+   "sha256": "44180a0886be3b144004ec77ac3960aa8c303a2c458766bf771ce187c5e09a18"
+  },
+  {
+   "path": "rscale-rtor-bridge/dropbox/README.md",
+   "size": 3697,
+   "sha256": "1a8f309a4b9e0e36d6fed20df08733f697a2208b021cf3b6c5e394980fe499da"
+  },
+  {
+   "path": "rscale-rtor-bridge/dropbox/dropbox.py",
+   "size": 17427,
+   "sha256": "350a59619a80c7dbc69e66867e93d8fd84818ec2e4a052ccd4125e8481c2121c"
+  },
+  {
+   "path": "rscale-rtor-bridge/dropbox/tests/test_device_boxes.py",
+   "size": 5291,
+   "sha256": "85767f161f5307861ff6d44f0e1bae25150ddcb2462a950ce970f75d7bccfd4f"
+  },
+  {
+   "path": "rscale-rtor-bridge/dropbox/tests/test_dropbox.py",
+   "size": 2507,
+   "sha256": "7b67b510669a481ce4984e581911dcd282af4abc9d9c7f3ae4023d65540d4d10"
+  },
+  {
+   "path": "rscale-rtor-bridge/magnets/README.md",
+   "size": 1515,
+   "sha256": "a0dbc4d5f6a6880cb617803aafc4bdaf2d6a4dfdfdd0da35cc1315c956b58b94"
+  },
+  {
+   "path": "rscale-rtor-bridge/magnets/krawler-spec/KRAWLER-SPEC.md",
+   "size": 1085,
+   "sha256": "b9ba1ff7fd5e2c3d6408cfb255196947fc027ac8293230cf6daf3327b7ccc824"
+  },
+  {
+   "path": "rscale-rtor-bridge/magnets/krawler-spec/validator.py",
+   "size": 1249,
+   "sha256": "7462197ffe0389d0e6730a228f9a790a668efc7a2c3a7c0824722583c6d74280"
+  },
+  {
+   "path": "rscale-rtor-bridge/magnets/seat-routing/SEAT-ROUTING.md",
+   "size": 925,
+   "sha256": "e9b9dd2ae30fa7cec6b323f0baac26648951ed3436b150b649fed0f067348382"
+  },
+  {
+   "path": "rscale-rtor-bridge/magnets/seat-routing/router.py",
+   "size": 990,
+   "sha256": "8f8f8918f9820039a400a578d14d4313721e92fa85490411a01bdc3c075ea4a2"
+  },
+  {
+   "path": "rscale-rtor-bridge/magnets/shortcut-puller/SHORTCUT-RECIPE.md",
+   "size": 982,
+   "sha256": "9333e425e879ebc76a6dc30614e14e570d0df41b19f0c04d87728f5e25d7beda"
+  },
+  {
+   "path": "rscale-rtor-bridge/magnets/shortcut-puller/pull.py",
+   "size": 1991,
+   "sha256": "7366b5f4c5c28793bfba12fcddb2d231cfa8dc992d92a99bbecf81977a3c72c9"
+  },
+  {
+   "path": "rscale-rtor-bridge/magnets/tests/test_magnets.py",
+   "size": 1746,
+   "sha256": "09f01a6353c188cacced3d2b0a3864f6f375978fb7be270bfccfe8251a314e2e"
+  },
+  {
+   "path": "rscale-rtor-bridge/run_all_tests.py",
+   "size": 5268,
+   "sha256": "a498fd19a7e44d4f12663e3002b2c2cbdd17ab6c547151a141560ea6c4e94797"
+  },
+  {
+   "path": "rscale-rtor-bridge/samples/envelope-gated.json",
+   "size": 417,
+   "sha256": "b0b20dd8071fb27c6472e4a15fea612b977146a08e5835163fc8c6a58ab94556"
+  },
+  {
+   "path": "rscale-rtor-bridge/samples/envelope-ok.json",
+   "size": 2175,
+   "sha256": "174330e10ae55ea7dc274d30e67d2224d8be57698c6ccf1428a76c6c4cd7581d"
+  },
+  {
+   "path": "rscale-rtor-bridge/samples/envelope-tampered.json",
+   "size": 2174,
+   "sha256": "ecd96b46f9a371619876ee5a27a6680250145c1f49a0b61fcfeb91ab0601fe73"
+  },
+  {
+   "path": "rscale-rtor-bridge/samples/registry.json",
+   "size": 2287,
+   "sha256": "9c10cb4b1ff886312cdb5e843ebc7cb5b9d61458fccc9695558ccca5c2597237"
+  },
+  {
+   "path": "rscale-rtor-bridge/tests/test_unified_e2e.py",
+   "size": 24125,
+   "sha256": "d537c74bd15e6ed8cb80259a3651f2dba9db916f0dce86cbc0b7bbd61b1fbaae"
+  },
+  {
+   "path": "rscale-rtor-bridge/unified_bridge.py",
+   "size": 23186,
+   "sha256": "386b1d20e7e6203497274705c94c130c00dfc01c91a541d6aad6f435be1bd284"
+  },
+  {
+   "path": "rscale-rtor-bridge/vm-remote/README-VM-REMOTE.md",
+   "size": 4149,
+   "sha256": "27372052a32e7e79d644093ed079785bee0bf5259e132b9b1d04041c48e38d81"
+  },
+  {
+   "path": "rscale-rtor-bridge/vm-remote/rklowd-ssh-keys-sync",
+   "size": 5960,
+   "sha256": "f939550dd309a0f6e8b94f7765b5ca555e967e46412a71a10215579a36cb3b76"
+  },
+  {
+   "path": "rscale-rtor-bridge/vm-remote/rklowd-tmux-layout.sh",
+   "size": 1010,
+   "sha256": "b96107f3e657b3a9912615c4f7ea4bf1292981ca82f582cbb0617689ebf0b159"
+  },
+  {
+   "path": "rscale-rtor-bridge/vm-remote/rklowd-tmux.service",
+   "size": 720,
+   "sha256": "f52376b7fbddcf23cf20f7ee97c0c73ca6295c3d183bed8c704074286a2594e6"
+  },
+  {
+   "path": "rscale-rtor-bridge/vm-remote/rscale-vm-shim.service",
+   "size": 669,
+   "sha256": "17ac9e9d6cb329de638097ad62348a5707b6cc525548105801410aeb290dfde9"
+  },
+  {
+   "path": "rscale-rtor-bridge/vm-remote/rscale_vm_shim.py",
+   "size": 30039,
+   "sha256": "9720e643b5a7f62eeabb64bade6038415f9e81ce42c139d055f2d69bcbacbff5"
+  },
+  {
+   "path": "rscale-rtor-bridge/vm-remote/setup-rklowd-vm-remote.sh",
+   "size": 9616,
+   "sha256": "1f734ad9bb4e17aa0f263d11b4ce3174a7d5397c9b352855d63d2a907c6225bc"
+  },
+  {
+   "path": "rscale-rtor-bridge/vm-remote/test_rscale_vm_shim.py",
+   "size": 16564,
+   "sha256": "df29904988c1321f104c38b2d37f7e7174e18d764cc346f43d1ffff9adec6ec0"
+  }
+ ]
+}
