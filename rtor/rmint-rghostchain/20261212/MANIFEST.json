@@ -1,0 +1,34 @@
+{
+  "name": "RMINT-RGHOSTCHAIN-20261212",
+  "date": "2026-12-12",
+  "zero_secrets_verified": true,
+  "no_appledouble": true,
+  "files": [
+    {
+      "name": "rmint_hybrid.py",
+      "bytes": 40260,
+      "sha256": "2ff732802e517ee9fd582cac4c91dc25ed08571bcf26a75edfc3666e83614505"
+    },
+    {
+      "name": "rmint_hybrid_base.py",
+      "bytes": 36324,
+      "sha256": "8c261a92c9728ccb79457b2b975b649c532249bea0a51fdb0737ecf5bc94f778"
+    },
+    {
+      "name": "rghostchain.py",
+      "bytes": 7710,
+      "sha256": "34869491cf952e72293bd58f2e62f0fca355fc7dad052f09bbf0d5ea714d2887"
+    },
+    {
+      "name": "rghostchain_submitd.py",
+      "bytes": 55953,
+      "sha256": "a36ee459388b1dbc24dfa70c815983c2395fff6b9a6f8b8365a3e2c1d260430a"
+    },
+    {
+      "name": "SIGN-ALL-QUICKCARD.md",
+      "bytes": 1258,
+      "sha256": "a147b35e438fc449fa2eba0884dc23bf7e374fcff4a93dad0a26d1ba5701baa7"
+    }
+  ],
+  "note": "SHA256SUMS.txt covers the 5 content files; MANIFEST.json is not self-hashed"
+}
