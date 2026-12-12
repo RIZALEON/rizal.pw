@@ -4,7 +4,7 @@
   --ru-line:#333; --ru-ac:#8a2be2; --ru-gold:#c9a227; --ru-warn:#ff5470;
   --ru-font:"RIZAL Mono",RIZAL,RFONT,"Noto Sans Tagalog","Noto Sans Mayan Numerals","BabelStone Mayan Numerals","Menlo","Consolas","Courier New",monospace;
 }
-html,body{margin:0;background:var(--ru-bg);color:var(--ru-tx);font:13px/1.45 var(--ru-font)}
+html,body{margin:0;background:var(--ru-bg);color:var(--ru-tx);font:13px/1.45 var(--ru-font,"RIZAL Mono",RIZAL,RFONT,"Noto Sans Tagalog","Noto Sans Mayan Numerals","BabelStone Mayan Numerals",Menlo,monospace)}
 a{color:#7fb3ff}
 .ru-page{max-width:1440px;margin:0 auto;padding:10px 14px 28px}
 .ru-lead{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:baseline;border-bottom:1px solid var(--ru-fg);padding:8px 0 10px;margin-bottom:12px}
@@ -19,7 +19,7 @@ a{color:#7fb3ff}
 .ru-chip{border:1px solid var(--ru-fg);padding:2px 8px;font-size:11px;color:var(--ru-fg)}
 .ru-chip.off{border-color:var(--ru-gold);color:var(--ru-gold)}
 .ru-chip.on{border-color:var(--ru-fg);color:var(--ru-fg)}
-.ru-refresh{background:#000;color:var(--ru-fg);border:1px solid var(--ru-fg);font:11px var(--ru-font);padding:4px 10px;cursor:pointer}
+.ru-refresh{background:#000;color:var(--ru-fg);border:1px solid var(--ru-fg);font:11px var(--ru-font,"RIZAL Mono",RIZAL,RFONT,"Noto Sans Tagalog","Noto Sans Mayan Numerals","BabelStone Mayan Numerals",Menlo,monospace);padding:4px 10px;cursor:pointer}
 .ru-refresh:hover{border-color:var(--ru-ac);color:#b388ff}
 .ru-note{color:#aaa;font-size:11px;margin:6px 0 10px}
 .ru-sec{border:1px solid var(--ru-line);padding:10px 12px;margin:0 0 14px}
