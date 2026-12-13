@@ -96,5 +96,37 @@
       "height": 62
     },
     "note": "distinct chains, no overwrite; hash wins"
+  },
+  "neo_mirror_files": {
+    "source": "Neo RTOR 0.2.3 FILES screenshot 2026-12-12 21:48 MST, verified label",
+    "seeding": "ON sha256 verified",
+    "files": [
+      {
+        "name": "rcode-state",
+        "size": "368.2 KB",
+        "state": "leech active 1.50 KB/s"
+      },
+      {
+        "name": "RGHOSTKEY cert",
+        "hash8": "2b112834",
+        "state": "seeding ON sha256 verified"
+      },
+      {
+        "name": "RGHOSTKEY official",
+        "hash8": "c93bbdc8",
+        "state": "seeding ON sha256 verified"
+      },
+      {
+        "name": "TUTBOX sig",
+        "state": "seeding ON sha256 verified"
+      },
+      {
+        "name": "GHOSTCHAIN-TUTBOX base",
+        "hash8": "8a1573e0",
+        "state": "seeding ON sha256 verified"
+      }
+    ],
+    "peer_reachability": "no reachable peer note in screenshot; Neo is mirror, not primary route",
+    "label": "Neo mirror"
   }
 }
