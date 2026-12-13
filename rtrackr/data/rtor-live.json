@@ -19,9 +19,9 @@
  "feed": {
   "entries": 72,
   "kind_rmail_entries": 1,
-  "note": "entries 72/72 root-signed; eternal 3 sidecars /rtor/signed/eternal3-20261212/; feed bytes await Rizal typed self-sign, previous 20261212-1 sidecar signed:true does not cover new bytes",
+  "note": "entries 72/72 root-signed; feed self-signed by Rizal typed rtor sign item 009c6abd 2026-12-12 21:33 MST, sidecar signed:true covers exact bytes 009c6abd",
   "schema": "rtor-feed-v1",
-  "signed": false,
+  "signed": true,
   "signed_entries": 72,
   "source": "https://rizal.pw/rtor/feed.json",
   "unsigned_entries": 0,
@@ -88,9 +88,9 @@
  "schema": "rzl.rtrackr.rtor-live.v2",
  "sign_queue": {
   "feed_self_sign": {
-   "hash8": "a5e8db74",
-   "nonce": "24c7a3441c154747b3a12a37f62d1461",
-   "signedAt": "2026-12-13T03:55:54Z"
+   "hash8": "009c6abd",
+   "nonce": "6a5ccb7ac1cd1ad077d68498da658ca4",
+   "signedAt": "2026-12-13T04:33:14Z"
   },
   "nonce": "e500f17c+b3b6c5b2",
   "pending": 0,
@@ -98,7 +98,7 @@
   "signedAt": "2026-12-13T03:33:53Z"
  },
  "signed": true,
- "source": "eternal 3 signed 2026-12-12: Rizal typed rtor sign all native KROG 21:24 MST, root 7c843e232d28 verified 3/3, feed 20261212-2 72/72 entries, feed self-sign pending",
+ "source": "feed 20261212-2 self-signed 2026-12-12: Rizal typed rtor sign item 009c6abd native KROG 21:33 MST, root 7c843e232d28 verified, 72/72 entries signed",
  "stale_after_s": 1200,
  "stream": {
   "client": "/rtor/rtor-client.js",
@@ -113,6 +113,6 @@
   "tracker": "/rtor/rtor-stream.js"
  },
  "timezone": "America/Denver",
- "updated_at": "2026-12-12T21:27:00-07:00",
- "updated_at_mt": "Dec 12, 2026, 9:27:00 PM MT"
+ "updated_at": "2026-12-12T21:37:00-07:00",
+ "updated_at_mt": "Dec 12, 2026, 9:37:00 PM MT"
 }
