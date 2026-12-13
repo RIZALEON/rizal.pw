@@ -1,0 +1,28 @@
+{
+  "alg" : "p256",
+  "approval" : "command (typed `rtor sign all`)",
+  "keyId" : "7c843e232d28",
+  "label" : "ASSM GHOSTMACHINE @chaserizal INDIGHOST KEY RZL111682",
+  "nonce" : "b3b6c5b2ffb90ad97150bf1de073985a",
+  "publicKeyB64" : "BNfuWTA+Fjc2YXH6lsaM3iQdEw98KneAy\/Km0sjSLLmrSFZNaqY8oQUUz+La6TlOG3O5cUCcw25oPxLCbIPhlgU=",
+  "schema" : "rzl.rtor.rootsignresp.v1",
+  "signatures" : [
+    {
+      "label" : "RTOR CMD 0.2.0 core (rtor-cmd.js)",
+      "signatureDERB64" : "MEQCICnBLKy0lXt8yQCBiyprRPM7+7ZBCH+SR+6e+4NNvtDPAiA29lPNBSzxGv2+AmqQyxU\/+7sitWfq7ewN\/HYgMorn2A=="
+    },
+    {
+      "label" : "RTOR CMD 0.2.0 UI (rtor-cmd-ui.js)",
+      "signatureDERB64" : "MEUCIG3kAhK+APfup7xzE2sNo\/EuZjV5SAGM7uVKzzpSol8VAiEAjP+0G3qIHs8CcTiiasn0cHxHqVRuMrAlC0YfW9wdZ1U="
+    },
+    {
+      "label" : "RTOR CMD 0.2.0 page (index.html)",
+      "signatureDERB64" : "MEQCIEtnbiQ4Qkbn9oIqzMxZAZBrGrwHQ1uLKm0G\/vIijLLFAiArtp+kaOqd3H8yjrHxCmyDpnEZmzbdALO1BGBWDb31jw=="
+    },
+    {
+      "label" : "RTOR CMD 0.2.0 manifest (manifest.json)",
+      "signatureDERB64" : "MEYCIQCtQ+mpkKQzANDAqOK0WvHJYeu8B4ZgR855j1DA6pLtGQIhAMrokIs3hLLvMuWCGhqrj1o32YJ+a5Kz2LmtlQBhBChQ"
+    }
+  ],
+  "signedAt" : "2026-12-13T03:33:53Z"
+}

@@ -1,0 +1,120 @@
+{
+ "schema": "rzl.rtor.cmd.manifest.v1",
+ "name": "RTOR · GHOSTCHAIN command client",
+ "version": "0.2.0",
+ "date": "2026-12-12",
+ "short_name": "RTOR CMD",
+ "start_url": "/rtor/cmd/",
+ "display": "standalone",
+ "background_color": "#000000",
+ "theme_color": "#111111",
+ "sites": [
+  "https://rizal.pw/rtor/cmd/",
+  "https://rizal.info/rtor/cmd/"
+ ],
+ "scripts": {
+  "verify": "/rtor/rtor-verify.js",
+  "rmail_bridge": "/rdragon-cryptosocial/rmail-rtor.js",
+  "core": "/rtor/cmd/rtor-cmd.js",
+  "ui": "/rtor/cmd/rtor-cmd-ui.js"
+ },
+ "root_pin": "7c843e232d28",
+ "signer_rule": "bots never sign; Rizal types `rtor sign item <hash8>` on the 17e",
+ "commands": [
+  "add",
+  "mail",
+  "get",
+  "seed",
+  "leech",
+  "peers",
+  "status",
+  "priority",
+  "update",
+  "sign",
+  "verify",
+  "land",
+  "ack",
+  "krog",
+  "help"
+ ],
+ "backend": {
+  "first": "window.RTOR_CLIENT (ThundR backend) when loaded",
+  "owner_device": {
+   "rtor": "http://127.0.0.1:4986/api/{status,library,seed,leech,import}",
+   "rate_fields": [
+    "seed_bps",
+    "leech_bps"
+   ],
+   "assm_krog": "http://127.0.0.1:8752/api/krog/{canonical,status}?since=<seq>",
+   "krog_schema": "krog-feed-v1"
+  },
+  "public": "read-only: /rtor/feed.json + .sig.json, /rtrackr/data/rghostchain.json"
+ },
+ "feeds": [
+  "https://rizal.pw/rtor/feed.json",
+  "https://rizal.info/rtor/feed.json"
+ ],
+ "embed": {
+  "url": "/rtor/cmd/?embed=rcode",
+  "params": {
+   "embed": "rcode|space",
+   "space": "<name>",
+   "magnet": "magnet:?xt=urn:sha256:…",
+   "hash": "<sha256>",
+   "feed": "/rtor/feed.json"
+  },
+  "rcode_native": "magnet: links (RTORView.handle(url:library:) via onOpenURL) + signed feed URLs"
+ },
+ "postMessage": {
+  "proto": "rzl.rtor.cmd.v1",
+  "in": {
+   "hello": "{proto,id,type:'hello'}",
+   "exec": "{proto,id,type:'exec',line:'status'}",
+   "signreq": "{proto,id,type:'signreq',items:[{kind,id,version,name,size,sha256}],by}",
+   "ack": "{proto,id,type:'ack',sha256,device,hash8}",
+   "subscribe": "{proto,id,type:'subscribe'}",
+   "load": "{type:'rtor.cmd.load',feedUrl?,magnet?,sha256?,signReq?}"
+  },
+  "out": {
+   "ready": "{proto,type:'ready',version,embed,space,manifest}",
+   "result": "{proto,type:'result',id,result}",
+   "event": "{proto,type:'event',ev:'transfer|progress|rates|signreq|deliver|reject|landed|ack|krog',data}"
+  },
+  "origins": [
+   "https://rizal.pw",
+   "https://rizal.info",
+   "http://127.0.0.1:*",
+   "http://localhost:*",
+   "capacitor://localhost",
+   "null (WKWebView/file)"
+  ]
+ },
+ "ghostchain_stage_signature": {
+  "signreq_schema": "rzl.rtor.rootsignreq.v1",
+  "steps": [
+   "freeze+hash",
+   "allowed kind only",
+   "queue pending with readback",
+   "one `rtor sign` line in native KROG",
+   "verify against root 7c843e232d28",
+   "GHOSTCHAIN anchor",
+   "byte-identical publish rizal.pw + rizal.info",
+   "per-device ack naming hash8",
+   "landed proof on every surface"
+  ],
+  "rule": "Signed ≠ landed; all-surfaces readback is landed",
+  "landed_states": [
+   "UNSIGNED",
+   "SIGNED-NOT-LANDED",
+   "LANDED"
+  ],
+  "required_surfaces": [
+   "rizal.pw",
+   "rizal.info",
+   "ghostchain",
+   "device:<name> acks"
+  ]
+ },
+ "no_tunnels": true,
+ "no_fake_speeds": "rates = real byte counts over a 3 s window, or node seed_bps/leech_bps; idle = 0.0 KB/s"
+}
