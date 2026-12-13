@@ -1,10 +1,10 @@
 {
  "schema": "rzl.rtrackr.rtor-live.v2",
- "updated_at": "2026-12-12T19:45:03.741003-07:00",
- "updated_at_mt": "Dec 12, 2026, 7:45:03 PM MT",
+ "updated_at": "2026-12-12T20:21:44-07:00",
+ "updated_at_mt": "Dec 12, 2026, 8:21:44 PM MT",
  "timezone": "America/Denver",
  "stale_after_s": 1200,
- "source": "Neo RTOR /api/status (ThundR Neo lane 2026-12-12)",
+ "source": "RTOR stream integration publish 2026-12-12 (grounded record; public chain/feed verified 20:16 MST, Neo h44 distinct-unpublished)",
  "ghostchain": {
   "status": "ok",
   "height": 6,
@@ -16,7 +16,11 @@
   "version": "20261211-2",
   "source": "https://rizal.pw/rtor/feed.json",
   "schema": "rtor-feed-v1",
-  "entries": 68
+  "entries": 68,
+  "signed": true,
+  "signed_entries": 41,
+  "unsigned_entries": 27,
+  "kind_rmail_entries": 0
  },
  "rtor": {
   "ghostchain": {
@@ -69,5 +73,29 @@
    }
   }
  },
- "signed": false
+ "signed": false,
+ "sign_queue": {
+  "pending": 44,
+  "native_request": "e500f17c",
+  "as_of": "2026-12-12 20:15 MST",
+  "state": "awaiting Rizal sign — not signed by this publish"
+ },
+ "devices": {
+  "neo": "sync live (relayed 2026-12-12 19:30 MST)",
+  "pixel": "sync live (relayed 2026-12-12 19:30 MST)",
+  "17e": "sync live, client-only (relayed 2026-12-12 19:30 MST)",
+  "moto": "not in loop — listener not started (relayed 2026-12-12 19:30 MST)"
+ },
+ "stream": {
+  "client": "/rtor/rtor-client.js",
+  "tracker": "/rtor/rtor-stream.js",
+  "polls": [
+   "/rtor/feed.json",
+   "/rtrackr/data/rghostchain.json",
+   "/rtor/rmail/index.json",
+   "/rtrackr/data/rtor-live.json"
+  ],
+  "kb_down": "measured fetched bytes this session in tracker",
+  "kb_up": "no live upload telemetry from static hosts; session seed bytes via rtor-client only"
+ }
 }
