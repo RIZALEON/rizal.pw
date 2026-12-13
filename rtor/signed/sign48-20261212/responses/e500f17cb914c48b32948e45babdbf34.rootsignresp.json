@@ -1,0 +1,188 @@
+{
+  "alg" : "p256",
+  "approval" : "command (typed `rtor sign all`)",
+  "keyId" : "7c843e232d28",
+  "label" : "ASSM GHOSTMACHINE @chaserizal INDIGHOST KEY RZL111682",
+  "nonce" : "e500f17cb914c48b32948e45babdbf34",
+  "publicKeyB64" : "BNfuWTA+Fjc2YXH6lsaM3iQdEw98KneAy\/Km0sjSLLmrSFZNaqY8oQUUz+La6TlOG3O5cUCcw25oPxLCbIPhlgU=",
+  "schema" : "rzl.rtor.rootsignresp.v1",
+  "signatures" : [
+    {
+      "label" : "feed unsigned appcast.rcode.ios orig-kind appcast",
+      "signatureDERB64" : "MEUCIGw+4VsCrFf6MeEVWLP9eIlB1Hizm4DbTbX3eLltg8PNAiEA4H1Q8LYtOaRBIZxweVOWfWpQp0m8rUSHgSPRAAPbEiY="
+    },
+    {
+      "label" : "feed unsigned frankensteinrizal-rfont-20261125-rfont-v1 orig-kind site",
+      "signatureDERB64" : "MEUCIQDNeXrPs5Nt6SnA08LmMMJ4\/d6d\/221Tf01G4ZpbP9kGQIgLOFtUSwaRYeCRV4z5TyeM40+GhaYMzBCcC40B+oy\/Vs="
+    },
+    {
+      "label" : "feed unsigned frankensteinrizal-ud-v3 orig-kind site",
+      "signatureDERB64" : "MEUCIH1+0mL0VK0+Hwn+c1lZTrpfri16DDfDMEETunSyZXAzAiEA8PmgBcjfK6\/DN+HBdrlCLZnj6gbNzmUa4DkKtzRdHMQ="
+    },
+    {
+      "label" : "feed unsigned assm-login-integration orig-kind package",
+      "signatureDERB64" : "MEUCIAPD1QLMofoeYiabGsRgZXywq3OKJb1uzA8W6xlLCnMjAiEA\/Sg23Ax7v6I+TrShBjSqIGdz6zPmVBJsoVcZkLTSOgA="
+    },
+    {
+      "label" : "feed unsigned sign-all-batch orig-kind package",
+      "signatureDERB64" : "MEUCIQC9\/ZAy404OF5VWc9NV8SXAEZH0YXrx5opDiYMc3kvORwIgMmEozHOpvu3fji3BHHRM0LV5\/hrrVZn\/lTidztLi6FQ="
+    },
+    {
+      "label" : "feed unsigned renjin-autobuild orig-kind package",
+      "signatureDERB64" : "MEUCIQCb4CwTnEZI6bA4Whhas+HHGNr4XwQfmDqY2wHs7oCd9QIgMxyUtl5wYi2fT2\/qrWYmGMrP97IZyFDVp9bUhdwCaAA="
+    },
+    {
+      "label" : "feed unsigned ghost-button-rtor-serve orig-kind package",
+      "signatureDERB64" : "MEQCIENhRWd5nAJwXhLIF28cdlp7ojbu09f9Et8ImL7kP4zMAiBJckOY1x9a\/9+iV3Xy35JNX5nK+KtCSM1+t01YEQh6eQ=="
+    },
+    {
+      "label" : "feed unsigned device-service-20261210 orig-kind package",
+      "signatureDERB64" : "MEUCIQDubKECOgkRZ9y13zmVRTNpZIZQDeaIoeQ+mCO68TUqSwIgeI0D945K8wJ2Yq3meDT6Jpy\/QCcbCbKKdyVpNBIc7Lw="
+    },
+    {
+      "label" : "feed unsigned moto-autosync orig-kind package",
+      "signatureDERB64" : "MEUCIHTSVF01AsgJHb5YAdzr\/T\/NgbIcob9jtDc13\/dM2qQXAiEA9iVfxVhqD1vpymgBtBJl7lsI5AQreQo++dH7BN3qXFo="
+    },
+    {
+      "label" : "feed unsigned unified-botcard orig-kind package",
+      "signatureDERB64" : "MEUCIQDRZFPXg7R7FIX5tQUZVXLJsJRHg5Rp8VWuBgCa1QCuQQIgQA+NYiAhrpkyI3K1VjuEWgv9UnVAewGdoQnbgPzHF2c="
+    },
+    {
+      "label" : "feed unsigned autoupdate-feed-write orig-kind package",
+      "signatureDERB64" : "MEYCIQDktMigT\/+vmLuAW9MN9PJa7vqFHmzmqISXkYVF8b2WXgIhAMjcfVu6HbjUMUnqOgRvuQVWPpAfkvtg5KyccL\/iIBFd"
+    },
+    {
+      "label" : "feed unsigned moto-finish-status orig-kind status",
+      "signatureDERB64" : "MEUCIQD0CSiBHDYx4cnsliLhcVU\/4smqfs4O6KaZzVH8yDDOpwIgHBDLdvlR49\/a2y4B4QGK6OO7jfLb1o12Gd65V9EFx3Y="
+    },
+    {
+      "label" : "feed unsigned assm-login entry-bytes (no feed hash)",
+      "signatureDERB64" : "MEYCIQCOuKKCMoB4eH2BNgklaxBjPhLWkwRyF385wDBcVRwREAIhAJPy2jptT8mR62wBrBvUpk3lYk6ou8DR6U1UhS8XBI01"
+    },
+    {
+      "label" : "feed unsigned rcode-sync orig-kind package",
+      "signatureDERB64" : "MEUCIHn32JYDNskxvLnO97UTU7UIwMlcE9Jlgq+pO8cKIqmwAiEA2ZYwPopn9Eg7rKvcwMYCOqG1d2EtQjX2wfdkwm8Q6yU="
+    },
+    {
+      "label" : "feed unsigned all-seats-signing orig-kind law",
+      "signatureDERB64" : "MEYCIQDw7MPLr9pyuFboY3keC2JZ5CJAJovL2oyw9bAeejgJhwIhAP4FsJugNrM5y\/5+WUhkWXuHF\/zqp+mlMWQPTOXjxOql"
+    },
+    {
+      "label" : "feed unsigned rtor-lanlisten-repair orig-kind status",
+      "signatureDERB64" : "MEYCIQCQ9d9B1SfUPHELnYyNSk1A8\/Xbw1tn+6KsMH7wigdqrQIhAPzSxAyVuFCuJCHEU5VYaDocNYA0x5evqIHTAJXq3tIq"
+    },
+    {
+      "label" : "feed unsigned tutbox orig-kind password-delivery",
+      "signatureDERB64" : "MEQCIDoHMNKDNqH6FKqrndMmGIoVJzjx8uru8LoDCYRzX7AAAiAr303I4EU9RzkbXD4ppnSYG+1slsG7sM+aEn2tV6hYGw=="
+    },
+    {
+      "label" : "feed unsigned login-once-session orig-kind login-session",
+      "signatureDERB64" : "MEUCIE3KYchJ4aOMVdcaLjwlK92CVh7\/ygL4XS5if6i2F54JAiEAphj4PAJ5fKELitkfRi\/ikR+i2lwBObQkxJb1OiUJmws="
+    },
+    {
+      "label" : "feed unsigned rizalpw-ud-ghostchain-rtor-link orig-kind package",
+      "signatureDERB64" : "MEUCIB1zpCLgGh0jE9ENvLRvPX2N9cd\/EMPFdEZzxr3mahEwAiEAm+0TUPfyUmBbN1y8YTXDBmrGnkIhgZUzCJY4d3BNAz4="
+    },
+    {
+      "label" : "feed unsigned password-carry-fix orig-kind correction",
+      "signatureDERB64" : "MEQCIB9V8ZntzMLlEFR5Dj7uMgi+K3wCmvu6rGAxyXVPzc49AiB5G336OEU8hu0ct8hPupnGtJHQV2cluB+cqIOmAvcBjA=="
+    },
+    {
+      "label" : "feed unsigned password-carry-law orig-kind law",
+      "signatureDERB64" : "MEYCIQDIbd7UEoHmyGW5yBpFlwivRFkHa8H8nrjOylSwfuQmewIhAPyZdUt+NNgbXAsPQLMvkpHu5lCXe4L39rMTjO6wLSPI"
+    },
+    {
+      "label" : "feed unsigned ghostchain-backplane orig-kind package",
+      "signatureDERB64" : "MEUCIBX4b7JJAkzgHkzlr4o\/EvKcSjuWidOTstN8L6ujcNBYAiEAyZmjTDNK3G5O8FRTqm43rBopUkU48kpw7dA\/MnrPamU="
+    },
+    {
+      "label" : "feed unsigned rtor-pairing-law orig-kind law",
+      "signatureDERB64" : "MEUCIQDN9hvD76NsGKrpETpjWjTIIPhkzAa4OibPsCFKq7Ea1wIgGYNPezSdM4dST9XTrYL+Idz+D4hyfSewHfQqnGaDzdY="
+    },
+    {
+      "label" : "feed unsigned deliver-all-rtor-pairing entry-bytes (no feed hash)",
+      "signatureDERB64" : "MEMCIAWvx53h1gaNAoc6rW\/\/kCHTRWlm5\/4AM8audEU\/NSaTAh8L9pGH4n33fkx3ORUcz5QGbG+0P2cFd+7ltrik7pkn"
+    },
+    {
+      "label" : "feed unsigned ghostchain-key-carry-law orig-kind law",
+      "signatureDERB64" : "MEUCIQDwnc9e+McsjUjr61VU6SPie9SfPC4UG2kFuRcVURpxhwIgPweZrSRy6RJGYY4z3n6lAobpru+\/w4PkO8utr+DArw8="
+    },
+    {
+      "label" : "feed unsigned login-email-registry orig-kind login-email-registry",
+      "signatureDERB64" : "MEUCIQC22HbCobKAeVGe0gbjg9iQ7ReZdwJOGDDccQflKL3TvgIga6Hc+P3sxYM\/RWhowj8D4pVg+DVJ98Wr871s9tMZAXQ="
+    },
+    {
+      "label" : "feed unsigned frankensteinrizal-ud-v6 orig-kind site",
+      "signatureDERB64" : "MEQCIBJiFvF6zvk70+DpsVz6oR0HEMI5d065py4QJGOULd4XAiBB\/nd7JfP5pquwHSocgHeYhiebbgoVyhcYgrHP2Jmdpg=="
+    },
+    {
+      "label" : "extra rbat-botcard",
+      "signatureDERB64" : "MEQCIGp2yIt0g6J7b+Z9x6s2ObG2pM1jNpl+1KO8qVqEvy2XAiBVxTfqnPiecIoxVufuH7lriE25zJzJzHXPVdDLqmFl2g=="
+    },
+    {
+      "label" : "extra thundr-botcard",
+      "signatureDERB64" : "MEQCIEcmBvZMKH\/B3E26t0C1SzGZPXMPMZcmRTIwPVYNkwAHAiBmMfi+A9wHr7OC6fJenmY6PJMjnRMvKGVSR3Cf6WtO9g=="
+    },
+    {
+      "label" : "extra botcards-load",
+      "signatureDERB64" : "MEQCIDSJ2dVz5bn\/3fsWYE8ZUfvdNkTHC8HGq4\/9Y4ZcOjIAAiBRWexfDSfXtKqT\/ait\/qveEg+GoWV4754g8xHbScROKA=="
+    },
+    {
+      "label" : "extra antinuclear-sign-all",
+      "signatureDERB64" : "MEQCIDuNyYmkTkNsO4cOJGBcb3JLz5\/GI4gd5QC9r64h7SHiAiAwGEQLbjRqlIlIQ2s8\/BkQByrxPSRL83HxSE8Xv3XSIQ=="
+    },
+    {
+      "label" : "extra integrated-20261212",
+      "signatureDERB64" : "MEYCIQC8qvj4u8eJx1Zk1L0fkiQOojOo31Qw6fHk\/4HEjsIn4QIhAOB0aD14aFTeCpv90mRj3lx7Xa74DX\/2pV4Kj9K059Xw"
+    },
+    {
+      "label" : "extra sign-all-batch-manifest",
+      "signatureDERB64" : "MEUCIASbLgBwZVcO\/2AzG\/bWzaQGwiiA8spKsOFvnn\/wA3ijAiEApLajmUdC8GSamBx1M7\/3zZVLIWymMuasRUuYjmXdUjg="
+    },
+    {
+      "label" : "extra rscale-rtor-bridge-v3",
+      "signatureDERB64" : "MEUCIDcUOfA3NdR7LkaseUs1ZC7o62mf4qirLCOy\/LXcgUfBAiEAxFfnCSuA55QLw53zI3++7aSWzEogsvncXrdswY3544w="
+    },
+    {
+      "label" : "extra rmint-rghostchain",
+      "signatureDERB64" : "MEQCID4bc1NpmywgZWWftTrAz\/6qUPzwUE\/3+rZnYMuyMkRnAiAF5DvoXi\/G\/jSwNEsGzG95vZTBbuma34IA0r8utFdztw=="
+    },
+    {
+      "label" : "RMAIL envelope unsigned",
+      "signatureDERB64" : "MEYCIQCrGKAoN8n91fUxINkVW9wh40p5hfzxXDRMHcjH31nJGAIhAPNMMDAw3ULkVTzhqo6nkNTLEwLzfQzBBW4Dn3d6IF3E"
+    },
+    {
+      "label" : "KROG canonical 14 lines",
+      "signatureDERB64" : "MEYCIQDSr6TNuo3q6EaeXZZE0ZIJF1kCbvbkWE+SvtEK+aHLaQIhAJAFeic01szcPgyXmtHRNujwVzC3iN1Z6XFdE03XkpOD"
+    },
+    {
+      "label" : "GHOSTCHAIN block 0 hash 536dc8a0 unsigned",
+      "signatureDERB64" : "MEUCIQCasjIJWx+e2iSh6AZMDKlbbRrZaXLReh+LcZx7MWEcHgIgScP1TPr7uUwryjMb21ljX\/xE0VF6CKFT2bcWaL1d6To="
+    },
+    {
+      "label" : "GHOSTCHAIN block 1 hash 3ce4be26 unsigned",
+      "signatureDERB64" : "MEUCIAvwl5KjHoRkmqlGuBqK9Yb4Q1eq7MP4Rlcb7rSID2Y6AiEAj6pLwC7qDDBnwzPW\/7e73KKlE0rob5XjhXyWPyO0gEc="
+    },
+    {
+      "label" : "GHOSTCHAIN block 2 hash 56e6a940 unsigned",
+      "signatureDERB64" : "MEUCIDK\/c5Fm03\/YOU9FCeiUAP1vxm7l44sEA9mPgJ72J2baAiEA7t8ERUHdWPHtdP\/Yqb5h1Sj+pKMcRQ1dxQA4XR+m9YQ="
+    },
+    {
+      "label" : "GHOSTCHAIN block 3 hash 5bb1d6f0 unsigned",
+      "signatureDERB64" : "MEQCIG386zDI0jpH\/dZgSH0GZE3Ccwc4xqiUogIXOy\/9pIamAiBmh7RWlSdJe7yrjN9k3nSHhpCPMbh58prqeNU3EA2kIA=="
+    },
+    {
+      "label" : "GHOSTCHAIN block 4 hash e34dc66a unsigned",
+      "signatureDERB64" : "MEUCIFTmalcRdDv9P6+5qlfYJ3DnfPzRDSKly8cAwwQ5\/jBjAiEA1QopmBDybVudvF4iy7uttw5wQDgLJjlOwJ1w2C5CFbg="
+    },
+    {
+      "label" : "GHOSTCHAIN block 5 hash 4006b570 unsigned",
+      "signatureDERB64" : "MEUCIQDc0Nlj017GMZXs+l7VjsTOC2XD5fdLOBJXtucvbycvPAIgIYzN\/YGmP6MspfnKRe3DGKIS0+PIZ\/XT6arBXlnhq3o="
+    },
+    {
+      "label" : "RTOR feed 41\/68",
+      "signatureDERB64" : "MEQCIEuc1IcEGLbMVrnFJWJTZ1En6\/CFvFNLXKiIWmQiYyInAiBpP9+5RRrNhYr8nRf6wgTishJby76Z\/j+Jp9vT6mGEkA=="
+    }
+  ],
+  "signedAt" : "2026-12-13T03:33:53Z"
+}

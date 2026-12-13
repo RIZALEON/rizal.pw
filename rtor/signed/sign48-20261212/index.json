@@ -1,0 +1,446 @@
+{
+ "approval": "command (typed `rtor sign all`)",
+ "count": 48,
+ "items": [
+  {
+   "id": "appcast.rcode.ios",
+   "kind": "appcast",
+   "name": "appcast.json",
+   "sha256": "0067ca35772cd9cb9bd066c9a5eaff9672c8e4739638922abce58bc222c9b124",
+   "sig": "/rtor/signed/sign48-20261212/appcast.rcode.ios.sig.json",
+   "size": 1434,
+   "version": "20261203T232802Z"
+  },
+  {
+   "id": "frankensteinrizal-rfont-20261125-rfont-v1",
+   "kind": "site",
+   "name": "frankensteinrizal RFONT site",
+   "sha256": "151b86a8699254c19ba93bcc685e5f263710fc64637d98a75f5af82cb9da061c",
+   "sig": "/rtor/signed/sign48-20261212/frankensteinrizal-rfont-20261125-rfont-v1.sig.json",
+   "size": 9965499,
+   "version": "20261125-rfont-v1"
+  },
+  {
+   "id": "frankensteinrizal-ud-v3",
+   "kind": "site",
+   "name": "frankensteinrizal.unstoppable \u2014 UD v3 GhostChain site (RTOR serve)",
+   "sha256": "dae0b082bf5444f2f52319a60444388c5b1888f72d8d86f73737eb4247007cce",
+   "sig": "/rtor/signed/sign48-20261212/frankensteinrizal-ud-v3.sig.json",
+   "size": 14773908,
+   "version": "20261210-v3"
+  },
+  {
+   "id": "assm-login-integration",
+   "kind": "data",
+   "name": "MANIFEST.json",
+   "sha256": "49190cba122ac79708b1abfb7b0573d7380795245116bd493b94f6b49207c908",
+   "sig": "/rtor/signed/sign48-20261212/assm-login-integration.sig.json",
+   "size": 1116,
+   "version": "20261210"
+  },
+  {
+   "id": "sign-all-batch",
+   "kind": "data",
+   "name": "BATCH.md",
+   "sha256": "3a6e56578cc191eb43c34269251a18e7f240359b18cbc90abff927ed1a0a9e88",
+   "sig": "/rtor/signed/sign48-20261212/sign-all-batch.sig.json",
+   "size": 5454,
+   "version": "20261210"
+  },
+  {
+   "id": "renjin-autobuild",
+   "kind": "data",
+   "name": "build-ready-manifest.json",
+   "sha256": "99a5e510cad4d98cd339ead2e90e05d542b8ad8cdbf8a2b535ab03459631b444",
+   "sig": "/rtor/signed/sign48-20261212/renjin-autobuild.sig.json",
+   "size": 3752,
+   "version": "20261210"
+  },
+  {
+   "id": "ghost-button-rtor-serve",
+   "kind": "data",
+   "name": "MANIFEST.json",
+   "sha256": "b90da6e7855378669354f33c56c4f8c9d36d306029200093330733eb9f766503",
+   "sig": "/rtor/signed/sign48-20261212/ghost-button-rtor-serve.sig.json",
+   "size": 620,
+   "version": "20261210"
+  },
+  {
+   "id": "device-service-20261210",
+   "kind": "data",
+   "name": "MANIFEST.sha256",
+   "sha256": "78332957caceab503979e2843ec9784702000c003f5861964242fe801251cf1e",
+   "sig": "/rtor/signed/sign48-20261212/device-service-20261210.sig.json",
+   "size": 4784,
+   "version": "20261210"
+  },
+  {
+   "id": "moto-autosync",
+   "kind": "data",
+   "name": "MOTO-AUTOSYNC-20261210.zip",
+   "sha256": "464bfd59d78eba5ddec3a1f3e6af24df2dda416cd213ff77b94288ee476f1056",
+   "sig": "/rtor/signed/sign48-20261212/moto-autosync.sig.json",
+   "size": 10013,
+   "version": "20261210"
+  },
+  {
+   "id": "unified-botcard",
+   "kind": "data",
+   "name": "MANIFEST.json",
+   "sha256": "2fcea54e542ed5abe05aec26e0d819533f919e4575ef151d7d85a4c89bd8b44f",
+   "sig": "/rtor/signed/sign48-20261212/unified-botcard.sig.json",
+   "size": 3088,
+   "version": "20261210"
+  },
+  {
+   "id": "autoupdate-feed-write",
+   "kind": "data",
+   "name": "SKILL.md",
+   "sha256": "59b5c68f4d699a94e2f6f1b098ab37ef779f8a5baea7589c86b1e05bfa4cca0f",
+   "sig": "/rtor/signed/sign48-20261212/autoupdate-feed-write.sig.json",
+   "size": 4208,
+   "version": "20261210"
+  },
+  {
+   "id": "moto-finish-status",
+   "kind": "data",
+   "name": "MOTO-FINISH-STATUS-20261210.md",
+   "sha256": "58fc023c934b436d317be0887e93cc84be6aabc4f4b69dfff5bbda60632e7bb9",
+   "sig": "/rtor/signed/sign48-20261212/moto-finish-status.sig.json",
+   "size": 1278,
+   "version": "20261210"
+  },
+  {
+   "id": "assm-login",
+   "kind": "data",
+   "name": "assm-login.entry.json",
+   "sha256": "1060499ab7915abddd94a0b5fc5254231c63ec43ab9d667db58975a189433b22",
+   "sig": "/rtor/signed/sign48-20261212/assm-login.sig.json",
+   "size": 2514,
+   "version": "20261210"
+  },
+  {
+   "id": "rcode-sync",
+   "kind": "data",
+   "name": "MANIFEST.json",
+   "sha256": "0fba660eab4f09d290797030551d4c04e3b5bd859817c6e7cc3a6ae1a0e672ca",
+   "sig": "/rtor/signed/sign48-20261212/rcode-sync.sig.json",
+   "size": 573,
+   "version": "20261210"
+  },
+  {
+   "id": "all-seats-signing",
+   "kind": "data",
+   "name": "sync-manifest.json",
+   "sha256": "98f5fb1364a954babf0c59e9c5b631213ca98d546182b3ee4aa68665c92627b3",
+   "sig": "/rtor/signed/sign48-20261212/all-seats-signing.sig.json",
+   "size": 3682,
+   "version": "20261210"
+  },
+  {
+   "id": "rtor-lanlisten-repair",
+   "kind": "data",
+   "name": "RTOR-LANLISTEN-REPAIR-20261210.md",
+   "sha256": "09a450d867133ca543a14d595c4676381c0a91dcbee70f9a81df2597588dca43",
+   "sig": "/rtor/signed/sign48-20261212/rtor-lanlisten-repair.sig.json",
+   "size": 1120,
+   "version": "20261210"
+  },
+  {
+   "id": "tutbox",
+   "kind": "data",
+   "name": "TUTBOX-GHOSTCHAIN.md",
+   "sha256": "9075130da6f05764b90c116bd816602fd07839ec33600ae5255200a8127be655",
+   "sig": "/rtor/signed/sign48-20261212/tutbox.sig.json",
+   "size": 1509,
+   "version": "20261210"
+  },
+  {
+   "id": "login-once-session",
+   "kind": "data",
+   "name": "LOGIN-ONCE-LAW.md",
+   "sha256": "eda3b3feb73021684b4252bb07f8d227dd7974ca1879c61bef9c8ebf65c2a894",
+   "sig": "/rtor/signed/sign48-20261212/login-once-session.sig.json",
+   "size": 5474,
+   "version": "20261210"
+  },
+  {
+   "id": "rizalpw-ud-ghostchain-rtor-link",
+   "kind": "data",
+   "name": "MANIFEST.json",
+   "sha256": "73d7dc3c65c02c8cb4be7ec5006c69afddb5d4da42d17a2414001ff27a16e304",
+   "sig": "/rtor/signed/sign48-20261212/rizalpw-ud-ghostchain-rtor-link.sig.json",
+   "size": 628,
+   "version": "20261210"
+  },
+  {
+   "id": "password-carry-fix",
+   "kind": "data",
+   "name": "PASSWORD-CARRY-FIX.md",
+   "sha256": "2fd166bf4031d286e2e760776bb4fe8a7dc9e8209b7043204035084d179a85e5",
+   "sig": "/rtor/signed/sign48-20261212/password-carry-fix.sig.json",
+   "size": 2825,
+   "version": "20261210"
+  },
+  {
+   "id": "password-carry-law",
+   "kind": "data",
+   "name": "Password-carry law + audit (verified clean, this seat)",
+   "sha256": "4f3b30dd9721895e051b63c304d2ee8dee9c691fd806a455bd159dc516bb5825",
+   "sig": "/rtor/signed/sign48-20261212/password-carry-law.sig.json",
+   "size": 3293,
+   "version": "20261210"
+  },
+  {
+   "id": "ghostchain-backplane",
+   "kind": "data",
+   "name": "MANIFEST.json",
+   "sha256": "4cd6aeab91fec9c318d325995800c655513ffa0c893912929d9ca9866af9b032",
+   "sig": "/rtor/signed/sign48-20261212/ghostchain-backplane.sig.json",
+   "size": 1195,
+   "version": "20261210"
+  },
+  {
+   "id": "rtor-pairing-law",
+   "kind": "data",
+   "name": "RTOR-PAIRING-LAW.md",
+   "sha256": "feb74682423547e8665c94081846848423d07830eda2d996e26f3bf23c02e824",
+   "sig": "/rtor/signed/sign48-20261212/rtor-pairing-law.sig.json",
+   "size": 1265,
+   "version": "20261210"
+  },
+  {
+   "id": "deliver-all-rtor-pairing",
+   "kind": "data",
+   "name": "deliver-all-rtor-pairing.entry.json",
+   "sha256": "74623325b1f600033075e2aaf3522dcb2538711db508d8f6d09499040ac6b672",
+   "sig": "/rtor/signed/sign48-20261212/deliver-all-rtor-pairing.sig.json",
+   "size": 325,
+   "version": "20261210"
+  },
+  {
+   "id": "ghostchain-key-carry-law",
+   "kind": "data",
+   "name": "GHOSTCHAIN-KEY-CARRY-LAW.md",
+   "sha256": "f4eeb673a460b5b422dfc4614fc713ca0e30be172501a1b44381282eeab048d2",
+   "sig": "/rtor/signed/sign48-20261212/ghostchain-key-carry-law.sig.json",
+   "size": 2280,
+   "version": "20261210"
+  },
+  {
+   "id": "login-email-registry",
+   "kind": "data",
+   "name": "LOGIN-EMAIL-REGISTRY-20261210.json",
+   "sha256": "7e9a4604fbe94559ea507e1db85af339f3aa1d6e1410fae9ce627114827750ea",
+   "sig": "/rtor/signed/sign48-20261212/login-email-registry.sig.json",
+   "size": 1101,
+   "version": "20261210"
+  },
+  {
+   "id": "frankensteinrizal-ud-v6",
+   "kind": "site",
+   "name": "frankensteinrizal-UD-20261211-v6-STAGED.zip",
+   "sha256": "b43fe65f92b064fdb78896dfa2ad21d264c58023bda3bad8224655ec08648acc",
+   "sig": "/rtor/signed/sign48-20261212/frankensteinrizal-ud-v6.sig.json",
+   "size": 18235898,
+   "version": "20261211-v6"
+  },
+  {
+   "id": "rbat-botcard",
+   "kind": "web",
+   "name": "RBAT-BOTCARD.md",
+   "sha256": "a6a2dace5ca260a9d6fe3d31a8af74717c8203d0f07d5eacce315a39d6aeb029",
+   "sig": "/rtor/signed/sign48-20261212/rbat-botcard.sig.json",
+   "size": 4961,
+   "version": "20261212"
+  },
+  {
+   "id": "thundr-botcard",
+   "kind": "web",
+   "name": "THUNDR-BOTCARD.md",
+   "sha256": "d6054525b687cad7a37175b5184c8d0516d52487a3ac2049325983003bd81e4a",
+   "sig": "/rtor/signed/sign48-20261212/thundr-botcard.sig.json",
+   "size": 2545,
+   "version": "20261212"
+  },
+  {
+   "id": "botcards-load",
+   "kind": "web",
+   "name": "BOTCARDS-LOAD.md",
+   "sha256": "c112f65a9039dc8bc70423b48719affe6dfc1dd5ada884c79513894d384c8c45",
+   "sig": "/rtor/signed/sign48-20261212/botcards-load.sig.json",
+   "size": 7507,
+   "version": "20261212"
+  },
+  {
+   "id": "antinuclear-sign-all",
+   "kind": "data",
+   "name": "antinuclear-signall-manifest.json",
+   "sha256": "b5aca0d781ca09573044522af3c81448b6b18f02e24713bcea3f9f2e99923ac7",
+   "sig": "/rtor/signed/sign48-20261212/antinuclear-sign-all.sig.json",
+   "size": 2272,
+   "version": "20261212"
+  },
+  {
+   "id": "integrated-20261212",
+   "kind": "data",
+   "name": "integrated-manifest.json",
+   "sha256": "111daef2bd7171093262e92d97a63ab1db1b237f1fdbe1e3b8ecb2289f94a880",
+   "sig": "/rtor/signed/sign48-20261212/integrated-20261212.sig.json",
+   "size": 6985,
+   "version": "20261212"
+  },
+  {
+   "id": "sign-all-batch-manifest",
+   "kind": "data",
+   "name": "signall-manifest.json",
+   "sha256": "3b40397d696ff69a0810e1528ab3335516ef579e9df2e622ec1c562aa37fec63",
+   "sig": "/rtor/signed/sign48-20261212/sign-all-batch-manifest.sig.json",
+   "size": 1138,
+   "version": "20261212"
+  },
+  {
+   "id": "rscale-rtor-bridge-v3",
+   "kind": "data",
+   "name": "rscale-rtor-bridge-20261212-v3.rzl.zip",
+   "sha256": "b81821390e32394c30d700c7b516c52aae8d5c2bc65b8473f0e0c5e0f4d62abc",
+   "sig": "/rtor/signed/sign48-20261212/rscale-rtor-bridge-v3.sig.json",
+   "size": 118606,
+   "version": "20261212"
+  },
+  {
+   "id": "rmint-rghostchain",
+   "kind": "data",
+   "name": "rmint-rghostchain-20261212.rzl.zip",
+   "sha256": "471012a8136c91f4e60b6c9006f1b640b5ba960531c3b8fbeb789e2360947110",
+   "sig": "/rtor/signed/sign48-20261212/rmint-rghostchain.sig.json",
+   "size": 45127,
+   "version": "20261212"
+  },
+  {
+   "id": "rmail-envelope-8a8edd06",
+   "kind": "data",
+   "name": "rmail-drop-8a8edd06e941.json",
+   "sha256": "04287d5c777eda835906a1e91f056fa5bc7ce6c3773eb260f5cbdedaba95c76d",
+   "sig": "/rtor/signed/sign48-20261212/rmail-envelope-8a8edd06.sig.json",
+   "size": 1078,
+   "version": "20261212"
+  },
+  {
+   "id": "krog-canonical",
+   "kind": "data",
+   "name": "krog-canonical.jsonl",
+   "sha256": "b74e892177ec6b351f9cd6b36b187d6f1c9fa43b1fcb869e29f4ad0a3315a162",
+   "sig": "/rtor/signed/sign48-20261212/krog-canonical.sig.json",
+   "size": 11154,
+   "version": "20261212"
+  },
+  {
+   "id": "rghostchain-block-0",
+   "kind": "rghostchain-block",
+   "name": "block-0.json",
+   "sha256": "85ffa15a89dd0e5434d7e26011ae889dced6aa0f279c64486b34a5f4d8672458",
+   "sig": "/rtor/signed/sign48-20261212/rghostchain-block-0.sig.json",
+   "size": 458,
+   "version": "20261212"
+  },
+  {
+   "id": "rghostchain-block-1",
+   "kind": "rghostchain-block",
+   "name": "block-1.json",
+   "sha256": "4a6bad135485cef2a8727f8bcf40957701bc341d57546887da3737ef0f014c3e",
+   "sig": "/rtor/signed/sign48-20261212/rghostchain-block-1.sig.json",
+   "size": 818,
+   "version": "20261212"
+  },
+  {
+   "id": "rghostchain-block-2",
+   "kind": "rghostchain-block",
+   "name": "block-2.json",
+   "sha256": "5681a6b6709c6cf2e825905c68b482a2d35546bb5a021c2fbb272084edce996e",
+   "sig": "/rtor/signed/sign48-20261212/rghostchain-block-2.sig.json",
+   "size": 1016,
+   "version": "20261212"
+  },
+  {
+   "id": "rghostchain-block-3",
+   "kind": "rghostchain-block",
+   "name": "block-3.json",
+   "sha256": "fd452c66a1778fb080db5a20bc55c5db294f1cdb415e6295f934dbb523e8ec3d",
+   "sig": "/rtor/signed/sign48-20261212/rghostchain-block-3.sig.json",
+   "size": 837,
+   "version": "20261212"
+  },
+  {
+   "id": "rghostchain-block-4",
+   "kind": "rghostchain-block",
+   "name": "block-4.json",
+   "sha256": "cd62555f7e7b938791aee966741523ba335aba3d02ba9feb05e40551e1a7615c",
+   "sig": "/rtor/signed/sign48-20261212/rghostchain-block-4.sig.json",
+   "size": 6941505,
+   "version": "20261212"
+  },
+  {
+   "id": "rghostchain-block-5",
+   "kind": "rghostchain-block",
+   "name": "block-5.json",
+   "sha256": "3a1f3d3879c13ca7980c681a3cfee56a8827d5223cf9886de55b4e8f34bbcb54",
+   "sig": "/rtor/signed/sign48-20261212/rghostchain-block-5.sig.json",
+   "size": 1501,
+   "version": "20261212"
+  },
+  {
+   "id": "rtor-feed",
+   "kind": "feed",
+   "name": "feed.json",
+   "sha256": "35e03dd99f440d8a9e7fe6a98803131cfbe8f3be7e4c9ee1dfb4e1031bba813e",
+   "sig": "/rtor/signed/sign48-20261212/rtor-feed.sig.json",
+   "size": 55472,
+   "version": "20261211-2"
+  },
+  {
+   "id": "rtor-cmd-core",
+   "kind": "site",
+   "name": "rtor-cmd.js",
+   "sha256": "6cdb93297860c95aa8179147f7a8b0c161bf436b7fc627d0d13fa1cb6ee7ee88",
+   "sig": "/rtor/signed/sign48-20261212/rtor-cmd-core.sig.json",
+   "size": 33293,
+   "version": "0.2.0"
+  },
+  {
+   "id": "rtor-cmd-ui",
+   "kind": "site",
+   "name": "rtor-cmd-ui.js",
+   "sha256": "27f1b5240901eef20e6701fa2c9a31d0c3b3b053067955f60c59c8524f2a6fae",
+   "sig": "/rtor/signed/sign48-20261212/rtor-cmd-ui.sig.json",
+   "size": 12001,
+   "version": "0.2.0"
+  },
+  {
+   "id": "rtor-cmd-index",
+   "kind": "site",
+   "name": "index.html",
+   "sha256": "e35be4745f9590febc678e959b0a79a39ef9b411a215ec9ea1a6fe19c9394c55",
+   "sig": "/rtor/signed/sign48-20261212/rtor-cmd-index.sig.json",
+   "size": 1219,
+   "version": "0.2.0"
+  },
+  {
+   "id": "rtor-cmd-manifest",
+   "kind": "site",
+   "name": "manifest.json",
+   "sha256": "73c1f9b3b57dd7f90f24a517291a14c26813abfe6f6e702d556b3832e3de1b7d",
+   "sig": "/rtor/signed/sign48-20261212/rtor-cmd-manifest.sig.json",
+   "size": 3268,
+   "version": "0.2.0"
+  }
+ ],
+ "keyId": "7c843e232d28",
+ "responses": [
+  "e500f17cb914c48b32948e45babdbf34.rootsignresp.json",
+  "b3b6c5b2ffb90ad97150bf1de073985a.rootsignresp.json"
+ ],
+ "schema": "rzl.rtor.sign48.v1",
+ "signedAt": "2026-12-13T03:33:53Z",
+ "verified": "48/48 P-256 vs root 7c843e232d28"
+}

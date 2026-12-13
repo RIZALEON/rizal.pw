@@ -1,10 +1,10 @@
 {
  "schema": "rzl.rtrackr.rtor-live.v2",
- "updated_at": "2026-12-12T20:21:44-07:00",
- "updated_at_mt": "Dec 12, 2026, 8:21:44 PM MT",
+ "updated_at": "2026-12-12T20:37:00-07:00",
+ "updated_at_mt": "Dec 12, 2026, 8:37:00 PM MT",
  "timezone": "America/Denver",
  "stale_after_s": 1200,
- "source": "RTOR stream integration publish 2026-12-12 (grounded record; public chain/feed verified 20:16 MST, Neo h44 distinct-unpublished)",
+ "source": "sign48 publish 2026-12-12: 48/48 root-signed, feed re-cut 20261212-1 pending feed self-sign",
  "ghostchain": {
   "status": "ok",
   "height": 6,
@@ -13,14 +13,15 @@
   "note": "public chain; Neo local RTOR chain below is a different chain (see rtor.ghostchain)"
  },
  "feed": {
-  "version": "20261211-2",
+  "version": "20261212-1",
   "source": "https://rizal.pw/rtor/feed.json",
   "schema": "rtor-feed-v1",
-  "entries": 68,
-  "signed": true,
-  "signed_entries": 41,
-  "unsigned_entries": 27,
-  "kind_rmail_entries": 0
+  "entries": 69,
+  "signed": false,
+  "signed_entries": 69,
+  "unsigned_entries": 0,
+  "kind_rmail_entries": 1,
+  "note": "entries root-signed; feed bytes pending Rizal self-sign"
  },
  "rtor": {
   "ghostchain": {
@@ -59,7 +60,7 @@
     "official_tip": "c33ba7aeeba0abe326e834d96fa2d67fd25b7ea3dfe5aae195df0a7370a90d70",
     "source": "https://rizal.pw/rtrackr/data/rghostchain.json",
     "unmet": [
-     "item is not rghostkey and rid is not ЯID-2004-W7P8",
+     "item is not rghostkey and rid is not \u042fID-2004-W7P8",
      "ghostkey_pin_sha256_fp does not match",
      "no cert SHA-256 starting 2b112834",
      "asset_hash does not match",
@@ -68,23 +69,23 @@
    },
    "space": {
     "space": "neo.assm",
-    "rid": "ЯID-0027-Z3N5",
+    "rid": "\u042fID-0027-Z3N5",
     "rmail_address": "rtor-neo-assm@rizal.pw"
    }
   }
  },
  "signed": false,
  "sign_queue": {
-  "pending": 44,
-  "native_request": "e500f17c",
-  "as_of": "2026-12-12 20:15 MST",
-  "state": "awaiting Rizal sign — not signed by this publish"
+  "pending": 0,
+  "signed": 48,
+  "nonce": "e500f17c+b3b6c5b2",
+  "signedAt": "2026-12-13T03:33:53Z"
  },
  "devices": {
   "neo": "sync live (relayed 2026-12-12 19:30 MST)",
   "pixel": "sync live (relayed 2026-12-12 19:30 MST)",
   "17e": "sync live, client-only (relayed 2026-12-12 19:30 MST)",
-  "moto": "not in loop — listener not started (relayed 2026-12-12 19:30 MST)"
+  "moto": "not in loop \u2014 listener not started (relayed 2026-12-12 19:30 MST)"
  },
  "stream": {
   "client": "/rtor/rtor-client.js",
