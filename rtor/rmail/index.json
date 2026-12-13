@@ -1,0 +1,31 @@
+{
+ "schema": "rtor-rmail-index-v1",
+ "lane": "public-rtor-feed",
+ "updated": "2026-12-12T19:45:00-07:00",
+ "hosts": [
+  "https://rizal.pw",
+  "https://rizal.info"
+ ],
+ "feed": [
+  "https://rizal.pw/rtor/feed.json",
+  "https://rizal.info/rtor/feed.json"
+ ],
+ "ghostchain": "/rtrackr/data/rghostchain.json",
+ "rtor_live": "/rtrackr/data/rtor-live.json",
+ "note": "Public RMAIL lane: envelopes listed here are fetched + sha256-verified by rmail-rtor.js on both sites. signed:false entries are honestly unsigned pending GHOSTKEY sign + feed entry; never label-upgraded.",
+ "entries": [
+  {
+   "kind": "rmail",
+   "id": "rmail-drop-8a8edd06e941",
+   "version": "20261211",
+   "name": "rmail-drop-8a8edd06e941.json",
+   "size": 1078,
+   "sha256": "04287d5c777eda835906a1e91f056fa5bc7ce6c3773eb260f5cbdedaba95c76d",
+   "url": "/rtor/rmail/rmail-drop-8a8edd06e941.json",
+   "signed": false,
+   "status": "unsigned-pending-ghostkey-sign",
+   "to": "@chaserizal",
+   "subject": "RMAIL public-lane proof test 2026-12-11 \u2014 spaces to device"
+  }
+ ]
+}

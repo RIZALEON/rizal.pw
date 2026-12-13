@@ -1,0 +1,18 @@
+{
+  "kind": "rmail",
+  "schema": "rtor-rmail-drop-v1",
+  "lane": "public-rtor-feed",
+  "from": "RENJIN RSHELL — RTOR RMail drop (prepared in this page)",
+  "to": "@chaserizal",
+  "subject": "RMAIL public-lane proof test 2026-12-11 — spaces to device",
+  "created": "2026-12-12T01:41:13.562Z",
+  "body": "Public-lane proof test 2026-12-11: spaces to device. Composed as rtor-rmail-drop-v1 in the RSHELL #rmail format. No keys, no private data. If you can read this in RMAIL on a device, direction A landed.",
+  "body_sha256": "ac46a6e0f814eee2a5841e37e0ae52f653d6e7c45e4930d5730723dc4405fc43",
+  "attachment": null,
+  "verify": {
+    "root_pin": "7c843e232d28",
+    "rule": "Accept only when the payload sha256 matches the feed entry and the entry signature verifies against the GHOSTKEY root pin."
+  },
+  "next_step": "Hand this envelope to the stream device-side (SCRIBE, the Neo seeder, or the 17e RTOR FILES list); the owner signs it on the GHOSTKEY device as it enters the feed.",
+  "envelope_sha256": "8a8edd06e941d8e656fa61efda85fc222298b38d61b9b695040e98f19f7431e0"
+}
