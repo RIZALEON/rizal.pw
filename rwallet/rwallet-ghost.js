@@ -1,16 +1,28 @@
+/* 20261105 cold-start: st.mint forced false on load — ЯMINT panel only via + Mint tap, never covering on open. */
 /* R:\ RWALLET UNIFIED 20261026 (run → RWALLET_UNIFIED.run) · was: RWALLET · GHOSTMACHINE redesign · UI ONLY · 20261026. Logic = RKRYPT (rkrypt.rzl.js) + ЯBOT native. One screen + progressive disclosure.
  * window.RWALLET_PREVIEW !== false => only read:true functions run; all else dry-run (logs the command). Never handles keys. */
 (function(){var F=window.RWALLET_FUNCS||[],PV=window.RWALLET_PREVIEW!==false,K='rdragon.csp.v2.rwallet';
 var G=[['home','wallet · home · listings'],['wallets','my wallets (public addresses)'],['identity','identity · profile 0 · ЯCASKET'],['devices','devices · seats · sync'],['sol','Я / SOL · TRUEBLAST'],['mint','ЯMINT · ghost chain · RPOTLATCH'],['social','social · cash · help'],['ledger','RSYNC ledger · drafts · seal · publish']];
-var st;try{st=JSON.parse(localStorage.getItem(K))||{}}catch(e){st={}}st.open=st.open||{};
+var st;try{st=JSON.parse(localStorage.getItem(K))||{}}catch(e){st={}}st.open=st.open||{};/* 20261105: never auto-cover with ЯMINT — mint opens only via + Mint tap */st.mint=false;try{localStorage.setItem(K,JSON.stringify(st))}catch(e){}
 function E(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 function R(){return window.RKRYPT}
-function bal(){var U=window.RWALLET_UNIFIED,w=R()?R().walletView():{addresses:[]};if(U&&!(w.addresses||[]).length)w={addresses:U.addresses().map(function(a){return{name:a.name,chain:a.chain,balance:a.balance==null?null:(+a.balance).toLocaleString()+' '+(a.unit||'')}})},rdg=(function(){try{return (JSON.parse(localStorage.getItem('rdragon.csp.v2'))||{}).rdg}catch(e){}})()||(window.RDRAGON_CSP&&RDRAGON_CSP.rdg)||'0.00';return{w:w,rdg:rdg}}
+function bal(){var D=window.RWALLET_RTDATA,w={addresses:[]};
+ if(D&&D.wallets&&D.wallets.length){
+  w.addresses=D.wallets.map(function(a){return{name:a.label+' · ours',chain:'solana',balance:(D.amt(a.rtoken_ui))+' Я'+(a.sol==null||a.sol===''?' · — SOL':' · '+D.amt(a.sol)+' SOL')}});
+  if(D.mint)w.addresses.push({name:'Я mint · ours',chain:'solana',balance:D.amt(D.mintSupply)+' supply'});
+  return{w:w,rtoken:D.amt(D.rtokenTotal),rcoin:D.miss(D.rcoin)?"—":D.amt(D.rcoin),rate:D.rateText};
+ }
+ var U=window.RWALLET_UNIFIED;if(U)w={addresses:U.addresses().map(function(a){return{name:a.name,chain:a.chain,balance:a.balance==null?null:String(a.balance)+' '+(a.unit||'')}})};
+ /* 20261211 SCRIBE 0.1.6 merge (Rizal pt132u): overlay local-ledger fallback kept (walletView + RDRAGON_CSP / rdragon.csp.v2) */
+if(!(w.addresses||[]).length){try{var WV=R()&&R().walletView&&R().walletView();if(WV&&(WV.addresses||[]).length)w=WV}catch(e){}}
+var rdg=(function(){try{return (JSON.parse(localStorage.getItem('rdragon.csp.v2'))||{}).rdg}catch(e){}})()||(window.RDRAGON_CSP&&RDRAGON_CSP.rdg)||null;
+if(rdg!=null)return{w:w,rdg:rdg,rtoken:String(rdg),rcoin:"—",rate:"local ledger · "+(w.addresses||[]).length+" public address(es) · no keys held"};
+ return{w:w,rtoken:"—",rcoin:"—",rate:"100 R coins = 1 R token"}}
 function log(t){var l=document.querySelector('.rw-log');if(l)l.textContent='R:\\RWALLET> '+t+'\n'+l.textContent}
 function run(id){var U=window.RWALLET_UNIFIED;if(!U){log('unified registry not loaded');return}return U.run(id).then(function(r){var o=r.out;log((r.status==='casket-preview'?'⚿ ЯCASKET approval request (preview) · '+o.cmd:r.status+' · '+id)+'\n'+(typeof o==='string'?o:JSON.stringify(o,null,1)));return r})}
 function render(){var b=bal(),v=R()?R().vault():{locked:true},el=document.getElementById(window.RWALLET_MOUNT||'rw');if(!el)return;var q=(st.q||'').toLowerCase();
  var h='<div class="rw-title">Anti Social CryptoSocial Media</div><div class="rw-ban" style="background-image:url(banner.jpg)"><img class="gm" src="ghostmachine-logo.jpg" alt=""><button class="rw-pair v" data-f="verified">✔ Verified</button><button class="rw-pair w'+(st.w?' on':'')+'" data-w="1">&gt; Wallet</button></div><div class="rw-av" style="background-image:url(avatar.jpg)"></div><div class="rw-name">Rizal the Younger</div><div class="rw-hd">@chaserizal</div>'; var emb=el.hasAttribute('data-embed');if(emb)h='';if(!st.w&&!emb){el.innerHTML=h+'<div class="rw-foot">R:\\SOCIAL&gt; READY</div>';return} h+='<div class="rw-top"><div class="h"><b>@CHASERIZAL</b> · ЯID-0001</div><span class="rw-lock" data-f="'+(v.locked?'unlock':'lock')+'">'+(v.locked?'🔒 locked':'🔓 open')+'</span></div>'+
- '<div class="rw-bal"><div class="n">'+E(b.rdg)+' <span class="u">R</span></div><div class="s">local ledger · '+b.w.addresses.length+' public address(es) · no keys held</div></div>'+
+ '<div class="rw-bal"><div class="n">'+E(b.rtoken)+' <span class="u">Я</span></div><div class="s">R token · '+E(b.rcoin)+' RCOIN · '+E(b.rate)+'</div></div>'+
  '<div class="rw-acts"><button data-f="send">⇡ Send</button><button data-f="receive">⇣ Receive</button><button data-m="open" title="ЯMINT · one tap: unlock once (Face ID / fingerprint / ASSM) → RGHOSTCHAIN + RTRACKR">✦ Mint</button><button data-g="ledger" title="BOTLATCH · RSYNC ledger · drafts · seal · publish (gated)">⛓ BOTLATCH</button></div><div class="rw-sub"><span data-f="sign" style="cursor:pointer">✔ sign</span> · <span data-g="home" style="cursor:pointer">history ›</span></div>'+(st.mint?MINT():'')+
  '<div class="rw-tok">'+(b.w.addresses.length?b.w.addresses.map(function(a){return '<div><span>'+E(a.name)+' · '+E(a.chain)+'</span><b>'+E(a.balance==null?'—':a.balance)+'</b></div>'}).join(''):'<div><span>Я · SOL seats</span><b data-f="seats" style="cursor:pointer">view ›</b></div>')+'</div>'+
  '<input class="rw-q" placeholder="search '+F.length+' functions…" value="'+E(st.q||'')+'">';
@@ -42,18 +54,20 @@ function MINT(){var m=st.mf||(st.mf={k:'cryptoart',n:'',d:'',p:'',u:'R'}),L=ML()
 var OTSRC=(document.currentScript&&document.currentScript.src)||'';
 /* 20261104 pt142u: ONE-TAP MINT via rmint-onetap.js (TerraformЯ _open_rw_mint port). */
 function OT(){if(window.RMINT_ONETAP)return Promise.resolve(window.RMINT_ONETAP);return new Promise(function(res,rej){var sc=document.createElement('script');sc.src=OTSRC.replace(/[^\/]*$/,'')+'rmint-onetap.js';
- if(!/rmint-onetap/.test(sc.src))sc.src='/rwallet/rmint-onetap.js';sc.onload=function(){res(window.RMINT_ONETAP)};sc.onerror=function(){rej(new Error('rmint-onetap.js not loaded'))};document.head.appendChild(sc)})}
+ if(!/rmint-onetap/.test(sc.src))sc.src='/rwallet/rmint-onetap.js';sc.onload=function(){res(window.RMINT_ONETAP)};sc.onerror=function(){var s2=document.createElement('script');s2.src=sc.src+(sc.src.indexOf('?')<0?'?':'&')+'r='+Date.now();s2.onload=function(){res(window.RMINT_ONETAP)};s2.onerror=function(){var m='rmint-onetap.js not loaded · reopen app';try{MS(m)}catch(x){}rej(new Error(m))};document.head.appendChild(s2)};document.head.appendChild(sc)})}
+/* rw017 Fix B (20261109, add-only): pending press → RMINT_PRESS (gate + ONE unlock on this device's native signer → /rmint/bind). Never signs here. */
+function MPRESS(){MS('preparing the waiting item…');try{return Promise.resolve(window.RMINT_PRESS.press({onStatus:function(s){MS(s.msg||s.state||'')}})).then(function(r){r=r||{};
+ if(r.ok)MS('LIVE · block #'+(r.block_index!=null?r.block_index:'?')+' · minted');else if(!r.queued)MS('not confirmed minted: '+String(r.err||r.why||r.error||JSON.stringify(r.errors||'')));return r},
+ function(e){MS('not confirmed minted: '+(e&&e.message||e)+' · reopen app');return{ok:false,err:String(e&&e.message||e)}})}catch(e){MS('wallet press not loaded · reopen app');return Promise.resolve({ok:false,err:String(e)})}}
 function MS(t){st.mstat=t;save();var el=document.getElementById('rw-mstat');if(el)el.textContent=t;log('ЯMINT: '+t)}
-function MDO(x){var o={onStatus:function(s){MS(s.msg||s.state||'')}};if(x){o.asset={cat:x.kind==='cryptobot'?'cryptobot_mint':'nft_mint',rid:x.rid,label:x.name,price:x.price};}
- MS('starting…');return OT().then(function(T){return T.mint(o)}).then(function(r){if(r.ok){MS((r.mode||'live').toUpperCase()+' · block #'+(r.block_index!=null?r.block_index:(r.result||{}).block_index)+' · '+String(r.block_hash||(r.result||{}).block_hash||'').slice(0,16)+'…'+(r.rtrackr===false?' (RTRACKR pending)':''));if(x){x.status='live';x.block_index=r.block_index!=null?r.block_index:(r.result||{}).block_index;save();render()}}
- else MS((r.queued?'sealed · queued (chain offline)':'not minted: ')+String(r.err||JSON.stringify(r.errors||(r.result||{}).errors||'')))}).catch(function(e){MS('not minted: '+e.message)})}
+function MDO(x){var o={onStatus:function(s){MS(s.msg||s.state||'')}};if(x)o.asset={kind:x.kind,cat:x.kind==='cryptobot'?'cryptobot_mint':'nft_mint',rid:x.rid,label:x.name,price:x.price};MS('preparing the waiting item…');return OT().then(function(T){return T.mint(o)}).then(function(r){if(!r.ok||!r.receipt_verified){MS((r.verification_pending?'submitted · chain receipt pending: ':r.queued?'signed · queued: ':'not confirmed minted: ')+String(r.err||JSON.stringify(r.errors||'')));return r}MS((r.mode||'live').toUpperCase()+' · block #'+r.block_index+' · '+String(r.block_hash).slice(0,16)+'… · tracker '+(r.tracker_pending?'publication pending':'verified')+' · device/site sync pending');if(x){x.status='live';x.block_index=r.block_index;save();render()}var H=window.RDRAGON1045&&window.RDRAGON1045.Hub;if(H&&H.put&&H.sync)return H.put('rmint-'+r.block_hash+'.json',JSON.stringify(r),null,'rmint').then(function(){return H.sync()}).then(function(sync){r.sync_attempt=sync;return r},function(){r.sync_pending=true;return r});return r}).catch(function(e){MS('not confirmed minted: '+e.message);return {ok:false,err:e.message}})}
 function MCLICK(e){var t=e.target.closest('[data-m]');if(!t)return false;var a=t.dataset.m,i=+t.dataset.i,L=ML(),m=st.mf||{};
- if(a==='open'){st.mint=!st.mint}else if(a==='close'){st.mint=false}
+ if(a==='open'){st.mint=true;save();render();MDO(null);return true}else if(a==='close'){st.mint=false}
  else if(a==='add'){var n=String(m.n||'').trim(),pr=TOK(m.k)?null:parseFloat(m.p);if(!n){log('ЯMINT: item name required');return true}
   if(!TOK(m.k)&&!(pr>=0)){log('ЯMINT: price required for non-token assets');return true}
   var rid=String(m.r||'').trim();if(!/^ЯID-\d{4}-[0-9A-HJKMNP-TV-Z]{4}$/.test(rid)){log('ЯMINT: a valid ЯID is required (ЯID-0000-XXXX)');return true}
   L.unshift({id:'m-'+Date.now().toString(36),rid:rid,kind:m.k,name:n,note:m.d||'',price:pr,unit:TOK(m.k)?null:m.u,status:'ready',sealed:false,created:new Date().toISOString()});st.mf={k:m.k,n:'',d:'',p:'',u:m.u,r:''};log('ЯMINT entry added: '+n+' · tap ✦ MINT')}
- else if(a==='pending'){MDO(null);return true}
+ else if(a==='pending'){if(window.RMINT_PRESS&&window.RMINT_PRESS.press){MPRESS();return true}MDO(null);return true}   /* rw017 Fix B: hand the pending press to RMINT_PRESS when loaded */
  else if(a==='mint1'&&L[i]){MDO(L[i]);return true}
   else if(a==='del'&&L[i]){L.splice(i,1)}
  save();render();return true}

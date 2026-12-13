@@ -8,9 +8,18 @@ var base=src.replace(/[^\/]*(\?.*)?$/,"");
 function hex(b){return Array.prototype.map.call(new Uint8Array(b),function(x){return("0"+x.toString(16)).slice(-2)}).join("")}
 function get(u){return fetch(u,{cache:"no-store"}).then(function(r){if(!r.ok)throw new Error(r.status);return r})}
 function find(){return get(base+"RWALLET.sha256").then(function(r){return{dir:base,r:r}},function(){var up=base.replace(/[^\/]+\/$/,"");return get(up+"RWALLET.sha256").then(function(r){return{dir:up,r:r}})})}
-function banner(res){if(res.ok||!D.body)return;var id="rwallet-drift-warn",e=D.getElementById(id)||D.createElement("div");e.id=id;
- e.style.cssText="position:fixed;left:8px;bottom:8px;z-index:2147483000;max-width:320px;font:11px RIZAL,RFONT,Menlo,ui-monospace,monospace;color:#ff5470;background:#000;border:1px solid #ff5470;border-radius:999px;padding:4px 10px";
- e.textContent="ЯWALLET drift: "+res.bad.length+" file(s) differ from canonical "+(res.version||"?")+" · "+res.bad.slice(0,3).join(", ");if(!e.parentNode)D.body.appendChild(e)}
+function banner(res){
+  /* iOS b42: never write into the composer (#message, R:\> commbar) or a body overlay.
+   * Drift notices go only to ThundR's notification feed (THUNDR_SHELL_PUSH / bus). */
+  try{var stale=D.getElementById("rwallet-drift-warn");if(stale&&stale.parentNode)stale.parentNode.removeChild(stale)}catch(e){}
+  if(res.ok)return;
+  var msg="ЯWALLET drift: "+res.bad.length+" file(s) differ from canonical "+(res.version||"?")+" · "+res.bad.slice(0,3).join(", ");
+  function targets(){var ts=[],seen=[];function add(x){if(!x||seen.indexOf(x)>=0)return;seen.push(x);ts.push(x)}add(w);try{if(w.parent&&w.parent!==w)add(w.parent)}catch(e){}try{if(w.top&&w.top!==w)add(w.top)}catch(e){}return ts}
+  var sent=false,tgs=targets(),i,t,doc,log,div;
+  for(i=0;i<tgs.length;i++){t=tgs[i];try{if(typeof t.THUNDR_SHELL_PUSH==="function"){t.THUNDR_SHELL_PUSH({from:"RWALLET",kind:"drift",text:msg,display:msg});sent=true;break}}catch(e){}}
+  if(!sent){for(i=0;i<tgs.length;i++){t=tgs[i];try{if(typeof t.RL_THUNDR_SAY==="function"){t.RL_THUNDR_SAY({organ:"rwallet",kind:"drift",state:"error",text:msg});sent=true;break}}catch(e){}try{if(t.RL_THUNDR&&t.RL_THUNDR.bus&&typeof t.RL_THUNDR.bus.emit==="function"){t.RL_THUNDR.bus.emit({organ:"rwallet",kind:"drift",state:"error",text:msg});sent=true;break}}catch(e){}}}
+  if(!sent){for(i=0;i<tgs.length;i++){try{doc=tgs[i].document;log=doc&&doc.querySelector&&doc.querySelector("#th-chat .log");if(log){div=doc.createElement("div");div.setAttribute("data-rwallet-drift","1");div.appendChild(doc.createTextNode(msg));log.appendChild(div);sent=true;break}}catch(e){}}}
+}
 function check(){return find().then(function(f){return f.r.text().then(function(t){
   var lines=t.split("\n").map(function(l){var m=l.match(/^([0-9a-f]{64})\s+\*?(.+)$/);return m&&{h:m[1],p:m[2].trim()}}).filter(Boolean);
   return get(f.dir+"RWALLET.version").then(function(r){return r.text()},function(){return""}).then(function(ver){

@@ -1,6 +1,6 @@
 /* RWALLET · GHOSTMACHINE style · 20261026 · staged UI only */
 :root{--gm-bg:#000;--gm-fg:#39ff14;--gm-dim:#1f8f0f;--gm-ac:#8a2be2;--gm-ac2:#b388ff;--gm-tx:#ddd;--gm-link:#7fb3ff;--gm-warn:#ff5470;--gm-gold:#c9a227;--gm-line:#333;--gm-font:"RIZAL Mono",RIZAL,RFONT,"Noto Sans Tagalog","Noto Sans Mayan Numerals","BabelStone Mayan Numerals","Menlo","Consolas","Courier New",monospace;--gm-fs:12.5px;--gm-pad:10px}
-#rw{background:var(--gm-bg);color:var(--gm-fg);font:var(--gm-fs)/1.5 var(--gm-font);width:340px;max-width:100%;box-sizing:border-box;border-top:1px solid var(--gm-fg)}
+#rw{background:var(--gm-bg);color:var(--gm-fg);font:var(--gm-fs)/1.5 var(--gm-font,"RIZAL Mono",RIZAL,RFONT,"Noto Sans Tagalog","Noto Sans Mayan Numerals","BabelStone Mayan Numerals",Menlo,monospace);width:340px;max-width:100%;box-sizing:border-box;border-top:1px solid var(--gm-fg)}
 #rw *{box-sizing:border-box}
 .rw-top{display:flex;align-items:center;gap:8px;padding:8px var(--gm-pad);border-bottom:1px solid var(--gm-fg)}
 .rw-top img{width:28px;height:22px;object-fit:cover;border:1px solid var(--gm-ac)}
@@ -10,12 +10,12 @@
 .rw-bal .n{font-size:26px;color:#fff;letter-spacing:1px}.rw-bal .u{color:var(--gm-fg)}
 .rw-bal .s{color:var(--gm-dim);font-size:11px}
 .rw-acts{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;padding:8px var(--gm-pad)}
-#rw button{background:#000;color:var(--gm-fg);border:1px solid var(--gm-fg);font:11px var(--gm-font);padding:4px 8px;cursor:pointer}
+#rw button{background:#000;color:var(--gm-fg);border:1px solid var(--gm-fg);font:11px var(--gm-font,"RIZAL Mono",RIZAL,RFONT,"Noto Sans Tagalog","Noto Sans Mayan Numerals","BabelStone Mayan Numerals",Menlo,monospace);padding:4px 8px;cursor:pointer}
 #rw button:hover,#rw .rw-row:hover{border-color:var(--gm-ac);color:var(--gm-ac2)}
 .rw-acts button{padding:8px 0!important;font-size:12px!important;border-color:var(--gm-ac)!important}
 .rw-tok{margin:0 var(--gm-pad);border:1px solid var(--gm-ac);padding:4px 8px}
 .rw-tok div{display:flex;justify-content:space-between}.rw-tok span{color:var(--gm-tx)}
-.rw-q{display:block;width:calc(100% - 20px);margin:8px var(--gm-pad);background:#000;color:var(--gm-fg);border:1px solid var(--gm-line);font:11px var(--gm-font);padding:4px 6px}
+.rw-q{display:block;width:calc(100% - 20px);margin:8px var(--gm-pad);background:#000;color:var(--gm-fg);border:1px solid var(--gm-line);font:11px var(--gm-font,"RIZAL Mono",RIZAL,RFONT,"Noto Sans Tagalog","Noto Sans Mayan Numerals","BabelStone Mayan Numerals",Menlo,monospace);padding:4px 6px}
 .rw-g{border-top:1px solid var(--gm-line)}
 .rw-gh{padding:6px var(--gm-pad);cursor:pointer;user-select:none}.rw-gh::before{content:"> "}.rw-gh i{float:right;font-style:normal;color:var(--gm-dim)}
 .rw-g.off .rw-gb{display:none}

@@ -9,6 +9,9 @@ function css(){if(document.getElementById("rmail-ui-css"))return;var s=document.
 var S={f:"inbox",sel:null,cmp:null},el;
 function me(){var r=R();return r?r.me():{handle:"guest",addr:"guest"}}
 function myAddr(){var r=R(),I=me();return I.handle==="guest"?(r&&r.addrOf("@chaserizal"))||I.addr:I.addr}
+/* NEO-FIX 20261211 one inbox (same as Pixel rmail 0.2.4): owner wallet addr, @chaserizal and ghost@rizal.pw are one inbox (t177u/t178u); device boxes join via window.RMAIL_DEVICE_BOXES */
+function ownerAliases(A){var s={},add=function(x){if(x)s[String(x).trim().toLowerCase()]=1};add(A);add("@chaserizal");add("chaserizal");add("ghost@rizal.pw");add("ghost");(window.RMAIL_DEVICE_BOXES||[]).forEach(add);return s}
+function sameInbox(to,A){return !!ownerAliases(A)[String(to||"").trim().toLowerCase()]}
 function all(){var b=J("rmail.box",{}),o=(R()&&R().outbox())||[],seen={},out=[];Object.keys(b).forEach(function(k){(b[k]||[]).forEach(function(m){if(!seen[m.id]){seen[m.id]=1;out.push(m)}})});
   o.forEach(function(m){if(!seen[m.id]){seen[m.id]=1;out.push(m)}else out.forEach(function(x){if(x.id===m.id)x.sent=m.sent})});return out.sort(function(a,b){return b.ts-a.ts})}
 function parse(m){var t=String(m.text||""),x=/^Subject: (.*)\n\n?([\s\S]*)$/.exec(t);return x?{s:x[1]||"(no subject)",b:x[2]}:{s:t.split("\n")[0].slice(0,80)||"(no subject)",b:t}}
@@ -16,7 +19,7 @@ function read(){return J("rmail.read",{})}
 function mine(m){var a=me().addr;return m.from_addr===a}
 function status(m){if(!mine(m))return m.via?"received · "+m.via:"received";if(!m.sent)return"queued (offline outbox)";return(window.RMAIL_RNS_TO?"relayed · transponder + mesh":"relayed · transponder")+(window.RMAIL_URL?" + public inbox":"")}
 function folders(){var L=all(),rd=read(),A=myAddr(),ob=(R()&&R().outbox())||[];
-  var inb=L.filter(function(m){return m.to_addr===A&&!mine(m)});
+  var inb=L.filter(function(m){return sameInbox(m.to_addr,A)&&!mine(m)});
   return{inbox:{n:"Inbox",l:inb,u:inb.filter(function(m){return!rd[m.id]}).length},
    outbox:{n:"Outbox",l:L.filter(function(m){return mine(m)&&ob.some(function(o){return o.id===m.id&&!o.sent})})},
    sent:{n:"Sent",l:L.filter(function(m){return mine(m)&&ob.some(function(o){return o.id===m.id&&o.sent})})},
