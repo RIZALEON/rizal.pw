@@ -1,0 +1,100 @@
+{
+  "schema": "rzl.rtor.primary-route.v1",
+  "updated": "2026-12-12T21:45:00-07:00",
+  "primary_route": "Neo/GitHub-free: Pixel > UD/IPFS own pins > Drive RKLOWD seat > Moto peer-direct > envelope lane > LAN/hotspot. Neo and GitHub are mirrors only, never the road.",
+  "carriers": [
+    {
+      "order": 1,
+      "name": "Pixel 3a first pin",
+      "role": "RTOR seeder, ASSM-RSYNC, RMail, RPIPE peer, GHOSTCHAIN writer, independent RVM; signreq seat, signed index manifest, chain anchor"
+    },
+    {
+      "order": 2,
+      "name": "UD/IPFS own pins",
+      "role": "frankensteinrizal.unstoppable pin 0; own nodes announce request/response CIDs; fetch by CID, verify hash; no Pinata/Filebase/gateway trust"
+    },
+    {
+      "order": 3,
+      "name": "Drive RKLOWD seat",
+      "role": "proven landed 2026-12-12 Neo/GitHub untouched, request+manifest readback exact"
+    },
+    {
+      "order": 4,
+      "name": "Moto peer-direct",
+      "role": "RPIPE to Pixel, ASSM listener, RTOR seeder, mirror seat"
+    },
+    {
+      "order": 5,
+      "name": "Envelope lane",
+      "role": "Reticulum/LXMF, Meshtastic, Bitchat, APRS, QR carry hashes; bytes by CID/RPIPE"
+    },
+    {
+      "order": 6,
+      "name": "LAN/hotspot direct",
+      "role": "device-to-device home, Pixel hotspot away, 17e mobile data to Pixel/CID"
+    }
+  ],
+  "loop": [
+    "Stage exact schema: nonce=filename, allowed kind, no hash8 field, message no trailing newline; freeze bytes, pin hash",
+    "Publish Pixel seat + RTOR seed + UD pin + Drive seat + Moto mirror; index names nonce/hash8/root/expiry",
+    "17e RtorSignReqPull polls Pixel index, UD failover, Drive third; verify hash/root/expiry/schema; write Library/RtorSignReq; KROG readback",
+    "Rizal signs native KROG one command per message; key never leaves 17e; no Face ID",
+    "Response returns same carriers reverse with per-device hash8 acks",
+    "Landed = Pixel+17e+Moto ack hash8 + CID byte-identical + GHOSTCHAIN anchor on Pixel chain; signed alone is never landed",
+    "Neo/GitHub catch up as mirrors; hash wins on conflict"
+  ],
+  "landed_definition": "Pixel+17e+Moto hash8 acks + CID byte-identical + Pixel GHOSTCHAIN anchor",
+  "honest_gaps": [
+    "RtorSignReqPull shipping in RCODE",
+    "direct 17e to Pixel :8790 transport",
+    "Pixel execution lane (SSH/USB) for seat/ack run",
+    "Moto out of loop (charge, listener)"
+  ],
+  "feed": {
+    "version": "20261212-2",
+    "sha256": "009c6abd2f41e8b8e06a1b86a112bfd363c73fde73fa50b25a2b005c480701d6",
+    "hash8": "009c6abd",
+    "entries": 72,
+    "signed_entries": 72,
+    "signed": true,
+    "sidecar": "rtor/feed.json.sig.json",
+    "sidecar_sha256_prefix": "65da8e6a",
+    "root": "7c843e232d28",
+    "note": "in-file signed flag false inside signed bytes; true lives in sidecar + rtor-live"
+  },
+  "eternal3": [
+    {
+      "id": "tutbox-thundr-base",
+      "hash8": "8a1573e0"
+    },
+    {
+      "id": "rghostkey-pubcert",
+      "hash8": "2b112834"
+    },
+    {
+      "id": "rghostkey-official",
+      "hash8": "c93bbdc8"
+    }
+  ],
+  "signreq_index": "/rtor/signreq/index.json",
+  "acks": {
+    "17e": "yes signed",
+    "Neo": "yes pulled/verified (mirror)",
+    "Pixel": "pending execution lane",
+    "Moto": "out",
+    "spaces": "display only, no native ack"
+  },
+  "chains": {
+    "public": {
+      "height": 6,
+      "tip_prefix": "c33ba7ae"
+    },
+    "Pixel": {
+      "height": 28
+    },
+    "Neo": {
+      "height": 62
+    },
+    "note": "distinct chains, no overwrite; hash wins"
+  }
+}
