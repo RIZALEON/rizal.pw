@@ -1,0 +1,16 @@
+{
+  "alg" : "p256",
+  "approval" : "command (typed `rtor sign item a5e8db74`)",
+  "keyId" : "7c843e232d28",
+  "label" : "ASSM GHOSTMACHINE @chaserizal INDIGHOST KEY RZL111682",
+  "nonce" : "24c7a3441c154747b3a12a37f62d1461",
+  "publicKeyB64" : "BNfuWTA+Fjc2YXH6lsaM3iQdEw98KneAy\/Km0sjSLLmrSFZNaqY8oQUUz+La6TlOG3O5cUCcw25oPxLCbIPhlgU=",
+  "schema" : "rzl.rtor.rootsignresp.v1",
+  "signatures" : [
+    {
+      "label" : "RTOR feed 69\/69 self-sign 20261212-1",
+      "signatureDERB64" : "MEUCIHryQzhy0g\/eIuDWqDopGPpCVnwt8fTG2Y+XjREuFGFWAiEA\/o7GzMT6npeCLynPWw4XmceolcfRCECjzXV4gJJ+jMU="
+    }
+  ],
+  "signedAt" : "2026-12-13T03:55:54Z"
+}

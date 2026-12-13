@@ -1,10 +1,10 @@
 {
  "schema": "rzl.rtrackr.rtor-live.v2",
- "updated_at": "2026-12-12T20:37:00-07:00",
- "updated_at_mt": "Dec 12, 2026, 8:37:00 PM MT",
+ "updated_at": "2026-12-12T20:56:00-07:00",
+ "updated_at_mt": "Dec 12, 2026, 8:56:00 PM MT",
  "timezone": "America/Denver",
  "stale_after_s": 1200,
- "source": "sign48 publish 2026-12-12: 48/48 root-signed, feed re-cut 20261212-1 pending feed self-sign",
+ "source": "feed self-sign landed 2026-12-12: Rizal typed rtor sign item a5e8db74 native KROG 20:55 MST, root 7c843e232d28 verified, feed 20261212-1 69/69",
  "ghostchain": {
   "status": "ok",
   "height": 6,
@@ -17,11 +17,11 @@
   "source": "https://rizal.pw/rtor/feed.json",
   "schema": "rtor-feed-v1",
   "entries": 69,
-  "signed": false,
+  "signed": true,
   "signed_entries": 69,
   "unsigned_entries": 0,
   "kind_rmail_entries": 1,
-  "note": "entries root-signed; feed bytes pending Rizal self-sign"
+  "note": "entries 69/69 root-signed; feed bytes a5e8db74 root-signed by Rizal typed command, sidecar /rtor/feed.json.sig.json signed:true"
  },
  "rtor": {
   "ghostchain": {
@@ -74,12 +74,17 @@
    }
   }
  },
- "signed": false,
+ "signed": true,
  "sign_queue": {
   "pending": 0,
   "signed": 48,
   "nonce": "e500f17c+b3b6c5b2",
-  "signedAt": "2026-12-13T03:33:53Z"
+  "signedAt": "2026-12-13T03:33:53Z",
+  "feed_self_sign": {
+   "nonce": "24c7a3441c154747b3a12a37f62d1461",
+   "hash8": "a5e8db74",
+   "signedAt": "2026-12-13T03:55:54Z"
+  }
  },
  "devices": {
   "neo": "sync live (relayed 2026-12-12 19:30 MST)",
