@@ -1,0 +1,24 @@
+{
+  "alg" : "p256",
+  "approval" : "command (typed `rtor sign all`)",
+  "keyId" : "7c843e232d28",
+  "label" : "ASSM GHOSTMACHINE @chaserizal INDIGHOST KEY RZL111682",
+  "nonce" : "413041b59aaa1396f1bccc0977415432",
+  "publicKeyB64" : "BNfuWTA+Fjc2YXH6lsaM3iQdEw98KneAy\/Km0sjSLLmrSFZNaqY8oQUUz+La6TlOG3O5cUCcw25oPxLCbIPhlgU=",
+  "schema" : "rzl.rtor.rootsignresp.v1",
+  "signatures" : [
+    {
+      "label" : "GHOSTCHAIN TUTBOX ASSM THUNDR base 20261210 (zip)",
+      "signatureDERB64" : "MEUCIFdBQmoN2AG9dIc6lj7\/CV24HxTMLArSzh1Yr3Di+wNwAiEA1erM4OW\/UhW7sJ6POQmYu8cMdSFQRxjynEUkagBVSJA="
+    },
+    {
+      "label" : "RGHOSTKEY v1 public cert (pem)",
+      "signatureDERB64" : "MEUCIQDLVejF5+thZxyGI2L44CanNGrosBAeOfbRmLpopnxvRwIgNZ3pCAzPc\/goRGx7soRUGS2s6m7UCkLQFV3LEhdK7Bw="
+    },
+    {
+      "label" : "RGHOSTKEY official public cert metadata (json)",
+      "signatureDERB64" : "MEYCIQDMxbnmr13Gji04TxuPRwGuSaBwz1hRWbxOJp\/D+\/DDLQIhAIvmlVJ448koUXJ7KkWMaHPvCqLZD8Aimyjdg1kl1swN"
+    }
+  ],
+  "signedAt" : "2026-12-13T04:24:26Z"
+}

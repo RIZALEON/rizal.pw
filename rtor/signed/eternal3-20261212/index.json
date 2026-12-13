@@ -1,0 +1,36 @@
+{
+ "approval": "command (typed `rtor sign all`)",
+ "count": 3,
+ "items": [
+  {
+   "id": "tutbox-thundr-base",
+   "kind": "data",
+   "name": "GHOSTCHAIN-TUTBOX-ASSM-THUNDR-BASE-20261210.zip",
+   "sha256": "8a1573e0d8d0cec211e024629ff79e508ed07c6b01d5aaca33c2391d7a8d6335",
+   "sig": "/rtor/signed/eternal3-20261212/tutbox-thundr-base.sig.json",
+   "size": 33538,
+   "version": "20261210"
+  },
+  {
+   "id": "rghostkey-pubcert",
+   "kind": "data",
+   "name": "RGHOSTKEY-v1-20261120.pem",
+   "sha256": "2b112834e17fe8bb4bb757b363d2f3ea18e91859ee68aac043f2d04c35c16b69",
+   "sig": "/rtor/signed/eternal3-20261212/rghostkey-pubcert.sig.json",
+   "size": 1842,
+   "version": "20261120"
+  },
+  {
+   "id": "rghostkey-official",
+   "kind": "data",
+   "name": "RGHOSTKEY-OFFICIAL.json",
+   "sha256": "c93bbdc8262db6d53578114db781fcff7986afdd4ac244961c56c8e71b18383b",
+   "sig": "/rtor/signed/eternal3-20261212/rghostkey-official.sig.json",
+   "size": 5231,
+   "version": "20261120"
+  }
+ ],
+ "keyId": "7c843e232d28",
+ "nonce": "413041b59aaa1396f1bccc0977415432",
+ "signedAt": "2026-12-13T04:24:26Z"
+}

@@ -1,47 +1,67 @@
 {
- "schema": "rzl.rtrackr.rtor-live.v2",
- "updated_at": "2026-12-12T20:56:00-07:00",
- "updated_at_mt": "Dec 12, 2026, 8:56:00 PM MT",
- "timezone": "America/Denver",
- "stale_after_s": 1200,
- "source": "feed self-sign landed 2026-12-12: Rizal typed rtor sign item a5e8db74 native KROG 20:55 MST, root 7c843e232d28 verified, feed 20261212-1 69/69",
- "ghostchain": {
-  "status": "ok",
-  "height": 6,
-  "tip": "c33ba7aeeba0abe326e834d96fa2d67fd25b7ea3dfe5aae195df0a7370a90d70",
-  "source": "https://rizal.pw/rtrackr/data/rghostchain.json",
-  "note": "public chain; Neo local RTOR chain below is a different chain (see rtor.ghostchain)"
+ "devices": {
+  "17e": "sync live, client-only (relayed 2026-12-12 19:30 MST)",
+  "moto": "not in loop \u2014 listener not started (relayed 2026-12-12 19:30 MST)",
+  "neo": "sync live (relayed 2026-12-12 19:30 MST)",
+  "pixel": "sync live (relayed 2026-12-12 19:30 MST)"
+ },
+ "eternal3": {
+  "count": 3,
+  "items": [
+   "tutbox-thundr-base",
+   "rghostkey-pubcert",
+   "rghostkey-official"
+  ],
+  "nonce": "413041b59aaa1396f1bccc0977415432",
+  "sidecars": "/rtor/signed/eternal3-20261212/",
+  "signedAt": "2026-12-13T04:24:26Z"
  },
  "feed": {
-  "version": "20261212-1",
-  "source": "https://rizal.pw/rtor/feed.json",
-  "schema": "rtor-feed-v1",
-  "entries": 69,
-  "signed": true,
-  "signed_entries": 69,
-  "unsigned_entries": 0,
+  "entries": 72,
   "kind_rmail_entries": 1,
-  "note": "entries 69/69 root-signed; feed bytes a5e8db74 root-signed by Rizal typed command, sidecar /rtor/feed.json.sig.json signed:true"
+  "note": "entries 72/72 root-signed; eternal 3 sidecars /rtor/signed/eternal3-20261212/; feed bytes await Rizal typed self-sign, previous 20261212-1 sidecar signed:true does not cover new bytes",
+  "schema": "rtor-feed-v1",
+  "signed": false,
+  "signed_entries": 72,
+  "source": "https://rizal.pw/rtor/feed.json",
+  "unsigned_entries": 0,
+  "version": "20261212-2"
+ },
+ "ghostchain": {
+  "height": 6,
+  "note": "public chain; Neo local RTOR chain below is a different chain (see rtor.ghostchain)",
+  "source": "https://rizal.pw/rtrackr/data/rghostchain.json",
+  "status": "ok",
+  "tip": "c33ba7aeeba0abe326e834d96fa2d67fd25b7ea3dfe5aae195df0a7370a90d70"
  },
  "rtor": {
   "ghostchain": {
-   "status": "up",
-   "client": "RTOR GHOSTCHAIN cryptoclient 0.2.6.4",
-   "version": "0.2.6.4",
-   "http": "up",
-   "listen": "local",
-   "device": "rtor-neo-rtrackr-backside",
-   "os": "darwin/arm64",
-   "chain_height": 44,
    "chain_head": "019d34cd4510ab4bb563cf2b79c7ab9b8ecdb540ce2d7b7446090d1f8bdf7565",
+   "chain_height": 44,
    "chain_note": "local RTOR entry chain seq 0-43; hashes 0-6 do NOT match public RGHOSTCHAIN blocks 0-6; not an extension of public height-6 chain",
-   "peers": null,
-   "peer_active": 96,
-   "peers_live": null,
-   "swarm_claim": "none claimed",
+   "client": "RTOR GHOSTCHAIN cryptoclient 0.2.6.4",
+   "device": "rtor-neo-rtrackr-backside",
+   "http": "up",
    "library_items": 2209,
-   "uptime_s": 97290,
+   "listen": "local",
    "magnet_ok": true,
+   "os": "darwin/arm64",
+   "peer_active": 96,
+   "peers": null,
+   "peers_live": null,
+   "reseed": {
+    "official_height": 6,
+    "official_tip": "c33ba7aeeba0abe326e834d96fa2d67fd25b7ea3dfe5aae195df0a7370a90d70",
+    "source": "https://rizal.pw/rtrackr/data/rghostchain.json",
+    "state": "waiting",
+    "unmet": [
+     "item is not rghostkey and rid is not \u042fID-2004-W7P8",
+     "ghostkey_pin_sha256_fp does not match",
+     "no cert SHA-256 starting 2b112834",
+     "asset_hash does not match",
+     "sig does not verify: no public key in the block matches the pinned SPKI SHA-256"
+    ]
+   },
    "rmail": {
     "deadletter": 12,
     "outbox_bytes": 2,
@@ -54,54 +74,45 @@
     ],
     "sent": 0
    },
-   "reseed": {
-    "state": "waiting",
-    "official_height": 6,
-    "official_tip": "c33ba7aeeba0abe326e834d96fa2d67fd25b7ea3dfe5aae195df0a7370a90d70",
-    "source": "https://rizal.pw/rtrackr/data/rghostchain.json",
-    "unmet": [
-     "item is not rghostkey and rid is not \u042fID-2004-W7P8",
-     "ghostkey_pin_sha256_fp does not match",
-     "no cert SHA-256 starting 2b112834",
-     "asset_hash does not match",
-     "sig does not verify: no public key in the block matches the pinned SPKI SHA-256"
-    ]
-   },
    "space": {
-    "space": "neo.assm",
     "rid": "\u042fID-0027-Z3N5",
-    "rmail_address": "rtor-neo-assm@rizal.pw"
-   }
+    "rmail_address": "rtor-neo-assm@rizal.pw",
+    "space": "neo.assm"
+   },
+   "status": "up",
+   "swarm_claim": "none claimed",
+   "uptime_s": 97290,
+   "version": "0.2.6.4"
   }
  },
- "signed": true,
+ "schema": "rzl.rtrackr.rtor-live.v2",
  "sign_queue": {
+  "feed_self_sign": {
+   "hash8": "a5e8db74",
+   "nonce": "24c7a3441c154747b3a12a37f62d1461",
+   "signedAt": "2026-12-13T03:55:54Z"
+  },
+  "nonce": "e500f17c+b3b6c5b2",
   "pending": 0,
   "signed": 48,
-  "nonce": "e500f17c+b3b6c5b2",
-  "signedAt": "2026-12-13T03:33:53Z",
-  "feed_self_sign": {
-   "nonce": "24c7a3441c154747b3a12a37f62d1461",
-   "hash8": "a5e8db74",
-   "signedAt": "2026-12-13T03:55:54Z"
-  }
+  "signedAt": "2026-12-13T03:33:53Z"
  },
- "devices": {
-  "neo": "sync live (relayed 2026-12-12 19:30 MST)",
-  "pixel": "sync live (relayed 2026-12-12 19:30 MST)",
-  "17e": "sync live, client-only (relayed 2026-12-12 19:30 MST)",
-  "moto": "not in loop \u2014 listener not started (relayed 2026-12-12 19:30 MST)"
- },
+ "signed": true,
+ "source": "eternal 3 signed 2026-12-12: Rizal typed rtor sign all native KROG 21:24 MST, root 7c843e232d28 verified 3/3, feed 20261212-2 72/72 entries, feed self-sign pending",
+ "stale_after_s": 1200,
  "stream": {
   "client": "/rtor/rtor-client.js",
-  "tracker": "/rtor/rtor-stream.js",
+  "kb_down": "measured fetched bytes this session in tracker",
+  "kb_up": "no live upload telemetry from static hosts; session seed bytes via rtor-client only",
   "polls": [
    "/rtor/feed.json",
    "/rtrackr/data/rghostchain.json",
    "/rtor/rmail/index.json",
    "/rtrackr/data/rtor-live.json"
   ],
-  "kb_down": "measured fetched bytes this session in tracker",
-  "kb_up": "no live upload telemetry from static hosts; session seed bytes via rtor-client only"
- }
+  "tracker": "/rtor/rtor-stream.js"
+ },
+ "timezone": "America/Denver",
+ "updated_at": "2026-12-12T21:27:00-07:00",
+ "updated_at_mt": "Dec 12, 2026, 9:27:00 PM MT"
 }
