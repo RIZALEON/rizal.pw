@@ -1,0 +1,17 @@
+{
+  "schema": "rzl.rtor.signreq-index.v1",
+  "updated": "2026-12-12T21:02:00-07:00",
+  "requests": [
+    {
+      "nonce": "d83949605e22bf2e103f3463f80f003d",
+      "file": "d83949605e22bf2e103f3463f80f003d.rootsignreq.json",
+      "sha256": "975f80f84a7875f6106a894bbae2a456411fa5460a010a3c0cc5e6ab99158cd3",
+      "items": 1,
+      "hash8": "f430a48c",
+      "kind": "data",
+      "id": "neo-offline-test",
+      "signed": false,
+      "expiresAt": "2026-12-24T23:59:59Z"
+    }
+  ]
+}

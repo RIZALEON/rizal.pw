@@ -1,0 +1,26 @@
+{
+  "schema": "rzl.rtor.rootsignreq.v1",
+  "alg": "p256",
+  "keyId": "7c843e232d28",
+  "nonce": "d83949605e22bf2e103f3463f80f003d",
+  "expiresAt": "2026-12-24T23:59:59Z",
+  "requested_by": "ThundR neo-offline test 2026-12-12",
+  "approval": "owner command approves; GHOSTKEY device signs; no biometric",
+  "approve_with": [
+    "rtor sign item f430a48c"
+  ],
+  "place": "public stream signreq index; RCODE Library/RtorSignReq 17e",
+  "signed": false,
+  "items": [
+    {
+      "label": "Neo-offline sign stream test manifest",
+      "kind": "data",
+      "id": "neo-offline-test",
+      "version": "20261212-1",
+      "name": "neo-offline-test-manifest.json",
+      "size": 317,
+      "sha256": "f430a48c86d11677e5244dd2512a8f904357e6f5ab372fb7d1d4a679ee982317",
+      "messageB64": "cmxhYi11cGRhdGUtdjEKZGF0YQpuZW8tb2ZmbGluZS10ZXN0CjIwMjYxMjEyLTEKbmVvLW9mZmxpbmUtdGVzdC1tYW5pZmVzdC5qc29uCjMxNwpmNDMwYTQ4Yzg2ZDExNjc3ZTUyNDRkZDI1MTJhOGY5MDQzNTdlNmY1YWIzNzJmYjdkMWQ0YTY3OWVlOTgyMzE3"
+    }
+  ]
+}
