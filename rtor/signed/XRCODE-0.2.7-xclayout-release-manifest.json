@@ -1,0 +1,42 @@
+{
+ "schema": "xrcode-release-manifest-v1",
+ "app": "XRCODE",
+ "id": "xrcode",
+ "version": "0.2.7-xclayout",
+ "createdAt": "2026-12-14T16:05:34Z",
+ "builtOn": "SCOUT box (offline build; never signs)",
+ "artifacts": [
+  {
+   "name": "xrcode_0.2.7-xclayout_arm64.deb",
+   "size": 5375832,
+   "sha256": "23b8818e6b8989790099b480f5f05f9b116a65f842f816fe540588b5e07b3918"
+  },
+  {
+   "name": "xrcode_0.2.7-xclayout_arm64.tar.gz",
+   "size": 7124497,
+   "sha256": "06eec71e753af829d1ba15cd2d5746feccce27e4ae63c88f4ad7e42b2c31480c"
+  },
+  {
+   "name": "xrcode-0.2.7-xclayout-src.tar.gz",
+   "size": 6419156,
+   "sha256": "93874be3fe681e56839410730ce01abd35e9464f49a484d5f3bd0f9113ceb02c"
+  }
+ ],
+ "tree": {
+  "manifestFile": "MANIFEST.sha256",
+  "installedAt": "/opt/rizal/apps/xrcode",
+  "manifestSha256": "de16db7536f6070ba3d7a24890e6dbad700ac47396bbb40da446ed2c5f2353eb"
+ },
+ "macAppTree": {
+  "manifestFile": "XRCODE.app/Contents/Resources/app.asar.unpacked/xrcode/MANIFEST.sha256",
+  "manifestSha256": "a7284033c6c1ebf55508276892ab3437916555d9183ce1fe1d0b13af22d6ec25",
+  "note": "XRCODE-mac-arm64-unsigned.zip is the pre-signing build; Rizal signs/notarizes it himself"
+ },
+ "signer": {
+  "root": "7c843e232d28",
+  "owner": "RZL111682 (GHOSTKEY root, P-256, Secure Enclave on the iPhone 17e)",
+  "command": "rtor sign item <sha8 of this file>",
+  "auto": "request is marked auto_sign (policy owner-auto-20261209 (t135u), class release) for RCODE; the typed command is the fallback"
+ },
+ "signed": false
+}
