@@ -1,6 +1,6 @@
 {
   "schema": "rzl.rtor.signreq-index.v1",
-  "updated": "2026-12-12T21:02:00-07:00",
+  "updated": "2026-12-14T16:37:56-07:00",
   "requests": [
     {
       "nonce": "d83949605e22bf2e103f3463f80f003d",
@@ -12,6 +12,19 @@
       "id": "neo-offline-test",
       "signed": false,
       "expiresAt": "2026-12-24T23:59:59Z"
+    },
+    {
+      "nonce": "d49e0be0503d519c47b88d3bba9c69c1",
+      "file": "d49e0be0503d519c47b88d3bba9c69c1.rootsignreq.json",
+      "sha256": "b219ac7c7a4e0e177ba31683617312688a5569eaa2c03bd7890940cbc3046b2e",
+      "items": 1,
+      "hash8": "17aeca41",
+      "itemSha256": "17aeca414a783c4dc8588304dda98b925b24c0f7288b4b68f2b6c11b470f5c3c",
+      "kind": "app",
+      "id": "xrcode",
+      "version": "0.2.8-devices",
+      "signed": false,
+      "expiresAt": "2026-12-28T19:36:23Z"
     }
   ]
 }

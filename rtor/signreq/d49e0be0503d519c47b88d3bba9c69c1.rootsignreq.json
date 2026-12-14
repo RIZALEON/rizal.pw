@@ -1,0 +1,36 @@
+{
+ "schema": "rzl.rtor.rootsignreq.v1",
+ "alg": "p256",
+ "keyId": "7c843e232d28",
+ "nonce": "d49e0be0503d519c47b88d3bba9c69c1",
+ "expiresAt": "2026-12-28T19:36:23Z",
+ "items": [
+  {
+   "label": "XRCODE 0.2.8-devices release manifest",
+   "class": "release",
+   "kind": "app",
+   "id": "xrcode",
+   "version": "0.2.8-devices",
+   "name": "XRCODE-0.2.8-devices-release-manifest.json",
+   "size": 2168,
+   "sha256": "17aeca414a783c4dc8588304dda98b925b24c0f7288b4b68f2b6c11b470f5c3c",
+   "messageB64": "cmxhYi11cGRhdGUtdjEKYXBwCnhyY29kZQowLjIuOC1kZXZpY2VzClhSQ09ERS0wLjIuOC1kZXZpY2VzLXJlbGVhc2UtbWFuaWZlc3QuanNvbgoyMTY4CjE3YWVjYTQxNGE3ODNjNGRjODU4ODMwNGRkYTk4YjkyNWIyNGMwZjcyODhiNGI2OGYyYjZjMTFiNDcwZjVjM2M=",
+   "artifactB64": "ewogInNjaGVtYSI6ICJ4cmNvZGUtcmVsZWFzZS1tYW5pZmVzdC12MSIsCiAiYXBwIjogIlhSQ09ERSIsCiAiaWQiOiAieHJjb2RlIiwKICJ2ZXJzaW9uIjogIjAuMi44LWRldmljZXMiLAogImNyZWF0ZWRBdCI6ICIyMDI2LTEyLTE0VDE5OjM2OjIzWiIsCiAiYnVpbHRPbiI6ICJTQ09VVCBib3ggKyB0aHJvd2F3YXkgUlZNIGNvcHkgb24gTmVvIChvZmZsaW5lIGJ1aWxkOyBuZXZlciBzaWducykiLAogImFydGlmYWN0cyI6IFsKICB7CiAgICJuYW1lIjogInhyY29kZV8wLjIuOC1kZXZpY2VzX2FybTY0LmRlYiIsCiAgICJzaXplIjogNTM5MzI1MiwKICAgInNoYTI1NiI6ICI0ZDZkMjU3NTViMzgwYWRhZDNiZTNlOWY0NDU5MDA4OWFlNjk0YTE4OTY5Y2QzMTg3M2EwMTIxYzdhODY0ZmUwIgogIH0sCiAgewogICAibmFtZSI6ICJ4cmNvZGVfMC4yLjgtZGV2aWNlc19hcm02NC50YXIuZ3oiLAogICAic2l6ZSI6IDcxNTA3ODgsCiAgICJzaGEyNTYiOiAiYjdhYjgzN2EyNjQyZGY1ZjBjMmM2YTVlOGQwOTNiMGI1YzYyOWM1MGFjMTYxMzcxNDBlNTBhZDI2ZDQ3MmQ4NiIKICB9LAogIHsKICAgIm5hbWUiOiAieHJjb2RlLTAuMi44LWRldmljZXMtc3JjLnRhci5neiIsCiAgICJzaXplIjogNjQ0NzA4MSwKICAgInNoYTI1NiI6ICI4M2UyNDg1NTg3Y2FkYmIzMjI1ZjhjMmMwNmU0Nzg2NzMwOTg2YzJhNjg4ODhlZjA0YjI4NjU5MDdjMDBjMWE2IgogIH0sCiAgewogICAibmFtZSI6ICJ4cmNvZGUtMC4yLjgtZGV2aWNlcy1pbnN0YWxsLWRpc2suaW1nIiwKICAgInNpemUiOiAyMDk3MTUyMCwKICAgInNoYTI1NiI6ICJiNDY4OTA2ZmQ1YjBlN2RjMDdkMzc5OWUyODdjZjAxMWNiMTYzMGFkMjQ3ZjBlMmUxZmI5YWEzMDI1YThmYWVlIgogIH0KIF0sCiAidHJlZSI6IHsKICAibWFuaWZlc3RGaWxlIjogIk1BTklGRVNULnNoYTI1NiIsCiAgImluc3RhbGxlZEF0IjogIi9vcHQvcml6YWwvYXBwcy94cmNvZGUiLAogICJtYW5pZmVzdFNoYTI1NiI6ICJjOTM2M2FiNmM1Y2JhOGE5ZTYzYWQ2NjUzNzVjODI0YWRjNjhkNjA0NWNiNWY4YmViOWI0YjdjZWEyYTE1ZjJiIiwKICAiZmluZ2VycHJpbnQiOiAiZGExMGFmY2M2MWNkODEwNWVhODYzZDY3OWMxYTBlZTM1ZmZjNjM2ZDU0YjhmZjE5NDU1ZjRjNDMwN2ZkZmI3NCIKIH0sCiAib25lQnVpbGRGb3JFdmVyeVJWTSI6IHsKICAic3RhdGVtZW50IjogIk9ORSBwYWNrYWdlIGZvciBldmVyeSBSVk0gKE5lbywgaVBob25lIDE3ZSwgUGl4ZWwgM2EsIG1vdG8pLiBUaGUgLmRlYiwgLnRhci5neiBhbmQgaW5zdGFsbCBkaXNrIGFyZSBieXRlLWlkZW50aWNhbCBvbiBldmVyeSBkZXZpY2U7IHRoZXJlIGFyZSBubyBwZXItZGV2aWNlIGJ1aWxkcyBhbmQgbm8gZGV2aWNlLXNwZWNpZmljIGJyYW5jaGVzIGNvbXBpbGVkIGluLiBIb3N0IGNhcGFiaWxpdGllcyAoUUVNVSwgZmlybXdhcmUsIGNhY2hlZCBPUyBpbWFnZXMsIGRpc3BsYXksIE1hYyBob3N0IGJyaWRnZSkgYXJlIGRldGVjdGVkIGF0IHJ1biB0aW1lIG9ubHkuIiwKICAiZXZlcnlEZXZpY2VHZXRzIjogewogICAiaW5zdGFsbERpc2tTaGEyNTYiOiAiYjQ2ODkwNmZkNWIwZTdkYzA3ZDM3OTllMjg3Y2YwMTFjYjE2MzBhZDI0N2YwZTJlMWZiOWFhMzAyNWE4ZmFlZSIsCiAgICJ0YXJHelNoYTI1NiI6ICJiN2FiODM3YTI2NDJkZjVmMGMyYzZhNWU4ZDA5M2IwYjVjNjI5YzUwYWMxNjEzNzE0MGU1MGFkMjZkNDcyZDg2IiwKICAgImRlYlNoYTI1NiI6ICI0ZDZkMjU3NTViMzgwYWRhZDNiZTNlOWY0NDU5MDA4OWFlNjk0YTE4OTY5Y2QzMTg3M2EwMTIxYzdhODY0ZmUwIgogIH0sCiAgImluc3RhbGxEaXNrTGFiZWwiOiAiWFIwMjgiLAogICJvc0ltYWdlc0luUGFja2FnZSI6IGZhbHNlLAogICJvc0ltYWdlc0xhenlTb3VyY2VzIjogImh5YnJpZC9jb25maWcvZW11LXNvdXJjZXMuanNvbiIKIH0sCiAic2lnbmVyIjogewogICJyb290IjogIjdjODQzZTIzMmQyOCIsCiAgIm93bmVyIjogIlJaTDExMTY4MiAoR0hPU1RLRVkgcm9vdCwgUC0yNTYsIFNlY3VyZSBFbmNsYXZlIG9uIHRoZSBpUGhvbmUgMTdlKSIsCiAgImNvbW1hbmQiOiAicnRvciBzaWduIGl0ZW0gPHNoYTggb2YgdGhpcyBmaWxlPiIsCiAgImF1dG8iOiAibm9uZTogc2lnbmVkIG9ubHkgYnkgdGhlIG93bmVyJ3MgdHlwZWQgY29tbWFuZCIKIH0sCiAic2lnbmVkIjogZmFsc2UKfQo="
+  }
+ ],
+ "requested_by": "XRCODE 0.2.8-devices - UNSIGNED request; the owner's typed command is the only way it is signed: rtor sign item 17aeca41",
+ "approval": "owner typed command only (rtor sign item 17aeca41 in RCODE on the owner's GHOSTKEY device)",
+ "approve_with": [
+  "rtor sign item 17aeca41"
+ ],
+ "origin": {
+  "device": "SCOUT box (build host label)",
+  "device_is": "label only (XRCODE_DEVICE or hostname); not proof of origin",
+  "app": "XRCODE",
+  "via": "XRCODE 0.2.8-devices signreq lane"
+ },
+ "requires_typed_command": true,
+ "auto_sign": false,
+ "place": "hand-off to the owner's GHOSTKEY device (RCODE Library/RtorSignReq on the 17e)",
+ "signed": false
+}
