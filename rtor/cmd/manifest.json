@@ -1,8 +1,8 @@
 {
  "schema": "rzl.rtor.cmd.manifest.v1",
  "name": "RTOR · GHOSTCHAIN command client",
- "version": "0.2.0",
- "date": "2026-12-12",
+ "version": "0.2.1",
+ "date": "2026-12-15",
  "short_name": "RTOR CMD",
  "start_url": "/rtor/cmd/",
  "display": "standalone",
@@ -23,6 +23,8 @@
  "commands": [
   "add",
   "mail",
+  "inbox",
+  "outbox",
   "get",
   "seed",
   "leech",
@@ -40,7 +42,7 @@
  "backend": {
   "first": "window.RTOR_CLIENT (ThundR backend) when loaded",
   "owner_device": {
-   "rtor": "http://127.0.0.1:4986/api/{status,library,seed,leech,import}",
+   "rtor": "http://127.0.0.1:4986/api/{status,library,library/raw,seed,leech,import}",
    "rate_fields": [
     "seed_bps",
     "leech_bps"
@@ -48,7 +50,27 @@
    "assm_krog": "http://127.0.0.1:8752/api/krog/{canonical,status}?since=<seq>",
    "krog_schema": "krog-feed-v1"
   },
-  "public": "read-only: /rtor/feed.json + .sig.json, /rtrackr/data/rghostchain.json"
+  "public": "read-only: /rtor/feed.json + .sig.json, /rtrackr/data/rghostchain.json",
+  "lanes": [
+   "window.RTOR_CLIENT (ThundR)",
+   "app host bridge: window.RZL_RTOR_HOST + rzl.rtor.cmd.v1 'rtor.exec' (RCODE iOS / Android; needs caps ['rtor.exec'])",
+   "this device's own loopback RTOR node, found by probing /api/status (not by hostname)",
+   "public read-only"
+  ],
+  "app_host": {
+   "proto": "rzl.rtor.cmd.v1",
+   "request": "{proto,id,type:'rtor.exec',op:'status|library|seed|leech|import|raw',args:{sha256?,magnet?,name?,bytesB64?}}",
+   "reply": "{proto,id,type:'reply',ok,result|why}",
+   "hello": "app 'ready' carries caps:['rtor.exec'] (apps without caps are skipped)",
+   "ops": "status|library|seed|leech|import|raw|assm|rmail.send|rmail.outbox|rmail.inbox"
+  },
+  "rmail": {
+   "rule": "RMAIL sits behind the ONETIME LOGIN = the ASSM login; the page holds no credential and refuses live mail without an active ASSM session from the lane (ThundR assm(), app host 'assm', or web RASSM_BACKEND)",
+   "send": "mail <to> \"<subject>\" <body> [--public]: signed public lane (sign request, feed, rmail-rtor.js) + live lane (this device's RMAIL outbox)",
+   "receive": "inbox [since] (live mailbox), get mail (public signed lane via rmail-rtor.js)",
+   "outbox": "outbox",
+   "not_via_site_loopback": true
+  }
  },
  "feeds": [
   "https://rizal.pw/rtor/feed.json",
@@ -87,6 +109,14 @@
    "http://localhost:*",
    "capacitor://localhost",
    "null (WKWebView/file)"
+  ],
+  "ignored_types": [
+   "reply",
+   "ready",
+   "result",
+   "event",
+   "command",
+   "rtor.exec"
   ]
  },
  "ghostchain_stage_signature": {

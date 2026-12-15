@@ -1,4 +1,5 @@
-/* RTOR_CMD 0.2.0 — RTOR / GHOSTCHAIN command set + backend adapter for spaces, sites and RCODE (2026-12-12, BOTLATCH).
+/* RTOR_CMD 0.2.1 (STAGED 2026-12-15, SCRIBE, Rizal pt290u "fix it so all our devices can send and receive") — RTOR / GHOSTCHAIN command set + backend adapter for spaces, sites and RCODE (0.2.0: 2026-12-12, BOTLATCH).
+   0.2.1: owner is no longer guessed from location.hostname. Lanes are detected per device: ThundR RTOR_CLIENT, then the app host bridge (RZL_RTOR_HOST, RCODE iOS/Android), then this device's own loopback RTOR node (probed). Payloads match node 0.2.6.4's real API.
    Additive. Routes every verb to ThundR's backend first when a page loads it as window.RTOR_CLIENT (or create({backend})).
    Rules: no tunnels / outside relays; loopback only on owner devices; no fake delivery, no fake speeds
    (rates come from real byte counts or the node's own seed_bps/leech_bps, else 0.0 / null);
@@ -10,13 +11,14 @@
   else root.RTOR_CMD = factory(root);
 }(typeof self !== 'undefined' ? self : globalThis, function (root) {
   'use strict';
-  var VERSION = '0.2.0', PROTO = 'rzl.rtor.cmd.v1';
+  var VERSION = '0.2.1', PROTO = 'rzl.rtor.cmd.v1';
   var ROOT_PIN = '7c843e232d28';
-  var COMMANDS = ['add', 'mail', 'get', 'seed', 'leech', 'peers', 'status', 'priority', 'update', 'sign', 'verify', 'land', 'ack', 'krog', 'help'];
+  var COMMANDS = ['add', 'mail', 'inbox', 'outbox', 'get', 'seed', 'leech', 'peers', 'status', 'priority', 'update', 'sign', 'verify', 'land', 'ack', 'krog', 'help'];
   var PRIORITIES = ['low', 'normal', 'high', 'max'];
   var SITES = ['https://rizal.pw', 'https://rizal.info'];
   var TRACKER = 'https://rizal.pw/rtrackr';
   var LOCAL_RTOR = 'http://127.0.0.1:4986', LOCAL_RMAIL = 'http://127.0.0.1:8797', LOCAL_ASSM = 'http://127.0.0.1:8752';
+  var LOOPBACK_BASE = /^http:\/\/(127\.0\.0\.1|localhost|\[::1\])(:\d+)?$/i;   // 0.2.1: a node base may only be this device's loopback; peers (LAN) are reached by the node/app itself, never by a page
   var BANNED_HOST = /trycloudflare|ngrok|loca\.lt|serveo|localtunnel|cloudflared/i;
   var EMBED_ORIGINS = [/^https:\/\/(www\.)?rizal\.(pw|info)$/, /^http:\/\/(127\.0\.0\.1|localhost)(:\d+)?$/, /^capacitor:\/\/localhost$/, /^null$/];
   var te = new TextEncoder();
@@ -119,7 +121,13 @@
     var bridge = cfg.rmailRtor || root.RMAIL_RTOR || null;
     var fetchFn = cfg.fetch || (typeof fetch === 'function' ? fetch.bind(root) : null);
     var sites = cfg.sites || SITES, assm = cfg.assmHost || LOCAL_ASSM;
-    var owner = cfg.ownerDevice != null ? !!cfg.ownerDevice : /^(127\.0\.0\.1|localhost)$/.test((root.location && root.location.hostname) || '');
+    var explicitOwner = cfg.ownerDevice != null ? !!cfg.ownerDevice : null;   // true: legacy loopback node, no probe · false: forced public view · null: detect lanes
+    var hostHint = cfg.host || root.RZL_RTOR_HOST || null;                     // injected at document start by RCODE (iOS) or the Android app: {proto, app, platform}
+    var lane = { name: 'none', base: null, app: null, platform: null, caps: [], why: 'not detected yet', checkedAt: 0 };
+    var owner = explicitOwner != null ? explicitOwner : (!!thundr || /^(127\.0\.0\.1|localhost)$/.test((root.location && root.location.hostname) || ''));   // provisional until detect() settles
+    var detecting = null, hostPending = {}, hostListening = false;
+    if (explicitOwner === true) { lane.name = 'node'; lane.base = cfg.nodeBase || LOCAL_RTOR; lane.why = null; lane.checkedAt = 1; }
+    if (explicitOwner === false) { lane.why = 'public view (forced)'; lane.checkedAt = 1; }
     var down = RateMeter(cfg.windowMs, cfg.clock), up = RateMeter(cfg.windowMs, cfg.clock);
     var state = { transfers: {}, signQueue: {}, delivered: [], mail: [], log: [], acks: {}, landed: {}, node: null, krog: null };
     var listeners = [];
@@ -127,14 +135,158 @@
     function viaThundr(cmd, a) { return thundr && typeof thundr[cmd] === 'function' ? Promise.resolve(thundr[cmd].apply(thundr, a)).then(function (r) { return { via: 'thundr', result: r }; }) : null; }
     function http(url, opt) {
       safeUrl(url); if (!fetchFn) return Promise.reject(new Error('no fetch'));
-      if (opt && opt.body) up.add(te.encode(opt.body).length);
-      return fetchFn(url, opt).then(function (r) { if (!r.ok) throw new Error('http-' + r.status); return readCounted(r, down); })
+      if (opt && opt.body) up.add(typeof opt.body === 'string' ? te.encode(opt.body).length : (opt.body.length != null ? opt.body.length : opt.body.byteLength | 0));
+      return fetchFn(url, opt).then(function (r) {
+        if (!r.ok) return readCounted(r, down).then(function (u) { var m = ''; try { var j = JSON.parse(new TextDecoder().decode(u)); m = j.refused || j.err || j.why || ''; } catch (e) {} throw new Error('http-' + r.status + (m ? ': ' + m : '')); }, function () { throw new Error('http-' + r.status); });
+        return readCounted(r, down); })
         .then(function (u) { return JSON.parse(new TextDecoder().decode(u)); });
     }
-    function local(path, body) {
-      if (!owner) return Promise.resolve({ via: 'none', ok: false, why: 'public visitor: local RTOR node is owner-device only (127.0.0.1:4986)' });
-      return http(LOCAL_RTOR + path, body ? { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) } : undefined)
-        .then(function (r) { return { via: 'neo-rtor-0.2.6.4', ok: true, result: r }; }, function (e) { return { via: 'neo-rtor-0.2.6.4', ok: false, why: String(e.message || e) }; });
+    function httpBytes(url) {
+      safeUrl(url); if (!fetchFn) return Promise.reject(new Error('no fetch'));
+      return fetchFn(url, { cache: 'no-store' }).then(function (r) { if (!r.ok) throw new Error('http-' + r.status); return readCounted(r, down); });
+    }
+    /* ---------- 0.2.1 lanes: how THIS device reaches ITS OWN RTOR node (send = add/seed/import/mail, receive = get/leech) ----------
+       1. ThundR  window.RTOR_CLIENT (viaThundr, per verb)
+       2. host    the app that embeds this page (RCODE iOS / Android) answers rzl.rtor.cmd.v1 'rtor.exec' (caps handshake; older apps have no caps and are skipped)
+       3. node    this device's loopback RTOR node (127.0.0.1:4986), found by probing /api/status, not by hostname
+       4. none    public visitor: read-only (feed, GHOSTCHAIN). Peers on the LAN are the node's and the app's business; a page never dials a LAN address. */
+    function withTimeout(p, ms, what) { return new Promise(function (res, rej) { var t = setTimeout(function () { rej(new Error(what + ' timed out')); }, ms); p.then(function (v) { clearTimeout(t); res(v); }, function (e) { clearTimeout(t); rej(e); }); }); }
+    function onHostMsg(e) {
+      var m = e && e.data; if (!m || typeof m !== 'object' || m.proto !== PROTO || (m.type !== 'reply' && m.type !== 'ready')) return;
+      if (!originOk(e.origin)) return;
+      if (m.type === 'ready' && hostPending.hello) { hostPending.hello(m); return; }
+      if (m.id != null && hostPending[m.id]) hostPending[m.id](m);
+    }
+    function hostCall(op, args, ms) {
+      if (!hostHint || !root.postMessage) return Promise.reject(new Error('no app host'));
+      if (!hostListening && root.addEventListener) { root.addEventListener('message', onHostMsg); hostListening = true; }
+      var id = rid(), hello = op === 'hello', msg = hello ? { proto: PROTO, id: id, type: 'hello', want: ['rtor.exec'] } : { proto: PROTO, id: id, type: 'rtor.exec', op: op, args: args || {} };
+      function clear() { delete hostPending[id]; if (hello) delete hostPending.hello; }
+      return withTimeout(new Promise(function (res) { hostPending[id] = res; if (hello) hostPending.hello = res; root.postMessage(msg, '*'); }), ms || 20000, 'app host ' + op).then(function (m) { clear(); return m; }, function (e) { clear(); throw e; });
+    }
+    function hostLane() {
+      if (!hostHint || hostHint.proto !== PROTO || !root.postMessage) return Promise.resolve(false);
+      return hostCall('hello', {}, 2500).then(function (m) {
+        var caps = Array.isArray(m.caps) ? m.caps : [];
+        if (caps.indexOf('rtor.exec') < 0) { lane.hostWhy = 'the ' + (hostHint.app || 'app') + ' host has no rtor.exec bridge yet (needs the app update)'; return false; }
+        lane.name = 'host'; lane.app = m.app || hostHint.app || 'app'; lane.platform = m.platform || hostHint.platform || null; lane.caps = caps; lane.why = null; return true;
+      }, function (e) { lane.hostWhy = 'app host did not answer: ' + (e.message || e); return false; });
+    }
+    function probeOne(b) {
+      return withTimeout(fetchFn(b + '/api/status', { cache: 'no-store' }), 2500, 'probe').then(function (r) { if (!r.ok) throw new Error('http-' + r.status); return readCounted(r, { add: function () {} }); })
+        .then(function (u) { var j = JSON.parse(new TextDecoder().decode(u)); if (!/^RTOR/i.test(String(j.client || ''))) throw new Error('not an RTOR node'); return j; });
+    }
+    function nodeProbe() {
+      if (!fetchFn) { lane.name = 'none'; lane.why = 'no fetch'; return Promise.resolve(false); }
+      var bases = [], o = root.location && root.location.origin;
+      [cfg.nodeBase, (o && LOOPBACK_BASE.test(o)) ? o : null, LOCAL_RTOR].forEach(function (b) { if (b && LOOPBACK_BASE.test(b) && bases.indexOf(b) < 0) bases.push(b); });
+      var errs = [];
+      return bases.reduce(function (p, b) { return p.then(function (f) { if (f) return f; return probeOne(b).then(function (j) { state.node = j; return b; }, function (e) { errs.push(String(e.message || e)); return null; }); }); }, Promise.resolve(null))
+        .then(function (b) {
+          if (b) { lane.name = 'node'; lane.base = b; lane.why = null; return true; }
+          lane.name = 'none';
+          lane.why = (lane.hostWhy ? lane.hostWhy + '; ' : '') + 'no RTOR node answered on this device (' + (errs[0] || 'unreachable') + '). Open this page inside RCODE/ThundR, or on a device that runs its own RTOR node that allows this site.';
+          return false;
+        });
+    }
+    function detect(force) {
+      if (explicitOwner != null) return Promise.resolve(lane);
+      if (detecting && !(force || (lane.checkedAt > 1 && lane.name === 'none' && Date.now() - lane.checkedAt > 15000))) return detecting;   // never restart a detection that is still running (concurrent callers share it)
+      detecting = hostLane().then(function (ok) { return ok ? true : nodeProbe(); }).then(function () {
+        lane.checkedAt = Date.now(); owner = !!thundr || lane.name !== 'none'; emit('lane', { name: lane.name, why: lane.why }); return lane; });
+      return detecting;
+    }
+    function b64bytes(u) { return b64(toBytes(u)); }
+    function nodeCall(op, a) {
+      var b = lane.base || LOCAL_RTOR, post = function (o) { return { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(o) }; }, p;
+      if (op === 'status') p = http(b + '/api/status');
+      else if (op === 'library') p = http(b + '/api/library');
+      else if (op === 'seed') p = http(b + '/api/seed', post({ sha256: a.sha256 }));
+      else if (op === 'leech') p = http(b + '/api/leech', post({ magnet: a.magnet }));
+      else if (op === 'import') p = http(b + '/api/import', { method: 'POST', headers: { 'Content-Type': 'application/octet-stream', 'X-Filename': encodeURIComponent(a.name || 'file'), 'X-Source': 'rtor-cmd' }, body: toBytes(a.bytes) });
+      else if (op === 'raw') p = httpBytes(b + '/api/library/raw?sha=' + encodeURIComponent(a.sha256)).then(function (u) { return { bytes: u }; });
+      else if (op === 'rmail.send') p = http(b + '/api/rmail/send', post({ to: a.to, text: a.text }));
+      else if (op === 'rmail.outbox') p = http(b + '/api/rmail/outbox');
+      else if (op === 'rmail.inbox') { if (!LOOPBACK_BASE.test(assm)) return Promise.resolve({ via: 'rtor-node', ok: false, why: 'assm host must be loopback' }); p = http(assm + '/api/rmail/messages' + (a.since != null && a.since !== '' ? '?since=' + encodeURIComponent(a.since) : '')); }
+      else return Promise.resolve({ via: 'rtor-node', ok: false, why: 'unknown op ' + op });
+      return p.then(function (r) { return { via: 'rtor-node', ok: true, result: r }; }, function (e) { return { via: 'rtor-node', ok: false, why: String(e.message || e) }; });
+    }
+    function hostExec(op, a) {
+      var args = Object.assign({}, a); if (args.bytes) { args.bytesB64 = b64bytes(args.bytes); delete args.bytes; }
+      return hostCall(op, args, 30000).then(function (m) {
+        var via = 'host:' + (lane.app || 'app');
+        if (m.ok === false) return { via: via, ok: false, why: String(m.why || m.text || 'host refused') };
+        var res = m.result; if (res && res.bytesB64) { var s = atob(res.bytesB64), u = new Uint8Array(s.length); for (var i = 0; i < s.length; i++) u[i] = s.charCodeAt(i); res = Object.assign({}, res, { bytes: u }); delete res.bytesB64; down.add(u.length); }
+        return { via: via, ok: true, result: res };
+      }, function (e) { return { via: 'host:' + (lane.app || 'app'), ok: false, why: String(e.message || e) }; });
+    }
+    /** be(op, args): one call to this device's own RTOR node (or its app) — ops: status library seed leech import raw. */
+    function be(op, a) {
+      a = a || {};
+      return detect().then(function () {
+        if (lane.name === 'host') return hostExec(op, a);
+        if (lane.name === 'node') return nodeCall(op, a);
+        return { via: 'none', ok: false, why: 'public visitor: ' + (lane.why || 'no local RTOR node or app host on this device') };
+      });
+    }
+    /* ---------- RMAIL send / receive (0.2.1) ----------
+       RMAIL stays behind Rizal's ONETIME LOGIN, which IS the ASSM login. This page holds no credential and makes no login of its own: every live mail call first asks the lane
+       whether an ASSM session is active (ThundR assm(), the app host 'assm' op, or the web RASSM_BACKEND session) and refuses without one. A site page never posts mail through
+       a loopback node (the node patch deliberately leaves rmail paths closed to sites): live mail runs in ThundR / the apps, or from the node's own same-origin page.
+       The signed public lane (rmail drop -> sign request -> feed -> rmail-rtor.js on every device) is unchanged and needs no login to stage. */
+    function assmGate() {
+      var done = function (g) { return { active: !!(g && g.active === true), subject: g && g.subject || null, via: g && g.via || null, why: g && g.why || null }; };
+      if (thundr && typeof thundr.assm === 'function') return Promise.resolve(thundr.assm()).then(function (g) { g = g || {}; g.via = 'thundr'; return done(g); }, function (e) { return done({ why: 'thundr assm: ' + (e.message || e) }); });
+      if (lane.name === 'host') {
+        if (lane.caps.indexOf('assm') < 0) return Promise.resolve(done({ why: 'the app host has no assm bridge yet (needs the app update)' }));
+        return hostExec('assm', {}).then(function (r) { var g = r.ok && r.result || {}; return done({ active: g.active === true, subject: g.subject, via: r.via, why: r.ok ? (g.active === true ? null : 'no active ASSM session in the app') : r.why }); });
+      }
+      var B = root.RASSM_BACKEND;
+      if (B && typeof B.session === 'function') { try { var s = B.session(), ok = typeof B.isOwner === 'function' ? B.isOwner() : !!s; return Promise.resolve(done({ active: !!ok, subject: s && s.handle, via: 'web-session', why: ok ? null : 'not signed in as the owner' })); } catch (e) { return Promise.resolve(done({ why: 'session check failed' })); } }
+      return Promise.resolve(done({ why: 'no ASSM session source on this lane' }));
+    }
+    function rmailCall(op, a) {
+      return detect().then(function () {
+        var via = lane.name === 'host' ? 'host:' + lane.app : 'rtor-node';
+        if (lane.name === 'none') return { via: 'none', ok: false, why: 'public visitor: ' + (lane.why || 'no local RTOR lane') };
+        if (lane.name === 'node' && lane.base !== (root.location && root.location.origin)) return { via: via, ok: false, why: 'RMAIL is not sent through the loopback node from a site page; use RCODE/ThundR (behind the ASSM login) or the node\'s own page' };
+        if (lane.name === 'host' && lane.caps.indexOf(op) < 0) return { via: via, ok: false, why: 'the app host has no ' + op + ' bridge yet (needs the app update)' };
+        return assmGate().then(function (g) {
+          if (!g.active) return { via: via, ok: false, assm: false, why: 'ASSM sign-in required (RMAIL sits behind the ONETIME LOGIN = the ASSM login): ' + (g.why || 'no active session') };
+          return be(op, a).then(function (r) { r.assm = { subject: g.subject, via: g.via }; return r; });
+        });
+      });
+    }
+    function stageJson(name, obj) { return be('import', { name: name, bytes: te.encode(JSON.stringify(obj)) }); }
+    /** send: a file goes into this device's own node library (hash-checked on import) and is then seeded; a magnet/hash is queued for leeching. */
+    function stageAdd(it) {
+      if (it.magnet) return be('leech', { magnet: it.magnetRaw || magnetFor(it) });
+      if (!it.bytes) return Promise.resolve({ via: 'none', ok: false, why: 'no bytes to send' });
+      return be('import', { name: it.name, bytes: it.bytes }).then(function (r) {
+        if (!r.ok) return r;
+        var item = r.result && (r.result.item || r.result), sha = (item && item.sha256) || it.sha256;
+        if (sha !== it.sha256) return { via: r.via, ok: false, why: 'node stored sha ' + String(sha).slice(0, 8) + ' but the page hashed ' + it.sha256.slice(0, 8) + ' - refused' };
+        return be('seed', { sha256: sha }).then(function (s) { return { via: r.via, ok: s.ok, imported: r.result, seeded: s.result, why: s.ok ? undefined : s.why }; });
+      });
+    }
+    /** receive: library hit → bytes read back and SHA-256 checked; miss with a full sha256 → queued for leeching (the node re-checks peers and drops every 30 s). */
+    function receive(key, f) {
+      var mg = parseMagnet(key) || {}, want = String(mg.sha256 || mg.sha8 || key).toLowerCase();
+      return be('library').then(function (lib) {
+        if (!lib.ok) { var tr = Object.keys(state.transfers).filter(function (s) { return s.indexOf(want) === 0; })[0]; return { ok: !!tr, transfer: tr ? state.transfers[tr] : null, library: lib.why, via: lib.via, why: lib.why }; }
+        var items = (lib.result && lib.result.items) || [], hit = items.filter(function (i) { return String(i.sha256).indexOf(want) === 0; })[0];
+        if (!hit) {
+          if (!/^[0-9a-f]{64}$/.test(want)) return { ok: false, via: lib.via, why: 'not in this device\'s library; give the full sha256 or a magnet to leech it' };
+          return be('leech', { magnet: key.indexOf('magnet:?') === 0 ? key : magnetFor({ sha256: want, name: mg.name }) }).then(function (r) { return { ok: r.ok, queued: r.ok, via: r.via, why: r.why, note: r.ok ? 'queued: leeching stays on and re-checks peers every 30 s; run get again once it lands' : undefined }; });
+        }
+        var it = { kind: 'file', id: hit.name, version: '1', name: hit.name, size: hit.size, sha256: hit.sha256 }, t = track(it, 'Downloading', { progress: 0 }), t0 = now();
+        return be('raw', { sha256: hit.sha256 }).then(function (r) {
+          if (!r.ok) { t.status = 'Failed: ' + r.why; emit('transfer', t); return { ok: false, via: r.via, why: r.why }; }
+          return sha256Hex(r.result.bytes).then(function (h) { var okHash = h === hit.sha256;
+            t.downloaded = r.result.bytes.length; t.progress = okHash ? 100 : 0; t.ms = Math.round(now() - t0); t.status = okHash ? 'Downloaded (hash ok)' : 'Hash mismatch - refused'; emit('transfer', t);
+            return { ok: okHash, via: r.via, sha256: h, bytes: okHash ? r.result.bytes.length : 0, name: hit.name, ms: t.ms, data: okHash ? r.result.bytes : null }; });
+        });
+      });
     }
     function track(it, status, extra) {
       var t = state.transfers[it.sha256] || { name: it.name, kind: it.kind, id: it.id, version: it.version, size: it.size, sha256: it.sha256, hash8: String(it.sha256 || '').slice(0, 8),
@@ -180,7 +332,7 @@
         var t = track({ name: sidecar.name, kind: sidecar.kind, id: sidecar.id, version: sidecar.version, size: sidecar.size, sha256: sha }, 'Seeding (signed, landing…)', { signed: true, progress: 100, landed: 'SIGNED-NOT-LANDED' });
         var rec = { sha256: sha, hash8: sha.slice(0, 8), kind: sidecar.kind, id: sidecar.id, version: sidecar.version, name: sidecar.name, magnet: magnetFor({ sha256: sha, name: sidecar.name }), verifiedAt: new Date().toISOString(), signer: ROOT_PIN, landed: false };
         state.delivered.push(rec); emit('deliver', rec);
-        var push = viaThundr('deliver', [rec, sidecar]) || local('/api/import', { sidecar: sidecar, sha256: sha, kind: sidecar.kind });
+        var push = viaThundr('deliver', [rec, sidecar]) || be('import', { name: sidecar.name || ('rtor-' + sha.slice(0, 8)), bytes: bytes }).then(function (a) { return a.ok ? stageJson('rtor-signed.' + sha.slice(0, 8) + '.sig.json', sidecar).then(function (b) { b.bytes_import = a.result; return b; }) : a; });  /* 0.2.1: the verified item bytes AND its sidecar go into this device's own node library */
         return push.then(function (p) { return { ok: true, delivered: rec, transfer: t, push: p }; });
       });
     }
@@ -206,6 +358,7 @@
       });
     }
     function krog(since) {
+      if (lane.name === 'host') return Promise.resolve({ ok: false, why: 'krog: this app runs its own KROG sync; the ASSM loopback feed is for the Neo' });
       if (!owner) return Promise.resolve({ ok: false, why: 'KROG canonical is on the ASSM trusted-device gate (owner devices only)' });
       var q = since != null && since !== '' ? '?since=' + encodeURIComponent(since) : '';
       return http(assm + '/api/krog/canonical' + q).then(function (r) {
@@ -218,19 +371,19 @@
     }
     function nodeStatus() {
       var th = viaThundr('status', []);
-      return (th || local('/api/status')).then(function (r) { var s = r.result || null; if (s && typeof s === 'object') state.node = s; return r; });
+      return (th || be('status')).then(function (r) { var s = r.result || null; if (s && typeof s === 'object') state.node = s; return r; });
     }
     var run = {
       help: function () { return Promise.resolve({ ok: true, commands: COMMANDS, usage: USAGE }); },
       add: function (a, f) {
         var src = a[0]; if (!src) return Promise.resolve({ ok: false, why: 'add <magnet|sha256|file>' });
         var mg = typeof src === 'string' ? parseMagnet(src) : null;
-        var p = mg ? Promise.resolve({ kind: f.kind || 'file', id: mg.name || (mg.sha256 || mg.btih || mg.sha8), version: f.version || '1', name: mg.name || 'unnamed', size: 0, sha256: mg.sha256 || '', magnet: mg })
+        var p = mg ? Promise.resolve({ kind: f.kind || 'file', id: mg.name || (mg.sha256 || mg.btih || mg.sha8), version: f.version || '1', name: mg.name || 'unnamed', size: 0, sha256: mg.sha256 || '', magnet: mg, magnetRaw: /^magnet:\?/i.test(src) ? src.trim() : null })
           : makeItem(f.kind || 'file', f.id || (src.name || 'file'), f.version || '1', src.name || f.name || 'file', src.bytes || src);
         return p.then(function (it) {
           var t = track(it, it.magnet ? 'Queued (leech)' : 'Staged (unsigned)', { priority: PRIORITIES.indexOf(f.priority) >= 0 ? f.priority : 'normal' });
           if (!it.magnet && it.bytes) { t.uploaded = 0; }
-          var th = viaThundr('add', [it, f]); return (th || local(it.magnet ? '/api/leech' : '/api/seed', { kind: it.kind, id: it.id, name: it.name, sha256: it.sha256, size: it.size }))
+          var th = viaThundr('add', [it, f]); return (th || stageAdd(it))
             .then(function (r) { return { ok: true, transfer: t, backend: r }; });
         });
       },
@@ -243,26 +396,29 @@
             state.mail.push({ dir: 'out', to: to, subject: subject, sha256: it.sha256, status: 'awaiting signature' });
             var req = buildSignRequest([it], f.by || 'RTOR_CMD mail'); state.signQueue[it.sha256] = { req: req, status: 'pending', item: it };
             track(it, 'Waiting for signature'); emit('signreq', req);
-            return local('/api/import', { signreq: req }).then(function (r) { return { ok: true, envelope: e, signreq: req, delivered: false, note: 'delivered only after Rizal signs and the pinned root verifies', backend: r }; });
+            var live = f.public ? Promise.resolve({ ok: false, skipped: true, why: '--public: signed lane only' }) : rmailCall('rmail.send', { to: to, text: (subject ? subject + '\n\n' : '') + body, id: it.id });
+            return Promise.all([stageJson('rtor-signreq.' + it.sha256.slice(0, 8) + '.json', req), live]).then(function (x) {
+              if (x[1].ok) state.mail[state.mail.length - 1].live = 'queued in this device\'s RMAIL outbox';
+              return { ok: true, envelope: e, signreq: req, delivered: false, live: x[1], note: 'public/signed lane: delivered only after Rizal signs and the pinned root verifies. live lane: ' + (x[1].ok ? 'queued behind the ASSM login' : 'not sent (' + x[1].why + ')'), backend: x[0] }; });
           });
         });
       },
+      inbox: function (a) { var th = viaThundr('inbox', a); if (th) return th.then(function (r) { r.ok = true; return r; }); return rmailCall('rmail.inbox', { since: a[0] }).then(function (r) { if (r.ok && r.result && Array.isArray(r.result.messages)) r.count = r.result.messages.length; return r; }); },
+      outbox: function () { var th = viaThundr('outbox', []); if (th) return th.then(function (r) { r.ok = true; return r; }); return rmailCall('rmail.outbox', {}); },
       get: function (a, f) {
         var key = a[0]; if (!key) return Promise.resolve({ ok: false, why: 'get <sha256|sha8|magnet|mail|/path>' });
         var th = viaThundr('get', [key]); if (th) return th;
         if (key === 'mail') return Promise.resolve(bridge && bridge.status ? { ok: true, via: 'rmail-rtor.js v2', rmail: bridge.status(), signedOnly: true } : { ok: false, why: 'rmail-rtor.js v2 not loaded' });
         if (key.charAt(0) === '/') return fetchTracked(key, { kind: 'file', id: key, version: '1', name: key.split('/').pop(), size: f.size | 0, sha256: f.sha256 || '' }).then(function (r) { return { ok: r.ok, sha256: r.sha256, ms: r.ms, bytes: r.bytes ? r.bytes.length : 0 }; });
-        var mg = parseMagnet(key) || {}, want = (mg.sha256 || mg.sha8 || key).toLowerCase();
-        var hit = Object.keys(state.transfers).filter(function (s) { return s.indexOf(want) === 0; })[0];
-        return local('/api/library').then(function (r) { return { ok: !!hit || r.ok, transfer: hit ? state.transfers[hit] : null, library: r.ok ? 'neo library queried' : r.why }; });
+        return receive(key, f);   // 0.2.1: this device's own node library (hash-checked bytes), or queue a leech
       },
-      seed: function (a) { var th = viaThundr('seed', a); return th || local('/api/seed', { sha256: a[0] }); },
-      leech: function (a) { var mg = parseMagnet(a[0]); if (!mg) return Promise.resolve({ ok: false, why: 'leech <magnet|sha256>' }); var th = viaThundr('leech', [mg]); return th || local('/api/leech', mg); },
+      seed: function (a) { var th = viaThundr('seed', a); return th || be('seed', { sha256: String(a[0] || '').toLowerCase() }); },
+      leech: function (a) { var mg = parseMagnet(a[0]); if (!mg) return Promise.resolve({ ok: false, why: 'leech <magnet|sha256>' }); var th = viaThundr('leech', [mg]); return th || be('leech', { magnet: /^magnet:\?/i.test(String(a[0])) ? String(a[0]).trim() : magnetFor({ sha256: mg.sha256 || a[0], name: mg.name }) }); },
       peers: function () { var th = viaThundr('peers', []); return th || nodeStatus().then(function (r) { return { ok: r.ok, via: r.via, peer_active: r.ok && r.result.health ? r.result.health.peer_active : null, why: r.why }; }); },
       status: function () {
         var gc = bridge && bridge.ghostchain ? Promise.resolve(bridge.ghostchain()).catch(function (e) { return { error: String(e) }; }) : Promise.resolve(null);
         return Promise.all([nodeStatus(), gc]).then(function (x) {
-          return { ok: true, version: VERSION, root_pin: ROOT_PIN, owner_device: owner, backend: thundr ? 'ThundR RTOR_CLIENT' : 'Neo RTOR 0.2.6.4 / public read-only', node: x[0], ghostchain: x[1], rates: rates(), krog: state.krog,
+          return { ok: true, version: VERSION, root_pin: ROOT_PIN, owner_device: owner, backend: thundr ? 'ThundR RTOR_CLIENT' : lane.name === 'host' ? 'app host (' + lane.app + ')' : lane.name === 'node' ? 'this device\'s RTOR node (loopback)' : 'public read-only', lane: { name: lane.name, app: lane.app, why: lane.why }, node: x[0], ghostchain: x[1], rates: rates(), krog: state.krog,
             transfers: Object.keys(state.transfers).length, sign_pending: Object.keys(state.signQueue).filter(function (k) { return state.signQueue[k].status === 'pending'; }).length, delivered: state.delivered.length };
         });
       },
@@ -299,7 +455,7 @@
         items.forEach(function (it) { state.signQueue[it.sha256] = { req: req, status: 'pending', item: it }; track(it, 'Waiting for signature'); });
         emit('signreq', req);
         var th = viaThundr('sign', [req]);
-        return (th || local('/api/import', { signreq: req })).then(function (r) { return { ok: true, signreq: req, signed: false, approve_with: req.approve_with, backend: r, note: 'bots never sign: Rizal types the approve_with command on the 17e' }; });
+        return (th || stageJson('rtor-signreq.' + req.items[0].hash8 + '.json', req)).then(function (r) { return { ok: true, signreq: req, signed: false, approve_with: req.approve_with, backend: r, note: 'bots never sign: Rizal types the approve_with command on the 17e' }; });
       },
       verify: function (a) { return acceptSigned(a[0], a[1]); },
       land: function (a, f) {
@@ -320,7 +476,8 @@
     };
     var USAGE = {
       add: 'add <magnet:?…|sha256|file> [--priority high] — stage a file into the stream (unsigned until signed)',
-      mail: 'mail <@to> "<subject>" <body…> — RMAIL drop → sign request → delivered after signature verifies',
+      inbox: 'inbox [since] — live RMAIL mailbox of this device (ASSM login required)', outbox: 'outbox — this device\'s RMAIL outbox (ASSM login required)',
+      mail: 'mail <@to> "<subject>" <body…> — RMAIL drop → sign request (public lane) + live send behind the ASSM login; --public = signed lane only',
       get: 'get <sha8|sha256|magnet|mail|/path> — retrieve a file or mail (live KB/s, hash-checked)',
       seed: 'seed <sha256>', leech: 'leech <magnet|sha256>', peers: 'peers', status: 'status — node, rates, GHOSTCHAIN, KROG',
       priority: 'priority <sha8> <low|normal|high|max>', update: 'update [--feed /rtor/feed.json] — pull + verify signed feed, auto-deliver',
@@ -335,7 +492,7 @@
       emit('exec', { cmd: p.cmd, args: p.args.map(function (x) { return typeof x === 'string' ? x : '[bytes]'; }) });
       return run[p.cmd](p.args, p.flags || {}).catch(function (e) { return { ok: false, why: String(e && e.message || e) }; });
     }
-    return { exec: exec, state: state, on: function (f) { listeners.push(f); }, acceptSigned: acceptSigned, land: land, rates: rates, fetchTracked: fetchTracked, krog: krog, usage: USAGE, owner: owner };
+    return { exec: exec, state: state, on: function (f) { listeners.push(f); }, acceptSigned: acceptSigned, land: land, rates: rates, fetchTracked: fetchTracked, krog: krog, usage: USAGE, get owner() { return owner; }, detect: detect, lane: function () { return lane; } };
   }
   /* ---------- embed bridge for RCODE / spaces (postMessage) ----------
      In:  {proto:'rzl.rtor.cmd.v1', id, type:'exec', line}            → {proto, id, type:'result', result}
@@ -353,6 +510,7 @@
     function handle(e) {
       var m = e.data; if (!m || typeof m !== 'object') return null;
       if (!originOk(e.origin, opts.origins)) return null;
+      if (win && e.source && e.source === win && m.type === 'hello') return null;   // 0.2.1: the page's own handshake with its app host is not ours to answer (other self-sent types still work)
       var src = e.source || (win && win.parent), reply = function (r) { post(src, e.origin, { type: 'result', id: m.id, result: r }); return r; };
       if (m.type === 'rtor.cmd.load') {
         var jobs = [];
@@ -362,6 +520,7 @@
         return Promise.all(jobs).then(function (rs) { return reply({ ok: true, results: rs }); }, function (er) { return reply({ ok: false, why: String(er) }); });
       }
       if (m.proto !== PROTO) return null;
+      if (/^(reply|ready|result|event|command|rtor\.exec)$/.test(String(m.type))) return null;   // 0.2.1: app-host traffic is not ours to answer
       if (m.type === 'hello') return Promise.resolve(reply({ ok: true, version: VERSION, commands: COMMANDS, root_pin: ROOT_PIN, manifest: '/rtor/cmd/manifest.json' }));
       if (m.type === 'subscribe') { subs.push({ src: src, origin: e.origin }); return Promise.resolve(reply({ ok: true, subscribed: true, rates: C.rates() })); }
       if (m.type === 'exec') return C.exec(String(m.line || '')).then(reply);

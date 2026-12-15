@@ -1,4 +1,4 @@
-/* RTOR_CMD UI 0.2.0 — torrent-client-style panel (LIII / µTorrent / qBittorrent layout) over RTOR_CMD.
+/* RTOR_CMD UI 0.2.1 — torrent-client-style panel (LIII / µTorrent / qBittorrent layout) over RTOR_CMD.
    Live real KB/s (page byte counts + node seed_bps/leech_bps), Surfaces/Landed proof (Signed ≠ landed),
    GHOSTCHAIN + KROG canonical, "Open in RCODE" magnet: links, embed for RCODE/spaces (?embed=rcode&space=&magnet=&hash=&feed=)
    and the postMessage bridge rzl.rtor.cmd.v1 / rtor.cmd.load. */
@@ -69,9 +69,9 @@
       if (tab === 'files') { var ks = Object.keys(S.transfers).filter(Boolean); if (!ks.length) line('(no files)'); ks.forEach(function (s) { var t = S.transfers[s]; line(s.slice(0, 8) + '  ' + t.kind + '  ' + t.name + '  ' + fmt(t.size), t.magnet); }); }
       if (tab === 'mail') { if (!S.mail.length) line('(no mail — mail @to "subject" body)'); S.mail.forEach(function (m) { line(m.dir + '  ' + m.to + '  ' + m.subject + '  [' + m.status + ']  ' + m.sha256.slice(0, 8)); }); }
       if (tab === 'sign') { var q = Object.keys(S.signQueue); if (!q.length) line('(sign queue empty)'); q.forEach(function (s) { var x = S.signQueue[s]; line(s.slice(0, 8) + '  ' + x.status + '  approve: rtor sign item ' + s.slice(0, 8), R.magnetFor({ sha256: s, name: x.item && x.item.name })); }); }
-      if (tab === 'peers') { var n = S.node || {}; line('peer_active ' + (n.health ? n.health.peer_active : '— (owner device only)')); }
+      if (tab === 'peers') { var n = S.node || {}; line('peer_active ' + (n.health ? n.health.peer_active : '— (needs a local RTOR lane)')); }
       if (tab === 'ghostchain') { var n2 = S.node || {}, k = S.krog;
-        line('RTOR node: ' + (n2.client || '— (owner device only)') + (n2.chain_height != null ? '  height ' + n2.chain_height + '  head ' + String(n2.chain_head || '').slice(0, 12) : ''));
+        line('RTOR node: ' + (n2.client || '— (needs a local RTOR lane)') + (n2.chain_height != null ? '  height ' + n2.chain_height + '  head ' + String(n2.chain_head || '').slice(0, 12) : ''));
         line('KROG canonical: ' + (k ? 'count ' + k.count + '  head ' + k.head8 + '  verified ' + k.verified + (k.problems.length ? '  problems ' + k.problems.length : '') : '— (owner devices: krog)')); }
       if (tab === 'surfaces') { var ls = Object.keys(S.landed); if (!ls.length) line('(select a row → ⛓ Land check. Signed ≠ landed: LANDED only when every surface reads back the same hash)');
         ls.forEach(function (s) { var p = S.landed[s]; line(p.hash8 + '  ' + p.state); p.surfaces.forEach(function (x) { line('   ' + (x.ok ? '✔' : '✘') + ' ' + x.surface + '  ' + x.why); }); }); }
@@ -82,20 +82,21 @@
       st.textContent = '↓ ' + r.down + '  ↑ ' + r.up + '  · downloaded ' + fmt(r.downloaded) + ' · uploaded ' + fmt(r.uploaded) +
         (r.node_down != null || r.node_up != null ? '  · node seed ' + (r.node_up || '—') + ' leech ' + (r.node_down || '—') : '') +
         '  · transfers ' + Object.keys(S.transfers).filter(Boolean).length + ' · sign queue ' + Object.keys(S.signQueue).length + ' · delivered ' + S.delivered.length +
-        ' · landed ' + Object.keys(S.landed).filter(function (k) { return S.landed[k].landed; }).length + ' · root ' + R.ROOT_PIN;
+        ' · landed ' + Object.keys(S.landed).filter(function (k) { return S.landed[k].landed; }).length + ' · lane ' + C.lane().name + ' · root ' + R.ROOT_PIN;
     }
     C.on(function (ev) { if (ev === 'progress') status(); else if (ev !== 'exec') render(); });
     host.appendChild(el('div', { id: 'rtor-cmd-ui-inner' }, [bar, table, tabs, pane, out, st])); render();
     var br = R.bridge(C, root, cfg && cfg.bridge);
     setInterval(function () { status(); br.tick(); }, 1000);
-    if (C.owner) { C.exec('status').then(render); setInterval(function () { C.exec('status').then(status); }, 5000); }
+    C.detect().then(function (l) { print('lane: ' + l.name + (l.app ? ' (' + l.app + ')' : '') + (l.why ? ' - ' + l.why : '')); render(); if (C.owner) C.exec('status').then(render); });
+    setInterval(function () { if (C.owner) C.exec('status').then(status); else C.detect(); }, 5000);
     if (qs.get('feed')) go('update --feed ' + qs.get('feed'));
     if (qs.get('magnet')) go('add ' + qs.get('magnet'));
     else if (qs.get('hash')) go('add ' + qs.get('hash'));
     if (embed && root.parent && root.parent !== root) { try { root.parent.postMessage({ proto: R.PROTO, type: 'ready', version: R.VERSION, embed: embed, space: space, manifest: '/rtor/cmd/manifest.json' }, '*'); } catch (e) {} }
     return { cmd: C, exec: go, bridge: br };
   }
-  root.RTOR_CMD_UI = { VERSION: '0.2.0', mount: mount };
+  root.RTOR_CMD_UI = { VERSION: '0.2.1', mount: mount };
   var auto = function () { var h = document.getElementById('rtor-cmd-ui'); if (h && !h.firstChild && root.RTOR_CMD) mount(h); };
   if (document.readyState !== 'loading') auto(); else document.addEventListener('DOMContentLoaded', auto);
 })(typeof window !== 'undefined' ? window : globalThis);
