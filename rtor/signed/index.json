@@ -11,8 +11,20 @@
       "name" : "XRCODE-0.2.8-devices-release-manifest.json",
       "sha256" : "17aeca414a783c4dc8588304dda98b925b24c0f7288b4b68f2b6c11b470f5c3c",
       "sidecar" : "XRCODE-0.2.8-devices-release-manifest.json.sig.json"
+    },
+    {
+      "hash8" : "35e03dd9",
+      "hosts" : [
+        "rizal.pw",
+        "rizal.info"
+      ],
+      "name" : "feed.json",
+      "publishedAt" : "2026-12-15T00:50:03Z",
+      "publishedBy" : "rtor_publish_sitereq.py (Neo), owner-typed signature verified against root 7c843e232d28",
+      "sha256" : "35e03dd99f440d8a9e7fe6a98803131cfbe8f3be7e4c9ee1dfb4e1031bba813e",
+      "sidecar" : "feed.json.sig.json"
     }
   ],
   "schema" : "rzl.rtor.signed-index.v1",
-  "updated" : "2026-12-15T00:14:49Z"
+  "updated" : "2026-12-15T00:50:03Z"
 }
