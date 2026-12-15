@@ -1,0 +1,54 @@
+{
+ "schema": "xrcode-release-manifest-v1",
+ "app": "XRCODE",
+ "id": "xrcode",
+ "version": "0.2.8-devices",
+ "createdAt": "2026-12-14T19:36:23Z",
+ "builtOn": "SCOUT box + throwaway RVM copy on Neo (offline build; never signs)",
+ "artifacts": [
+  {
+   "name": "xrcode_0.2.8-devices_arm64.deb",
+   "size": 5393252,
+   "sha256": "4d6d25755b380adad3be3e9f44590089ae694a18969cd31873a0121c7a864fe0"
+  },
+  {
+   "name": "xrcode_0.2.8-devices_arm64.tar.gz",
+   "size": 7150788,
+   "sha256": "b7ab837a2642df5f0c2c6a5e8d093b0b5c629c50ac16137140e50ad26d472d86"
+  },
+  {
+   "name": "xrcode-0.2.8-devices-src.tar.gz",
+   "size": 6447081,
+   "sha256": "83e2485587cadbb3225f8c2c06e4786730986c2a68888ef04b2865907c00c1a6"
+  },
+  {
+   "name": "xrcode-0.2.8-devices-install-disk.img",
+   "size": 20971520,
+   "sha256": "b468906fd5b0e7dc07d3799e287cf011cb1630ad247f0e2e1fb9aa3025a8faee"
+  }
+ ],
+ "tree": {
+  "manifestFile": "MANIFEST.sha256",
+  "installedAt": "/opt/rizal/apps/xrcode",
+  "manifestSha256": "c9363ab6c5cba8a9e63ad665375c824adc68d6045cb5f8beb9b4b7cea2a15f2b",
+  "fingerprint": "da10afcc61cd8105ea863d679c1a0ee35ffc636d54b8ff19455f4c4307fdfb74"
+ },
+ "oneBuildForEveryRVM": {
+  "statement": "ONE package for every RVM (Neo, iPhone 17e, Pixel 3a, moto). The .deb, .tar.gz and install disk are byte-identical on every device; there are no per-device builds and no device-specific branches compiled in. Host capabilities (QEMU, firmware, cached OS images, display, Mac host bridge) are detected at run time only.",
+  "everyDeviceGets": {
+   "installDiskSha256": "b468906fd5b0e7dc07d3799e287cf011cb1630ad247f0e2e1fb9aa3025a8faee",
+   "tarGzSha256": "b7ab837a2642df5f0c2c6a5e8d093b0b5c629c50ac16137140e50ad26d472d86",
+   "debSha256": "4d6d25755b380adad3be3e9f44590089ae694a18969cd31873a0121c7a864fe0"
+  },
+  "installDiskLabel": "XR028",
+  "osImagesInPackage": false,
+  "osImagesLazySources": "hybrid/config/emu-sources.json"
+ },
+ "signer": {
+  "root": "7c843e232d28",
+  "owner": "RZL111682 (GHOSTKEY root, P-256, Secure Enclave on the iPhone 17e)",
+  "command": "rtor sign item <sha8 of this file>",
+  "auto": "none: signed only by the owner's typed command"
+ },
+ "signed": false
+}
