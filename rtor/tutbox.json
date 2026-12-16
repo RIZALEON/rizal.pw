@@ -1,0 +1,99 @@
+{
+  "schema": "rzl.tutbox.discovery.v1",
+  "name": "TUTBOX multimethod carriers",
+  "version": "20261216-1",
+  "status": "staged (unsigned discovery, carries no authority)",
+  "signed": false,
+  "trust": "Carriers carry no trust. Requests verify against the requesting device key; approvals verify against ACTIVE P-256 keys in /rtor/ghostkey.json (root 7c843e232d28) plus the Neo ASSM trusted list. Codes/requests expire after 300 s; replays rejected; envelopes dedup by id = sha256(canon(kind, inner)).",
+  "envelope_schema": "rzl.tutbox.envelope.v1",
+  "kinds": [
+    "device.request",
+    "device.enroll",
+    "tutbox.ack",
+    "rmail.msg",
+    "assm.response"
+  ],
+  "message_formats": {
+    "device.request": "ASSM rsync-enroll-v1 (unchanged)",
+    "device.enroll": "ASSM rgen seal yaseed-artifact-v1/yaseed.mint (unchanged)",
+    "tutbox.ack": "tutbox-ack-v1\\n<envelope id>\\n<status>\\n<ts>\\n<to>, P-256 by receiving device",
+    "rmail.msg": "tutbox-rmail-v1\\n<sha256 canon(message without sig)>, P-256 by sender device"
+  },
+  "code_ttl_s": 300,
+  "carriers": [
+    {
+      "order": 1,
+      "id": "static-sites",
+      "kind": "read-only static files",
+      "hosts": [
+        "https://rizal.pw",
+        "https://rizal.info"
+      ],
+      "path": "/rtor/tutbox/<node>/index.json",
+      "rule": "accept only when byte-identical on both hosts",
+      "writable": false
+    },
+    {
+      "order": 2,
+      "id": "rpipe",
+      "kind": "online relay (RKLOWD Apps Script)",
+      "url": "https://script.google.com/macros/s/AKfycbyGbyj6rwcUY2e3-WtvIIvmD6Ca1j4GOLfkfArsXltVMW78_WvR9fUSxYZuUD-c_fA/exec",
+      "actions": [
+        "send",
+        "pull",
+        "ack",
+        "ping"
+      ],
+      "auth": "relay token held by each node (never published)"
+    },
+    {
+      "order": 3,
+      "id": "wusa-mon5-hub",
+      "kind": "online hub",
+      "url": null,
+      "note": "endpoint not yet recorded in readable sources; clients skip while null"
+    },
+    {
+      "order": 4,
+      "id": "drive-rmcp",
+      "kind": "Google Drive folder carrier (RMCP read/drop)",
+      "drive_parent": "RKLOWD",
+      "folder_layout": "RKLOWD/RKLOWD-RBRIDGE-DROPBOX/<device>/",
+      "rmcp": "custom.rmcp v0.2.0"
+    },
+    {
+      "order": 5,
+      "id": "rscale",
+      "kind": "RSCALE poller (Pixel 3a)",
+      "folder_layout": "RKLOWD/RKLOWD-RBRIDGE-DROPBOX/pixel/ + rbridge failover tracks",
+      "note": "Pixel polls and relays; same envelopes"
+    }
+  ],
+  "rules": {
+    "send": "first writable healthy carrier in order; on error divert to next; approvals fan out to all writable carriers",
+    "pull": "union of all carriers, dedup by envelope id",
+    "neo": "Neo is reached outbound-only by tutbox_neo_relay.py polling carriers and forwarding to its local ASSM; no inbound tunnel"
+  },
+  "pins": {
+    "rtor_feed": {
+      "path": "/rtor/feed.json",
+      "sha256_prefix": "009c6abd2f41e8b8",
+      "bytes": 57481,
+      "entries": 72,
+      "signed": false
+    },
+    "rmcp": {
+      "id": "custom.rmcp",
+      "version": "0.2.0",
+      "bin/rmcp.py_sha256": "0ec536406975acbf01b1fab5510d907323d36883031c2ba277cf9af1d2f279f4",
+      "stores.json_sha256_prefix": "54de0fefe01e7de5"
+    },
+    "rscale_ui_agent": {
+      "version": "2.1",
+      "sha256_prefix": "f0f39390b821a420",
+      "supersedes": "c7925a6f (v2)"
+    },
+    "ghostkey_root": "7c843e232d28"
+  },
+  "no_secrets": "No keys, tokens, pairing codes, passwords or LAN addresses in this file."
+}

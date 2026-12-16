@@ -1,0 +1,7 @@
+{
+ "schema": "rzl.tutbox.static-index.v1",
+ "node": "*",
+ "signed": false,
+ "note": "Static TUTBOX carrier mailbox. Envelopes here carry their own device/approver signatures; this index itself has no authority.",
+ "envelopes": []
+}
