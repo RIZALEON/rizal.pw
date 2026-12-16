@@ -1,6 +1,6 @@
 {
   "schema": "rzl.rtor.signreq-index.v1",
-  "updated": "2026-12-14T16:37:56-07:00",
+  "updated": "2026-12-16T19:17:01Z",
   "requests": [
     {
       "nonce": "d83949605e22bf2e103f3463f80f003d",
@@ -25,6 +25,19 @@
       "version": "0.2.8-devices",
       "signed": true,
       "expiresAt": "2026-12-28T19:36:23Z"
+    },
+    {
+      "nonce": "5b4c6689bf2e4c5994e32e1db2ca57b8",
+      "file": "5b4c6689bf2e4c5994e32e1db2ca57b8.rootsignreq.json",
+      "sha256": "69c226afac37cad0c311843adf866b71b15c6a03eb3e2124aa676c973e9286e8",
+      "items": 1,
+      "hash8": "d75c3c22",
+      "itemSha256": "d75c3c22ccd155c98e6049fffc139a08437c34232497aa3ecfd3098169fe3849",
+      "kind": "feed",
+      "id": "rtor-feed",
+      "version": "20261212-2-lanscrub",
+      "signed": false,
+      "expiresAt": "2026-12-30T19:13:24Z"
     }
   ]
 }
