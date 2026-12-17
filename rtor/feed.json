@@ -1264,6 +1264,17 @@
    "size": 5231,
    "status": "signed-by-ghostkey",
    "version": "20261120"
+  },
+  {
+   "auto_signed": false,
+   "command": "IGNORED-BY-AGENT fixed-op only",
+   "expiresAt": "2026-12-17T02:11:39Z",
+   "go": true,
+   "kind": "rscale-request",
+   "nonce": "savevm-pixel-desk-20261217T001139Z",
+   "snapshot": "pixel-desk",
+   "to": "pixel",
+   "type": "pixel_savevm_pixel_desk"
   }
  ],
  "eternal3": {
