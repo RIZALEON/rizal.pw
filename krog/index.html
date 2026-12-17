@@ -1,0 +1,374 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>KROG Replica — Finalize Them</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#eef1ee; --panel:#ffffff; --panel2:#e3e9e3; --ink:#101713; --muted:#5a6a5f;
+  --line:#c9d4ca; --green:#087a3e; --green-bg:#dcf2e3; --amber:#9a5b00; --amber-bg:#fdeecb;
+  --red:#b42318; --red-bg:#fde3df; --accent:#101713; --accent-ink:#b8f5cb;
+  --shadow:0 10px 30px rgba(16,23,19,.08);
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#090d0a; --panel:#111713; --panel2:#18211a; --ink:#e8f2e9; --muted:#9db3a2;
+    --line:#27362b; --green:#4ade80; --green-bg:#12301d; --amber:#fbbf24; --amber-bg:#33270a;
+    --red:#f87171; --red-bg:#381512; --accent:#b8f5cb; --accent-ink:#0a140c;
+    --shadow:0 12px 34px rgba(0,0,0,.35);
+  }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}*{transition:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"IBM Plex Sans",system-ui,sans-serif;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+.mono{font-family:"IBM Plex Mono",ui-monospace,monospace}
+a{color:inherit}
+button{font:inherit;cursor:pointer;min-height:44px}
+.wrap{max-width:1180px;margin:0 auto;padding:20px 18px 56px}
+
+/* hero */
+.hero{background:var(--accent);color:var(--accent-ink);border-radius:22px;padding:28px 26px 24px;box-shadow:var(--shadow);position:relative;overflow:hidden}
+.hero::after{content:"Я";position:absolute;right:-10px;top:-58px;font-size:230px;font-weight:800;opacity:.10;line-height:1;pointer-events:none}
+.eyebrow{font-family:"IBM Plex Mono",monospace;font-size:12px;letter-spacing:.14em;text-transform:uppercase;opacity:.85}
+h1{margin:10px 0 8px;font-size:clamp(38px,7vw,72px);line-height:.95;letter-spacing:-.03em;max-width:12ch}
+.lede{margin:0;max-width:62ch;font-size:17px;line-height:1.55;opacity:.94}
+.snapshot{margin-top:18px;display:inline-flex;flex-wrap:wrap;gap:8px;align-items:center;font-family:"IBM Plex Mono",monospace;font-size:12.5px;border:1px solid currentColor;border-radius:999px;padding:8px 12px}
+.dot{width:9px;height:9px;border-radius:50%;background:var(--amber);flex:none}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:22px;position:relative;z-index:1}
+.stat{border:1px solid color-mix(in srgb,currentColor 35%,transparent);border-radius:14px;padding:14px}
+.stat b{display:block;font-size:32px;line-height:1}
+.stat span{display:block;margin-top:6px;font-size:12.5px;line-height:1.35;opacity:.88}
+
+/* chain */
+section{margin-top:34px}
+.sec-head{display:flex;align-items:end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:14px}
+h2{margin:0;font-size:clamp(24px,4vw,34px);letter-spacing:-.02em}
+.sec-head p{margin:0;color:var(--muted);max-width:52ch;line-height:1.5}
+.chain{display:grid;grid-template-columns:repeat(5,1fr);gap:0}
+.step{background:var(--panel);border:1px solid var(--line);padding:16px;position:relative;min-height:150px}
+.step:first-child{border-radius:16px 0 0 16px}.step:last-child{border-radius:0 16px 16px 0}
+.step:not(:last-child)::after{content:"›";position:absolute;right:-11px;top:50%;transform:translateY(-50%);z-index:2;width:22px;height:22px;border-radius:50%;background:var(--ink);color:var(--bg);display:grid;place-items:center;font-weight:800}
+.step .n{font-family:"IBM Plex Mono",monospace;font-size:12px;color:var(--muted)}
+.step h3{margin:8px 0 6px;font-size:16px;line-height:1.25}
+.step p{margin:0;color:var(--muted);font-size:13.5px;line-height:1.5}
+
+/* filters + cards */
+.filters{display:flex;gap:8px;flex-wrap:wrap}
+.filters button{border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:999px;padding:10px 16px;font-weight:600}
+.filters button[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:18px;box-shadow:var(--shadow)}
+.card[hidden]{display:none}
+.card-top{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
+.card h3{margin:0;font-size:19px;line-height:1.25}
+.pill{flex:none;font-family:"IBM Plex Mono",monospace;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;border-radius:999px;padding:6px 9px}
+.pill.done{color:var(--green);background:var(--green-bg)}
+.pill.owed{color:var(--amber);background:var(--amber-bg)}
+.pill.down{color:var(--red);background:var(--red-bg)}
+.card p{color:var(--muted);line-height:1.55;margin:10px 0 0}
+.hash{margin-top:12px;background:var(--panel2);border-radius:10px;padding:10px 12px;font-family:"IBM Plex Mono",monospace;font-size:12.5px;line-height:1.6;overflow-wrap:anywhere}
+.detail{display:none;margin-top:12px;border-top:1px dashed var(--line);padding-top:12px}
+.card.open .detail{display:block}
+.detail ul{margin:0;padding-left:18px;color:var(--muted);line-height:1.65}
+.toggle{margin-top:14px;border:0;background:none;color:var(--ink);font-weight:700;padding:10px 4px;text-decoration:underline;text-underline-offset:4px}
+
+/* gates */
+.gates{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
+.gate{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px}
+.gate .g{font-family:"IBM Plex Mono",monospace;font-size:12px;color:var(--muted)}
+.gate h3{margin:8px 0;font-size:16px;line-height:1.3}
+.gate p{margin:0;color:var(--muted);font-size:13.5px;line-height:1.55}
+.bar{height:8px;border-radius:99px;background:var(--panel2);margin-top:14px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--green)}
+.bar i.wait{background:var(--amber);width:35%}
+
+/* measure */
+.measure{display:grid;grid-template-columns:1.2fr .8fr;gap:14px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:20px;box-shadow:var(--shadow)}
+.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:14px}
+.metric{background:var(--panel2);border-radius:12px;padding:14px}
+.metric b{display:block;font-size:24px}
+.metric span{font-size:12px;color:var(--muted);line-height:1.4;display:block;margin-top:4px}
+.rows{margin-top:8px}
+.row{display:flex;justify-content:space-between;gap:16px;padding:11px 0;border-bottom:1px solid var(--line);line-height:1.45}
+.row:last-child{border-bottom:0}
+.row span:first-child{color:var(--muted)}
+.row span:last-child{font-family:"IBM Plex Mono",monospace;font-size:13px;text-align:right;overflow-wrap:anywhere}
+
+/* order */
+.order{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:20px;box-shadow:var(--shadow)}
+.order ol{margin:14px 0 0;padding-left:22px;line-height:1.7;color:var(--muted)}
+.order ol b{color:var(--ink)}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.primary{background:var(--ink);color:var(--bg);border:0;border-radius:12px;padding:12px 18px;font-weight:700}
+.secondary{background:var(--panel2);color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:12px 18px;font-weight:700;text-decoration:none;display:inline-flex;align-items:center;min-height:44px}
+#copyStatus{font-family:"IBM Plex Mono",monospace;font-size:13px;color:var(--green);align-self:center}
+footer{margin-top:34px;color:var(--muted);font-size:13px;line-height:1.6;border-top:1px solid var(--line);padding-top:16px}
+:focus-visible{outline:3px solid var(--green);outline-offset:2px}
+
+@media (max-width:860px){
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .chain{grid-template-columns:1fr;gap:10px}
+  .step{border-radius:16px!important;min-height:0}
+  .step:not(:last-child)::after{content:"⌄";right:18px;top:auto;bottom:-16px;transform:none}
+  .grid,.measure{grid-template-columns:1fr}
+  .gates{grid-template-columns:1fr}
+  .metrics{grid-template-columns:repeat(2,1fr)}
+  .hero{padding:22px 18px}
+}
+</style>
+</head>
+<body>
+<main class="wrap">
+
+  <header class="hero">
+    <div class="eyebrow">KROG Replica · RCODE pathways</div>
+    <h1>Finalize them.</h1>
+    <p class="lede">The sync pathways are sealed and self-maintaining. What remains is five execution items on the Neo seat — each with its order written and its proof named. Nothing below is called done without a receipt.</p>
+    <div class="snapshot"><span class="dot" aria-hidden="true"></span> Snapshot · Thu 17 Dec 2026 · 10:36 AM MST · proofs landing after this need a rebuild to appear here</div>
+    <div class="stats">
+      <div class="stat"><b>5</b><span>pathways finalized &amp; verified</span></div>
+      <div class="stat"><b>5</b><span>execution items still owed</span></div>
+      <div class="stat"><b>68</b><span>signed entries in the live RTOR feed</span></div>
+      <div class="stat"><b>12/12</b><span>RENJIN b12 selfcheck, re-measured today</span></div>
+    </div>
+  </header>
+
+  <section aria-labelledby="chain-h">
+    <div class="sec-head">
+      <h2 id="chain-h">The integrated chain</h2>
+      <p>One foundational RCODE — RBOARD + RFONT — on every seat, feeding from the first UD pin out to every endpoint.</p>
+    </div>
+    <div class="chain">
+      <article class="step"><div class="n">01 · ORIGIN</div><h3>First pin, direct from UD</h3><p>The canonical build starts at the Unstoppable pin — never at a mirror.</p></article>
+      <article class="step"><div class="n">02 · CHAIN</div><h3>Online GHOSTCHAIN</h3><p>Height 6. Signed entries ride the RTOR feed to every seat.</p></article>
+      <article class="step"><div class="n">03 · CONVERTER</div><h3>GHOSTMACHINE button</h3><p>Converts the pin, with RENJIN autoupdate in the pure RZL build.</p></article>
+      <article class="step"><div class="n">04 · BLAST</div><h3>Converted build pushed out</h3><p>GHOSTCHAIN site, ASSM, and GHOSTMACHINE build blasted to all points.</p></article>
+      <article class="step"><div class="n">05 · POINTS</div><h3>Sites · apps · cryptobots</h3><p>rizal.pw, rizal.info, Rcontrolroom, R:&gt; Shell, KROG, Pixel, 17e, Neo.</p></article>
+    </div>
+  </section>
+
+  <section aria-labelledby="board-h">
+    <div class="sec-head">
+      <h2 id="board-h">Pathway board</h2>
+      <div class="filters" role="group" aria-label="Filter pathways">
+        <button type="button" data-filter="all" aria-pressed="true">All</button>
+        <button type="button" data-filter="done" aria-pressed="false">Finalized</button>
+        <button type="button" data-filter="owed" aria-pressed="false">Still owed</button>
+      </div>
+    </div>
+
+    <div class="grid" id="cards">
+      <article class="card" data-state="done">
+        <div class="card-top"><h3>AUTOTRANSCRIPT pathway</h3><span class="pill done">Finalized</span></div>
+        <p>Both sites serve byte-identical transcript. The auto-republish watch (~15 min) keeps Neo → both sites → Drive synced with nobody in the loop.</p>
+        <div class="hash">sha 97822dc2… · 1,145 entries · rizal.pw PR #143 · rizal.info PR #76</div>
+        <div class="detail"><ul><li>Drift closed: the old 2,458 B gap between .pw and .info is gone.</li><li>Canonical rebuilt on the Neo at 10:15 AM today, merged on both repos.</li></ul></div>
+        <button class="toggle" type="button" aria-expanded="false">Proof detail</button>
+      </article>
+
+      <article class="card" data-state="done">
+        <div class="card-top"><h3>RTOR feed pathway</h3><span class="pill done">Finalized</span></div>
+        <p>rizal.pw and rizal.info feeds are byte-identical. The Pixel leeches signed entries over its own connection — new signed entry means new orders, no USB involved.</p>
+        <div class="hash">feed sha 5c8c4b6b… · 68 signed entries · feed 20261211-1</div>
+        <div class="detail"><ul><li>renjin-autobuild 20261210 signed in feed.</li><li>Pixel rpull entry already present in the feed.</li></ul></div>
+        <button class="toggle" type="button" aria-expanded="false">Proof detail</button>
+      </article>
+
+      <article class="card" data-state="done">
+        <div class="card-top"><h3>Bridge seal — outside Neo &amp; GitHub</h3><span class="pill done">Finalized</span></div>
+        <p>Feed leg live, Drive fleet lane seated, LAN SSH recorded. A Neo reboot drops the bridge to the seal legs, not to zero.</p>
+        <div class="hash">PIXEL-BRIDGE-SEAL-20261217.zip · 4,900 B · sha 2980ddd2… · Drive RKLOWD verified</div>
+        <div class="detail"><ul><li>Seal rule: LIVE only with a non-Neo-leg proof in the last sync window; USB-only is LIVE-LOCAL.</li><li>b12 RENJIN package also seated on the Drive lane for the Pixel to pull.</li><li>LAN: ssh -p 2222 phablet@192.168.0.206 on record.</li></ul></div>
+        <button class="toggle" type="button" aria-expanded="false">Proof detail</button>
+      </article>
+
+      <article class="card" data-state="done">
+        <div class="card-top"><h3>RMAIL render pathway</h3><span class="pill done">Finalized</span></div>
+        <p>Gate 2 blank-body fault fixed and passing on the installed build: inbox renders, folders present, message opens.</p>
+        <div class="hash">Gate 2 PASS · 17 Dec 10:27 AM MT · diag inbox 5 · proof sha 4b2ffc60…</div>
+        <div class="detail"><ul><li>Still owed separately: Gate 3 field-by-field parity and a Release rebuild (installed build is Debug).</li></ul></div>
+        <button class="toggle" type="button" aria-expanded="false">Proof detail</button>
+      </article>
+
+      <article class="card" data-state="done">
+        <div class="card-top"><h3>KROG coding lane</h3><span class="pill done">Live</span></div>
+        <p>KROG answers in Xcode through RAPPLE-BRIDGE on the Apple on-device lane. Gates 0–4 passed; a refactoring prompt returned in 44s.</p>
+        <div class="hash">:4980 /v1/chat/completions · transcript writes direct to MUSE-FEED</div>
+        <div class="detail"><ul><li>Debug log + READBACKS snapshots mirrored to Drive.</li><li>RENJIN BM25 sits behind the lane; Granite/Heart fallbacks are a separate owed item below.</li></ul></div>
+        <button class="toggle" type="button" aria-expanded="false">Proof detail</button>
+      </article>
+
+      <article class="card" data-state="owed">
+        <div class="card-top"><h3>Pixel Gates 2–4</h3><span class="pill owed">Owed · Neo seat</span></div>
+        <p>Gate 1 USB is proven. No ASSM receipt, parcel receipt, or RVM frame has landed in RKLOWD yet — the run order is seated and typed into RCODE.</p>
+        <div class="hash">order: PIXEL-GATES-2-4-RUN-20261217.md · proof check ~11:53 AM today</div>
+        <div class="detail"><ul><li>Gate 2: ASSM 200 re-proof with the HARDDEVICE-04 key.</li><li>Gate 3: first RTOR parcel — pass on receipt on the Neo, not on “sent”.</li><li>Gate 4: watchdog off, old qemu stopped, overlay sha256 snapshot first, single Wake, hashed live frame of LINUX RIZAL 1.1.1.6. No hash = no Wake.</li><li>If USB drops mid-run, back to Gate 1. No unrecorded passes.</li></ul></div>
+        <button class="toggle" type="button" aria-expanded="false">Proof required</button>
+      </article>
+
+      <article class="card" data-state="owed">
+        <div class="card-top"><h3>RENJIN appcast b12 re-cut</h3><span class="pill owed">Owed · Neo seat</span></div>
+        <p>Appcasts are synced byte-identical across both sites — but still build 6 (Dec 3) while the 17e runs build 12. The appcast is the autoupdate rail; the re-cut turns it on for every seat.</p>
+        <div class="hash">appcast sha 715ae412… · build 6 live · order: RENJIN-APPCAST-B12-RECUT-20261217.md</div>
+        <div class="detail"><ul><li>Sequence: package b12 artifacts → re-cut appcasts → P-256 sidecars → publish both sites → live hash proof.</li><li>No b12 release zip exists on the Neo yet — packaging is step one.</li></ul></div>
+        <button class="toggle" type="button" aria-expanded="false">Proof required</button>
+      </article>
+
+      <article class="card" data-state="owed">
+        <div class="card-top"><h3>KROG replica publish</h3><span class="pill owed">Owed · publish</span></div>
+        <p>Owner GO stands. This replica seat is the finalize board; the site publish itself has not landed — rizal.pw/krog returns 404 and rizal.info/krog serves the old 1,461 B shell.</p>
+        <div class="hash">rizal.pw/krog → 404 · rizal.info/krog → old shell · nothing signed yet</div>
+        <div class="detail"><ul><li>Pass = live 200 on both sites serving the new replica, hash-verified against the seated build.</li></ul></div>
+        <button class="toggle" type="button" aria-expanded="false">Proof required</button>
+      </article>
+
+      <article class="card" data-state="owed">
+        <div class="card-top"><h3>Granite &amp; Heart fallback lanes</h3><span class="pill down">Down</span></div>
+        <p>KROG rides the Apple :4980 lane alone. Both fallback lanes are down, so one lane failure takes the coding seat with it.</p>
+        <div class="hash">Granite :8777 down · Heart :4879 down · Apple :4980 live</div>
+        <div class="detail"><ul><li>Pass = each lane answers a probe prompt and the picker shows it selectable.</li></ul></div>
+        <button class="toggle" type="button" aria-expanded="false">Proof required</button>
+      </article>
+
+      <article class="card" data-state="owed">
+        <div class="card-top"><h3>P-256 sidecar — Linux package</h3><span class="pill owed">Owed · signing</span></div>
+        <p>The pure Linux RENJIN package is verified and selfchecks clean, but carries attestation only. The P-256 sidecar is still owed.</p>
+        <div class="hash">RENJIN-RZL-ENGINE-0.2.6-linux · sha a4a6eec2… · selfcheck 12/12</div>
+        <div class="detail"><ul><li>Per owner command, a sidecar refresh does not block a commanded publish — it closes the attestation gap.</li><li>Pass = sidecar seated beside the package and verified against its hash.</li></ul></div>
+        <button class="toggle" type="button" aria-expanded="false">Proof required</button>
+      </article>
+    </div>
+  </section>
+
+  <section aria-labelledby="gates-h">
+    <div class="sec-head">
+      <h2 id="gates-h">Pixel 3a — gate by gate</h2>
+      <p>HARDDEVICE-04, on-phone key 5f9bcba63319. Host RKODE 42.9.34.3; RVM guest LINUX RIZAL 1.1.1.6 with XRCODE 0.2.7-xclayout.</p>
+    </div>
+    <div class="gates">
+      <article class="gate"><div class="g">GATE 1 · USB</div><h3>Enumerated ✅</h3><p>Serial 9AWAY1G5YY, 480 Mb/s, VID 0x1209 / PID 0x0afe on the Neo USB 3.1 bus. Proof: PIXEL-ADB-PROOF-20261217.txt.</p><div class="bar"><i style="width:100%"></i></div></article>
+      <article class="gate"><div class="g">GATE 2 · ASSM</div><h3>200 re-proof</h3><p>Signed sync with the HARDDEVICE-04 key. Pass is the receipt file in RKLOWD.</p><div class="bar"><i class="wait"></i></div></article>
+      <article class="gate"><div class="g">GATE 3 · RTOR</div><h3>First parcel</h3><p>Parcel to the Neo adapter. Pass on receipt, never on “sent”.</p><div class="bar"><i class="wait"></i></div></article>
+      <article class="gate"><div class="g">GATE 4 · RVM</div><h3>Snapshot + single Wake</h3><p>Watchdog off, old qemu stopped, overlay hashed first, one Wake, hashed live frame. Cold boot precedent ~45 min.</p><div class="bar"><i class="wait"></i></div></article>
+      <article class="gate"><div class="g">GATE 4.5 · RENJIN</div><h3>b12 in the guest</h3><p>Pull from Drive lane, verify sha a4a6eec2…, install in guest, selfcheck 12/12 in-guest, then first reader on the Pixel inbox.</p><div class="bar"><i class="wait"></i></div></article>
+    </div>
+  </section>
+
+  <section aria-labelledby="measure-h">
+    <div class="sec-head">
+      <h2 id="measure-h">Sync · measure · evolve</h2>
+      <p>Every seat measures the same pure RZL line — Core v3, corpus-v2, no foreign model in the .RZL line.</p>
+    </div>
+    <div class="measure">
+      <div class="panel">
+        <strong>RENJIN b12 — measured fresh today</strong>
+        <div class="metrics">
+          <div class="metric"><b>2.392</b><span>HO — held-out score</span></div>
+          <div class="metric"><b>10.9</b><span>PPL — perplexity</span></div>
+          <div class="metric"><b>7/10</b><span>QA probes — 3 failing probes are the teach target</span></div>
+          <div class="metric"><b>4/4</b><span>UNK — unknown handling</span></div>
+          <div class="metric"><b>6/10</b><span>Retrieval, corpus-v2 — target 8/10 parity</span></div>
+          <div class="metric"><b>158</b><span>corpus-v2 lessons behind the teacher gate</span></div>
+        </div>
+        <p style="color:var(--muted);line-height:1.6;margin:16px 0 0">Auto-evolve: five verified Dec 17 lessons queued behind the teacher gate; only verified lessons enter the corpus, HO re-measured before/after each teach round. Autobuild 20261210 is signed in feed; the next entry lands with the b12 re-cut.</p>
+      </div>
+      <div class="panel">
+        <strong>Seats linked &amp; bridged</strong>
+        <div class="rows">
+          <div class="row"><span>rizal.pw + rizal.info</span><span>feed + transcript identical</span></div>
+          <div class="row"><span>Rcontrolroom</span><span>b12 card · ASK panel · 14 live sources</span></div>
+          <div class="row"><span>R:&gt; Shell</span><span>Core v3 boots in-page</span></div>
+          <div class="row"><span>KROG / Neo</span><span>Apple :4980 · MUSE-FEED writes</span></div>
+          <div class="row"><span>Pixel 3a</span><span>host RENJIN live · guest owed</span></div>
+          <div class="row"><span>iPhone 17e</span><span>0.2.6 build 12 · re-sign owed</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="order-h">
+    <div class="order">
+      <h2 id="order-h">Finalize order</h2>
+      <p style="color:var(--muted);line-height:1.6;margin:10px 0 0">Dependency order for the Neo seat. Each step closes only on its named proof.</p>
+      <ol>
+        <li><b>Pixel Gate 2</b> — ASSM 200 receipt in RKLOWD.</li>
+        <li><b>Pixel Gate 3</b> — RTOR parcel receipt on the Neo; mirror proof to Drive + feed to seal the bridge.</li>
+        <li><b>Pixel Gate 4 → 4.5</b> — overlay snapshot hash, single Wake, hashed frame; then b12 in-guest selfcheck 12/12.</li>
+        <li><b>Appcast b12 re-cut</b> — package, re-cut, P-256 sidecars (closes the Linux sidecar too), publish both sites, live hash proof.</li>
+        <li><b>KROG replica publish + fallback lanes</b> — live 200s on .pw/.info hash-verified; Granite :8777 and Heart :4879 answering probes.</li>
+      </ol>
+      <div class="actions">
+        <button class="primary" type="button" id="copyOrder">Copy finalize order</button>
+        <a class="secondary" href="https://rizal.pw/rtor/feed.json" target="_blank" rel="noopener">Live RTOR feed ↗</a>
+        <span id="copyStatus" role="status" aria-live="polite"></span>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    ThundR was here · ЯID-0014-KREH · signed by owner command. Status seated 17 Dec 2026 from live checks this morning; anything without a receipt above is labelled owed, not done.
+  </footer>
+</main>
+
+<script>
+(function(){
+  var cards = Array.prototype.slice.call(document.querySelectorAll('#cards .card'));
+  var filterBtns = Array.prototype.slice.call(document.querySelectorAll('[data-filter]'));
+  filterBtns.forEach(function(btn){
+    btn.addEventListener('click', function(){
+      filterBtns.forEach(function(b){ b.setAttribute('aria-pressed','false'); });
+      btn.setAttribute('aria-pressed','true');
+      var f = btn.getAttribute('data-filter');
+      cards.forEach(function(c){
+        c.hidden = !(f === 'all' || c.getAttribute('data-state') === f);
+      });
+    });
+  });
+
+  document.querySelectorAll('.toggle').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var card = btn.closest('.card');
+      var open = card.classList.toggle('open');
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+  });
+
+  var orderText = [
+    'FINALIZE THEM — remaining pathways (seated 17 Dec 2026)',
+    '1. Pixel Gate 2: ASSM 200 re-proof, HARDDEVICE-04 key. Proof: receipt in RKLOWD.',
+    '2. Pixel Gate 3: first RTOR parcel. Proof: receipt on the Neo; mirror to Drive + feed.',
+    '3. Pixel Gate 4: watchdog off, old qemu stopped, overlay sha256 snapshot FIRST, single Wake, hashed live frame of LINUX RIZAL 1.1.1.6. No hash = no Wake.',
+    '4. Pixel Gate 4.5: pull b12 from Drive lane, verify sha a4a6eec2, install in RVM guest, selfcheck 12/12 in-guest.',
+    '5. Appcast b12 re-cut: package b12, re-cut appcasts, P-256 sidecars, publish rizal.pw + rizal.info, live hash proof.',
+    '6. KROG replica publish: live 200 on rizal.pw/krog and rizal.info/krog, hash-verified.',
+    '7. Fallback lanes: Granite :8777 and Heart :4879 answering probe prompts.',
+    'Rule: no unrecorded passes — every gate closes on its proof file.'
+  ].join('\n');
+
+  var status = document.getElementById('copyStatus');
+  document.getElementById('copyOrder').addEventListener('click', function(){
+    function done(){ status.textContent = 'Copied — paste it to the Neo seat.'; }
+    function fail(){
+      var ta = document.createElement('textarea');
+      ta.value = orderText; ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select();
+      try { document.execCommand('copy'); done(); }
+      catch(e){ status.textContent = 'Copy blocked — long-press the order list instead.'; }
+      document.body.removeChild(ta);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(orderText).then(done, fail);
+    } else { fail(); }
+  });
+})();
+</script>
+</body>
+</html>
