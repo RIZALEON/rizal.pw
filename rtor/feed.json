@@ -1275,6 +1275,17 @@
    "snapshot": "pixel-desk",
    "to": "pixel",
    "type": "pixel_savevm_pixel_desk"
+  },
+  {
+   "auto_signed": false,
+   "command": "IGNORED-BY-AGENT fixed-op only",
+   "expiresAt": "2026-12-17T02:36:15Z",
+   "go": true,
+   "kind": "rscale-request",
+   "nonce": "savevm-pixel-desk-20261217T003615Z",
+   "snapshot": "pixel-desk",
+   "to": "pixel",
+   "type": "pixel_savevm_pixel_desk"
   }
  ],
  "eternal3": {
