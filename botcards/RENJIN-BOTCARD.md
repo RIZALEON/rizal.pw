@@ -4,6 +4,6 @@
 - Build: 0.2.6 build 13 on iPhone 17e (bundle info.rizalward.renjin.cryptobot, GHOSTKEY VERIFIED · ACTIVE · signing); Neo b12 → b13 parity bump owed
 - Params: rzl-tx.v1, vocab 256, dim 64, heads 4, layers 2, FFN 128, 100,288 params
 - Learning: Teacher Loop — verified lessons only enter corpus (frozen-eval gate decides)
-- RID: none minted yet — owner mint owed (model card only until minted)
+- RID: Я-MODEL-8D1F2NK5C5-5F (minted 2026-12-17 by owner command)
 - Status: unsigned botcard file (site copy)
 - Owner: RIZAL is Chase Rizal — the owner.
