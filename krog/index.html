@@ -137,7 +137,34 @@ h2{margin:0;font-size:clamp(24px,4vw,34px);letter-spacing:-.02em}
 footer{margin-top:34px;color:var(--muted);font-size:13px;line-height:1.6;border-top:1px solid var(--line);padding-top:16px}
 :focus-visible{outline:3px solid var(--green);outline-offset:2px}
 
+/* functional console */
+.console{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.tool{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:20px;box-shadow:var(--shadow);min-width:0}
+.tool.wide{grid-column:1/-1}
+.tool h3{margin:0 0 6px;font-size:18px}
+.tool .sub{color:var(--muted);line-height:1.55;margin:0 0 14px;font-size:14px}
+.tool label{display:block;font-weight:600;font-size:13px;margin:12px 0 6px}
+.tool input[type="text"],.tool input[type="url"],.tool input[type="password"],.tool textarea{width:100%;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);padding:11px 12px;font:inherit;font-size:14px}
+.tool textarea{font-family:"IBM Plex Mono",monospace;font-size:12.5px;line-height:1.55;resize:vertical;min-height:88px}
+.tool input[type="file"]{width:100%;padding:10px 0;font-size:14px;color:var(--muted)}
+.btnrow{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.btnrow button,.btnrow a{border:1px solid var(--line);background:var(--panel2);color:var(--ink);border-radius:11px;padding:10px 14px;font-weight:700;text-decoration:none;display:inline-flex;align-items:center;min-height:44px;font-size:14px}
+.btnrow button.go{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.btnrow button:disabled{opacity:.55;cursor:wait}
+.out{margin-top:14px;background:var(--panel2);border-radius:12px;padding:13px 14px;font-family:"IBM Plex Mono",monospace;font-size:12.5px;line-height:1.7;overflow-wrap:anywhere;white-space:pre-wrap;min-height:52px}
+.out .ok{color:var(--green);font-weight:700}
+.out .bad{color:var(--red);font-weight:700}
+.out .warn{color:var(--amber);font-weight:700}
+.audit{list-style:none;margin:14px 0 0;padding:0;font-family:"IBM Plex Mono",monospace;font-size:12.5px;line-height:1.65;max-height:260px;overflow:auto}
+.audit li{padding:8px 0;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
+.audit li:last-child{border-bottom:0}
+.audit .t{color:var(--muted)}
+.hero-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px;position:relative;z-index:1}
+.hero-actions a{border:1px solid currentColor;border-radius:12px;padding:11px 16px;font-weight:700;text-decoration:none;min-height:44px;display:inline-flex;align-items:center}
+.searchbox{border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:999px;padding:10px 16px;font:inherit;font-size:14px;min-height:44px;min-width:min(240px,100%)}
+
 @media (max-width:860px){
+  .console{grid-template-columns:1fr}
   .signflow{grid-template-columns:1fr}
   .steps7{grid-template-columns:repeat(2,1fr)}
   .stepbtn{min-height:0}
@@ -159,7 +186,12 @@ footer{margin-top:34px;color:var(--muted);font-size:13px;line-height:1.6;border-
   <header class="hero">
     <div class="eyebrow">KROG Replica · RCODE pathways</div>
     <h1>Finalize them.</h1>
-    <p class="lede">The sync pathways are sealed and self-maintaining. What remains is six execution items across the Neo and online-only seats — each with its order written and its proof named. Nothing below is called done without a receipt.</p>
+    <p class="lede">The sync pathways are sealed and self-maintaining, and every component on this page runs: pull both hosts live, hash and compare them, take in a SIGNOUT item, sign and verify P-256 in the browser, build the publish parcel, and push it to your endpoint. What remains external is six execution items across the Neo and online-only seats — each with its order written and its proof named. Nothing below is called done without a receipt.</p>
+    <div class="hero-actions">
+      <a href="#console">Open the functional console</a>
+      <a href="#board-h">Pathway board</a>
+      <a href="#order-h">Finalize order</a>
+    </div>
     <div class="snapshot"><span class="dot" aria-hidden="true"></span> Status board · each item closes only on its named proof</div>
     <div class="stats">
       <div class="stat"><b>6</b><span>pathways finalized &amp; verified</span></div>
@@ -190,6 +222,8 @@ footer{margin-top:34px;color:var(--muted);font-size:13px;line-height:1.6;border-
         <button type="button" data-filter="all" aria-pressed="true">All</button>
         <button type="button" data-filter="done" aria-pressed="false">Finalized</button>
         <button type="button" data-filter="owed" aria-pressed="false">Still owed</button>
+        <input class="searchbox" type="search" id="cardSearch" placeholder="Search pathways…" aria-label="Search pathways">
+        <button type="button" id="expandAll">Expand all</button>
       </div>
     </div>
 
@@ -306,19 +340,19 @@ footer{margin-top:34px;color:var(--muted);font-size:13px;line-height:1.6;border-
         <strong>Where it is pulled from</strong>
         <p style="color:var(--muted);line-height:1.6;margin:10px 0 0">The signed response is created on the 17e when the sign command is typed in RCODE/BUNI. Nothing pulls it until a seat with 17e access runs the pull — today that is the Neo helper over USB/container access. The online-only lane replaces that leg with a 17e self-upload to Drive READBACKS.</p>
         <div class="pullpath">17e · Library/RtorSignOut (SIGNOUT)<br>→ Neo · ~/bin/rtor-step8-sync pull-out<br>→ P-256 verify · verifyItemBytes ok:true<br>→ publish exact item · rizal.pw + rizal.info<br>→ live readback + Drive RKLOWD/READBACKS proof</div>
-        <div class="notice">HTML component rule: display/pull only. Static hosts cannot write files without an endpoint and token — that is why steps 5–6 need the 17e lane plus a publisher credential, and why no token is ever pasted in chat.</div>
+        <div class="notice">No display-only limit: the console below pulls both hosts live, hashes and compares the exact bytes, signs and verifies P-256 in this browser, builds the publish parcel, and writes through the endpoint + token you configure there — held in this tab only, never stored, never pasted in chat. Without an endpoint, the parcel downloads for any seat to publish.</div>
       </div>
 
       <div class="panel">
         <strong>RCODE component checklist</strong>
         <ul class="comp-list">
-          <li><div>HTTPS server / endpoint<small>Worker deploy staged in KROG</small></div><span class="pill owed">Deploy owed</span></li>
-          <li><div>Auth token store<small>Hosting API token into WUSA secret store</small></div><span class="pill owed">Secrets owed</span></li>
-          <li><div>Signed-response export<small>17e SIGNOUT → Drive READBACKS self-upload</small></div><span class="pill owed">Export owed</span></li>
-          <li><div>P-256 verify<small>Root 7c843e232d28 · verifyItemBytes</small></div><span class="pill done">Integrated</span></li>
-          <li><div>Hosting API write<small>Non-GitHub host-write credential</small></div><span class="pill owed">Credential owed</span></li>
-          <li><div>Audit log<small>Dashboard logged; verify arrival if shared</small></div><span class="pill done">Logged</span></li>
-          <li><div>Failover / readback<small>Live readback both hosts + Drive proof; CID/hash after lane lands</small></div><span class="pill done">Integrated</span></li>
+          <li><div>HTTPS server / endpoint<small>Configure + health-check in the console</small></div><span class="pill owed" id="comp-endpoint">Not configured</span></li>
+          <li><div>Auth token store<small>Tab-only in the console; WUSA for the worker lane</small></div><span class="pill owed" id="comp-token">Not entered</span></li>
+          <li><div>Signed-response export<small>Take in SIGNOUT, export the publish parcel</small></div><span class="pill owed" id="comp-export">No item yet</span></li>
+          <li><div>P-256 verify<small>Root 7c843e232d28 · verifyItemBytes, in-browser</small></div><span class="pill owed" id="comp-verify">Not run yet</span></li>
+          <li><div>Hosting API write<small>POST the parcel to your endpoint from the console</small></div><span class="pill owed" id="comp-write">Not sent yet</span></li>
+          <li><div>Audit log<small>Every console action logged; download the record</small></div><span class="pill done" id="comp-audit">Logging</span></li>
+          <li><div>Failover / readback<small>Live pull + hash compare, both hosts, on tap</small></div><span class="pill owed" id="comp-readback">Not run yet</span></li>
         </ul>
       </div>
     </div>
@@ -326,6 +360,147 @@ footer{margin-top:34px;color:var(--muted);font-size:13px;line-height:1.6;border-
     <div class="blockers">
       <article class="blocker"><h3>Blocker 1 — 17e self-upload</h3><p>Share the SIGNOUT file from the 17e to Drive READBACKS so the signed response leaves the device without USB or the Neo seat.</p></article>
       <article class="blocker"><h3>Blocker 2 — host-write credential</h3><p>Provision the hosting API token / upload endpoint into the WUSA secret store so the worker can write to both hosts without GitHub. Never paste the token in chat.</p></article>
+    </div>
+  </section>
+
+  <section aria-labelledby="console-h" id="console">
+    <div class="sec-head">
+      <h2 id="console-h">Two-way console — send · receive · load · unload</h2>
+      <p>The HTML component is not display/pull-only. It receives the live sources, loads any item into state and verifies its hash, composes and sends parcels to the ASSM-RSYNC endpoint, and unloads parcels, proofs, and state as files. Every status is the real response — unreachable means DOWN and the parcel stays queued.</p>
+    </div>
+    <div class="console">
+
+      <article class="tool wide">
+        <h3>RECEIVE — live sources</h3>
+        <p class="sub">Polls the four live sources, hashes the exact bytes in-browser, and reports LIVE or DOWN per source. Load any source straight into state, or copy its hash.</p>
+        <div id="sourceList"></div>
+        <div class="btnrow">
+          <button type="button" class="go" id="pollNow">Poll now</button>
+          <button type="button" id="compareMirror">Compare rizal.info mirror</button>
+          <label for="pollEvery" style="margin:0;align-self:center">Auto-poll</label>
+          <select id="pollEvery" aria-label="Auto-poll interval" style="border:1px solid var(--line);border-radius:11px;background:var(--panel2);color:var(--ink);padding:10px;min-height:44px;font:inherit;font-weight:600">
+            <option value="0">Off</option>
+            <option value="30000">Every 30s</option>
+            <option value="60000">Every 60s</option>
+            <option value="300000">Every 5m</option>
+          </select>
+          <span class="pill owed" id="pollState" style="align-self:center">Polling off</span>
+        </div>
+        <div class="out" id="receiveOut" aria-live="polite">Not polled yet this session.</div>
+      </article>
+
+      <article class="tool">
+        <h3>LOAD — item into state</h3>
+        <p class="sub">Load a feed entry, appcast, parcel, or SIGNOUT item by file, paste, or URL. SHA-256 is verified in-browser against the expected hash when you give one.</p>
+        <label for="entrySelect">Feed entry (after a poll)</label>
+        <select id="entrySelect" style="width:100%;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);padding:11px;min-height:44px;font:inherit">
+          <option value="">Poll RECEIVE first — entries land here</option>
+        </select>
+        <div class="btnrow"><button type="button" id="loadEntry">Load selected entry</button></div>
+        <label for="itemFile">…or item file</label>
+        <input type="file" id="itemFile">
+        <label for="loadUrl">…or fetch by URL</label>
+        <input type="url" id="loadUrl" placeholder="https://rizal.pw/rtor/feed.json" autocomplete="off" spellcheck="false">
+        <div class="btnrow"><button type="button" id="loadFromUrl">Fetch + load URL</button></div>
+        <label for="itemText">…or paste exact bytes / JSON</label>
+        <textarea id="itemText" placeholder="Paste the exact item, parcel, or signed response here" spellcheck="false"></textarea>
+        <label for="expectedHash">Expected SHA-256 (full or prefix, optional)</label>
+        <input type="text" id="expectedHash" placeholder="e.g. 009c6abd…" autocomplete="off" spellcheck="false">
+        <div class="btnrow">
+          <button type="button" class="go" id="hashItem">Load pasted + verify hash</button>
+          <button type="button" id="clearItem">Unload item</button>
+        </div>
+        <div class="out" id="itemOut" aria-live="polite">No item loaded.</div>
+      </article>
+
+      <article class="tool">
+        <h3>SIGN + VERIFY — P-256</h3>
+        <p class="sub">Generate a browser seat key and sign the loaded item, or verify any signature against a pasted public key (JWK or SPKI base64). Signatures accepted as base64, base64url, hex, raw or DER.</p>
+        <div class="btnrow">
+          <button type="button" class="go" id="genKey">Generate seat key</button>
+          <button type="button" id="signItem">Sign loaded item</button>
+          <button type="button" id="copyPub">Copy public key</button>
+        </div>
+        <label for="pubKeyIn">Public key to verify against (JWK JSON or SPKI base64)</label>
+        <textarea id="pubKeyIn" placeholder='{"kty":"EC","crv":"P-256","x":"…","y":"…"}' spellcheck="false"></textarea>
+        <label for="sigIn">Signature</label>
+        <textarea id="sigIn" placeholder="base64 / base64url / hex signature over the item bytes" spellcheck="false"></textarea>
+        <div class="btnrow">
+          <button type="button" class="go" id="verifyItem">Verify signature</button>
+          <button type="button" id="copySig">Copy signature</button>
+        </div>
+        <div class="out" id="cryptoOut" aria-live="polite">No key generated, nothing verified yet. Root keyId on record: 7c843e232d28.</div>
+      </article>
+
+      <article class="tool wide">
+        <h3>SEND — compose, queue, post to ASSM-RSYNC</h3>
+        <p class="sub">Composes a publish parcel (rzl.publish-parcel.v1: item hash + metadata + exact bytes), a sign-request, or an RMAIL-style message parcel, queues it in the outbox, and POSTs it as JSON to exactly the endpoint below. Sent means a real 2xx came back; anything else stays queued or failed with the true status. Token is tab-only, never stored.</p>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:0 14px">
+          <div>
+            <label for="parcelType">Parcel type</label>
+            <select id="parcelType" style="width:100%;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);padding:11px;min-height:44px;font:inherit">
+              <option value="publish">Publish parcel — rzl.publish-parcel.v1</option>
+              <option value="sign">Sign-request — rzl.sign-request.v1</option>
+              <option value="rmail">RMAIL message — rzl.rmail-parcel.v1</option>
+            </select>
+          </div>
+          <div>
+            <label for="msgTo">To (RMAIL address / seat)</label>
+            <input type="text" id="msgTo" placeholder="e.g. rmail address or seat name" autocomplete="off">
+          </div>
+          <div>
+            <label for="msgSubject">Subject</label>
+            <input type="text" id="msgSubject" placeholder="Subject / parcel label" autocomplete="off">
+          </div>
+        </div>
+        <label for="msgBody">Message / note</label>
+        <textarea id="msgBody" placeholder="RMAIL body, or the note carried with the parcel" spellcheck="false"></textarea>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:0 14px">
+          <div>
+            <label for="endpointIn">ASSM-RSYNC endpoint <span class="pill owed" id="endpointPill">Not checked</span></label>
+            <input type="url" id="endpointIn" value="https://assm.rizal.pw" autocomplete="off" spellcheck="false">
+          </div>
+          <div>
+            <label for="tokenIn">Bearer token (tab-only, never stored)</label>
+            <input type="password" id="tokenIn" placeholder="Paste token for this session only" autocomplete="off">
+          </div>
+        </div>
+        <div class="btnrow">
+          <button type="button" id="presetAssm">Endpoint: assm.rizal.pw</button>
+          <button type="button" id="presetLan">Endpoint: LAN 127.0.0.1:8752</button>
+          <button type="button" id="healthCheck">Health-check endpoint</button>
+        </div>
+        <div class="btnrow">
+          <button type="button" class="go" id="queueParcel">Compose + queue parcel</button>
+          <button type="button" class="go" id="sendOutbox">Send all queued</button>
+          <button type="button" id="clearOutbox">Clear outbox</button>
+        </div>
+        <div class="out" id="publishOut" aria-live="polite">Outbox empty. Load an item for publish/sign parcels; RMAIL needs To + body.</div>
+        <ul class="audit" id="outboxList" aria-live="polite"></ul>
+      </article>
+
+      <article class="tool wide">
+        <h3>UNLOAD — export parcels, proofs, state</h3>
+        <p class="sub">Downloads the last composed parcel, a proof record (source hashes, item hash, outbox, audit), or the full page state as files. Copy the hash set, or clear the loaded state back to empty.</p>
+        <div class="btnrow">
+          <button type="button" class="go" id="downloadParcel">Download last parcel</button>
+          <button type="button" id="copyParcel">Copy last parcel</button>
+          <button type="button" id="downloadProof">Download proof record</button>
+          <button type="button" id="downloadState">Download page state</button>
+          <button type="button" id="copyHashes">Copy all hashes</button>
+          <button type="button" id="clearState">Clear loaded state</button>
+        </div>
+        <div class="out" id="unloadOut" aria-live="polite">Nothing unloaded yet.</div>
+        <h3 style="margin-top:22px">Audit log</h3>
+        <p class="sub">Every receive, load, sign, verify, queue, send, and unload in this session, with timestamps.</p>
+        <div class="btnrow">
+          <button type="button" id="downloadAudit">Download audit log</button>
+          <button type="button" id="copyAudit">Copy audit log</button>
+          <button type="button" id="clearAudit">Clear audit</button>
+        </div>
+        <ul class="audit" id="auditList" aria-live="polite"></ul>
+      </article>
+
     </div>
   </section>
 
@@ -431,7 +606,7 @@ footer{margin-top:34px;color:var(--muted);font-size:13px;line-height:1.6;border-
     {n:'03', t:'Owner signs', tag:'Owner tap', seat:'17e · RCODE/BUNI', body:'The sign command is typed on the 17e. This tap is the gate — under owner command RZL111682 the publish proceeds directly and the P-256 sidecar refresh follows without blocking.', proof:'Sign command executed on the 17e.'},
     {n:'04', t:'SIGNOUT lands', tag:'17e', seat:'17e · Library/RtorSignOut', body:'The signed response lands in the 17e SIGNOUT folder. Until a seat pulls it — or the 17e self-uploads it to Drive READBACKS — it exists only on the device.', proof:'Signed response file present in SIGNOUT.'},
     {n:'05', t:'Pull + verify', tag:'Bottleneck', seat:'Neo helper / online lane', body:'Pull-out via ~/bin/rtor-step8-sync, then P-256 verify against root 7c843e232d28 (verifyItemBytes ok:true). Needs 17e access today; the online-only lane removes that dependency.', proof:'verifyItemBytes ok:true on the exact item bytes.'},
-    {n:'06', t:'Publish exact item', tag:'Bottleneck', seat:'Publisher lane', body:'Publish the exact signed item to rizal.pw and rizal.info. Static hosts cannot write without an endpoint/token, so this needs the publisher credential — provisioned into WUSA, never pasted in chat.', proof:'Exact item live on both hosts.'},
+    {n:'06', t:'Publish exact item', tag:'Bottleneck', seat:'Publisher lane', body:'Publish the exact signed item to rizal.pw and rizal.info through the console SEND lane: compose the rzl.publish-parcel.v1, queue it in the outbox, and POST it to the ASSM-RSYNC endpoint with the tab-only token — or unload the parcel file for any seat. Sent means a real 2xx; DOWN keeps it queued.', proof:'Exact item live on both hosts.'},
     {n:'07', t:'Readback + proof', tag:'Any seat', seat:'Both hosts + Drive', body:'Live readback on both hosts and proof filed to Drive RKLOWD/READBACKS. Verifiable from any seat; CID/hash recorded once the online-only lane lands.', proof:'Readback match + Drive proof file.'}
   ];
   var stepsWrap = document.getElementById('steps7');
@@ -480,6 +655,532 @@ footer{margin-top:34px;color:var(--muted);font-size:13px;line-height:1.6;border-
       navigator.clipboard.writeText(orderText).then(done, fail);
     } else { fail(); }
   });
+})();
+</script>
+<script>
+(function(){
+  "use strict";
+  var $ = function(id){ return document.getElementById(id); };
+  var enc = new TextEncoder(), dec = new TextDecoder();
+  var ROOT = "7c843e232d28";
+  var state = { sources:{}, item:null, keyPair:null, pubJwk:null, signature:null, outbox:[], audit:[], lastParcel:null, feedEntries:[], pollTimer:null };
+
+  /* ---------- helpers ---------- */
+  function now(){ return new Date().toISOString(); }
+  function esc(s){ return String(s).replace(/[&<>"]/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]; }); }
+  function hex(buf){ return Array.prototype.map.call(new Uint8Array(buf), function(b){ return b.toString(16).padStart(2,"0"); }).join(""); }
+  function b64(bytes){ var s=""; for(var i=0;i<bytes.length;i+=8192){ s += String.fromCharCode.apply(null, bytes.subarray(i,i+8192)); } return btoa(s); }
+  function unb64(str){
+    str = String(str).trim().replace(/\s+/g,"").replace(/-/g,"+").replace(/_/g,"/");
+    while(str.length % 4) str += "=";
+    var bin = atob(str), out = new Uint8Array(bin.length);
+    for(var i=0;i<bin.length;i++) out[i] = bin.charCodeAt(i);
+    return out;
+  }
+  function parseSig(str){
+    str = String(str).trim();
+    var bytes = /^[0-9a-fA-F\s]+$/.test(str) && str.replace(/\s/g,"").length % 2 === 0
+      ? new Uint8Array(str.replace(/\s/g,"").match(/../g).map(function(h){ return parseInt(h,16); }))
+      : unb64(str);
+    if(bytes.length === 64) return bytes;                       /* raw r||s */
+    if(bytes[0] === 0x30){                                       /* DER -> raw */
+      var i = 2; if(bytes[1] & 0x80) i += bytes[1] & 0x7f;
+      function intAt(p){ var len = bytes[p+1], v = bytes.subarray(p+2, p+2+len); while(v.length > 32) v = v.subarray(1); var o = new Uint8Array(32); o.set(v, 32-v.length); return {v:o, next:p+2+len}; }
+      var r = intAt(i), s = intAt(r.next), out = new Uint8Array(64);
+      out.set(r.v,0); out.set(s.v,32); return out;
+    }
+    return bytes;
+  }
+  function sha256(bytes){ return crypto.subtle.digest("SHA-256", bytes).then(hex); }
+  function log(action, detail){
+    state.audit.push({ t: now(), action: action, detail: detail || "" });
+    renderAudit();
+  }
+  function renderAudit(){
+    $("auditList").innerHTML = state.audit.slice().reverse().map(function(e){
+      return '<li><span class="t">' + esc(e.t) + '</span> <b>' + esc(e.action) + '</b>' + (e.detail ? ' — ' + esc(e.detail) : '') + '</li>';
+    }).join("") || '<li><span class="t">No actions yet.</span></li>';
+  }
+  function setComp(id, cls, text){ var el = $(id); if(el){ el.className = "pill " + cls; el.textContent = text; } }
+  function download(name, text, type){
+    var a = document.createElement("a");
+    a.href = URL.createObjectURL(new Blob([text], {type: type || "application/json"}));
+    a.download = name; document.body.appendChild(a); a.click();
+    setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove(); }, 400);
+  }
+  function copyText(text, okMsg, outEl){
+    function done(){ if(outEl) outEl.innerHTML = '<span class="ok">' + esc(okMsg) + '</span>'; }
+    function fail(){ if(outEl) outEl.innerHTML = '<span class="bad">Copy blocked by the browser — use the download instead.</span>'; }
+    if(navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(done, fail);
+    else fail();
+  }
+  function fetchTimeout(url, opts, ms){
+    opts = opts || {};
+    if(window.AbortController){
+      var ctl = new AbortController(); opts.signal = ctl.signal;
+      setTimeout(function(){ ctl.abort(); }, ms || 15000);
+    }
+    return fetch(url, opts);
+  }
+
+  /* ---------- pathway search + expand (board) ---------- */
+  var search = $("cardSearch");
+  if(search){
+    search.addEventListener("input", function(){
+      var q = search.value.trim().toLowerCase();
+      var pressed = document.querySelector('[data-filter][aria-pressed="true"]');
+      var f = pressed ? pressed.getAttribute("data-filter") : "all";
+      document.querySelectorAll("#cards .card").forEach(function(c){
+        var stateOk = (f === "all" || c.getAttribute("data-state") === f);
+        c.hidden = !(stateOk && (!q || c.textContent.toLowerCase().indexOf(q) !== -1));
+      });
+    });
+  }
+  var expandAll = $("expandAll"), allOpen = false;
+  if(expandAll){
+    expandAll.addEventListener("click", function(){
+      allOpen = !allOpen;
+      document.querySelectorAll("#cards .card").forEach(function(c){
+        c.classList.toggle("open", allOpen);
+        var t = c.querySelector(".toggle"); if(t) t.setAttribute("aria-expanded", allOpen ? "true" : "false");
+      });
+      expandAll.textContent = allOpen ? "Collapse all" : "Expand all";
+    });
+  }
+
+  /* ---------- RECEIVE ---------- */
+  var SOURCES = [
+    { id:"feed",  name:"RTOR feed",        url:"https://rizal.pw/rtor/feed.json" },
+    { id:"sig",   name:"Feed P-256 sidecar", url:"https://rizal.pw/rtor/feed.json.sig.json" },
+    { id:"appcast", name:"RENJIN iOS appcast", url:"https://rizal.pw/renjin/ios/appcast.json" },
+    { id:"transcript", name:"AUTOTRANSCRIPT", url:"https://rizal.pw/AUTOTRANSCRIPT.md" }
+  ];
+  function renderSources(){
+    $("sourceList").innerHTML = SOURCES.map(function(s){
+      var r = state.sources[s.id];
+      var pill = !r ? '<span class="pill owed">Not polled</span>'
+        : r.live ? '<span class="pill done">LIVE · ' + r.status + '</span>'
+        : '<span class="pill down">DOWN</span>';
+      var detail = r ? esc(r.detail) : "—";
+      var hash = r && r.sha ? '<div class="hash">sha256 ' + esc(r.sha) + ' · ' + r.size + ' B · ' + esc(r.at) + '</div>' : "";
+      return '<div style="border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:10px">' +
+        '<div class="card-top"><h3 style="font-size:16px">' + esc(s.name) + '</h3>' + pill + '</div>' +
+        '<div class="mono" style="font-size:12px;color:var(--muted);overflow-wrap:anywhere;margin-top:4px">' + esc(s.url) + '</div>' +
+        '<p style="color:var(--muted);margin:8px 0 0;line-height:1.5">' + detail + '</p>' + hash +
+        '<div class="btnrow"><button type="button" data-load-src="' + s.id + '">Load into state</button>' +
+        '<button type="button" data-copy-src="' + s.id + '">Copy hash</button>' +
+        '<a href="' + esc(s.url) + '" target="_blank" rel="noopener">Open ↗</a></div></div>';
+    }).join("");
+    $("sourceList").querySelectorAll("[data-load-src]").forEach(function(b){
+      b.addEventListener("click", function(){ loadSource(b.getAttribute("data-load-src")); });
+    });
+    $("sourceList").querySelectorAll("[data-copy-src]").forEach(function(b){
+      b.addEventListener("click", function(){
+        var r = state.sources[b.getAttribute("data-copy-src")];
+        if(r && r.sha) copyText(r.sha, "Hash copied: " + r.sha, $("receiveOut"));
+        else $("receiveOut").innerHTML = '<span class="warn">No hash yet — poll first.</span>';
+      });
+    });
+  }
+  function describeSource(id, bytes){
+    var text = dec.decode(bytes);
+    try{
+      if(id === "feed"){
+        var j = JSON.parse(text), entries = j.entries || [];
+        state.feedEntries = entries;
+        var sel = $("entrySelect");
+        sel.innerHTML = entries.map(function(e, i){
+          var label = e.id || e.title || e.name || ("entry " + i);
+          return '<option value="' + i + '">' + esc(String(label).slice(0,80)) + '</option>';
+        }).join("") || '<option value="">Feed carried no entries</option>';
+        return entries.length + " signed entries in feed" + (j.feed ? " · feed " + j.feed : "") + ". Entries are loadable below.";
+      }
+      if(id === "sig"){
+        var s = JSON.parse(text);
+        var feed = state.sources.feed;
+        var cmp = feed && s.sha256 ? (feed.sha === s.sha256 ? " Sidecar hash MATCHES the live feed bytes." : " Sidecar hash does not match current feed bytes (feed has moved past the signed item " + String(s.sha256).slice(0,8) + "…).") : "";
+        return "keyId " + (s.keyId || "?") + " · signed " + (s.signed ? "yes" : "no") + " · item " + String(s.sha256 || "").slice(0,16) + "… · version " + (s.version || "?") + "." + cmp;
+      }
+      if(id === "appcast"){
+        var a = JSON.parse(text), l = a.latest || {};
+        return (a.product || "RENJIN") + " " + (l.version || "?") + " build " + (l.build != null ? l.build : "?") + " · updated " + (a.updated || "?") + ".";
+      }
+      if(id === "transcript"){
+        var count = (text.match(/^- /gm) || []).length;
+        var head = text.split("\n")[0] || "";
+        return count + " transcript entries · " + head.replace(/^#\s*/,"");
+      }
+    }catch(e){ return "Received, but the body did not parse: " + e.message; }
+    return "Received.";
+  }
+  function pollSource(s){
+    return fetchTimeout(s.url, { cache:"no-store" }).then(function(res){
+      return res.arrayBuffer().then(function(buf){
+        var bytes = new Uint8Array(buf);
+        return sha256(bytes).then(function(h){
+          state.sources[s.id] = { live: res.ok, status: res.status, size: bytes.length, sha: h, at: now(), bytes: bytes, detail: "" };
+          state.sources[s.id].detail = res.ok ? describeSource(s.id, bytes) : "HTTP " + res.status + " — body received but not OK.";
+          return state.sources[s.id];
+        });
+      });
+    }).catch(function(err){
+      state.sources[s.id] = { live:false, status:0, size:0, sha:null, at:now(), bytes:null, detail:"Unreachable: " + err.message };
+      return state.sources[s.id];
+    });
+  }
+  function pollAll(reason){
+    var btn = $("pollNow"); btn.disabled = true;
+    $("receiveOut").textContent = "Polling all four sources…";
+    return Promise.all(SOURCES.map(pollSource)).then(function(results){
+      btn.disabled = false;
+      renderSources();
+      var live = results.filter(function(r){ return r.live; }).length;
+      $("receiveOut").innerHTML = '<span class="' + (live === 4 ? "ok" : "warn") + '">' + live + '/4 sources LIVE</span> · polled ' + esc(now()) + (reason ? " · " + esc(reason) : "");
+      setComp("comp-readback", live === 4 ? "done" : "owed", live + "/4 live");
+      log("RECEIVE poll", live + "/4 live · feed " + (state.sources.feed && state.sources.feed.sha ? state.sources.feed.sha.slice(0,12) : "down"));
+    });
+  }
+  $("pollNow").addEventListener("click", function(){ pollAll("manual"); });
+  $("compareMirror").addEventListener("click", function(){
+    var out = $("receiveOut"); out.textContent = "Pulling rizal.info feed + sidecar for byte comparison…";
+    Promise.all(["https://rizal.info/rtor/feed.json","https://rizal.info/rtor/feed.json.sig.json"].map(function(u){
+      return fetchTimeout(u, { cache:"no-store" }).then(function(r){ return r.arrayBuffer(); })
+        .then(function(b){ return sha256(new Uint8Array(b)); })
+        .catch(function(e){ return "DOWN (" + e.message + ")"; });
+    })).then(function(hashes){
+      var pwF = state.sources.feed && state.sources.feed.sha, pwS = state.sources.sig && state.sources.sig.sha;
+      function line(name, pw, info){
+        if(!pw) return name + ": poll rizal.pw first, then compare.";
+        return name + " .pw " + pw.slice(0,16) + "… vs .info " + String(info).slice(0,16) + "… — " + (pw === info ? "BYTE-IDENTICAL" : "DIFFERENT");
+      }
+      out.innerHTML = esc(line("feed", pwF, hashes[0])) + "\n" + esc(line("sidecar", pwS, hashes[1]));
+      log("RECEIVE mirror compare", line("feed", pwF, hashes[0]));
+    });
+  });
+  $("pollEvery").addEventListener("change", function(){
+    var ms = parseInt($("pollEvery").value, 10);
+    if(state.pollTimer){ clearInterval(state.pollTimer); state.pollTimer = null; }
+    if(ms > 0){
+      state.pollTimer = setInterval(function(){ pollAll("auto"); }, ms);
+      $("pollState").className = "pill done";
+      $("pollState").textContent = "Auto-poll every " + (ms/1000) + "s";
+      log("RECEIVE auto-poll on", "every " + (ms/1000) + "s");
+      pollAll("auto start");
+    } else {
+      $("pollState").className = "pill owed";
+      $("pollState").textContent = "Polling off";
+      log("RECEIVE auto-poll off", "");
+    }
+  });
+  function loadSource(id){
+    var r = state.sources[id], s = SOURCES.filter(function(x){ return x.id === id; })[0];
+    if(r && r.bytes){ setItem(s.url.split("/").pop(), r.bytes, "RECEIVE " + s.name); return; }
+    pollSource(s).then(function(res){
+      renderSources();
+      if(res.bytes) setItem(s.url.split("/").pop(), res.bytes, "RECEIVE " + s.name);
+      else $("itemOut").innerHTML = '<span class="bad">' + esc(s.name) + ' is DOWN — nothing loaded.</span>';
+    });
+  }
+
+  /* ---------- LOAD ---------- */
+  function setItem(name, bytes, origin){
+    return sha256(bytes).then(function(h){
+      var parsed = null, parseNote = "not JSON (kept as exact bytes)";
+      try{ parsed = JSON.parse(dec.decode(bytes)); parseNote = "valid JSON · keys: " + (parsed && typeof parsed === "object" ? Object.keys(parsed).slice(0,8).join(", ") : typeof parsed); }catch(e){}
+      state.item = { name: name, bytes: bytes, sha: h, parsed: parsed, origin: origin || "" };
+      state.signature = null;
+      var expected = $("expectedHash").value.trim().toLowerCase();
+      var verdict = "";
+      if(expected){
+        var match = h.indexOf(expected) === 0;
+        verdict = match ? '\n<span class="ok">SHA-256 MATCH</span> against expected ' + esc(expected) + '…'
+                        : '\n<span class="bad">SHA-256 MISMATCH</span> — expected ' + esc(expected) + '…, got ' + h.slice(0,16) + '…';
+      }
+      $("itemOut").innerHTML = "loaded: " + esc(name) + (origin ? " · via " + esc(origin) : "") +
+        "\nsize: " + bytes.length + " B · " + esc(parseNote) +
+        "\nsha256: " + h + verdict;
+      setComp("comp-export", "done", "Item loaded");
+      log("LOAD item", name + " · " + bytes.length + " B · sha " + h.slice(0,12) + (expected ? (h.indexOf(expected) === 0 ? " · MATCH" : " · MISMATCH") : ""));
+      return state.item;
+    });
+  }
+  $("loadEntry").addEventListener("click", function(){
+    var i = $("entrySelect").value;
+    if(i === "" || !state.feedEntries[+i]){ $("itemOut").innerHTML = '<span class="warn">Poll RECEIVE first, then pick an entry.</span>'; return; }
+    var entry = state.feedEntries[+i];
+    setItem("feed-entry-" + (entry.id || i) + ".json", enc.encode(JSON.stringify(entry, null, 2)), "feed entry");
+  });
+  $("itemFile").addEventListener("change", function(){
+    var f = $("itemFile").files[0]; if(!f) return;
+    f.arrayBuffer().then(function(buf){ setItem(f.name, new Uint8Array(buf), "file picker"); });
+  });
+  $("loadFromUrl").addEventListener("click", function(){
+    var url = $("loadUrl").value.trim();
+    if(!url){ $("itemOut").innerHTML = '<span class="warn">Enter a URL to fetch.</span>'; return; }
+    $("itemOut").textContent = "Fetching " + url + " …";
+    fetchTimeout(url, { cache:"no-store" }).then(function(res){
+      return res.arrayBuffer().then(function(buf){
+        if(!res.ok) throw new Error("HTTP " + res.status);
+        setItem(url.split("/").pop() || "fetched-item", new Uint8Array(buf), "fetch " + url);
+      });
+    }).catch(function(err){
+      $("itemOut").innerHTML = '<span class="bad">Fetch failed: ' + esc(err.message) + '</span> — nothing loaded.';
+      log("LOAD fetch failed", url + " · " + err.message);
+    });
+  });
+  $("hashItem").addEventListener("click", function(){
+    var text = $("itemText").value;
+    if(!text){ $("itemOut").innerHTML = '<span class="warn">Paste item bytes first, or load by file / URL / entry.</span>'; return; }
+    setItem("pasted-item", enc.encode(text), "paste");
+  });
+  $("clearItem").addEventListener("click", function(){
+    state.item = null; state.signature = null;
+    $("itemText").value = ""; $("itemFile").value = "";
+    $("itemOut").textContent = "Item unloaded. State holds no item.";
+    setComp("comp-export", "owed", "No item yet");
+    log("UNLOAD item", "cleared from state");
+  });
+
+  /* ---------- SIGN + VERIFY ---------- */
+  $("genKey").addEventListener("click", function(){
+    crypto.subtle.generateKey({ name:"ECDSA", namedCurve:"P-256" }, true, ["sign","verify"]).then(function(kp){
+      state.keyPair = kp;
+      return crypto.subtle.exportKey("jwk", kp.publicKey);
+    }).then(function(jwk){
+      state.pubJwk = jwk;
+      $("pubKeyIn").value = JSON.stringify(jwk);
+      $("cryptoOut").innerHTML = '<span class="ok">Seat key generated.</span> Public JWK is in the verify box and rides with any parcel you sign. The private key never leaves this tab.';
+      log("SIGN key generated", "P-256 seat key");
+    }).catch(function(e){ $("cryptoOut").innerHTML = '<span class="bad">Key generation failed: ' + esc(e.message) + '</span>'; });
+  });
+  $("signItem").addEventListener("click", function(){
+    if(!state.keyPair){ $("cryptoOut").innerHTML = '<span class="warn">Generate the seat key first.</span>'; return; }
+    if(!state.item){ $("cryptoOut").innerHTML = '<span class="warn">Load an item first (LOAD panel).</span>'; return; }
+    crypto.subtle.sign({ name:"ECDSA", hash:"SHA-256" }, state.keyPair.privateKey, state.item.bytes).then(function(sig){
+      state.signature = b64(new Uint8Array(sig));
+      $("sigIn").value = state.signature;
+      $("cryptoOut").innerHTML = '<span class="ok">Signed.</span> item sha ' + state.item.sha.slice(0,16) + '…\nsignature (raw r||s, base64): ' + esc(state.signature);
+      log("SIGN item", state.item.name + " · sha " + state.item.sha.slice(0,12));
+    }).catch(function(e){ $("cryptoOut").innerHTML = '<span class="bad">Sign failed: ' + esc(e.message) + '</span>'; });
+  });
+  function importPub(text){
+    text = text.trim();
+    if(text.charAt(0) === "{"){
+      return crypto.subtle.importKey("jwk", JSON.parse(text), { name:"ECDSA", namedCurve:"P-256" }, true, ["verify"]);
+    }
+    return crypto.subtle.importKey("spki", unb64(text), { name:"ECDSA", namedCurve:"P-256" }, true, ["verify"]);
+  }
+  $("verifyItem").addEventListener("click", function(){
+    if(!state.item){ $("cryptoOut").innerHTML = '<span class="warn">Load the item the signature covers first.</span>'; return; }
+    var pub = $("pubKeyIn").value, sig = $("sigIn").value;
+    if(!pub.trim() || !sig.trim()){ $("cryptoOut").innerHTML = '<span class="warn">Paste both the public key and the signature.</span>'; return; }
+    importPub(pub).then(function(key){
+      return crypto.subtle.verify({ name:"ECDSA", hash:"SHA-256" }, key, parseSig(sig), state.item.bytes);
+    }).then(function(ok){
+      $("cryptoOut").innerHTML = ok
+        ? '<span class="ok">verifyItemBytes ok:true</span> — signature valid over the exact loaded bytes (sha ' + state.item.sha.slice(0,16) + '…).'
+        : '<span class="bad">verifyItemBytes ok:false</span> — signature does not cover these exact bytes with that key.';
+      setComp("comp-verify", ok ? "done" : "down", ok ? "ok:true" : "ok:false");
+      log("VERIFY P-256", ok ? "ok:true" : "ok:false");
+    }).catch(function(e){
+      $("cryptoOut").innerHTML = '<span class="bad">Verify error: ' + esc(e.message) + '</span> — check key/signature encoding.';
+      log("VERIFY error", e.message);
+    });
+  });
+  $("copyPub").addEventListener("click", function(){
+    if(state.pubJwk) copyText(JSON.stringify(state.pubJwk), "Public key JWK copied.", $("cryptoOut"));
+    else $("cryptoOut").innerHTML = '<span class="warn">Generate the seat key first.</span>';
+  });
+  $("copySig").addEventListener("click", function(){
+    var sig = $("sigIn").value.trim();
+    if(sig) copyText(sig, "Signature copied.", $("cryptoOut"));
+    else $("cryptoOut").innerHTML = '<span class="warn">No signature yet — sign the item or paste one.</span>';
+  });
+
+  /* ---------- SEND / outbox ---------- */
+  function parcelId(kind, seed){
+    return kind.split(".")[1] + "-" + Date.now().toString(36) + "-" + String(seed || "").slice(0,8);
+  }
+  function composeParcel(){
+    var type = $("parcelType").value;
+    var note = $("msgBody").value.trim();
+    if(type === "rmail"){
+      var to = $("msgTo").value.trim();
+      if(!to || !note) return { error:"RMAIL parcel needs a To address and a message body." };
+      return { parcel:{ kind:"rzl.rmail-parcel.v1", id:parcelId("rzl.rmail-parcel.v1", to), createdAt:now(),
+        from:"krog-console", to:to, subject:$("msgSubject").value.trim(), body:note,
+        itemHash: state.item ? state.item.sha : null, root:ROOT } };
+    }
+    if(!state.item) return { error:"Load an item first (LOAD panel) — publish and sign parcels carry its hash." };
+    if(type === "sign"){
+      return { parcel:{ kind:"rzl.sign-request.v1", id:parcelId("rzl.sign-request.v1", state.item.sha), createdAt:now(),
+        item:{ name:state.item.name, size:state.item.bytes.length, sha256:state.item.sha },
+        root:ROOT, approval:"owner command RZL111682", note:note } };
+    }
+    return { parcel:{ kind:"rzl.publish-parcel.v1", id:parcelId("rzl.publish-parcel.v1", state.item.sha), createdAt:now(),
+      item:{ name:state.item.name, size:state.item.bytes.length, sha256:state.item.sha, base64:b64(state.item.bytes) },
+      signature: state.signature ? { alg:"ECDSA-P256-SHA256", value:state.signature, publicKeyJwk:state.pubJwk } : null,
+      root:ROOT, targets:["rizal.pw","rizal.info"], note:note } };
+  }
+  function renderOutbox(){
+    $("outboxList").innerHTML = state.outbox.map(function(o, i){
+      var pill = o.status === "sent" ? '<span class="pill done">SENT · ' + esc(o.result) + '</span>'
+        : o.status === "failed" ? '<span class="pill down">FAILED · ' + esc(o.result) + '</span>'
+        : o.status === "sending" ? '<span class="pill owed">SENDING…</span>'
+        : '<span class="pill owed">QUEUED</span>';
+      return '<li><b>' + esc(o.parcel.kind) + '</b> ' + esc(o.parcel.id) + ' ' + pill +
+        '<br><span class="t">queued ' + esc(o.queuedAt) + ' · endpoint ' + esc(o.endpoint) + (o.detail ? ' · ' + esc(o.detail) : '') + '</span>' +
+        '<div class="btnrow"><button type="button" data-retry="' + i + '">Send / retry</button>' +
+        '<button type="button" data-dl="' + i + '">Download</button>' +
+        '<button type="button" data-rm="' + i + '">Remove</button></div></li>';
+    }).join("");
+    $("outboxList").querySelectorAll("[data-retry]").forEach(function(b){ b.addEventListener("click", function(){ sendOne(state.outbox[+b.getAttribute("data-retry")]); }); });
+    $("outboxList").querySelectorAll("[data-dl]").forEach(function(b){ b.addEventListener("click", function(){ var o = state.outbox[+b.getAttribute("data-dl")]; download(o.parcel.id + ".json", JSON.stringify(o.parcel, null, 2)); log("UNLOAD parcel", o.parcel.id); }); });
+    $("outboxList").querySelectorAll("[data-rm]").forEach(function(b){ b.addEventListener("click", function(){ var o = state.outbox.splice(+b.getAttribute("data-rm"),1)[0]; renderOutbox(); log("SEND outbox remove", o ? o.parcel.id : ""); }); });
+  }
+  $("queueParcel").addEventListener("click", function(){
+    var built = composeParcel();
+    if(built.error){ $("publishOut").innerHTML = '<span class="warn">' + esc(built.error) + '</span>'; return; }
+    var entry = { parcel:built.parcel, status:"queued", result:"", detail:"", queuedAt:now(), endpoint:$("endpointIn").value.trim() };
+    state.outbox.push(entry);
+    state.lastParcel = built.parcel;
+    renderOutbox();
+    $("publishOut").innerHTML = '<span class="ok">Queued:</span> ' + esc(built.parcel.kind) + ' ' + esc(built.parcel.id) + ' — send it, or unload it as a file for any seat.';
+    setComp("comp-export", "done", "Parcel queued");
+    log("SEND queue", built.parcel.kind + " " + built.parcel.id);
+  });
+  function sendOne(entry){
+    if(!entry) return Promise.resolve();
+    var endpoint = $("endpointIn").value.trim();
+    if(!endpoint){ $("publishOut").innerHTML = '<span class="warn">Set the ASSM-RSYNC endpoint first.</span>'; return Promise.resolve(); }
+    entry.endpoint = endpoint; entry.status = "sending"; entry.result = ""; renderOutbox();
+    var headers = { "Content-Type":"application/json" };
+    var token = $("tokenIn").value.trim();
+    if(token) headers["Authorization"] = "Bearer " + token;
+    return fetchTimeout(endpoint, { method:"POST", headers:headers, body:JSON.stringify(entry.parcel) }, 15000)
+      .then(function(res){
+        return res.text().then(function(body){
+          entry.status = res.ok ? "sent" : "failed";
+          entry.result = "HTTP " + res.status;
+          entry.detail = body ? body.slice(0,160) : "";
+          renderOutbox();
+          $("publishOut").innerHTML = res.ok
+            ? '<span class="ok">Sent — endpoint answered HTTP ' + res.status + '.</span> ' + esc(entry.detail)
+            : '<span class="bad">Endpoint answered HTTP ' + res.status + ' — parcel kept in outbox as FAILED.</span> ' + esc(entry.detail);
+          setComp("comp-write", res.ok ? "done" : "down", res.ok ? "HTTP " + res.status : "HTTP " + res.status);
+          setComp("comp-endpoint", "done", "Answered " + res.status);
+          log("SEND post", entry.parcel.id + " → " + endpoint + " · HTTP " + res.status);
+        });
+      })
+      .catch(function(err){
+        entry.status = "failed"; entry.result = "DOWN"; entry.detail = err.message;
+        renderOutbox();
+        $("publishOut").innerHTML = '<span class="bad">Endpoint DOWN / unreachable (' + esc(err.message) + ') — parcel stays in the outbox, nothing was sent.</span>';
+        setComp("comp-endpoint", "down", "DOWN");
+        setComp("comp-write", "owed", "Kept in outbox");
+        log("SEND post failed", entry.parcel.id + " → " + endpoint + " · " + err.message);
+      });
+  }
+  $("sendOutbox").addEventListener("click", function(){
+    var pending = state.outbox.filter(function(o){ return o.status !== "sent"; });
+    if(!pending.length){ $("publishOut").innerHTML = '<span class="warn">Nothing queued to send — compose a parcel first.</span>'; return; }
+    pending.reduce(function(p, o){ return p.then(function(){ return sendOne(o); }); }, Promise.resolve());
+  });
+  $("clearOutbox").addEventListener("click", function(){
+    state.outbox = []; renderOutbox();
+    $("publishOut").textContent = "Outbox cleared.";
+    log("SEND outbox cleared", "");
+  });
+  $("presetAssm").addEventListener("click", function(){ $("endpointIn").value = "https://assm.rizal.pw"; log("SEND endpoint preset", "https://assm.rizal.pw"); });
+  $("presetLan").addEventListener("click", function(){ $("endpointIn").value = "http://127.0.0.1:8752"; log("SEND endpoint preset", "http://127.0.0.1:8752"); });
+  $("endpointIn").addEventListener("input", function(){ setComp("comp-endpoint", "owed", "Not checked"); });
+  $("tokenIn").addEventListener("input", function(){ setComp("comp-token", $("tokenIn").value.trim() ? "done" : "owed", $("tokenIn").value.trim() ? "In tab only" : "Not entered"); });
+  $("healthCheck").addEventListener("click", function(){
+    var endpoint = $("endpointIn").value.trim();
+    if(!endpoint){ $("publishOut").innerHTML = '<span class="warn">Set the endpoint first.</span>'; return; }
+    $("endpointPill").className = "pill owed"; $("endpointPill").textContent = "Checking…";
+    fetchTimeout(endpoint, { method:"GET", cache:"no-store" }, 12000).then(function(res){
+      $("endpointPill").className = res.ok ? "pill done" : "pill owed";
+      $("endpointPill").textContent = (res.ok ? "LIVE" : "ANSWERED") + " · HTTP " + res.status;
+      setComp("comp-endpoint", res.ok ? "done" : "owed", "HTTP " + res.status);
+      $("publishOut").innerHTML = "Endpoint answered HTTP " + res.status + " — the lane is reachable from this tab.";
+      log("SEND health", endpoint + " · HTTP " + res.status);
+    }).catch(function(err){
+      $("endpointPill").className = "pill down"; $("endpointPill").textContent = "DOWN";
+      setComp("comp-endpoint", "down", "DOWN");
+      $("publishOut").innerHTML = '<span class="bad">Endpoint DOWN / unreachable from this tab (' + esc(err.message) + ').</span> Parcels queue in the outbox and unload as files until the lane answers.';
+      log("SEND health DOWN", endpoint + " · " + err.message);
+    });
+  });
+
+  /* ---------- UNLOAD ---------- */
+  function stateExport(){
+    return { kind:"krog-console-state.v1", exportedAt:now(), root:ROOT,
+      sources: SOURCES.map(function(s){ var r = state.sources[s.id]; return { name:s.name, url:s.url, live:!!(r && r.live), status:r ? r.status : null, sha256:r ? r.sha : null, size:r ? r.size : null, at:r ? r.at : null, detail:r ? r.detail : null }; }),
+      item: state.item ? { name:state.item.name, size:state.item.bytes.length, sha256:state.item.sha, origin:state.item.origin, base64: state.item.bytes.length <= 2097152 ? b64(state.item.bytes) : null } : null,
+      publicKeyJwk: state.pubJwk, signature: state.signature,
+      outbox: state.outbox.map(function(o){ return { status:o.status, result:o.result, endpoint:o.endpoint, queuedAt:o.queuedAt, parcel:o.parcel }; }),
+      audit: state.audit };
+  }
+  $("downloadParcel").addEventListener("click", function(){
+    if(!state.lastParcel){ $("unloadOut").innerHTML = '<span class="warn">No parcel composed yet — queue one in SEND.</span>'; return; }
+    download(state.lastParcel.id + ".json", JSON.stringify(state.lastParcel, null, 2));
+    $("unloadOut").innerHTML = '<span class="ok">Parcel unloaded:</span> ' + esc(state.lastParcel.id) + '.json';
+    log("UNLOAD parcel", state.lastParcel.id);
+  });
+  $("copyParcel").addEventListener("click", function(){
+    if(!state.lastParcel){ $("unloadOut").innerHTML = '<span class="warn">No parcel composed yet — queue one in SEND.</span>'; return; }
+    copyText(JSON.stringify(state.lastParcel, null, 2), "Parcel copied: " + state.lastParcel.id, $("unloadOut"));
+    log("UNLOAD parcel copy", state.lastParcel.id);
+  });
+  $("downloadProof").addEventListener("click", function(){
+    var lines = ["KROG CONSOLE PROOF RECORD", "exported " + now(), "root " + ROOT, ""];
+    SOURCES.forEach(function(s){ var r = state.sources[s.id]; lines.push(s.name + " " + s.url); lines.push("  " + (r ? (r.live ? "LIVE HTTP " + r.status : "DOWN") + " · sha256 " + (r.sha || "—") + " · " + r.size + " B · " + r.at + "\n  " + r.detail : "not polled")); });
+    lines.push("", "ITEM " + (state.item ? state.item.name + " · sha256 " + state.item.sha + " · " + state.item.bytes.length + " B" : "none loaded"));
+    lines.push("SIGNATURE " + (state.signature || "none"));
+    lines.push("", "OUTBOX");
+    state.outbox.forEach(function(o){ lines.push("  " + o.parcel.kind + " " + o.parcel.id + " · " + o.status.toUpperCase() + (o.result ? " " + o.result : "") + " · " + o.endpoint); });
+    lines.push("", "AUDIT");
+    state.audit.forEach(function(e){ lines.push("  " + e.t + " " + e.action + (e.detail ? " — " + e.detail : "")); });
+    download("krog-proof-" + Date.now().toString(36) + ".txt", lines.join("\n"), "text/plain");
+    $("unloadOut").innerHTML = '<span class="ok">Proof record unloaded.</span>';
+    log("UNLOAD proof", lines.length + " lines");
+  });
+  $("downloadState").addEventListener("click", function(){
+    download("krog-console-state-" + Date.now().toString(36) + ".json", JSON.stringify(stateExport(), null, 2));
+    $("unloadOut").innerHTML = '<span class="ok">Page state unloaded as JSON.</span>';
+    log("UNLOAD state", "");
+  });
+  $("copyHashes").addEventListener("click", function(){
+    var lines = SOURCES.map(function(s){ var r = state.sources[s.id]; return s.name + " sha256 " + (r && r.sha ? r.sha : "(not polled)"); });
+    if(state.item) lines.push("Item " + state.item.name + " sha256 " + state.item.sha);
+    copyText(lines.join("\n"), "Hashes copied.\n" + lines.join("\n"), $("unloadOut"));
+    log("UNLOAD hashes copy", "");
+  });
+  $("clearState").addEventListener("click", function(){
+    state.item = null; state.signature = null; state.sources = {}; state.feedEntries = []; state.lastParcel = null;
+    $("itemText").value = ""; $("sigIn").value = ""; $("expectedHash").value = "";
+    $("entrySelect").innerHTML = '<option value="">Poll RECEIVE first — entries land here</option>';
+    $("itemOut").textContent = "No item loaded.";
+    $("receiveOut").textContent = "Loaded state cleared. Poll to receive again.";
+    renderSources();
+    setComp("comp-export", "owed", "No item yet");
+    setComp("comp-readback", "owed", "Not run yet");
+    $("unloadOut").innerHTML = '<span class="ok">Loaded state cleared</span> — item, sources, and signature unloaded. Outbox and audit kept; clear those separately.';
+    log("UNLOAD clear state", "");
+  });
+  $("downloadAudit").addEventListener("click", function(){
+    download("krog-audit-" + Date.now().toString(36) + ".json", JSON.stringify(state.audit, null, 2));
+    log("UNLOAD audit", state.audit.length + " entries");
+  });
+  $("copyAudit").addEventListener("click", function(){
+    copyText(state.audit.map(function(e){ return e.t + " " + e.action + (e.detail ? " — " + e.detail : ""); }).join("\n"), "Audit log copied.", $("unloadOut"));
+  });
+  $("clearAudit").addEventListener("click", function(){ state.audit = []; renderAudit(); log("UNLOAD audit cleared", ""); });
+
+  renderSources();
+  renderOutbox();
+  log("CONSOLE ready", "send · receive · load · unload armed");
 })();
 </script>
 </body>
