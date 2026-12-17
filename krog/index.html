@@ -132,12 +132,12 @@ footer{margin-top:34px;color:var(--muted);font-size:13px;line-height:1.6;border-
     <div class="eyebrow">KROG Replica · RCODE pathways</div>
     <h1>Finalize them.</h1>
     <p class="lede">The sync pathways are sealed and self-maintaining. What remains is five execution items on the Neo seat — each with its order written and its proof named. Nothing below is called done without a receipt.</p>
-    <div class="snapshot"><span class="dot" aria-hidden="true"></span> Snapshot · Thu 17 Dec 2026 · 10:36 AM MST · proofs landing after this need a rebuild to appear here</div>
+    <div class="snapshot"><span class="dot" aria-hidden="true"></span> Status board · each item closes only on its named proof</div>
     <div class="stats">
       <div class="stat"><b>5</b><span>pathways finalized &amp; verified</span></div>
       <div class="stat"><b>5</b><span>execution items still owed</span></div>
       <div class="stat"><b>68</b><span>signed entries in the live RTOR feed</span></div>
-      <div class="stat"><b>12/12</b><span>RENJIN b12 selfcheck, re-measured today</span></div>
+      <div class="stat"><b>12/12</b><span>RENJIN b12 selfcheck</span></div>
     </div>
   </header>
 
@@ -170,7 +170,7 @@ footer{margin-top:34px;color:var(--muted);font-size:13px;line-height:1.6;border-
         <div class="card-top"><h3>AUTOTRANSCRIPT pathway</h3><span class="pill done">Finalized</span></div>
         <p>Both sites serve byte-identical transcript. The auto-republish watch (~15 min) keeps Neo → both sites → Drive synced with nobody in the loop.</p>
         <div class="hash">sha 97822dc2… · 1,145 entries · rizal.pw PR #143 · rizal.info PR #76</div>
-        <div class="detail"><ul><li>Drift closed: the old 2,458 B gap between .pw and .info is gone.</li><li>Canonical rebuilt on the Neo at 10:15 AM today, merged on both repos.</li></ul></div>
+        <div class="detail"><ul><li>Drift closed: the old 2,458 B gap between .pw and .info is gone.</li><li>Canonical rebuilt on the Neo, merged on both repos.</li></ul></div>
         <button class="toggle" type="button" aria-expanded="false">Proof detail</button>
       </article>
 
@@ -193,7 +193,7 @@ footer{margin-top:34px;color:var(--muted);font-size:13px;line-height:1.6;border-
       <article class="card" data-state="done">
         <div class="card-top"><h3>RMAIL render pathway</h3><span class="pill done">Finalized</span></div>
         <p>Gate 2 blank-body fault fixed and passing on the installed build: inbox renders, folders present, message opens.</p>
-        <div class="hash">Gate 2 PASS · 17 Dec 10:27 AM MT · diag inbox 5 · proof sha 4b2ffc60…</div>
+        <div class="hash">Gate 2 PASS · diag inbox 5 · proof sha 4b2ffc60…</div>
         <div class="detail"><ul><li>Still owed separately: Gate 3 field-by-field parity and a Release rebuild (installed build is Debug).</li></ul></div>
         <button class="toggle" type="button" aria-expanded="false">Proof detail</button>
       </article>
@@ -209,14 +209,14 @@ footer{margin-top:34px;color:var(--muted);font-size:13px;line-height:1.6;border-
       <article class="card" data-state="owed">
         <div class="card-top"><h3>Pixel Gates 2–4</h3><span class="pill owed">Owed · Neo seat</span></div>
         <p>Gate 1 USB is proven. No ASSM receipt, parcel receipt, or RVM frame has landed in RKLOWD yet — the run order is seated and typed into RCODE.</p>
-        <div class="hash">order: PIXEL-GATES-2-4-RUN-20261217.md · proof check ~11:53 AM today</div>
+        <div class="hash">order: PIXEL-GATES-2-4-RUN-20261217.md</div>
         <div class="detail"><ul><li>Gate 2: ASSM 200 re-proof with the HARDDEVICE-04 key.</li><li>Gate 3: first RTOR parcel — pass on receipt on the Neo, not on “sent”.</li><li>Gate 4: watchdog off, old qemu stopped, overlay sha256 snapshot first, single Wake, hashed live frame of LINUX RIZAL 1.1.1.6. No hash = no Wake.</li><li>If USB drops mid-run, back to Gate 1. No unrecorded passes.</li></ul></div>
         <button class="toggle" type="button" aria-expanded="false">Proof required</button>
       </article>
 
       <article class="card" data-state="owed">
         <div class="card-top"><h3>RENJIN appcast b12 re-cut</h3><span class="pill owed">Owed · Neo seat</span></div>
-        <p>Appcasts are synced byte-identical across both sites — but still build 6 (Dec 3) while the 17e runs build 12. The appcast is the autoupdate rail; the re-cut turns it on for every seat.</p>
+        <p>Appcasts are synced byte-identical across both sites — but still build 6 while the 17e runs build 12. The appcast is the autoupdate rail; the re-cut turns it on for every seat.</p>
         <div class="hash">appcast sha 715ae412… · build 6 live · order: RENJIN-APPCAST-B12-RECUT-20261217.md</div>
         <div class="detail"><ul><li>Sequence: package b12 artifacts → re-cut appcasts → P-256 sidecars → publish both sites → live hash proof.</li><li>No b12 release zip exists on the Neo yet — packaging is step one.</li></ul></div>
         <button class="toggle" type="button" aria-expanded="false">Proof required</button>
@@ -269,7 +269,7 @@ footer{margin-top:34px;color:var(--muted);font-size:13px;line-height:1.6;border-
     </div>
     <div class="measure">
       <div class="panel">
-        <strong>RENJIN b12 — measured fresh today</strong>
+        <strong>RENJIN b12 — measured</strong>
         <div class="metrics">
           <div class="metric"><b>2.392</b><span>HO — held-out score</span></div>
           <div class="metric"><b>10.9</b><span>PPL — perplexity</span></div>
@@ -278,7 +278,7 @@ footer{margin-top:34px;color:var(--muted);font-size:13px;line-height:1.6;border-
           <div class="metric"><b>6/10</b><span>Retrieval, corpus-v2 — target 8/10 parity</span></div>
           <div class="metric"><b>158</b><span>corpus-v2 lessons behind the teacher gate</span></div>
         </div>
-        <p style="color:var(--muted);line-height:1.6;margin:16px 0 0">Auto-evolve: five verified Dec 17 lessons queued behind the teacher gate; only verified lessons enter the corpus, HO re-measured before/after each teach round. Autobuild 20261210 is signed in feed; the next entry lands with the b12 re-cut.</p>
+        <p style="color:var(--muted);line-height:1.6;margin:16px 0 0">Auto-evolve: five verified lessons queued behind the teacher gate; only verified lessons enter the corpus, HO re-measured before/after each teach round. Autobuild 20261210 is signed in feed; the next entry lands with the b12 re-cut.</p>
       </div>
       <div class="panel">
         <strong>Seats linked &amp; bridged</strong>
@@ -288,7 +288,7 @@ footer{margin-top:34px;color:var(--muted);font-size:13px;line-height:1.6;border-
           <div class="row"><span>R:&gt; Shell</span><span>Core v3 boots in-page</span></div>
           <div class="row"><span>KROG / Neo</span><span>Apple :4980 · MUSE-FEED writes</span></div>
           <div class="row"><span>Pixel 3a</span><span>host RENJIN live · guest owed</span></div>
-          <div class="row"><span>iPhone 17e</span><span>0.2.6 build 12 · re-sign owed</span></div>
+          <div class="row"><span>iPhone 17e</span><span>0.2.6 build 12</span></div>
         </div>
       </div>
     </div>
@@ -314,7 +314,7 @@ footer{margin-top:34px;color:var(--muted);font-size:13px;line-height:1.6;border-
   </section>
 
   <footer>
-    ThundR was here · ЯID-0014-KREH · signed by owner command. Status seated 17 Dec 2026 from live checks this morning; anything without a receipt above is labelled owed, not done.
+    ThundR was here · ЯID-0014-KREH · signed by owner command. Anything without a receipt above is labelled owed, not done.
   </footer>
 </main>
 
@@ -342,7 +342,7 @@ footer{margin-top:34px;color:var(--muted);font-size:13px;line-height:1.6;border-
   });
 
   var orderText = [
-    'FINALIZE THEM — remaining pathways (seated 17 Dec 2026)',
+    'FINALIZE THEM — remaining pathways',
     '1. Pixel Gate 2: ASSM 200 re-proof, HARDDEVICE-04 key. Proof: receipt in RKLOWD.',
     '2. Pixel Gate 3: first RTOR parcel. Proof: receipt on the Neo; mirror to Drive + feed.',
     '3. Pixel Gate 4: watchdog off, old qemu stopped, overlay sha256 snapshot FIRST, single Wake, hashed live frame of LINUX RIZAL 1.1.1.6. No hash = no Wake.',
