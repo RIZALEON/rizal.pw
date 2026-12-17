@@ -1,21 +1,21 @@
 {
   "schema": "rzl.rtor.ghost-serve.v2",
   "prefix": "/rtor/ghost-serve/",
-  "cid": "QmWJF2iLL7NAtMEEquhqmMUTvVLZqGt89prHNmKhz6iADo",
+  "cid": "QmdMKN8tyRrjoC8QyxBrbS7fBCnP4vzuYzoKgHwY3jS8fu",
   "cid_verified": true,
-  "pinned_locally": true,
-  "zip_sha256": "b43fe65f92b064fdb78896dfa2ad21d264c58023bda3bad8224655ec08648acc",
-  "zip_bytes": 18235898,
+  "pinned_locally": false,
+  "zip_sha256": "PLACEHOLDER-PENDING-REGENERATION (was b43fe65f92b064fdb78896dfa2ad21d264c58023bda3bad8224655ec08648acc; original zip recipe not in repo)",
+  "zip_bytes": null,
   "zip_signature_verified": null,
   "ghostchain_height": 6,
   "ghostchain_tip": "c33ba7aeeba0abe326e834d96fa2d67fd25b7ea3dfe5aae195df0a7370a90d70",
   "signed": false,
   "label": "SIGNED (decider authority, Rizal) \u2014 authorization label, not a cryptographic signature",
   "headers_all": {
-    "X-RTOR-CID": "QmWJF2iLL7NAtMEEquhqmMUTvVLZqGt89prHNmKhz6iADo",
+    "X-RTOR-CID": "QmdMKN8tyRrjoC8QyxBrbS7fBCnP4vzuYzoKgHwY3jS8fu",
     "X-RTOR-GhostChain": "height=6 tip=c33ba7ae"
   },
-  "file_count": 271,
+  "file_count": 273,
   "files": [
     {
       "path": "ALL-APPCASTS.json",
@@ -1111,48 +1111,62 @@
     },
     {
       "path": "renjin/0.2.6/DERIVE-WEB-PACK.py",
-      "bytes": 5508,
-      "sha256": "cb70410ff8694316f6937da898b64212d322ca130a725f4dd4fffd0a2c6f1f1e",
+      "bytes": 6463,
+      "sha256": "89626b4bfa3625b954ba130dcafc1a3600766d42f93076d92589caabff477636",
       "content_type": "text/plain; charset=utf-8",
       "cache_control": "public, max-age=300"
     },
     {
       "path": "renjin/0.2.6/RZL-ENGINE-0.2.6-RSHELL-web.rzl",
-      "bytes": 655441,
-      "sha256": "cf8304617498efbd0cb7af3bae70d32b8d1731ed6bb315bb25f6c44f357dcd0d",
+      "bytes": 655527,
+      "sha256": "f0b7c60bc233532092a1caa7e9312c0007144399c9eb58a62eea38478b944014",
       "content_type": "text/plain; charset=utf-8",
       "cache_control": "public, max-age=300"
     },
     {
       "path": "renjin/0.2.6/SHA256SUMS",
-      "bytes": 588,
-      "sha256": "d71fea251613e1c01179df58b9849a7f0dc785d91b7dbd4536cc904968b39efa",
+      "bytes": 668,
+      "sha256": "0cbce9304d3ef748f97e8f48f0474b3e9979031f10c4c1d365712a5fb0201f41",
       "content_type": "application/octet-stream",
       "cache_control": "public, max-age=300"
     },
     {
       "path": "renjin/0.2.6/index.html",
-      "bytes": 4625,
-      "sha256": "a9a4cdeaa816f0e424b7584dcbc8eb6d5be88e39de31245e6e7707ea2f39b90d",
+      "bytes": 4633,
+      "sha256": "957fd423e3391af7202e1a05e36010f1e8b2fb248fca18cdc6552df87c94137a",
       "content_type": "text/html; charset=utf-8",
       "cache_control": "no-cache"
     },
     {
       "path": "renjin/0.2.6/release.json",
-      "bytes": 1100,
-      "sha256": "d9b207119873fcd859f2231f560e584242af877602eeb0f01a21faa5ef8228af",
+      "bytes": 1099,
+      "sha256": "e7772be13aed991fdbcd1920aa029fff0b29e782c4342fd7f6c65f8c56409334",
       "content_type": "application/json; charset=utf-8",
       "cache_control": "public, max-age=300"
     },
     {
       "path": "renjin/0.2.6/run.html",
-      "bytes": 4782,
-      "sha256": "c427617010e0bfc9c8c06e7501a72307680dde68cd558a4fad7fe214e0112958",
+      "bytes": 4832,
+      "sha256": "7402ae25a4eb27fd923a53688eb3bff0fc2dae117dc2439b839227f89c86b7fc",
       "content_type": "text/html; charset=utf-8",
       "cache_control": "no-cache"
     },
     {
-      "path": "renjin/0.2.6/rzl-tx-0.1.0-live-826924af.rzlw",
+      "path": "renjin/0.2.6/README.md",
+      "bytes": 1486,
+      "sha256": "695554ee65cae35ec43c135057adb3484be979762ff11575c8e06b810a4c3637",
+      "content_type": "text/markdown; charset=utf-8",
+      "cache_control": "public, max-age=300"
+    },
+    {
+      "path": "renjin/0.2.6/RENAME-PACK.py",
+      "bytes": 3258,
+      "sha256": "b6dc0d0ce953c284454b260d3f642dd6025714500122d676013c80757dacd601",
+      "content_type": "text/plain; charset=utf-8",
+      "cache_control": "public, max-age=300"
+    },
+    {
+      "path": "renjin/0.2.6/rzl-tx-0.1.0-live-826924af.rzl",
       "bytes": 35744,
       "sha256": "826924afcd20515ecac10abac6a9a214e7a9d11136075f4e70625ddb783c51b1",
       "content_type": "application/octet-stream",
@@ -1181,8 +1195,8 @@
     },
     {
       "path": "renjin/RZL-ENGINE-0.2.6-RSHELL-web.rzl",
-      "bytes": 655441,
-      "sha256": "cf8304617498efbd0cb7af3bae70d32b8d1731ed6bb315bb25f6c44f357dcd0d",
+      "bytes": 655527,
+      "sha256": "f0b7c60bc233532092a1caa7e9312c0007144399c9eb58a62eea38478b944014",
       "content_type": "text/plain; charset=utf-8",
       "cache_control": "public, max-age=300"
     },
@@ -1272,20 +1286,20 @@
     },
     {
       "path": "renjin/release.json",
-      "bytes": 1100,
-      "sha256": "d9b207119873fcd859f2231f560e584242af877602eeb0f01a21faa5ef8228af",
+      "bytes": 1099,
+      "sha256": "e7772be13aed991fdbcd1920aa029fff0b29e782c4342fd7f6c65f8c56409334",
       "content_type": "application/json; charset=utf-8",
       "cache_control": "public, max-age=300"
     },
     {
       "path": "renjin/run.html",
-      "bytes": 4776,
-      "sha256": "3a52cd2ad5498411a84e1ba5d07ccdded39e2631fdae8287bd41e2a0be23c037",
+      "bytes": 4826,
+      "sha256": "d5042c882d67ab7f193c5f7759161e03d60b032ed179b7a8ae2043353a32a788",
       "content_type": "text/html; charset=utf-8",
       "cache_control": "no-cache"
     },
     {
-      "path": "renjin/rzl-tx-0.1.0-live-826924af.rzlw",
+      "path": "renjin/rzl-tx-0.1.0-live-826924af.rzl",
       "bytes": 35744,
       "sha256": "826924afcd20515ecac10abac6a9a214e7a9d11136075f4e70625ddb783c51b1",
       "content_type": "application/octet-stream",

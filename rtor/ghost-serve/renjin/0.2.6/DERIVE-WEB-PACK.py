@@ -10,6 +10,8 @@ UNSIGNED derivative that differs only by the text edits below (every edit is ass
      the Apple team id in help text is dropped.
   3. Browser boot: RFEEDS and RAUTO stay off, no feed adapter (offline, online hooks off).
   4. RIZAL Mono is the default font (same-origin /rfont.css).
+  5. Weights section renamed to the .rzl extension (owner rule: .RZL only);
+     weights bytes unchanged, section sha256 stays 4a371ef3...
 Everything else (engine, weights section, corpus, ring, tests) is byte-identical.
 """
 import sys, re, json, struct, hashlib
@@ -65,9 +67,25 @@ sub(W, "{ onProgress: function (e) { status(e.pct + '% ' + e.stage + ': ' + e.te
 rsub(W, r'"RZL Prompt", ui-monospace', '"RZL Prompt", "RIZAL Mono", ui-monospace', minimum=4)
 sub(W, '<link rel="icon" href="data:," />', '<link rel="icon" href="data:," />\n    <link rel="stylesheet" href="/rfont.css" />')
 
+# 5. weights section rename: .rzl only (owner rule); weights bytes unchanged
+EXT_OLD = 'rzl' + 'w'  # pre-rename weights extension; named once, here
+OLDW = 'model/rzl-tx-0.1.0.' + EXT_OLD; NEWW = 'model/rzl-tx-0.1.0.rzl'
+sub('grow/rgrow.js', OLDW, NEWW, 2)
+sub('rbuild/rbuild.js', "name: '" + OLDW + "'", "name: '" + NEWW + "'", 1)
+sub('rbuild/rbuild.js', "if (/\\." + EXT_OLD + "$/.test(rel)) return 'weights';",
+    r"if (/^model\/.*\.rzl$/.test(rel)) return 'weights';", 1)
+sub('ros/ros-base.js', OLDW, NEWW, 4)
+sub(W, 'rzl-tx-0.1.0.' + EXT_OLD + ' · 4a371ef3', 'rzl-tx-0.1.0.rzl · 4a371ef3', 1)
+sub('doc/RZL-ENGINE-0.2.3.rzl', 'loaded ' + EXT_OLD, 'loaded rzl weights', 1)
+secs[NEWW] = secs.pop(OLDW)
+for s in man['sections']:
+    if s['name'] == OLDW:
+        s['name'] = NEWW
+
 # hard checks: nothing sensitive left in any section
 for n, d in secs.items():
     t = d.decode('utf8', 'ignore')
+    assert EXT_OLD not in t, n
     assert not re.search(r'\b127\.\d+\.\d+\.\d+\b', t), n
     assert not re.search(r'(?<![\w.\-])localhost\b', t), n
     assert not re.search(r'team [A-Z0-9]{10}\b', t), n
