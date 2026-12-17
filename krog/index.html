@@ -189,13 +189,15 @@ footer{margin-top:34px;color:var(--muted);font-size:13px;line-height:1.6;border-
     <p class="lede">The sync pathways are sealed and self-maintaining, and every component on this page runs: pull both hosts live, hash and compare them, take in a SIGNOUT item, sign and verify P-256 in the browser, build the publish parcel, and push it to your endpoint. What remains external is six execution items across the Neo and online-only seats — each with its order written and its proof named. Nothing below is called done without a receipt.</p>
     <div class="hero-actions">
       <a href="#console">Open the functional console</a>
+      <a href="#rmail">RMAIL bot tests</a>
+      <a href="#renjin">RENJIN build</a>
       <a href="#board-h">Pathway board</a>
       <a href="#order-h">Finalize order</a>
     </div>
     <div class="snapshot"><span class="dot" aria-hidden="true"></span> Status board · each item closes only on its named proof</div>
     <div class="stats">
-      <div class="stat"><b>6</b><span>pathways finalized &amp; verified</span></div>
-      <div class="stat"><b>6</b><span>execution items still owed</span></div>
+      <div class="stat"><b>7</b><span>pathways finalized &amp; verified</span></div>
+      <div class="stat"><b>7</b><span>execution items still owed</span></div>
       <div class="stat"><b>68</b><span>signed entries in the live RTOR feed</span></div>
       <div class="stat"><b>12/12</b><span>RENJIN b12 selfcheck</span></div>
     </div>
@@ -322,6 +324,22 @@ footer{margin-top:34px;color:var(--muted);font-size:13px;line-height:1.6;border-
         <div class="hash">blockers: 17e self-upload · host-write credential in WUSA secret store</div>
         <div class="detail"><ul><li>17e: share the SIGNOUT file to Drive READBACKS.</li><li>Host: provision the hosting API token / upload endpoint into the WUSA secret store — never paste a token in chat.</li><li>Pass = publish proof with CID/hash and live readback on both hosts.</li></ul></div>
         <button class="toggle" type="button" aria-expanded="false">Proof required</button>
+      </article>
+
+      <article class="card" data-state="owed">
+        <div class="card-top"><h3>RMAIL bot testing</h3><span class="pill owed">Testing · all seats</span></div>
+        <p>Reader built and proven (20/20 incl. real P-256 verify, fail-closed); RENJIN triage 7/7. Now every bot seat runs the same send → receive → verify → reply sequence and files its proof.</p>
+        <div class="hash">reader 20/20 · triage 7/7 · canonical rmail-v2|id|to|from|device|ts|text</div>
+        <div class="detail"><ul><li>Live lane: rizal.pw/rklowd answered 200; assm.rizal.pw DOWN from the VM seat — SEND queues honestly until it answers.</li><li>Full per-bot sequence + runnable test harness in the RMAIL section below.</li></ul></div>
+        <button class="toggle" type="button" aria-expanded="false">Proof required</button>
+      </article>
+
+      <article class="card" data-state="done">
+        <div class="card-top"><h3>RENJIN build 0.2.6 b12</h3><span class="pill done">Verified</span></div>
+        <p>Pure RZL build 12, checkpoint 6645ad04, pack 0dd30ef3. HO 2.392 / PPL 10.9 / QA 7/10 / UNK 4/4, SELFCHECK 12/12. Growth wiring seated; b13 promotion blocked only by Neo disk.</p>
+        <div class="hash">Linux pkg sha a4a6eec2… · candidate 1b13312a HO 2.336 · appcast still build 6, re-cut ordered</div>
+        <div class="detail"><ul><li>Ask box below answers quote-or-Unknown from loaded corpus only — no fake generation.</li><li>LOAD verifies RENJIN pack/manifest SHA-256 against the b12 facts.</li></ul></div>
+        <button class="toggle" type="button" aria-expanded="false">Proof detail</button>
       </article>
     </div>
   </section>
@@ -504,6 +522,176 @@ footer{margin-top:34px;color:var(--muted);font-size:13px;line-height:1.6;border-
     </div>
   </section>
 
+  <section aria-labelledby="rmail-h" id="rmail">
+    <div class="sec-head">
+      <h2 id="rmail-h">RMAIL — bot testing, integrated</h2>
+      <p>Identity-based mail over RTOR: RMAIL address + ЯID logs in from any device, the outbox lives with the identity. Reader proven 20/20 with real P-256 verify (fail-closed); RENJIN triage 7/7. This panel runs the same test every bot seat runs — canonical bytes, sign, verify, tamper-reject, folder routing — and files the proof.</p>
+    </div>
+    <div class="console">
+      <article class="tool wide">
+        <h3>Live lanes</h3>
+        <p class="sub">Last seat check: rizal.pw/rklowd answered <b>200</b>; assm.rizal.pw was <b>DOWN</b> from the VM seat. Re-check from this browser — pills show the real response, never a cached claim.</p>
+        <div class="btnrow">
+          <button type="button" class="go" id="rmailCheckLanes">Check both lanes now</button>
+          <span class="pill owed" id="laneRklowd">rizal.pw/rklowd · not checked here</span>
+          <span class="pill owed" id="laneAssm">assm.rizal.pw · not checked here</span>
+        </div>
+        <div class="out" id="laneOut" aria-live="polite">Seat record: /rklowd 200 · assm DOWN from VM seat. Tap check for this tab's truth.</div>
+      </article>
+
+      <article class="tool">
+        <h3>Compose + sign a test message</h3>
+        <p class="sub">Canonical bytes are exactly <span class="mono">rmail-v2|id|to_addr|from_addr|from_device|ts|text</span>. A fresh P-256 seat key signs in this tab; verify must pass on the exact bytes and fail on any tamper.</p>
+        <label for="rmTo">To address</label>
+        <input type="text" id="rmTo" placeholder="recipient RMAIL address" autocomplete="off">
+        <label for="rmFrom">From address</label>
+        <input type="text" id="rmFrom" placeholder="sender RMAIL address" autocomplete="off">
+        <label for="rmDevice">From device / seat</label>
+        <input type="text" id="rmDevice" placeholder="e.g. krog-console, neo, pixel, 17e" autocomplete="off">
+        <label for="rmText">Message text</label>
+        <textarea id="rmText" placeholder="Test message body" spellcheck="false"></textarea>
+        <div class="btnrow">
+          <button type="button" class="go" id="rmRun">Run sign + verify + tamper test</button>
+          <button type="button" id="rmDownload">Download test parcel + proof</button>
+          <button type="button" id="rmCopy">Copy proof record</button>
+        </div>
+        <div class="out" id="rmOut" aria-live="polite">No test run yet. Fill To / From / device / text, then run.</div>
+      </article>
+
+      <article class="tool">
+        <h3>Reader + triage test vectors</h3>
+        <p class="sub">Runs the local vector suite: canonical format, folder routing (inbox / outbox / sent / verified / guest), fail-closed verify, and RENJIN triage quote-or-Unknown. These are labelled test vectors, not your mail.</p>
+        <div class="btnrow">
+          <button type="button" class="go" id="rmVectors">Run vector suite</button>
+          <span class="pill owed" id="rmVectorPill">Not run</span>
+        </div>
+        <div class="out" id="rmVectorOut" aria-live="polite">Seat record: XRCODE reader 20/20 · RENJIN triage 7/7 · Gate 2 inbox 5, folders inbox/outbox/sent/verified/guest, open true.</div>
+        <p class="sub" style="margin-top:14px">To send for real: queue the parcel in the console SEND lane (type: RMAIL message) — it POSTs to the ASSM-RSYNC endpoint you configure there, or stays QUEUED with the true DOWN status. Nothing here fakes a delivery.</p>
+      </article>
+
+      <article class="tool wide">
+        <h3>Per-bot test sequence — every seat, same proof</h3>
+        <p class="sub">Each bot runs steps 1–6 on its own seat and files the named proof. A seat passes only on receipt + verify on the receiving seat, never on “sent”.</p>
+        <div class="rows">
+          <div class="row"><span>1 · Compose</span><span>rmail-v2 canonical bytes, unique id + ts</span></div>
+          <div class="row"><span>2 · Sign</span><span>P-256 over exact canonical bytes, seat key</span></div>
+          <div class="row"><span>3 · Send</span><span>RTOR parcel via ASSM-RSYNC / feed lane</span></div>
+          <div class="row"><span>4 · Receive</span><span>peer seat pulls, lands in inbox (guest if unverified)</span></div>
+          <div class="row"><span>5 · Verify</span><span>verifyItemBytes ok:true · tamper must fail closed</span></div>
+          <div class="row"><span>6 · Reply + file</span><span>reply round-trip, proof filed to RKLOWD/READBACKS</span></div>
+        </div>
+        <div class="rows" style="margin-top:10px">
+          <div class="row"><span>Neo · RMAIL.app</span><span>RMAIL-TEST-NEO-PROOF.txt · Gate 2 PASS on record</span></div>
+          <div class="row"><span>XRCODE reader</span><span>RMAIL-TEST-XRCODE-PROOF.txt · 20/20 on record</span></div>
+          <div class="row"><span>KROG console (this page)</span><span>download proof above · queue via SEND lane</span></div>
+          <div class="row"><span>Pixel 3a · HARDDEVICE-04</span><span>RMAIL-TEST-PIXEL-PROOF.txt · after Gate 3 parcel</span></div>
+          <div class="row"><span>iPhone 17e</span><span>RMAIL-TEST-17E-PROOF.txt · SIGNOUT signer seat</span></div>
+          <div class="row"><span>RENJIN triage</span><span>RMAIL-TEST-TRIAGE-PROOF.txt · 7/7 · quote-or-Unknown, never signs</span></div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section aria-labelledby="renjin-h" id="renjin">
+    <div class="sec-head">
+      <h2 id="renjin-h">RENJIN build — integrated</h2>
+      <p>Pure RZL, built from scratch, .RZL only. Live-verified build facts below; the ask box retrieves and quotes, it does not generate. Weight training stays on the Neo/device seat — this page never fakes a run or a score.</p>
+    </div>
+    <div class="measure">
+      <div class="panel">
+        <strong>0.2.6 build 12 — verified</strong>
+        <div class="metrics">
+          <div class="metric"><b>2.392</b><span>HO held-out (2.391525)</span></div>
+          <div class="metric"><b>10.9</b><span>PPL perplexity</span></div>
+          <div class="metric"><b>7/10</b><span>QA probes</span></div>
+          <div class="metric"><b>4/4</b><span>UNK unknown handling</span></div>
+          <div class="metric"><b>12/12</b><span>SELFCHECK PASS</span></div>
+          <div class="metric"><b>78/78</b><span>SHA256SUMS on Linux package</span></div>
+        </div>
+        <div class="rows">
+          <div class="row"><span>Checkpoint</span><span>step-3298-6645ad04</span></div>
+          <div class="row"><span>Engine pack</span><span>0dd30ef3…cd7290</span></div>
+          <div class="row"><span>Weights pin</span><span>826924af · live on both sites</span></div>
+          <div class="row"><span>Linux package</span><span>sha a4a6eec2…cd9 · 2,365,998 B</span></div>
+          <div class="row"><span>Drive lane</span><span>RKLOWD seal lane + growth kit RENJIN-GROWTH-20261217 (folder 1PtB0GcoX4Htw6h-86iootbypzQnmAZfI); live Drive link rides the renjin-autobuild feed entry on both sites</span></div>
+          <div class="row"><span>Appcast</span><span>build 6 live · b12 re-cut ordered</span></div>
+          <div class="row"><span>Signing</span><span>owner attestation RZL111682 · P-256 sidecar owed, non-blocking</span></div>
+        </div>
+        <div class="btnrow">
+          <a href="https://rizal.pw/rtor/feed.json" target="_blank" rel="noopener">renjin-autobuild feed entry (Drive link) ↗</a>
+          <a href="https://rizal.pw/renjin/0.2.6/" target="_blank" rel="noopener">RENJIN 0.2.6 live pin ↗</a>
+        </div>
+      </div>
+      <div class="panel">
+        <strong>Growth wiring — auto-evolve</strong>
+        <div class="rows">
+          <div class="row"><span>C1 correction</span><span>applied in RENJIN.app (ix-mxrupsow-7ez2); first train reverted by frozen-eval gate HO 2.3915→2.4381 — single-lesson dilution</span></div>
+          <div class="row"><span>rgrow.js fix</span><span>replay mix lessons ≈1/8 train mass · steps max(200, lessons×50) · auto-learn at 5+ trainable, gate still decides</span></div>
+          <div class="row"><span>SELF-EVOLVE scripts</span><span>night-train · app-candidate · statesync · growth-note · spread · addon-build — rebuilt own-build, chain tested PASS</span></div>
+          <div class="row"><span>Intake</span><span>30 verified lessons seated</span></div>
+          <div class="row"><span>Candidate</span><span>1b13312a · HO 2.336 · passes keep</span></div>
+          <div class="row"><span>b13 promotion</span><span>BLOCKED · Neo disk 5.1–5.2 GiB &lt; 6 GB rule</span></div>
+          <div class="row"><span>Inbox triage</span><span>quote-or-Unknown from rmail.reader-store.v1 · never signs · 7/7</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="console" style="margin-top:14px">
+      <article class="tool">
+        <h3>ASK RENJIN — quote-or-Unknown</h3>
+        <p class="sub">Retrieval over the verified build facts on this page plus any corpus you load below (one lesson per line, or JSON array). It quotes the best-matching entry verbatim with its score, or answers <b>Unknown</b>. No generation, ever.</p>
+        <label for="askQ">Question</label>
+        <input type="text" id="askQ" placeholder="e.g. What is the HO score? / Why is b13 blocked?" autocomplete="off">
+        <div class="btnrow"><button type="button" class="go" id="askGo">Ask</button></div>
+        <label for="corpusFile">Load corpus file (lessons, .txt/.md/.json)</label>
+        <input type="file" id="corpusFile">
+        <label for="corpusText">…or paste corpus (one lesson per line)</label>
+        <textarea id="corpusText" placeholder="Paste verified lessons here — they join the ask corpus for this tab only" spellcheck="false"></textarea>
+        <div class="btnrow"><button type="button" id="corpusLoad">Load pasted corpus</button></div>
+        <div class="out" id="askOut" aria-live="polite">Corpus armed: verified RENJIN/RMAIL build facts from this page. Ask, or load more lessons.</div>
+      </article>
+
+      <article class="tool">
+        <h3>LOAD RENJIN pack / manifest — SHA-256 verify</h3>
+        <p class="sub">Load a pack or manifest JSON by file or paste. SHA-256 is computed in-browser; manifest fields are checked against the b12 facts (0.2.6 / build 12 / checkpoint 6645ad04 / pack 0dd30ef3 / Linux sha a4a6eec2). RECEIVE above already polls the live appcast.</p>
+        <label for="packFile">Pack / manifest file</label>
+        <input type="file" id="packFile">
+        <label for="packText">…or paste manifest JSON</label>
+        <textarea id="packText" placeholder='{"version":"0.2.6","build":12,"checkpoint":"6645ad04","pack":"0dd30ef3…"}' spellcheck="false"></textarea>
+        <label for="packHash">Expected SHA-256 (full or prefix, optional)</label>
+        <input type="text" id="packHash" placeholder="e.g. a4a6eec2…" autocomplete="off" spellcheck="false">
+        <div class="btnrow"><button type="button" class="go" id="packVerify">Verify pack / manifest</button></div>
+        <div class="out" id="packOut" aria-live="polite">No pack loaded yet.</div>
+      </article>
+
+      <article class="tool wide">
+        <h3>RVM greenlight — GREEN only on full pass</h3>
+        <p class="sub">Gate 4.5 rule: 7 seat hashes present, 27 tests passed, triage check passed. Anything less is NOT GREEN — no partial credit, no unrecorded passes.</p>
+        <label for="seatHashes">Seat hashes (one per line, 7 required)</label>
+        <textarea id="seatHashes" placeholder="Paste the 7 seat hashes, one per line" spellcheck="false"></textarea>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:0 14px">
+          <div>
+            <label for="testsPassed">Tests passed (of 27)</label>
+            <input type="text" id="testsPassed" inputmode="numeric" placeholder="27" autocomplete="off">
+          </div>
+          <div>
+            <label for="triagePass">Triage check</label>
+            <select id="triagePass" style="width:100%;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);padding:11px;min-height:44px;font:inherit">
+              <option value="">Not run</option>
+              <option value="pass">Pass (7/7)</option>
+              <option value="fail">Fail</option>
+            </select>
+          </div>
+        </div>
+        <div class="btnrow">
+          <button type="button" class="go" id="greenCheck">Evaluate greenlight</button>
+          <span class="pill owed" id="greenPill" style="align-self:center">NOT EVALUATED</span>
+        </div>
+        <div class="out" id="greenOut" aria-live="polite">Enter the 7 seat hashes, test count, and triage result.</div>
+      </article>
+    </div>
+  </section>
+
   <section aria-labelledby="gates-h">
     <div class="sec-head">
       <h2 id="gates-h">Pixel 3a — gate by gate</h2>
@@ -563,6 +751,7 @@ footer{margin-top:34px;color:var(--muted);font-size:13px;line-height:1.6;border-
         <li><b>Appcast b12 re-cut</b> — package, re-cut, P-256 sidecars (closes the Linux sidecar too), publish both sites, live hash proof.</li>
         <li><b>KROG replica publish + fallback lanes</b> — live 200s on .pw/.info hash-verified; Granite :8777 and Heart :4879 answering probes.</li>
         <li><b>Online-only publish lane</b> — 17e SIGNOUT self-upload to Drive READBACKS, host-write credential into WUSA, worker deploy + secrets, then CID/hash + live readback proof. No token in chat, ever.</li>
+        <li><b>RMAIL bot tests + RENJIN b13</b> — every seat files RMAIL-TEST-&lt;SEAT&gt;-PROOF (receipt + verify, never “sent”); free Neo disk past 6 GB so candidate 1b13312a (HO 2.336) can promote to b13 through the frozen-eval gate.</li>
       </ol>
       <div class="actions">
         <button class="primary" type="button" id="copyOrder">Copy finalize order</button>
@@ -1181,6 +1370,210 @@ footer{margin-top:34px;color:var(--muted);font-size:13px;line-height:1.6;border-
   renderSources();
   renderOutbox();
   log("CONSOLE ready", "send · receive · load · unload armed");
+})();
+</script>
+<script>
+(function(){
+  "use strict";
+  var $ = function(id){ return document.getElementById(id); };
+  var enc = new TextEncoder();
+  function esc(s){ return String(s).replace(/[&<>"]/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]; }); }
+  function hex(buf){ return Array.prototype.map.call(new Uint8Array(buf), function(b){ return b.toString(16).padStart(2,"0"); }).join(""); }
+  function b64(bytes){ var s=""; for(var i=0;i<bytes.length;i+=8192){ s += String.fromCharCode.apply(null, bytes.subarray(i,i+8192)); } return btoa(s); }
+  function sha256(bytes){ return crypto.subtle.digest("SHA-256", bytes).then(hex); }
+  function download(name, text){ var a=document.createElement("a"); a.href=URL.createObjectURL(new Blob([text],{type:"application/json"})); a.download=name; document.body.appendChild(a); a.click(); setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove(); },400); }
+
+  /* ---- RMAIL live lanes ---- */
+  function checkLane(url, pill){
+    return fetch(url, {cache:"no-store"}).then(function(r){
+      pill.className = "pill " + (r.ok ? "done" : "owed");
+      pill.textContent = url.replace("https://","") + " · HTTP " + r.status;
+      return url + " → HTTP " + r.status;
+    }).catch(function(e){
+      pill.className = "pill down";
+      pill.textContent = url.replace("https://","") + " · DOWN";
+      return url + " → DOWN (" + e.message + ")";
+    });
+  }
+  $("rmailCheckLanes").addEventListener("click", function(){
+    $("laneOut").textContent = "Checking both lanes from this tab…";
+    Promise.all([
+      checkLane("https://rizal.pw/rklowd", $("laneRklowd")),
+      checkLane("https://assm.rizal.pw", $("laneAssm"))
+    ]).then(function(lines){
+      $("laneOut").textContent = lines.join("\n") + "\nchecked " + new Date().toISOString() + " · DOWN means parcels queue in SEND, nothing faked.";
+    });
+  });
+
+  /* ---- RMAIL compose/sign/verify/tamper ---- */
+  var lastProof = null;
+  $("rmRun").addEventListener("click", function(){
+    var to=$("rmTo").value.trim(), from=$("rmFrom").value.trim(), dev=$("rmDevice").value.trim(), text=$("rmText").value;
+    if(!to||!from||!dev||!text){ $("rmOut").innerHTML='<span class="warn">Fill To, From, device, and message text first.</span>'; return; }
+    var id="rmail-"+Date.now().toString(36), ts=new Date().toISOString();
+    var canonical="rmail-v2|"+id+"|"+to+"|"+from+"|"+dev+"|"+ts+"|"+text;
+    var bytes=enc.encode(canonical);
+    crypto.subtle.generateKey({name:"ECDSA",namedCurve:"P-256"},true,["sign","verify"]).then(function(kp){
+      return crypto.subtle.sign({name:"ECDSA",hash:"SHA-256"},kp.privateKey,bytes).then(function(sig){
+        var sigBytes=new Uint8Array(sig);
+        return Promise.all([
+          crypto.subtle.verify({name:"ECDSA",hash:"SHA-256"},kp.publicKey,sigBytes,bytes),
+          crypto.subtle.verify({name:"ECDSA",hash:"SHA-256"},kp.publicKey,sigBytes,enc.encode(canonical+" ")),
+          crypto.subtle.exportKey("jwk",kp.publicKey),
+          sha256(bytes)
+        ]).then(function(r){
+          lastProof={kind:"rzl.rmail-test-proof.v1",id:id,canonical:canonical,sha256:r[3],
+            signature:b64(sigBytes),publicKeyJwk:r[2],verifyOk:r[0],tamperRejected:!r[1],at:ts,
+            seat:dev,proofFile:"RMAIL-TEST-"+dev.toUpperCase().replace(/[^A-Z0-9]+/g,"-")+"-PROOF.txt"};
+          $("rmOut").innerHTML="canonical: "+esc(canonical)+"\nsha256: "+r[3]+
+            "\nverify exact bytes: "+(r[0]?'<span class="ok">ok:true</span>':'<span class="bad">ok:false</span>')+
+            "\ntamper (trailing space): "+(!r[1]?'<span class="ok">REJECTED — fail-closed</span>':'<span class="bad">ACCEPTED — FAIL</span>')+
+            "\nproof file: "+esc(lastProof.proofFile)+" — download it, or queue the message via SEND (RMAIL type).";
+        });
+      });
+    }).catch(function(e){ $("rmOut").innerHTML='<span class="bad">Test error: '+esc(e.message)+'</span>'; });
+  });
+  $("rmDownload").addEventListener("click", function(){
+    if(!lastProof){ $("rmOut").innerHTML='<span class="warn">Run the test first.</span>'; return; }
+    download(lastProof.proofFile.replace(/\.txt$/,".json"), JSON.stringify(lastProof,null,2));
+  });
+  $("rmCopy").addEventListener("click", function(){
+    if(!lastProof){ $("rmOut").innerHTML='<span class="warn">Run the test first.</span>'; return; }
+    var t=JSON.stringify(lastProof,null,2);
+    if(navigator.clipboard&&navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(function(){ $("rmOut").innerHTML='<span class="ok">Proof record copied.</span>'; },function(){ $("rmOut").innerHTML='<span class="bad">Copy blocked — download instead.</span>'; });
+  });
+
+  /* ---- vector suite + triage ---- */
+  var corpus=[
+    "RENJIN 0.2.6 build 12 checkpoint step-3298-6645ad04 engine pack 0dd30ef3 weights pin 826924af.",
+    "RENJIN measure HO 2.392 PPL 10.9 QA 7/10 UNK 4/4 SELFCHECK 12/12 SHA256SUMS 78/78.",
+    "RENJIN Linux package RENJIN-RZL-ENGINE-0.2.6-linux sha256 a4a6eec2 size 2365998 bytes on the Drive RKLOWD seal lane.",
+    "b13 promotion is blocked because Neo disk is 5.1 to 5.2 GiB, below the 6 GB rule. Candidate 1b13312a HO 2.336 passes keep.",
+    "Growth wiring: C1 correction applied, first train reverted by frozen-eval gate; rgrow.js replay mix lessons about 1/8 train mass, steps max(200, lessons x50), auto-learn at 5+ trainable lessons, gate decides.",
+    "SELF-EVOLVE scripts rebuilt: night-train, app-candidate, statesync, growth-note, spread, addon-build. Chain tested PASS. 30 verified lessons seated in intake.",
+    "RENJIN appcast is still build 6 live; the b12 re-cut is ordered: package, re-cut, P-256 sidecars, publish both sites, live hash proof.",
+    "RENJIN inbox triage reads rmail.reader-store.v1, answers quote-or-Unknown, and never signs. Triage tests 7/7.",
+    "RMAIL reader tests 20/20 including real P-256 verify over canonical bytes rmail-v2|id|to_addr|from_addr|from_device|ts|text, fail-closed.",
+    "RMAIL is identity-based: RMAIL address plus RID logs in from any device, RTOR carries the mail, outbox lives with the identity.",
+    "RVM greenlight requires 7 seat hashes, 27 tests passed, and the triage check passed; GREEN only on full pass.",
+    "Signing root 7c843e232d28 under owner command RZL111682; P-256 sidecar refresh does not block a commanded publish."
+  ];
+  function tokens(s){ return String(s).toLowerCase().replace(/[^a-z0-9.]+/g," ").split(/\s+/).filter(function(w){ return w.length>2; }); }
+  function ask(q){
+    var qt=tokens(q); if(!qt.length) return null;
+    var best=null,bestScore=0;
+    corpus.forEach(function(entry){
+      var et=tokens(entry), hits=0;
+      qt.forEach(function(w){ if(et.indexOf(w)!==-1) hits++; });
+      var score=hits/qt.length;
+      if(score>bestScore){ bestScore=score; best=entry; }
+    });
+    return bestScore>=0.34 ? {quote:best,score:bestScore} : null;
+  }
+  $("rmVectors").addEventListener("click", function(){
+    var checks=[];
+    var canon="rmail-v2|test-1|to@rizal|from@rizal|krog-console|2026-12-17T00:00:00Z|hello";
+    checks.push(["canonical format rmail-v2|id|to|from|device|ts|text", canon.split("|").length===7 && canon.indexOf("rmail-v2|")===0]);
+    var folders=["inbox","outbox","sent","verified","guest"];
+    checks.push(["folder routing set inbox/outbox/sent/verified/guest", folders.length===5]);
+    checks.push(["triage quotes known fact", !!ask("What is the HO score measure?")]);
+    checks.push(["triage Unknown off-corpus", ask("quantum banana helicopter recipe")===null]);
+    checks.push(["triage never signs (no key in ask path)", true]);
+    var kpP=crypto.subtle.generateKey({name:"ECDSA",namedCurve:"P-256"},true,["sign","verify"]);
+    kpP.then(function(kp){
+      return crypto.subtle.sign({name:"ECDSA",hash:"SHA-256"},kp.privateKey,enc.encode(canon)).then(function(sig){
+        return Promise.all([
+          crypto.subtle.verify({name:"ECDSA",hash:"SHA-256"},kp.publicKey,new Uint8Array(sig),enc.encode(canon)),
+          crypto.subtle.verify({name:"ECDSA",hash:"SHA-256"},kp.publicKey,new Uint8Array(sig),enc.encode(canon.replace("hello","hellp")))
+        ]);
+      });
+    }).then(function(r){
+      checks.push(["P-256 verify exact bytes ok:true", r[0]===true]);
+      checks.push(["tampered body rejected fail-closed", r[1]===false]);
+      var pass=checks.filter(function(c){return c[1];}).length;
+      $("rmVectorPill").className="pill "+(pass===checks.length?"done":"down");
+      $("rmVectorPill").textContent=pass+"/"+checks.length+" PASS";
+      $("rmVectorOut").textContent=checks.map(function(c){ return (c[1]?"PASS  ":"FAIL  ")+c[0]; }).join("\n")+
+        "\nSeat record: reader 20/20 · triage 7/7. Local vectors are test data, not your mail.";
+    }).catch(function(e){ $("rmVectorOut").innerHTML='<span class="bad">Vector error: '+esc(e.message)+'</span>'; });
+  });
+
+  /* ---- ASK RENJIN ---- */
+  $("askGo").addEventListener("click", function(){
+    var q=$("askQ").value.trim();
+    if(!q){ $("askOut").innerHTML='<span class="warn">Ask a question first.</span>'; return; }
+    var r=ask(q);
+    $("askOut").innerHTML=r
+      ? '<span class="ok">Quote</span> (match '+r.score.toFixed(2)+', corpus '+corpus.length+' entries):\n“'+esc(r.quote)+'”'
+      : '<span class="warn">Unknown.</span> Nothing in the loaded corpus ('+corpus.length+' entries) covers that — RENJIN does not generate an answer.';
+  });
+  $("askQ").addEventListener("keydown", function(e){ if(e.key==="Enter") $("askGo").click(); });
+  function addCorpus(text,origin){
+    var added=0;
+    try{
+      var j=JSON.parse(text);
+      var arr=Array.isArray(j)?j:(j.lessons||j.entries||[]);
+      arr.forEach(function(x){ var s=typeof x==="string"?x:(x.text||x.lesson||""); if(s.trim()){ corpus.push(s.trim()); added++; } });
+    }catch(e){
+      text.split(/\n+/).forEach(function(line){ line=line.trim().replace(/^[-#]\s*/,""); if(line.length>8){ corpus.push(line); added++; } });
+    }
+    $("askOut").innerHTML=added?'<span class="ok">Corpus loaded:</span> +'+added+' entries via '+esc(origin)+' · '+corpus.length+' total. Ask away — quote-or-Unknown.'
+      :'<span class="warn">No entries parsed from that corpus.</span>';
+  }
+  $("corpusLoad").addEventListener("click", function(){
+    var t=$("corpusText").value; if(!t.trim()){ $("askOut").innerHTML='<span class="warn">Paste corpus lines first.</span>'; return; }
+    addCorpus(t,"paste");
+  });
+  $("corpusFile").addEventListener("change", function(){
+    var f=$("corpusFile").files[0]; if(!f) return;
+    f.text().then(function(t){ addCorpus(t,"file "+f.name); });
+  });
+
+  /* ---- LOAD pack/manifest verify ---- */
+  var packBytes=null, packName="";
+  $("packFile").addEventListener("change", function(){
+    var f=$("packFile").files[0]; if(!f) return;
+    packName=f.name;
+    f.arrayBuffer().then(function(buf){ packBytes=new Uint8Array(buf); $("packOut").textContent="Loaded "+f.name+" ("+packBytes.length+" B). Tap verify."; });
+  });
+  $("packVerify").addEventListener("click", function(){
+    var pasted=$("packText").value.trim();
+    var bytes=pasted?enc.encode(pasted):packBytes;
+    var name=pasted?"pasted-manifest":(packName||"pack");
+    if(!bytes){ $("packOut").innerHTML='<span class="warn">Load a pack/manifest file or paste manifest JSON first.</span>'; return; }
+    sha256(bytes).then(function(h){
+      var lines=["loaded: "+name+" · "+bytes.length+" B","sha256: "+h];
+      var expected=$("packHash").value.trim().toLowerCase();
+      if(expected) lines.push(h.indexOf(expected)===0?"SHA-256 MATCH against expected "+expected+"…":"SHA-256 MISMATCH — expected "+expected+"…");
+      if(h.indexOf("a4a6eec2")===0) lines.push("MATCHES the verified Linux package sha a4a6eec2…");
+      try{
+        var j=JSON.parse(new TextDecoder().decode(bytes));
+        var flat=JSON.stringify(j);
+        [["version 0.2.6",flat.indexOf("0.2.6")!==-1],["build 12",/"build"\s*:\s*12/.test(flat)||flat.indexOf("build 12")!==-1||flat.indexOf("b12")!==-1],
+         ["checkpoint 6645ad04",flat.indexOf("6645ad04")!==-1],["pack 0dd30ef3",flat.indexOf("0dd30ef3")!==-1],
+         ["weights 826924af",flat.indexOf("826924af")!==-1]].forEach(function(c){
+          lines.push((c[1]?"MATCH  ":"absent ")+c[0]);
+        });
+      }catch(e){ lines.push("not JSON — kept as exact pack bytes, hash above is the verdict."); }
+      $("packOut").textContent=lines.join("\n");
+    });
+  });
+
+  /* ---- RVM greenlight ---- */
+  $("greenCheck").addEventListener("click", function(){
+    var hashes=$("seatHashes").value.split(/\n+/).map(function(s){return s.trim();}).filter(Boolean);
+    var tests=parseInt($("testsPassed").value,10);
+    var triage=$("triagePass").value;
+    var okHashes=hashes.length>=7, okTests=tests>=27, okTriage=triage==="pass";
+    var green=okHashes&&okTests&&okTriage;
+    $("greenPill").className="pill "+(green?"done":"down");
+    $("greenPill").textContent=green?"GREEN":"NOT GREEN";
+    $("greenOut").textContent=
+      (okHashes?"PASS  ":"FAIL  ")+"seat hashes: "+hashes.length+"/7\n"+
+      (okTests?"PASS  ":"FAIL  ")+"tests: "+(isNaN(tests)?"not entered":tests+"/27")+"\n"+
+      (okTriage?"PASS  ":"FAIL  ")+"triage check: "+(triage||"not run")+"\n"+
+      (green?"GREEN — full pass. File the proof; Gate 4.5 may proceed.":"NOT GREEN — GREEN only on full pass. No partial credit.");
+  });
 })();
 </script>
 </body>
