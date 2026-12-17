@@ -1,31 +1,26 @@
 {
  "schema": "rzl.rtor.rootsignreq.v1",
- "id": "77caf8a4",
- "issued_at": "2026-12-17T13:30:00-07:00",
- "issued_by": "rbot-seat",
- "self_fetch_paths": [
-  "/rtor/rootsignreq.json",
-  "/rtor/signreq.json"
- ],
- "requests": [
+ "alg": "p256",
+ "keyId": "7c843e232d28",
+ "nonce": "77caf8a41ee5ff4a99fe21c7d3a7a333",
+ "expiresAt": "2026-12-30T23:59:00Z",
+ "approve_with": "rtor sign item c883c21a",
+ "items": [
   {
-   "canonical": "rzl.height7.v1|6|c33ba7aeeba0abe326e834d96fa2d67fd25b7ea3dfe5aae195df0a7370a90d70|QmbQcPKJrskUwX4LQ13ZgSgfwyoYDmB3RucDbbgTbkiady|065324f1e12138c419cf62d96323272247276728a51389a671be22125415395c|826924afcd20515ecac10abac6a9a214e7a9d11136075f4e70625ddb783c51b1",
-   "commitment_sha256": "aadf08d7b5e37648b4dfe271d82fa98a00377c24e850d61dfc19e3421fb273f2",
-   "height": 7,
-   "item": "c883c21a",
-   "kind": "ghostchain-height7",
-   "parcel_root": "065324f1e12138c419cf62d96323272247276728a51389a671be22125415395c",
-   "prev_tip": "c33ba7aeeba0abe326e834d96fa2d67fd25b7ea3dfe5aae195df0a7370a90d70",
-   "renjin_pin": "826924afcd20515ecac10abac6a9a214e7a9d11136075f4e70625ddb783c51b1",
-   "schema": "rzl.signreq.v1",
+   "label": "GHOSTCHAIN height-7 commitment c883c21a (site QmbQcPKJ, parcel 065324f1, pin 826924af)",
+   "class": "data",
+   "kind": "data",
+   "id": "ghostchain-height7",
+   "version": "2026-12-17.1",
+   "name": "height7-canonical.txt",
+   "size": 258,
    "sha256": "c883c21ae3121b69ce1f5940f9aa9c9ac0ae5cdc59a5be2d953b445a7ea5df7f",
-   "sign_with": "rtor sign item c883c21a",
-   "signed": false,
-   "site_cid_v0": "QmbQcPKJrskUwX4LQ13ZgSgfwyoYDmB3RucDbbgTbkiady",
-   "site_cid_v1": "bafybeiakipmtjjlwmx3kfaghhpun52pfhqsuxj47wrdluonzktdnn3inpy",
-   "verify_against_root": "7c843e232d28"
+   "messageB64": "cmxhYi11cGRhdGUtdjEKZGF0YQpnaG9zdGNoYWluLWhlaWdodDcKMjAyNi0xMi0xNy4xCmhlaWdodDctY2Fub25pY2FsLnR4dAoyNTgKYzg4M2MyMWFlMzEyMWI2OWNlMWY1OTQwZjlhYTljOWFjMGFlNWNkYzU5YTViZTJkOTUzYjQ0NWE3ZWE1ZGY3Zg=="
   }
  ],
- "signed": false,
- "note": "17e self-fetch: verify request sha256 c883c21a on-device before queuing into RtorSignReq. Owner tap signs; nothing here is signed."
+ "origin": {
+  "device": "teambot-seat",
+  "canonical": "rzl.height7.v1|6|c33ba7aeeba0abe326e834d96fa2d67fd25b7ea3dfe5aae195df0a7370a90d70|QmbQcPKJrskUwX4LQ13ZgSgfwyoYDmB3RucDbbgTbkiady|065324f1e12138c419cf62d96323272247276728a51389a671be22125415395c|826924afcd20515ecac10abac6a9a214e7a9d11136075f4a7370a90d70|QmbQcPKJrskUwX4LQ13ZgSgfwyoYDmB3RucDbbgTbkiady|065324f1e12138c419cf62d96323272247276728a51389a671be22125415395c|826924afcd20515ecac10abac6a9a214e7a9d11136075f4e70625ddb783c51b1",
+  "commitment_sha256": "aadf08d7b5e37648b4dfe271d82fa98a00377c24e850d61dfc19e3421fb273f2"
+ }
 }
