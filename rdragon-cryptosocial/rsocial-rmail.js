@@ -19,8 +19,10 @@ function ownerAddr(){var a=walletAddrs();return window.RSOCIAL_OWNER_ADDR||(a[0]
 function guestId(){var g=J(GK,null);if(!g){g="guest-"+Math.random().toString(36).slice(2,12);W(GK,g)}return g}
 /* handle -> wallet address book; the owner handle maps to the CROWN public address */
 function addrOf(h){var b=window.RSOCIAL_BOOK||{};if(b[h])return b[h];if(/^@?chaserizal$/i.test(h||"")||!h)return ownerAddr()||"@chaserizal";return h}
-function me(){var h=window.RSOCIAL_ME||"guest",dev=window.RSOCIAL_DEVICE_ID||J("rwallet.device_id",null);
+function sessionUser(){var m=J("rmint.session.meta.v1",null);if(!m||!m.user)return null;var u=String(m.user);return u.charAt(0)==="@"?u:"@"+u}
+function me(){var h=window.RSOCIAL_ME||sessionUser()||"guest",dev=window.RSOCIAL_DEVICE_ID||J("rwallet.device_id",null);
   return h==="guest"?{handle:"guest",addr:guestId(),device:null}:{handle:h,addr:addrOf(h),device:dev}}
+try{window.addEventListener("rmint:session",function(){if(window.RMAIL_UI&&window.RMAIL_UI.open)window.RMAIL_UI.open()})}catch(e){}
 function canon(m){return["rmail-v1",m.id,m.from_addr,m.to_addr,m.ts,m.text].join("\n")}
 function b64ab(s){var b=atob(s),u=new Uint8Array(b.length);for(var i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return u.buffer}
 function verify(m){if(!m.from_device||!m.sig_b64||!window.crypto||!crypto.subtle)return Promise.resolve(false);
