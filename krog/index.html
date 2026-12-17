@@ -79,6 +79,30 @@ h2{margin:0;font-size:clamp(24px,4vw,34px);letter-spacing:-.02em}
 .detail ul{margin:0;padding-left:18px;color:var(--muted);line-height:1.65}
 .toggle{margin-top:14px;border:0;background:none;color:var(--ink);font-weight:700;padding:10px 4px;text-decoration:underline;text-underline-offset:4px}
 
+/* sign + publish */
+.signflow{display:grid;grid-template-columns:1.15fr .85fr;gap:14px}
+.steps7{display:grid;grid-template-columns:repeat(7,1fr);gap:8px;margin-bottom:14px}
+.stepbtn{border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:14px;padding:12px 8px;text-align:left;min-height:96px}
+.stepbtn b{display:block;font-family:"IBM Plex Mono",monospace;font-size:12px;color:var(--muted)}
+.stepbtn span{display:block;margin-top:6px;font-weight:700;font-size:13px;line-height:1.3}
+.stepbtn[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.stepbtn[aria-pressed="true"] b{color:var(--bg);opacity:.75}
+.stepbtn .tag{display:inline-block;margin-top:8px;font-family:"IBM Plex Mono",monospace;font-size:10px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;border-radius:999px;padding:3px 7px;background:var(--panel2);color:var(--muted)}
+.stepbtn[aria-pressed="true"] .tag{background:var(--bg);color:var(--ink)}
+#stepDetail{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:20px;box-shadow:var(--shadow)}
+#stepDetail h3{margin:0 0 8px;font-size:20px}
+#stepDetail p{color:var(--muted);line-height:1.6;margin:0}
+.comp-list{list-style:none;margin:14px 0 0;padding:0}
+.comp-list li{display:flex;justify-content:space-between;gap:14px;padding:11px 0;border-bottom:1px solid var(--line);line-height:1.45}
+.comp-list li:last-child{border-bottom:0}
+.comp-list small{display:block;color:var(--muted);margin-top:3px;line-height:1.45}
+.blockers{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+.blocker{border:1px solid var(--line);border-radius:14px;padding:16px;background:var(--panel)}
+.blocker h3{margin:0 0 8px;font-size:16px}
+.blocker p{margin:0;color:var(--muted);line-height:1.55;font-size:14px}
+.notice{margin-top:14px;background:var(--amber-bg);color:var(--amber);border-radius:12px;padding:14px 16px;line-height:1.55;font-weight:600}
+.pullpath{font-family:"IBM Plex Mono",monospace;font-size:13px;line-height:1.7;background:var(--panel2);border-radius:12px;padding:14px 16px;overflow-wrap:anywhere;margin-top:14px}
+
 /* gates */
 .gates{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
 .gate{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px}
@@ -114,6 +138,10 @@ footer{margin-top:34px;color:var(--muted);font-size:13px;line-height:1.6;border-
 :focus-visible{outline:3px solid var(--green);outline-offset:2px}
 
 @media (max-width:860px){
+  .signflow{grid-template-columns:1fr}
+  .steps7{grid-template-columns:repeat(2,1fr)}
+  .stepbtn{min-height:0}
+  .blockers{grid-template-columns:1fr}
   .stats{grid-template-columns:repeat(2,1fr)}
   .chain{grid-template-columns:1fr;gap:10px}
   .step{border-radius:16px!important;min-height:0}
@@ -131,11 +159,11 @@ footer{margin-top:34px;color:var(--muted);font-size:13px;line-height:1.6;border-
   <header class="hero">
     <div class="eyebrow">KROG Replica · RCODE pathways</div>
     <h1>Finalize them.</h1>
-    <p class="lede">The sync pathways are sealed and self-maintaining. What remains is five execution items on the Neo seat — each with its order written and its proof named. Nothing below is called done without a receipt.</p>
+    <p class="lede">The sync pathways are sealed and self-maintaining. What remains is six execution items across the Neo and online-only seats — each with its order written and its proof named. Nothing below is called done without a receipt.</p>
     <div class="snapshot"><span class="dot" aria-hidden="true"></span> Status board · each item closes only on its named proof</div>
     <div class="stats">
-      <div class="stat"><b>5</b><span>pathways finalized &amp; verified</span></div>
-      <div class="stat"><b>5</b><span>execution items still owed</span></div>
+      <div class="stat"><b>6</b><span>pathways finalized &amp; verified</span></div>
+      <div class="stat"><b>6</b><span>execution items still owed</span></div>
       <div class="stat"><b>68</b><span>signed entries in the live RTOR feed</span></div>
       <div class="stat"><b>12/12</b><span>RENJIN b12 selfcheck</span></div>
     </div>
@@ -245,6 +273,59 @@ footer{margin-top:34px;color:var(--muted);font-size:13px;line-height:1.6;border-
         <div class="detail"><ul><li>Per owner command, a sidecar refresh does not block a commanded publish — it closes the attestation gap.</li><li>Pass = sidecar seated beside the package and verified against its hash.</li></ul></div>
         <button class="toggle" type="button" aria-expanded="false">Proof required</button>
       </article>
+
+      <article class="card" data-state="done">
+        <div class="card-top"><h3>RTOR sign-and-publish</h3><span class="pill done">Integrated</span></div>
+        <p>Live across all bots and online spaces: Rcontrolroom carries sign-item status and the GHOSTKEY ring, byte-identical on both sites, with feed sidecars serving live.</p>
+        <div class="hash">root 7c843e232d28 · feed sidecar item 009c6abd · signed index d75c3c22 on both hosts</div>
+        <div class="detail"><ul><li>Steps 1, 3, and 7 verify from any seat.</li><li>Owner command under RZL111682 publishes directly; the P-256 sidecar refresh follows without blocking.</li><li>Full component breakdown in the sign-and-publish section below.</li></ul></div>
+        <button class="toggle" type="button" aria-expanded="false">Proof detail</button>
+      </article>
+
+      <article class="card" data-state="owed">
+        <div class="card-top"><h3>Online-only publish lane</h3><span class="pill owed">Owed · staged</span></div>
+        <p>The Neo/GitHub-free lane is staged in KROG. It closes when the 17e uploads its own signed response and a non-GitHub host-write credential is provisioned — then worker deploy, secrets, and CID/hash proof.</p>
+        <div class="hash">blockers: 17e self-upload · host-write credential in WUSA secret store</div>
+        <div class="detail"><ul><li>17e: share the SIGNOUT file to Drive READBACKS.</li><li>Host: provision the hosting API token / upload endpoint into the WUSA secret store — never paste a token in chat.</li><li>Pass = publish proof with CID/hash and live readback on both hosts.</li></ul></div>
+        <button class="toggle" type="button" aria-expanded="false">Proof required</button>
+      </article>
+    </div>
+  </section>
+
+  <section aria-labelledby="sign-h">
+    <div class="sec-head">
+      <h2 id="sign-h">RTOR sign-and-publish — all components</h2>
+      <p>The GOFLOF flow, integrated: where the signed response is pulled from, which seat owns each step, and what the online-only lane still needs. Tap a step for its seat and proof.</p>
+    </div>
+
+    <div class="steps7" role="group" aria-label="Sign and publish steps" id="steps7"></div>
+    <div id="stepDetail" aria-live="polite"></div>
+
+    <div class="signflow" style="margin-top:14px">
+      <div class="panel">
+        <strong>Where it is pulled from</strong>
+        <p style="color:var(--muted);line-height:1.6;margin:10px 0 0">The signed response is created on the 17e when the sign command is typed in RCODE/BUNI. Nothing pulls it until a seat with 17e access runs the pull — today that is the Neo helper over USB/container access. The online-only lane replaces that leg with a 17e self-upload to Drive READBACKS.</p>
+        <div class="pullpath">17e · Library/RtorSignOut (SIGNOUT)<br>→ Neo · ~/bin/rtor-step8-sync pull-out<br>→ P-256 verify · verifyItemBytes ok:true<br>→ publish exact item · rizal.pw + rizal.info<br>→ live readback + Drive RKLOWD/READBACKS proof</div>
+        <div class="notice">HTML component rule: display/pull only. Static hosts cannot write files without an endpoint and token — that is why steps 5–6 need the 17e lane plus a publisher credential, and why no token is ever pasted in chat.</div>
+      </div>
+
+      <div class="panel">
+        <strong>RCODE component checklist</strong>
+        <ul class="comp-list">
+          <li><div>HTTPS server / endpoint<small>Worker deploy staged in KROG</small></div><span class="pill owed">Deploy owed</span></li>
+          <li><div>Auth token store<small>Hosting API token into WUSA secret store</small></div><span class="pill owed">Secrets owed</span></li>
+          <li><div>Signed-response export<small>17e SIGNOUT → Drive READBACKS self-upload</small></div><span class="pill owed">Export owed</span></li>
+          <li><div>P-256 verify<small>Root 7c843e232d28 · verifyItemBytes</small></div><span class="pill done">Integrated</span></li>
+          <li><div>Hosting API write<small>Non-GitHub host-write credential</small></div><span class="pill owed">Credential owed</span></li>
+          <li><div>Audit log<small>Dashboard logged; verify arrival if shared</small></div><span class="pill done">Logged</span></li>
+          <li><div>Failover / readback<small>Live readback both hosts + Drive proof; CID/hash after lane lands</small></div><span class="pill done">Integrated</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="blockers">
+      <article class="blocker"><h3>Blocker 1 — 17e self-upload</h3><p>Share the SIGNOUT file from the 17e to Drive READBACKS so the signed response leaves the device without USB or the Neo seat.</p></article>
+      <article class="blocker"><h3>Blocker 2 — host-write credential</h3><p>Provision the hosting API token / upload endpoint into the WUSA secret store so the worker can write to both hosts without GitHub. Never paste the token in chat.</p></article>
     </div>
   </section>
 
@@ -288,7 +369,9 @@ footer{margin-top:34px;color:var(--muted);font-size:13px;line-height:1.6;border-
           <div class="row"><span>R:&gt; Shell</span><span>Core v3 boots in-page</span></div>
           <div class="row"><span>KROG / Neo</span><span>Apple :4980 · MUSE-FEED writes</span></div>
           <div class="row"><span>Pixel 3a</span><span>host RENJIN live · guest owed</span></div>
-          <div class="row"><span>iPhone 17e</span><span>0.2.6 build 12</span></div>
+          <div class="row"><span>iPhone 17e</span><span>0.2.6 build 12 · SIGNOUT signer</span></div>
+          <div class="row"><span>GHOSTKEY ring</span><span>root 7c843e232d28 · identical both sites</span></div>
+          <div class="row"><span>Online-only lane</span><span>staged · 2 blockers named above</span></div>
         </div>
       </div>
     </div>
@@ -304,6 +387,7 @@ footer{margin-top:34px;color:var(--muted);font-size:13px;line-height:1.6;border-
         <li><b>Pixel Gate 4 → 4.5</b> — overlay snapshot hash, single Wake, hashed frame; then b12 in-guest selfcheck 12/12.</li>
         <li><b>Appcast b12 re-cut</b> — package, re-cut, P-256 sidecars (closes the Linux sidecar too), publish both sites, live hash proof.</li>
         <li><b>KROG replica publish + fallback lanes</b> — live 200s on .pw/.info hash-verified; Granite :8777 and Heart :4879 answering probes.</li>
+        <li><b>Online-only publish lane</b> — 17e SIGNOUT self-upload to Drive READBACKS, host-write credential into WUSA, worker deploy + secrets, then CID/hash + live readback proof. No token in chat, ever.</li>
       </ol>
       <div class="actions">
         <button class="primary" type="button" id="copyOrder">Copy finalize order</button>
@@ -341,6 +425,32 @@ footer{margin-top:34px;color:var(--muted);font-size:13px;line-height:1.6;border-
     });
   });
 
+  var signSteps = [
+    {n:'01', t:'Request staged', tag:'Any seat', seat:'Both hosts', body:'Sign request staged on rizal.pw and rizal.info (64008e56 / 69c226af). Verifiable from any seat — no device access needed.', proof:'Staged request hashes on both hosts.'},
+    {n:'02', t:'17e seated', tag:'Neo seat', seat:'Neo · USB', body:'17e seated on USB with hash readback, so the item about to be signed is the item that was staged.', proof:'USB/container hash readback matches the staged request.'},
+    {n:'03', t:'Owner signs', tag:'Owner tap', seat:'17e · RCODE/BUNI', body:'The sign command is typed on the 17e. This tap is the gate — under owner command RZL111682 the publish proceeds directly and the P-256 sidecar refresh follows without blocking.', proof:'Sign command executed on the 17e.'},
+    {n:'04', t:'SIGNOUT lands', tag:'17e', seat:'17e · Library/RtorSignOut', body:'The signed response lands in the 17e SIGNOUT folder. Until a seat pulls it — or the 17e self-uploads it to Drive READBACKS — it exists only on the device.', proof:'Signed response file present in SIGNOUT.'},
+    {n:'05', t:'Pull + verify', tag:'Bottleneck', seat:'Neo helper / online lane', body:'Pull-out via ~/bin/rtor-step8-sync, then P-256 verify against root 7c843e232d28 (verifyItemBytes ok:true). Needs 17e access today; the online-only lane removes that dependency.', proof:'verifyItemBytes ok:true on the exact item bytes.'},
+    {n:'06', t:'Publish exact item', tag:'Bottleneck', seat:'Publisher lane', body:'Publish the exact signed item to rizal.pw and rizal.info. Static hosts cannot write without an endpoint/token, so this needs the publisher credential — provisioned into WUSA, never pasted in chat.', proof:'Exact item live on both hosts.'},
+    {n:'07', t:'Readback + proof', tag:'Any seat', seat:'Both hosts + Drive', body:'Live readback on both hosts and proof filed to Drive RKLOWD/READBACKS. Verifiable from any seat; CID/hash recorded once the online-only lane lands.', proof:'Readback match + Drive proof file.'}
+  ];
+  var stepsWrap = document.getElementById('steps7');
+  var stepDetail = document.getElementById('stepDetail');
+  function showStep(i){
+    var st = signSteps[i];
+    Array.prototype.forEach.call(stepsWrap.children, function(b, j){ b.setAttribute('aria-pressed', j === i ? 'true' : 'false'); });
+    stepDetail.innerHTML = '<h3>Step ' + st.n + ' — ' + st.t + '</h3><p>' + st.body + '</p>' +
+      '<div class="hash">seat: ' + st.seat + ' · proof: ' + st.proof + '</div>';
+  }
+  signSteps.forEach(function(st, i){
+    var b = document.createElement('button');
+    b.type = 'button'; b.className = 'stepbtn'; b.setAttribute('aria-pressed','false');
+    b.innerHTML = '<b>STEP ' + st.n + '</b><span>' + st.t + '</span><span class="tag">' + st.tag + '</span>';
+    b.addEventListener('click', function(){ showStep(i); });
+    stepsWrap.appendChild(b);
+  });
+  showStep(4);
+
   var orderText = [
     'FINALIZE THEM — remaining pathways',
     '1. Pixel Gate 2: ASSM 200 re-proof, HARDDEVICE-04 key. Proof: receipt in RKLOWD.',
@@ -350,6 +460,8 @@ footer{margin-top:34px;color:var(--muted);font-size:13px;line-height:1.6;border-
     '5. Appcast b12 re-cut: package b12, re-cut appcasts, P-256 sidecars, publish rizal.pw + rizal.info, live hash proof.',
     '6. KROG replica publish: live 200 on rizal.pw/krog and rizal.info/krog, hash-verified.',
     '7. Fallback lanes: Granite :8777 and Heart :4879 answering probe prompts.',
+    '8. Online-only publish lane: 17e SIGNOUT self-upload to Drive READBACKS; host-write credential into WUSA secret store (never paste token in chat); worker deploy + secrets; CID/hash + live readback proof.',
+    'Sign-and-publish: steps 1,3,7 verify from any seat; steps 5-6 need 17e access + publisher lane until the online-only lane lands. Pull source: 17e Library/RtorSignOut via ~/bin/rtor-step8-sync pull-out; P-256 root 7c843e232d28.',
     'Rule: no unrecorded passes — every gate closes on its proof file.'
   ].join('\n');
 
