@@ -23,8 +23,20 @@
       "publishedBy" : "rtor_publish_sitereq.py (Neo), owner-typed signature verified against root 7c843e232d28",
       "sha256" : "35e03dd99f440d8a9e7fe6a98803131cfbe8f3be7e4c9ee1dfb4e1031bba813e",
       "sidecar" : "feed.json.sig.json"
+    },
+    {
+      "hash8" : "d75c3c22",
+      "hosts" : [
+        "rizal.pw",
+        "rizal.info"
+      ],
+      "name" : "feed-candidate-scrubbed.json",
+      "publishedAt" : "2026-12-17T05:18:39Z",
+      "publishedBy" : "rtor_publish_sitereq.py (Neo), owner-typed signature verified against root 7c843e232d28",
+      "sha256" : "d75c3c22ccd155c98e6049fffc139a08437c34232497aa3ecfd3098169fe3849",
+      "sidecar" : "feed-candidate-scrubbed.json.sig.json"
     }
   ],
   "schema" : "rzl.rtor.signed-index.v1",
-  "updated" : "2026-12-15T00:50:03Z"
+  "updated" : "2026-12-17T05:18:39Z"
 }

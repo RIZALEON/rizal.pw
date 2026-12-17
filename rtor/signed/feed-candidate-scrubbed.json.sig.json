@@ -1,0 +1,19 @@
+{
+  "approval" : "command (typed `rtor sign item d75c3c22`)",
+  "id" : "rtor-feed",
+  "keyId" : "7c843e232d28",
+  "kind" : "feed",
+  "label" : "ASSM GHOSTMACHINE @chaserizal INDIGHOST KEY RZL111682",
+  "message" : "rlab-update-v1\nfeed\nrtor-feed\n20261212-2-lanscrub\nfeed-candidate-scrubbed.json\n57315\nd75c3c22ccd155c98e6049fffc139a08437c34232497aa3ecfd3098169fe3849",
+  "name" : "feed-candidate-scrubbed.json",
+  "nonce" : "5b4c6689bf2e4c5994e32e1db2ca57b8",
+  "note" : "Signed on the device that holds root 7c843e232d28 by the owner's typed command; verified on the Neo against the pinned root and auto-published by rtor_publish_sitereq.py. Bots never sign.",
+  "published" : true,
+  "publishedAt" : "2026-12-17T05:18:36Z",
+  "rootP256" : "MEUCIQCp31LNMVIwOjUNZEUqjP/yzks7Z6GNmTrQ6dLyI5y6+wIgR/4ZDzKiAFHlMprzw/2/lZFZwNBhFnFjUUltfrlW/+w=",
+  "sha256" : "d75c3c22ccd155c98e6049fffc139a08437c34232497aa3ecfd3098169fe3849",
+  "signed" : true,
+  "signedAt" : "2026-12-17T03:10:08Z",
+  "size" : 57315,
+  "version" : "20261212-2-lanscrub"
+}
