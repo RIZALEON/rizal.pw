@@ -1,49 +1,49 @@
 {
- "schema": "rzl.rtor.publishreq.v1",
- "alg": "p256",
- "keyId": "7c843e232d28",
- "nonce": "1e4e3437b10e725e5c7bd321792a2598",
- "expiresAt": "2026-12-30T23:59:00Z",
- "approve_with": "publish sidecar 02374488",
- "items": [
-  {
-   "label": "RTOR feed refresh sidecar 02374488 (sealed on 17e 2026-12-17 2:41 PM MT)",
-   "class": "data",
-   "kind": "feed",
-   "id": "rtor-feed",
-   "version": "20261217-1",
-   "name": "feed.json",
-   "size": 64126,
-   "sha256": "02374488e61c22f22c1e3b85bb2283ebf948aa20ef9a8cfb70a37f60b926d822",
-   "messageB64": "cmxhYi11cGRhdGUtdjEKZmVlZApydG9yLWZlZWQKMjAyNjEyMTctMQpmZWVkLmpzb24KNjQxMjYKMDIzNzQ0ODhlNjFjMjJmMjJjMWUzYjg1YmIyMjgzZWJmOTQ4YWEyMGVmOWE4Y2ZiNzBhMzdmNjBiOTI2ZDgyMg==",
-   "sidecar": "feed.json.sig.json"
-  },
-  {
-   "label": "GHOSTCHAIN height-7 sidecar c883c21a (sealed on 17e 2026-12-17 2:41 PM MT)",
-   "class": "data",
-   "kind": "data",
-   "id": "ghostchain-height7",
-   "version": "2026-12-17.1",
-   "name": "height7-canonical.txt",
-   "size": 258,
-   "sha256": "c883c21ae3121b69ce1f5940f9aa9c9ac0ae5cdc59a5be2d953b445a7ea5df7f",
-   "sidecar": "height7-canonical.txt.sig.json",
-   "messageB64": "cmxhYi11cGRhdGUtdjEKZGF0YQpnaG9zdGNoYWluLWhlaWdodDcKMjAyNi0xMi0xNy4xCmhlaWdodDctY2Fub25pY2FsLnR4dAoyNTgKYzg4M2MyMWFlMzEyMWI2OWNlMWY1OTQwZjlhYTljOWFjMGFlNWNkYzU5YTViZTJkOTUzYjQ0NWE3ZWE1ZGY3Zg=="
-  }
- ],
- "destinations": {
-  "drive_readbacks_folder": "1gAgMrfKE4w5zfO7JGf5aU6nLmpu4PU4w",
-  "rtor_parcel": true,
-  "sites": [
-   "rizal.pw",
-   "rizal.info"
+  "schema": "rzl.rtor.publishreq.v1",
+  "alg": "p256",
+  "keyId": "7c843e232d28",
+  "nonce": "1e4e3437b10e725e5c7bd321792a2598",
+  "expiresAt": "2026-12-30T23:59:00Z",
+  "approve_with": "publish sidecar 02374488",
+  "items": [
+    {
+      "label": "RTOR feed refresh sidecar 02374488 (sealed on 17e 2026-12-17 2:41 PM MT)",
+      "class": "data",
+      "kind": "feed",
+      "id": "rtor-feed",
+      "version": "direct-02374488",
+      "name": "feed.json",
+      "size": 64126,
+      "sha256": "02374488e61c22f22c1e3b85bb2283ebf948aa20ef9a8cfb70a37f60b926d822",
+      "messageB64": "cmxhYi11cGRhdGUtdjEKZmVlZApydG9yLWZlZWQKZGlyZWN0LTAyMzc0NDg4CmZlZWQuanNvbgo2NDEyNgowMjM3NDQ4OGU2MWMyMmYyMmMxZTNiODViYjIyODNlYmY5NDhhYTIwZWY5YThjZmI3MGEzN2Y2MGI5MjZkODIy",
+      "sidecar": "feed.json.sig.json"
+    },
+    {
+      "label": "GHOSTCHAIN height-7 sidecar c883c21a (sealed on 17e 2026-12-17 2:41 PM MT)",
+      "class": "data",
+      "kind": "data",
+      "id": "ghostchain-height7",
+      "version": "2026-12-17.1",
+      "name": "height7-canonical.txt",
+      "size": 258,
+      "sha256": "c883c21ae3121b69ce1f5940f9aa9c9ac0ae5cdc59a5be2d953b445a7ea5df7f",
+      "sidecar": "height7-canonical.txt.sig.json",
+      "messageB64": "cmxhYi11cGRhdGUtdjEKZGF0YQpnaG9zdGNoYWluLWhlaWdodDcKMjAyNi0xMi0xNy4xCmhlaWdodDctY2Fub25pY2FsLnR4dAoyNTgKYzg4M2MyMWFlMzEyMWI2OWNlMWY1OTQwZjlhYTljOWFjMGFlNWNkYzU5YTViZTJkOTUzYjQ0NWE3ZWE1ZGY3Zg=="
+    }
   ],
-  "publish_hook": "vm-rpipe-hook verifies P-256 vs root 7c843e232d28 then publishes sidecars to both sites and flips feed entry height7-signreq-c883c21a signed:true"
- },
- "origin": {
-  "device": "thundr-vm-seat",
-  "sealed_on": "iphone-17e",
-  "sealed_at": "2026-12-17T14:41:00-07:00",
-  "note": "Neo-free RPIPE hook lane: 17e publishes sidecars to Drive READBACKS + RTOR parcel; VM hook verifies and publishes to sites."
- }
+  "destinations": {
+    "drive_readbacks_folder": "1gAgMrfKE4w5zfO7JGf5aU6nLmpu4PU4w",
+    "rtor_parcel": true,
+    "sites": [
+      "rizal.pw",
+      "rizal.info"
+    ],
+    "publish_hook": "vm-rpipe-hook verifies P-256 vs root 7c843e232d28 then publishes sidecars to both sites and flips feed entry height7-signreq-c883c21a signed:true"
+  },
+  "origin": {
+    "device": "thundr-vm-seat",
+    "sealed_on": "iphone-17e",
+    "sealed_at": "2026-12-17T14:41:00-07:00",
+    "note": "Neo-free RPIPE hook lane: 17e publishes sidecars to Drive READBACKS + RTOR parcel; VM hook verifies and publishes to sites."
+  }
 }
