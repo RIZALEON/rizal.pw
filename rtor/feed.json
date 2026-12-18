@@ -14,7 +14,7 @@
       "size": 2420,
       "status": "signed-by-ghostkey",
       "url": "/rdragon-version.json",
-      "version": "rtoken20261105-race-pack-rfont-feed-1.300"
+      "version": "20261217-2"
     },
     {
       "authorization": "ghostkey",
@@ -1305,9 +1305,9 @@
       "name": "height7-signreq-c883c21a.json",
       "role": "height-7 sign request pointer for 17e RtorSignReq (two-way SEND leg)",
       "sha256": "c883c21ae3121b69ce1f5940f9aa9c9ac0ae5cdc59a5be2d953b445a7ea5df7f",
-      "status": "pending-owner-sign",
-      "signed": false,
-      "authorization": "owner-command-pending",
+      "status": "signed-published",
+      "signed": true,
+      "authorization": "owner-command-sealed-2026-12-17T14:41MT",
       "keyId": "7c843e232d28",
       "url": "/rtor/77caf8a41ee5ff4a99fe21c7d3a7a333.rootsignreq.json",
       "cid": "QmbQcPKJrskUwX4LQ13ZgSgfwyoYDmB3RucDbbgTbkiady",
