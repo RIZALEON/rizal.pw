@@ -1,13 +1,26 @@
 {
  "schema": "rzl.rtor.rootsignreq.v1",
- "id": "rtor-feed",
- "kind": "feed",
- "version": "20261217-2",
- "name": "feed.json",
- "size": 64110,
- "sha256": "ea0ee2c7eac589fd1d99947cca2b02cf4b5e3392307c4d9c16495ff11aeab53f",
+ "alg": "p256",
  "keyId": "7c843e232d28",
  "nonce": "4832c488672fb1baee957b959416241b",
- "messageB64": "cmxhYi11cGRhdGUtdjEKZmVlZApydG9yLWZlZWQKMjAyNjEyMTctMgpmZWVkLmpzb24KNjQxMTAKZWEwZWUyYzdlYWM1ODlmZDFkOTk5NDdjY2EyYjAyY2Y0YjVlMzM5MjMwN2M0ZDljMTY0OTVmZjExYWVhYjUzZg==",
- "note": "Feed re-cut 20261217-2 (minimal patch): height7 entry flipped to signed-published. Seal on 17e: rtor sign item ea0ee2c7"
+ "expiresAt": "2026-12-30T23:59:00Z",
+ "approve_with": "rtor sign item ea0ee2c7",
+ "items": [
+  {
+   "label": "RTOR feed re-cut 20261217-2 (height7 entry signed-published)",
+   "class": "data",
+   "kind": "feed",
+   "id": "rtor-feed",
+   "version": "20261217-2",
+   "name": "feed.json",
+   "size": 64110,
+   "sha256": "ea0ee2c7eac589fd1d99947cca2b02cf4b5e3392307c4d9c16495ff11aeab53f",
+   "messageB64": "cmxhYi11cGRhdGUtdjEKZmVlZApydG9yLWZlZWQKMjAyNjEyMTctMgpmZWVkLmpzb24KNjQxMTAKZWEwZWUyYzdlYWM1ODlmZDFkOTk5NDdjY2EyYjAyY2Y0YjVlMzM5MjMwN2M0ZDljMTY0OTVmZjExYWVhYjUzZg=="
+  }
+ ],
+ "origin": {
+  "device": "teambot-seat",
+  "canonical": "rzl.feed.v1|20261217-2|ea0ee2c7eac589fd1d99947cca2b02cf4b5e3392307c4d9c16495ff11aeab53f",
+  "note": "Minimal-patch re-cut of feed direct-02374488: height7 entry flipped to signed-published (attested by height7-canonical.txt.sig.json 4428878f)."
+ }
 }
