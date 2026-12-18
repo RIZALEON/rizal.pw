@@ -1,0 +1,18 @@
+{
+ "approval": "command (typed `rtor sign item c883c21a`)",
+ "id": "ghostchain-height7",
+ "keyId": "7c843e232d28",
+ "kind": "data",
+ "label": "ASSM GHOSTMACHINE @chaserizal INDIGHOST KEY RZL111682",
+ "message": "rlab-update-v1\ndata\nghostchain-height7\n2026-12-17.1\nheight7-canonical.txt\n258\nc883c21ae3121b69ce1f5940f9aa9c9ac0ae5cdc59a5be2d953b445a7ea5df7f",
+ "name": "height7-canonical.txt",
+ "nonce": "77caf8a41ee5ff4a99fe21c7d3a7a333",
+ "note": "GHOSTCHAIN height-7 commitment sealed on the 17e by Rizal's typed command (rtor sign item c883c21a, 2026-12-17 2:41 PM MST, no Face ID); pulled from 17e RtorSignOut 2026-12-17 6:07 PM MST; P-256 verified ok:true against pinned root 7c843e232d28 over height7-canonical.txt (258 B, sha c883c21a: height 6 tip c33ba7ae, site QmbQcPKJ, parcel 065324f1, RENJIN pin 826924af). Bots never sign.",
+ "published": true,
+ "rootP256": "MEUCIQDsiZZSiZAFF5mjVlKx9L9lAlJpCpP4lSTBxKf/6jGjPQIgZTVIy+LOIuDabRfH2e7Z80/4g+ZMfJgHVDZ2cDgHMWA=",
+ "sha256": "c883c21ae3121b69ce1f5940f9aa9c9ac0ae5cdc59a5be2d953b445a7ea5df7f",
+ "signed": true,
+ "signedAt": "2026-12-17T21:41:22Z",
+ "size": 258,
+ "version": "2026-12-17.1"
+}
