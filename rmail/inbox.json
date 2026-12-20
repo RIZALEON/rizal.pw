@@ -1,0 +1,35 @@
+{
+ "lane": "rmail",
+ "site": "rizal.pw",
+ "updated": "2026-12-20T09:25-07:00",
+ "boxes": {
+  "ghost-rizal-pw": [
+   "boxes/ghost-rizal-pw/SCOUT-RMAIL-RIZALPW-TEST-17e-20261220-092113-17e-to-neo.json",
+   "boxes/ghost-rizal-pw/SCOUT-RMAIL-RIZALPW-TEST-pixel-20261220-092113-pixel-to-neo.json",
+   "boxes/ghost-rizal-pw/SCOUT-RMAIL-RIZALPW-TEST-moto-20261220-092113-moto-to-neo.json"
+  ],
+  "neo-rmail-app": [
+   "boxes/neo-rmail-app/SCOUT-RMAIL-RIZALPW-TEST-17e-20261220-092113-neo-to-17e.json",
+   "boxes/neo-rmail-app/SCOUT-RMAIL-RIZALPW-TEST-pixel-20261220-092113-neo-to-pixel.json",
+   "boxes/neo-rmail-app/SCOUT-RMAIL-RIZALPW-TEST-moto-20261220-092113-neo-to-moto.json"
+  ]
+ },
+ "shared_inbox": {
+  "addresses": [
+   "ghost@rizal.pw",
+   "@chaserizal"
+  ],
+  "canonical": "ghost@rizal.pw",
+  "box": "boxes/ghost-rizal-pw",
+  "source": "rdragon-cryptosocial/rmail-mailboxes.json: @chaserizal and ghost@rizal.pw are one person and share one inbox"
+ },
+ "seats": [
+  "neo",
+  "moto.renjin marker 15",
+  "iphone17e rcode 42.9.45",
+  "drive rklowd",
+  "pixel3a ubuntu-touch rmail"
+ ],
+ "sync_marker_sha256": "c4d5cf9aba3ee6ff97b2d96915135e9ee70aab0274e08c6fdfbbb6b78cc5c0a8",
+ "signed": false
+}

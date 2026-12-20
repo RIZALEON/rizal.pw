@@ -1,0 +1,24 @@
+{
+ "schema": "rmail.mailbox.v1",
+ "id": "scout-rmail-rizalpw-test-moto-20261220-092113-moto-to-neo",
+ "ts": "2026-12-20T09:21:13-0700",
+ "from": "moto-rmail-sync",
+ "to": "ghost@rizal.pw (shared with @chaserizal)",
+ "box": "rmail/boxes/ghost-rizal-pw",
+ "lane": "rizal.pw/rmail",
+ "via": [
+  "device drop/pickup box (manual one-file copy)"
+ ],
+ "subject": "SCOUT RMAIL RIZALPW TEST moto 20261220-092113 moto-to-neo",
+ "body": "SCOUT RMAIL RIZALPW TEST moto 20261220-092113 moto-to-neo. Labeled test parcel for the rizal.pw RMail setup, tied to the shared ghost@rizal.pw / @chaserizal inbox, returning to Neo from the moto RKLOWD RMAIL-SYNC box. Internal test.",
+ "body_sha256": "9ba90b698c5f5d1cb4eb0e9a556f00755d320664819f4a7d23bceac88eb0d3c5",
+ "from_addr": "moto-rmail-sync",
+ "to_addr": "ghost@rizal.pw",
+ "from_seat": "moto-rmail-sync",
+ "to_seat": "neo-rmail-app",
+ "source_parcel_sha256": "ab8c2b6c4f67a4d0adeb59cdf38512b07abbad931e6581584c9f756cce240740",
+ "test": true,
+ "signed": false,
+ "staged_only": true,
+ "note": "moto not reachable; staged on Neo only"
+}

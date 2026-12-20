@@ -1,0 +1,22 @@
+{
+ "schema": "rmail.mailbox.v1",
+ "id": "scout-rmail-rizalpw-test-17e-20261220-092113-17e-to-neo",
+ "ts": "2026-12-20T09:21:13-0700",
+ "from": "rtor-17e-rcode@rizal.pw",
+ "to": "ghost@rizal.pw (shared with @chaserizal)",
+ "box": "rmail/boxes/ghost-rizal-pw",
+ "lane": "rizal.pw/rmail",
+ "via": [
+  "device drop/pickup box (manual one-file copy)"
+ ],
+ "subject": "SCOUT RMAIL RIZALPW TEST 17e 20261220-092113 17e-to-neo",
+ "body": "SCOUT RMAIL RIZALPW TEST 17e 20261220-092113 17e-to-neo. Labeled test parcel for the rizal.pw RMail setup, tied to the shared ghost@rizal.pw / @chaserizal inbox, returning to Neo from the 17e RCODE Documents RMail pickup box. Internal test.",
+ "body_sha256": "8c3336b471b4d52da68eda4e1fb02daceed327199ff5c8e7ffe436afbe36d1c5",
+ "from_addr": "rtor-17e-rcode@rizal.pw",
+ "to_addr": "ghost@rizal.pw",
+ "from_seat": "17e-rcode-rvm",
+ "to_seat": "neo-rmail-app",
+ "source_parcel_sha256": "a129bbe31f5c6cfa1be2224a3685275e7dea7e78b52c2c58be37976c3d6311fb",
+ "test": true,
+ "signed": false
+}
