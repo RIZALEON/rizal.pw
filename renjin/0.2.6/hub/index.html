@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>RENJIN · live pin 826924af · RMAIL · RTOR · RWALLET</title>
+<meta name="renjin-subpage" content="parent=/renjin/0.2.6/; pin=826924af; gate=assm-login+bot-login">
+<link rel="stylesheet" href="/rfont.css">
+<link rel="stylesheet" href="hub.css?v=1">
+</head>
+<body>
+<main>
+<div class="brand">RENJIN · PURE .RZL · LIVE PIN · SUBPAGE</div>
+<div class="box">
+<h1>RENJIN · live pin <code>826924af</code> · RMAIL · RTOR · RWALLET</h1>
+<p>Subpage of <a href="../">RENJIN · live pin 826924af</a>. Behind the ASSM <code>@chaserizal</code> login and the ASSM bot logins. This page signs nothing, mints nothing and asks for no Face ID.</p>
+<p id="hub-who" class="dim">checking the ASSM session in this browser…</p>
+</div>
+
+<!-- GATE: the existing ASSM login (same files as /login/) and the existing ASSM bot login (/api/rsync/bot/*) -->
+<section id="hub-gate" class="box" hidden>
+<h2>ASSM login</h2>
+<p class="dim">Username + password, the same ASSM login as <a href="/login/">/login/</a>. If you already signed in on this site in this browser, this page opens by itself.</p>
+<div id="assm-login">
+ <label>username<input id="l-user" autocomplete="username" autocapitalize="none" spellcheck="false" placeholder="@chaserizal"></label>
+ <label>password<input id="l-pass" type="password" autocomplete="current-password"></label>
+ <button class="pill" id="b-login">Log in</button>
+ <div id="msg" role="status"></div><div id="who" class="dim"></div>
+</div>
+<p class="dim"><a href="/login/options/">Other options</a> (restore from file, approve from another device, login self-check)</p>
+<h2>Bot login</h2>
+<p class="dim">The existing ASSM bot login (KROG and the other bot profiles). The password is turned into a proof in this browser and is never sent or stored. Bot sessions can read, send and receive; wallet, sign and mint stay refused for bots.</p>
+<div id="bot-login">
+ <label>bot username<input id="bot-user" autocomplete="username" autocapitalize="none" spellcheck="false" placeholder="@krog"></label>
+ <label>bot password<input id="bot-pass" type="password" autocomplete="current-password"></label>
+ <button class="pill" id="bot-go">Bot log in</button>
+ <div id="bot-msg" role="status"></div>
+</div>
+</section>
+
+<div id="hub-app" hidden>
+<nav class="tabs" id="hub-tabs">
+<button class="pill on" data-tab="rmail">✉ RMAIL</button>
+<button class="pill" data-tab="rtor">RTOR · unified GhostChain</button>
+<button class="pill" data-tab="rwallet">RWALLET</button>
+<button class="pill" data-tab="devices">Devices · upload / download</button>
+<button class="pill" data-tab="ud">UD pin marker</button>
+<button class="pill sec" id="hub-signout">Sign out</button>
+</nav>
+
+<!-- RMAIL: send, receive, compose, like the Neo RMAIL app 0.2.0 -->
+<section class="box tab" id="tab-rmail">
+<div class="rmu">
+<div class="rmu-top"><b>RMAIL</b><span class="rmu-me" id="rm-me"></span>
+<button class="rmu-btn" id="rm-new">Compose</button><button class="rmu-btn p" id="rm-sync">Sync</button></div>
+<div class="rmu-nav" id="rm-folders"></div>
+<div class="rmu-list" id="rm-list"></div>
+<div class="rmu-read" id="rm-read"></div>
+</div>
+<p class="rmu-st" id="rm-status" role="status"></p>
+<details><summary>RMAIL sources and routes</summary><ul id="rm-sources" class="dim"></ul></details>
+</section>
+
+<!-- RTOR: add / remove / seed / leech on the integrated unified GhostChain, RPIPE carry -->
+<section class="box tab" id="tab-rtor" hidden>
+<h2>RTOR · integrated unified GhostChain</h2>
+<p class="dim" id="rtor-node">RTOR node: checking…</p>
+<div class="row">
+<label class="pill">Add files<input type="file" id="rtor-add" multiple hidden></label>
+<button class="pill" id="rtor-refresh">Refresh</button>
+<button class="pill sec" id="rtor-show-removed">Show removed</button>
+</div>
+<table id="rtor-table"><thead><tr><th>name</th><th>size</th><th>sha256</th><th>kind</th><th>state</th><th>actions</th></tr></thead><tbody></tbody></table>
+<h2>Leech</h2>
+<div class="row"><input id="rtor-magnet" placeholder="magnet:?xt=urn:sha256:… or sha256 or https://…"><button class="pill" id="rtor-leech">Leech</button></div>
+<h2>RPIPE · carry RMAIL and data packages through the unified GhostChain</h2>
+<div class="row">
+<button class="pill" id="rpipe-mail">Carry RMAIL through GhostChain (RTOR + RPIPE)</button>
+<label class="pill">Carry data package<input type="file" id="rpipe-data" multiple hidden></label>
+<button class="pill sec" id="rpipe-unpack">Unpack carried packages</button>
+</div>
+<p class="dim" id="rpipe-state">RPIPE: checking…</p>
+<pre id="rtor-log" class="log"></pre>
+</section>
+
+<!-- RWALLET: read-only view, fused with RMAIL address -->
+<section class="box tab" id="tab-rwallet" hidden>
+<h2>RWALLET</h2>
+<div id="rw-state" class="dim">reading RWALLET in this browser…</div>
+<p><a href="/rwallet/">Open RWALLET</a> · <a href="/rwallet/rghostchain-view.js">rghostchain-view.js</a></p>
+<p class="dim">Read-only here. Nothing on this page mints, signs or moves funds.</p>
+<iframe id="rw-frame" title="RWALLET" src="/rwallet/" loading="lazy"></iframe>
+</section>
+
+<!-- Devices: mainlined upload / download -->
+<section class="box tab" id="tab-devices" hidden>
+<h2>Mainlined into all devices · upload and download</h2>
+<p class="dim">Every device is a hub. Upload puts a file on the unified GhostChain for every device; download takes it back on any device that opens this page or reads the chain.</p>
+<div class="row">
+<label class="pill">Upload from this device<input type="file" id="dev-upload" multiple hidden></label>
+<select id="dev-target"><option value="all">all devices</option><option>neo</option><option>17e</option><option>moto</option><option>pixel</option><option>ipad</option><option>rvm</option><option>online sites</option><option>ud site</option></select>
+</div>
+<table id="dev-table"><thead><tr><th>name</th><th>sha256</th><th>from</th><th>for</th><th>download</th></tr></thead><tbody></tbody></table>
+<h2>Seats</h2>
+<ul id="dev-seats" class="dim"></ul>
+<pre id="dev-log" class="log"></pre>
+</section>
+
+<!-- UD pin marker -->
+<section class="box tab" id="tab-ud" hidden>
+<h2>UD site · direct pin marker</h2>
+<div id="ud-pin-marker" data-ud-name="frankensteinrizal.unstoppable" data-ud-cid="QmWJF2iLL7NAtMEEquhqmMUTvVLZqGt89prHNmKhz6iADo" data-renjin-pin="826924afcd20515ecac10abac6a9a214e7a9d11136075f4e70625ddb783c51b1">
+<table>
+<tr><th>UD site</th><td><code>frankensteinrizal.unstoppable</code></td></tr>
+<tr><th>UD v6 content pin (CID)</th><td><code>QmWJF2iLL7NAtMEEquhqmMUTvVLZqGt89prHNmKhz6iADo</code></td></tr>
+<tr><th>RENJIN live pin</th><td><code>826924af</code> · sha256 <code>826924afcd20515ecac10abac6a9a214e7a9d11136075f4e70625ddb783c51b1</code></td></tr>
+<tr><th>Gateway</th><td><a href="https://frankensteinrizal.unstoppable.limo/" rel="noopener">frankensteinrizal.unstoppable.limo</a> · <a href="https://ipfs.io/ipfs/QmWJF2iLL7NAtMEEquhqmMUTvVLZqGt89prHNmKhz6iADo/" rel="noopener">ipfs.io/ipfs/QmWJF2…iADo</a></td></tr>
+</table>
+<p class="dim">Marker only. This page does not change the UD or IPFS record.</p>
+</div>
+</section>
+</div>
+<footer>RIZALEON · RENJIN live pin 826924af · RMAIL · RTOR · RWALLET subpage · signs nothing</footer>
+</main>
+<script src="/rdragon-cryptosocial/rdragon-config.js?v=20261104"></script>
+<script>window.RDRAGON_CONFIG=window.RDRAGON_CONFIG||{};window.RDRAGON_CONFIG.noRedirect=true;/* stay on this subpage after login */</script>
+<script src="/rdragon-cryptosocial/rkrypt.rzl.js?v=15"></script>
+<script src="/rdragon-cryptosocial/rsync-core.js?v=20261104"></script>
+<script src="/rdragon-cryptosocial/rsync-qr.js?v=15"></script>
+<script src="/rdragon-cryptosocial/rfounder.js?v=1"></script>
+<script src="/rdragon-cryptosocial/rsite-auth.js?v=1"></script>
+<script src="/rdragon-cryptosocial/rlogin-page.js?v=20261104"></script>
+<script src="hub-config.js?v=1"></script>
+<script src="hub.js?v=1"></script>
+</body>
+</html>
