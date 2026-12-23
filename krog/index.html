@@ -1,1580 +1,226 @@
-<!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="color-scheme" content="light dark">
-<link rel="icon" href="data:,">
-<title>KROG Replica — Finalize Them</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#05070d">
+<title>KROG · Control Room Switchboard</title>
 <style>
-:root{
-  --bg:#eef1ee; --panel:#ffffff; --panel2:#e3e9e3; --ink:#101713; --muted:#5a6a5f;
-  --line:#c9d4ca; --green:#087a3e; --green-bg:#dcf2e3; --amber:#9a5b00; --amber-bg:#fdeecb;
-  --red:#b42318; --red-bg:#fde3df; --accent:#101713; --accent-ink:#b8f5cb;
-  --shadow:0 10px 30px rgba(16,23,19,.08);
-}
-@media (prefers-color-scheme: dark){
-  :root{
-    --bg:#090d0a; --panel:#111713; --panel2:#18211a; --ink:#e8f2e9; --muted:#9db3a2;
-    --line:#27362b; --green:#4ade80; --green-bg:#12301d; --amber:#fbbf24; --amber-bg:#33270a;
-    --red:#f87171; --red-bg:#381512; --accent:#b8f5cb; --accent-ink:#0a140c;
-    --shadow:0 12px 34px rgba(0,0,0,.35);
-  }
-}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
-@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}*{transition:none!important}}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:"IBM Plex Sans",system-ui,sans-serif;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
-.mono{font-family:"IBM Plex Mono",ui-monospace,monospace}
-a{color:inherit}
-button{font:inherit;cursor:pointer;min-height:44px}
-.wrap{max-width:1180px;margin:0 auto;padding:20px 18px 56px}
+*{box-sizing:border-box}body{margin:0;color:#e8ecf4;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;
+background:radial-gradient(1px 1px at 12% 22%,#fff8,transparent),radial-gradient(1px 1px at 78% 12%,#cfe9ff99,transparent),radial-gradient(1.5px 1.5px at 42% 8%,#fff7,transparent),radial-gradient(1px 1px at 64% 34%,#ffe9b899,transparent),radial-gradient(1px 1px at 28% 58%,#fff6,transparent),radial-gradient(1.5px 1.5px at 90% 64%,#cfe9ff88,transparent),radial-gradient(120% 60% at 50% 0%,rgba(87,215,255,.10),transparent 60%),linear-gradient(180deg,#0a1020 0%,#05070d 45%,#03040a 100%);min-height:100vh}
+.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.wrap{max-width:1440px;margin:0 auto;padding:14px}
+.chassis{background:radial-gradient(120% 60% at 50% 0%,rgba(87,215,255,.07),transparent 60%),linear-gradient(180deg,#1a2233,#101623 55%,#0a0e17);border:1px solid #2c3850;border-radius:16px;box-shadow:inset 0 1px 0 #ffffff17,inset 0 -18px 34px #000c,0 24px 50px #000c;padding:16px}
+h1{margin:0;font-size:30px;letter-spacing:.35em}.sub{color:#8b94a7;letter-spacing:.25em;font-size:11px;font-weight:800}
+.greenstrip{color:#2ee66b;font-weight:800;font-size:12px;letter-spacing:.12em;margin:8px 0}
+.wall{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:12px;margin-top:12px}
+.mon{background:linear-gradient(180deg,#232d42,#111827 70%,#0b0f19);border:1px solid #303c55;border-radius:12px;padding:10px;box-shadow:inset 0 1px 0 #ffffff1a,0 10px 22px #0008}
+.mon-head{display:flex;align-items:center;gap:8px;letter-spacing:.14em;font-size:14px}
+.dot{width:10px;height:10px;border-radius:50%;flex:none}.badge{margin-left:auto;border-radius:4px;padding:2px 7px;font-size:10px;font-weight:900}
+.screen{display:flex;flex-direction:column;gap:5px;width:100%;text-align:left;margin-top:8px;background:#000;border:0;border-radius:6px;padding:14px 12px;min-height:190px;cursor:pointer;box-shadow:inset 0 0 0 2px #05070c,inset 0 0 26px #000c;color:#e8ecf4;position:relative;overflow:hidden}
+.screen::after{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(to bottom,transparent 0 2px,rgba(0,0,0,.22) 3px)}
+.screen-top{color:#57d7ff;font-size:10px;font-weight:800;letter-spacing:.22em}
+.screen-state{font-size:13px;font-weight:900;letter-spacing:.18em}
+.screen-head{font-weight:700;font-size:14px;line-height:1.35}
+.screen-line{color:#a9b4c9;font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.screen-link{color:#57d7ff;font-size:11px;font-weight:900;letter-spacing:.12em;margin-top:auto}
+.umd{display:flex;justify-content:space-between;gap:8px;background:linear-gradient(180deg,#05080f,#0a0f1a);border-radius:4px;padding:6px 8px;font-size:10px;font-weight:800;letter-spacing:.14em;margin:8px 0 0}
+.plat{color:#8b94a7;font-size:11px;margin:6px 0 0}
+details{margin-top:8px}summary{cursor:pointer;color:#ffb020;font-size:11px;font-weight:900;letter-spacing:.14em;padding:6px 0}
+.trk{font-size:12px;line-height:1.55;color:#c4cee2}.dim{color:#8b94a7}
+.desk{margin-top:14px;background:repeating-linear-gradient(90deg,#ffffff05 0 2px,transparent 2px 5px),linear-gradient(180deg,#1c2537,#131b2b 45%,#0c1220);border-top:2px solid #39496a;border-radius:12px;padding:14px}
+.bus{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:8px 0}.bus b{width:44px;letter-spacing:.2em;font-size:11px}
+.key{background:linear-gradient(180deg,#2b3650,#1a2336 55%,#121a2a);border:1px solid #0a0e17;border-radius:7px;color:#e8ecf4;box-shadow:inset 0 1px 0 #ffffff38,inset 0 -3px 0 #0008,0 3px 5px #000c;padding:10px 13px;font-weight:900;letter-spacing:.1em;font-size:11px;cursor:pointer;min-height:40px}
+.key:active{transform:translateY(2px)}
+.key.lit-red{background:linear-gradient(180deg,#ff6a5e,#e8261a 55%,#b31208);color:#fff;box-shadow:0 0 16px #ff3b30a6}
+.key.lit-green{background:linear-gradient(180deg,#6ff59b,#22c95a 55%,#129544);color:#04150a;box-shadow:0 0 16px #2ee66b8c}
+.key.lit-amber{background:linear-gradient(180deg,#ffd166,#ffb020 55%,#d98a06);color:#1a1204;box-shadow:0 0 16px #ffb02080}
+.key.lit-cyan{background:linear-gradient(180deg,#9be9ff,#38bde8 55%,#1783ab);color:#04121a;box-shadow:0 0 16px #57d7ff80}
+.panel{margin-top:12px;border-radius:14px;padding:16px;background:linear-gradient(180deg,#0d1424,#070b14);box-shadow:inset 0 0 0 1px #57d7ff66}
+.panel.amber{box-shadow:inset 0 0 0 1px #ffb02088;background:radial-gradient(90% 60% at 12% 0%,rgba(255,176,32,.14),transparent 55%),linear-gradient(180deg,#141005,#0a0703)}
+.panel.green{box-shadow:inset 0 0 0 1px #2ee66b88;background:linear-gradient(180deg,#07251a,#04120b)}
+.kicker{font-size:11px;font-weight:900;letter-spacing:.25em;color:#57d7ff}.amber .kicker{color:#ffb020}.green .kicker{color:#2ee66b}
+.panel h2{margin:6px 0;font-size:20px}.panel p{font-size:12px;line-height:1.65;color:#c4cee2}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px;margin-top:10px}
+.card{background:#0007;border-radius:10px;padding:12px;box-shadow:inset 0 0 0 1px #ffffff22}
+.card b{letter-spacing:.16em;font-size:12px}.card p{margin:6px 0 0}
+a{color:#57d7ff}.logline{font-size:11px;color:#a9b4c9;border-bottom:1px solid #ffffff14;padding:6px 0;margin:0}
+dialog{background:#05070d;color:#e8ecf4;border:1px solid #57d7ff;border-radius:14px;max-width:min(920px,94vw);width:920px}
+dialog::backdrop{background:#000c}
+@media(max-width:560px){h1{font-size:22px}.wrap{padding:8px}.chassis{padding:10px}}
+</style></head><body><main class="wrap">
+<section class="chassis" aria-label="KROG switchboard console">
+<h1>KROG</h1><p class="sub mono">CONTROL ROOM SWITCHBOARD · RENJIN OPERATOR · PURE-HTML REPLICA</p>
+<p class="greenstrip mono" id="greenstrip">● GREEN LINK MON 2 PIXEL + MON 5 WUSA MEDA ONLINE · SPOKES 1/4 PIXEL · RMAIL 0/4</p>
+<p class="mono" style="font-size:11px;color:#8b94a7" id="feedline">FEED ea0ee2c7 · 75 ENTRIES · rizal.pw ea0ee2c7 / rizal.info ea0ee2c7 · generated 2026-12-22T23:43:34.477Z · live-checking both hosts…</p>
+<div class="wall"><section class="mon" data-id="17e">
+      <div class="mon-head"><span class="dot" style="background:#ffb020;box-shadow:0 0 10px #ffb020"></span>
+      <b>MON 1 17E</b>
+      <span class="badge" style="background:#ffb020;color:#1a1204">◐ NOT LINKED</span></div>
+      <button class="screen" data-open="17e" aria-label="Open MON 1 17e display">
+        <span class="screen-top">MON 1 · 17E RVM</span>
+        <span class="screen-state" style="color:#ffb020">◐ FROZEN / FROZEN · NOT LINKED</span>
+        <span class="screen-head">RWEB inbox seated, readback parcel d08e7b1d — ack 0/1, frame 0/1, amber/frozen, not green</span>
+        <span class="screen-line">RCODE 42.9.53 installed+launched wireless Dec 22 (devicectl localNetwork, 42.9.52 to 42.9.53) · profile expires 2026-12-29 17:21 MST</span>
+        <span class="screen-line">XRCODE 0.2.8-devices ov-xr28; manifest 17aeca41 signed</span>
+        <span class="screen-line">OVERLAY ov-xr28; rollback ov-xr22 hashed on Neo</span>
+        <span class="screen-link">○ DIRECT LINK ▸ 17E RVM DISPLAY ▸ OPEN</span>
+      </button>
+      <p class="umd"><span>17E RVM ○ NOT LINKED</span><span>2026-12-22 MST</span></p>
+      <p class="plat">iPhone · RVM seat 1</p>
+      <details><summary>◉ TRACKER — SAME SUITE · 16 EVENTS</summary>
+      <p class="trk"><b>2026-12-22 · 17e RWEB ◐ — MON 1 amber/frozen, inbox seated readback d08e7b1d, RHOTSPOT cd7e62dc, ack 0/1 frame 0/1, handler absent</b><br>RCODE 42.9.53 wireless Dec 22 devicectl localNetwork 42.9.52→42.9.53 result b0692346 receipt f31e6b41 · profile expires 2026-12-29 17:21 MST · RWEB inbox seated, readback parcel d08e7b1d · RHOTSPOT cd7e62dc · ack 0/1 frame 0/1 · bridge ack+frame 2/4 Pixel+Moto, 17e/WUSA owed · autoupdate 2/4 · score 4/20/1 unchanged · handler absent: build GO or RIZAL foreground KROG + screenshot · no Wake/Stop sent</p>
+      <p class="trk">Dec 22: RCODE 42.9.53 installed and launched over wireless (devicectl localNetwork, 42.9.52 to 42.9.53, install+launch exit 0, readback 42.9.53, result b0692346, receipt f31e6b41); embedded profile expires 2026-12-29 17:21 MST. 17e RWEB integration: RWEB inbox seated with readback parcel d08e7b1d, RHOTSPOT parcel cd7e62dc seated alongside. Honest state: ack 0/1 and inside-17e frame 0/1 — the inbox seat and readback are proven, but no hashed bridge/autolearn ack and no distinct inside-17e frame have returned, so MON 1 stays amber/frozen, never green. Fleet counts unchanged: bridge ack+frame 2/4 (Pixel+Moto proven; 17e/WUSA owed), autoupdate 2/4. The RWEB handler that would ack/frame from inside 17e is absent from the installed build. No Wake or Stop was sent; nothing signed, published, deleted, or promoted.</p>
+      <p class="trk"><b>Blocker:</b> RWEB handler absent in RCODE 42.9.53 — ack 0/1, frame 0/1. Closing MON 1 needs either a build GO to seat the handler, or RIZAL foregrounding KROG on 17e plus a screenshot as the inside frame. Profile expires 2026-12-29 17:21 MST.</p>
+      <p class="trk"><b>Next:</b> RIZAL choice: GO build to seat the RWEB handler in 17e RCODE, or foreground KROG on 17e and send a screenshot. MON 1 turns green only on hashed ack + distinct inside-17e frame; bridge ack+frame and autoupdate stay 2/4 until then.</p>
+      <p class="trk dim">RIZAL Dec 22: 17e wireless build install 42.9.53 (result b0692346, receipt f31e6b41, profile expires 2026-12-29 17:21 MST) + 17e RWEB/KROG integration record (inbox seated, readback parcel d08e7b1d, RHOTSPOT cd7e62dc, ack 0/1, frame 0/1, handler absent)</p></details>
+    </section><section class="mon" data-id="pixel">
+      <div class="mon-head"><span class="dot" style="background:#2ee66b;box-shadow:0 0 10px #2ee66b"></span>
+      <b>MON 2 PIXEL</b>
+      <span class="badge" style="background:#2ee66b;color:#04150a">● LINKED</span></div>
+      <button class="screen" data-open="pixel" aria-label="Open MON 2 Pixel display">
+        <span class="screen-top">MON 2 · PIXEL RVM</span>
+        <span class="screen-state" style="color:#2ee66b">● ONLINE · DISPLAY LINKED</span>
+        <span class="screen-head">● GREEN · MARKED — live inside-guest frame verified 18:46 MST</span>
+        <span class="screen-line">RCODE RKODE recorded; RSCALE v2 c7925a6f seated, v2.1 f0f39390 not seated</span>
+        <span class="screen-line">XRCODE Guest XRCODE 0.2.8 install GO owed; signed:true unknown</span>
+        <span class="screen-line">OVERLAY rvm-overlay.qcow2 · snapshots pixel-warm / pre-xr27-20261214 / pixel-desk 594 MiB · QMP running:true</span>
+        <span class="screen-link">○ PIXEL RVM DISPLAY · FRAME bf65f11667 · MARKED ▸ OPEN</span>
+      </button>
+      <p class="umd"><span>PIXEL RVM ● ONLINE · LINKED</span><span>2026-12-16 18:46 MST</span></p>
+      <p class="plat">Ubuntu Touch · RVM seat 2 · USB HOST LINK ● PROVEN</p>
+      <details><summary>◉ TRACKER — SAME SUITE · 23 EVENTS</summary>
+      <p class="trk"><b>2026-12-22 · Auto-learn Dec 22 ◐ — engine 05a47b01 selftest 47/47, Neo 1/1, Pixel ack 7360d90a frame 1fadd0f7, others 0/3</b><br>parcels 41af0f76 / c9bc2f1a / 1571cf65 / 528393b9 · autoupdate 1/4 · Neo score 4/20/1 · quarantine exact typed GO only · nothing signed/published/promoted</p>
+      <p class="trk">Arrival-verified 2026-12-16 18:46 MST: bundle PIXEL-DISPLAY-PROOF-20261216-1839 downloaded from Drive and 11/11 files passed SHA256SUMS. frame-A.png sha256 bf65f11667e63206a12657d89195d44db9dc648ff1ca3dbafc4c27a78d37ce16, 843,278 B, 1920×1200 — viewed: real Linux desktop with bottom panel, guest clock Mon Dec 14 2:00 PM (not the QEMU inactive-console placeholder 3392b611). frame-B.png sha256 30f37101f6040094bea91ab86ee7b25df9f30dd3ba93e4644a552ae798aa9d4f, 843,277 B, clock advanced to 2:01 PM. QMP running:true, snapshots pixel-warm / pre-xr27-20261214 / pixel-desk 594 MiB intact; watchdog inactive since 18:24:31 MST (paused per RIZAL C+A, no reset throwaway); QEMU PID 5853 untouched; health :6330 returned 200. Shared display path: guest Xorg :0 → x11vnc :5900 → websockify/noVNC :6320, read-only viewers alongside RCODE's own view, no restart. Receipt: Drive RKLOWD/READBACKS receipt-pixel-display-verified-20261216.json sha256 04e7f4ab67c20591ecdb7405361c7a22feb6e15d27246ac1ebb367f8148f26ce; combined readback receipt-pixel-display-proof-20261216-1839-readback.json sha256 a206dc6336cc4e31b68520aec6056536ca9e5d4b36fc5b455b0bf38b3c2c6c63. Green is dated to this proof and re-earned on a fresh hashed frame — not perpetual. RMAIL sync stays 0/4; nothing signed, published, deleted, or woken.</p>
+      <p class="trk"><b>Blocker:</b> No display blocker at proof time. Watchdog paused (inactive since 18:24:31 MST) — guest unguarded until re-armed on RIZAL GO; memory-starved host can stall the shared in-guest display. RMAIL sync still 0/4; guest XRCODE still 0.2.7-xclayout, 0.2.8 layer quarantined.</p>
+      <p class="trk"><b>Next:</b> Re-earn green on a fresh hashed frame at the next check. Re-arm watchdog and the sturdier second display only on RIZAL GO (loadvm test + memory headroom first). RMAIL sync proof still owed — display green does not change 0/4.</p>
+      <p class="trk dim">Arrival-verified 2026-12-16 18:46 MST: Drive bundle PIXEL-DISPLAY-PROOF-20261216-1839, 11/11 SHA256SUMS OK, frame viewed; receipt Drive READBACKS 04e7f4ab…, readback a206dc63…</p></details>
+    </section><section class="mon" data-id="moto">
+      <div class="mon-head"><span class="dot" style="background:#ffb020;box-shadow:0 0 10px #ffb020"></span>
+      <b>MON 3 MOTO</b>
+      <span class="badge" style="background:#ffb020;color:#1a1204">◐ NOT LINKED</span></div>
+      <button class="screen" data-open="moto" aria-label="Open MON 3 Moto display">
+        <span class="screen-top">MON 3 · MOTO RVM</span>
+        <span class="screen-state" style="color:#ffb020">◐ DEGRADED / UNKNOWN · NOT LINKED</span>
+        <span class="screen-head">RVM Awake relayed — direct RSCALE lane setup GO, not linked</span>
+        <span class="screen-line">RCODE 42.9.35 (adb install Dec 14 12:37 MST)</span>
+        <span class="screen-line">XRCODE 0.2.7 guest · TREE MATCH · 0.2.8 layer built on Neo, not pushed</span>
+        <span class="screen-line">OVERLAY ov-a64 · backed up 08:32 MST, hashed</span>
+        <span class="screen-link">○ DIRECT LINK ▸ MOTO RVM DISPLAY ▸ OPEN</span>
+      </button>
+      <p class="umd"><span>MOTO RVM ○ NOT LINKED</span><span>2026-12-15 11:49 MST</span></p>
+      <p class="plat">Android · RVM seat 3</p>
+      <details><summary>◉ TRACKER — SAME SUITE · 8 EVENTS</summary>
+      <p class="trk"><b>2026-12-22 16:16 MST · Moto RWEB ✅ — pack seated /sdcard/RCODE-RWEB-MOTO-20261222, shell ack 9fa4546d simulated false, frame 90e6f6b9, ack+frame 2/4</b><br>wireless ADB via Neo · fogo_g moto g 5G 2024 Android 15 · battery level 4 AC powered · info.rizal.rcode present · bridge e127e23a feedpull-moto 5140daff autolearn 05a47b01 · skill trio-buildloop parcel 41af0f76 quarantine · lessons screenshot-distinctness + pixel-rvm-waking · no python on Moto, shell ack fallback parcel 9b79788b · feedpull feed ea0ee2c7 64110B + ack · registry-moto.json d28b86af quarantine promoted false · frame 93021B BUNI Message RCODE distinct · result 8dbf036c ok true · typed_into_rcode false · autoupdate ack 2/4 · Neo score 4/20/1 unchanged · LAN endpoint not published</p>
+      <p class="trk">RTOR answering (node fbb37d98…, v0.2.3), library 2,244 items, but the RMAIL envelope is not among them and Linux RMAIL 0.2.1 sync is unproven — no synced message or sync status in the saved layer. ~716 open connections to Neo keep its peer port answering “peer busy”. No RPIPE listener (8790/8900 closed). Exact-build check: Moto was not on USB, so Linux RMAIL 0.2.1 could not be checked or added there at that check — separate from the 08:01 applied record above, whose sync is still unproven. Moto mail door built but not installed, forwarding off (RIZAL GO 4, install gated): SCRIBE is waiting for RthundR to report the Moto booted on the 17e stack. The door must not submit anything for signing — signing the feed entries is RIZAL's call. The dropbox passphrase and feed signing are still with RIZAL.</p>
+      <p class="trk"><b>Blocker:</b> Frame proof not yet landed hashed, so MON3 stays amber/not green. RSCALE Moto agent e332b0bb built, not installed. Battery 21% charging. Neo disk full, devkit move held — no Neo writes.</p>
+      <p class="trk"><b>Next:</b> SCRIBE seats Moto RSCALE read/write + UI lane per RSCALE-Moto-direct-lane-setup-2026-12-15.md: sha verify, local tests, screencap frame proof, calibrate without Wake tap (already Awake). Green only on hashed live frame.</p>
+      <p class="trk dim">Operator update on this board; Moto door built/not installed relayed 2026-12-15 12:45 MST</p></details>
+    </section><section class="mon" data-id="neo">
+      <div class="mon-head"><span class="dot" style="background:#ffb020;box-shadow:0 0 10px #ffb020"></span>
+      <b>MON 4 NEO</b>
+      <span class="badge" style="background:#ffb020;color:#1a1204">◐ NOT LINKED</span></div>
+      <button class="screen" data-open="neo" aria-label="Open MON 4 Neo display">
+        <span class="screen-top">MON 4 · NEO RVM</span>
+        <span class="screen-state" style="color:#ffb020">◐ ONLINE / RECOVERING · NOT LINKED</span>
+        <span class="screen-head">Neo online — publisher/orders seated; guest amber no frame today</span>
+        <span class="screen-line">RCODE RCODE Neo online Dec16; publisher kit seated HANDOFFS</span>
+        <span class="screen-line">XRCODE 0.2.8 guest recorded; Neo install GO owed</span>
+        <span class="screen-line">OVERLAY Fused guest alive Dec15 22:17 frame 24422ad1, no RMAIL in running guest</span>
+        <span class="screen-link">○ DIRECT LINK ▸ RVM DISPLAY MONITOR ▸ OPEN</span>
+      </button>
+      <p class="umd"><span>NEO RVM ○ NOT LINKED</span><span>2026-12-16 15:29 MST</span></p>
+      <p class="plat">Mac · RCODE Neo · GHOSTMACHINE · RVM seat 4</p>
+      <details><summary>◉ TRACKER — SAME SUITE · 26 EVENTS</summary>
+      <p class="trk"><b>Dec 22 · 2026 · SCRIBE Integrated BotCard analysis seated in RWEB + KROG — scrubbed, AUTOSIGN held, ack 0/4 amber</b><br>RIZAL 2026-12-22: integrate SCRIBE BotCard analysis into RWEB + KROG. Analysis SCRIBE-integrated-botcard-analysis-2026-12-22.md sha256 6fbb6c659c256b4d5779a922b2b18015c5f75c79af9155f45c17ead8ae2d1c5b, 5,134 B. Source card on Neo HANDOFFS (located live ~18:44 MST, exactly 2 files, no checksum file): md 109,282 B sha256 eba10a7db4e7b83a83f266fa0a8242e2089b74acb0019839947a5f4b995961de; html 137,470 B sha256 9aa6d4ebe225e8fe357b1711e30ec3e11e6dd45a08d508577a9fa74f876b6482; 7 sections verified in both (BotCard, Skills, Memories, Authorizations, Routines, Abilities, Sources). Incompletes verified: rolling-handoff missing, autoupdate-feed-write description-only, unified-botcard.json gone from original folder, botcard.unified-0064dd7a copy 74,281 B exact; attached-copy checksum match NOT YET verifiable. Secrets scan clean (0 key blocks/tokens/assignments). One private LAN address in source §2.1 and the owner full legal name are redacted/withheld — never printed here; source must not be published/shared publicly unscrubbed. §4.3 AUTOSIGN/full-authority declaration HELD unreconciled: recorded claim only, sign only under RIZAL typed command + audit, no autonomous signing. RWEB: parcel lesson 1d6bcbfd, Neo HANDOFFS seat readback exact, parcel file 03ad79ea, summary 50a6dae9. Device ack 0/4 amber owed (17e/Pixel/Moto/WUSA). Nothing signed/published/installed/shared.</p>
+      <p class="trk">Publisher kit RPUBLISHER-KIT-20261216 verified relayed. Orders 1a203e4f + 48617aa7 seated HANDOFFS. A/B/C publisher PR owed live still old hashes LAN leak pw. RMAIL install GO Dec16 09:57 proof owed, sync 0/4. D Neo 3.6GB target unnamed inventory gate.</p>
+      <p class="trk"><b>Blocker:</b> No Neo shell/GitHub creds in Muse lane; PR merge + guest frame + RMAIL proof owed.</p>
+      <p class="trk"><b>Next:</b> SCRIBE publisher PR A/B/C + 17e build; inventory D before move; fused guest RMAIL proof.</p>
+      <p class="trk dim">Dec16 GO reports 5cb4c9e7 e7fd183b; board sync 15:29</p></details>
+    </section><section class="mon" data-id="wusa-meda">
+      <div class="mon-head"><span class="dot" style="background:#2ee66b;box-shadow:0 0 10px #2ee66b"></span>
+      <b>MON 5 WUSA MEDA</b>
+      <span class="badge" style="background:#2ee66b;color:#04150a">● LINKED</span></div>
+      <button class="screen" data-open="wusa-meda" aria-label="Open MON 5 WUSA MEDA display">
+        <span class="screen-top">MON 5 · WUSA MEDA RVM</span>
+        <span class="screen-state" style="color:#2ee66b">● ONLINE · DISPLAY LINKED</span>
+        <span class="screen-head">Fully online hub green — spokes amber 0/4</span>
+        <span class="screen-line">RCODE RCODE for Linux exact build f0c09afc online seat</span>
+        <span class="screen-line">XRCODE XRCODE 0.2.8-devices + Linux RMAIL 0.2.1-linux pinned</span>
+        <span class="screen-line">OVERLAY LINUX RIZAL 1.1.1.6 ONLINE no device</span>
+        <span class="screen-link">○ WUSA DISPLAY ADAPTER · LINUX RIZAL 1.1.1.6 · ONLINE ▸ OPEN</span>
+      </button>
+      <p class="umd"><span>WUSA MEDA RVM ● ONLINE · LINKED</span><span>2026-12-22 16:43 MST</span></p>
+      <p class="plat">RVM seat 5 · FULLY ONLINE · no device</p>
+      <details><summary>◉ TRACKER — SAME SUITE · 23 EVENTS</summary>
+      <p class="trk"><b>2026-12-21 · RCODE type lanes live — parcels seated Neo, ack/frame owed</b><br>Neo direct proven 1/4 · relay frame 55132ee8 · 17e ccb4b613 · Pixel 7f6a24a6 · Moto 0e19a14c · ack/frame amber per device · no fake delivered</p>
+      <p class="trk">MON5 green online frame 5f77eae3 adapter f1eb6bc2 at 15:01 MST. Feed 009c6abd 72 entries byte-identical both hosts refreshed 15:29 MST, envelope 04287d5c, RSYNC 200 both UNSIGNED, RPIPE/door 404 both. RMAIL two-way verified without Neo/GitHub: none, sync 0/4. STALE-ROW REPAIR Dec 16 23:09 MST (RIZAL GO): spokes 1/4 — Pixel spoke GREEN on frame bf65f11667 (18:46 MST), 17e/Moto/Neo amber until ack/frame; RMAIL sync stays 0/4. Feed lane 5c8c4b6b / 74 entries / 58,081 B byte-identical both hosts (supersedes 009c6abd/72). d75c3c22 signed Dec 16 20:10 MST, published both hosts 22:18–22:19 MST in the signed index — do not retype. RWALLET drift lamp AMBER: manifests staged 80286fa7 / 22e36531, publish add-only both hosts + readback only on RIZAL GO.</p>
+      <p class="trk"><b>Blocker:</b> Spoke ack/frame 0/4; publish lanes GO+typed sign.</p>
+      <p class="trk"><b>Next:</b> Spokes 1/4 (Pixel green); close 17e/Moto/Neo on hashed ack/frame. RWALLET manifests 80286fa7 / 22e36531 staged — publish add-only both hosts + readback on RIZAL GO, drift lamp amber until then. Keep feed 5c8c4b6b/74 byte-identical both hosts on every publish.</p>
+      <p class="trk dim">KROG checkwusameda/getboard 15:01 + refreshfeeds 15:29 MST · STALE-ROW REPAIR Dec 16 23:09 MST: live readback rizal.pw + rizal.info feed 5c8c4b6b/74 + signed index d75c3c22 both hosts</p></details>
+    </section>
+<section class="mon"><div class="mon-head"><span class="dot" style="background:#ffb020;box-shadow:0 0 10px #ffb020"></span><b>AUX MON 6 RGEMINI</b><span class="badge" style="background:#ffb020;color:#1a1204">◐ AMBER</span></div>
+<button class="screen" data-open="rgemini" aria-label="Open AUX MON 6 RGEMINI status"><span class="screen-top">AUX MON 6 · RGEMINI STATUS</span><span class="screen-state" style="color:#ffb020">◐ REGISTRATION PENDING</span><span class="screen-head">Shared folder + custom.rmcp v0.2.0 proven; Neo Gemini Task-mode registration readback pending</span><span class="screen-line">~/Desktop/RKLOWD · 226 items · bridge 0ec53640 · 8 tools</span><span class="screen-line">live feed now ea0ee2c7 / 75 entries both hosts</span></button>
+<p class="umd"><span>RGEMINI · GEMINI FOR MAC</span><span>◐ AMBER · NOT GREEN</span></p></section>
+</div>
+<div class="desk" aria-label="Switcher desk">
+<div class="bus"><b>PGM</b><button class="key buskey" data-bus="pgm" data-id="17e">1 17E</button><button class="key buskey" data-bus="pgm" data-id="pixel">2 PIXEL</button><button class="key buskey" data-bus="pgm" data-id="moto">3 MOTO</button><button class="key buskey" data-bus="pgm" data-id="neo">4 NEO</button><button class="key buskey" data-bus="pgm" data-id="wusa-meda">5 WUSA MEDA</button></div>
+<div class="bus"><b>PVW</b><button class="key buskey" data-bus="pvw" data-id="17e">1 17E</button><button class="key buskey" data-bus="pvw" data-id="pixel">2 PIXEL</button><button class="key buskey" data-bus="pvw" data-id="moto">3 MOTO</button><button class="key buskey" data-bus="pvw" data-id="neo">4 NEO</button><button class="key buskey" data-bus="pvw" data-id="wusa-meda">5 WUSA MEDA</button></div>
+<div class="bus"><b>SEL</b><button class="key buskey" data-bus="sel" data-id="17e">1 17E</button><button class="key buskey" data-bus="sel" data-id="pixel">2 PIXEL</button><button class="key buskey" data-bus="sel" data-id="moto">3 MOTO</button><button class="key buskey" data-bus="sel" data-id="neo">4 NEO</button><button class="key buskey" data-bus="sel" data-id="wusa-meda">5 WUSA MEDA</button></div>
+<div class="bus"><b>RMAIL</b><button class="key lit-amber" data-rmail="1">✉ RMAIL · 0/4 · SPOKES 1/4 PIXEL</button>
+<button class="key lit-red" id="take">TAKE</button><span class="mono" id="route" style="font-size:11px;color:#8b94a7"></span></div>
+<p style="font-size:11px;color:#8b94a7;line-height:1.6">Green light = that exact RVM display is online and linked. MON 2 Pixel green on frame bf65f11667; MON 5 WUSA MEDA fully online, no device, hashed online frame; MON 1 17e frozen amber; MON 4 Neo restarting repair 4/4 amber. Tap any monitor to open its display record. Routing here is board-only — nothing is sent to any device.</p>
+</div></section>
 
-/* hero */
-.hero{background:var(--accent);color:var(--accent-ink);border-radius:22px;padding:28px 26px 24px;box-shadow:var(--shadow);position:relative;overflow:hidden}
-.hero::after{content:"Я";position:absolute;right:-10px;top:-58px;font-size:230px;font-weight:800;opacity:.10;line-height:1;pointer-events:none}
-.eyebrow{font-family:"IBM Plex Mono",monospace;font-size:12px;letter-spacing:.14em;text-transform:uppercase;opacity:.85}
-h1{margin:10px 0 8px;font-size:clamp(38px,7vw,72px);line-height:.95;letter-spacing:-.03em;max-width:12ch}
-.lede{margin:0;max-width:62ch;font-size:17px;line-height:1.55;opacity:.94}
-.snapshot{margin-top:18px;display:inline-flex;flex-wrap:wrap;gap:8px;align-items:center;font-family:"IBM Plex Mono",monospace;font-size:12.5px;border:1px solid currentColor;border-radius:999px;padding:8px 12px}
-.dot{width:9px;height:9px;border-radius:50%;background:var(--amber);flex:none}
-.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:22px;position:relative;z-index:1}
-.stat{border:1px solid color-mix(in srgb,currentColor 35%,transparent);border-radius:14px;padding:14px}
-.stat b{display:block;font-size:32px;line-height:1}
-.stat span{display:block;margin-top:6px;font-size:12.5px;line-height:1.35;opacity:.88}
+<section class="panel"><p class="kicker mono">⛓ NO-NEO / NO-GITHUB FIRST · NEO OPTIONAL · GITHUB MIRROR</p>
+<h2>Sites carrier first — spokes 1/4 Pixel</h2>
+<p>Critical path: rizal.pw + rizal.info byte-identical feed ea0ee2c7/75 → MON 5 WUSA hub store-forward → Drive hash-verified carrier → each device proves itself direct. RMAIL 0/4 · SPOKES 1/4 PIXEL · A/B/C NOT YET LANDED. Publish lane stays gate until sites-direct write + readback proves.</p></section>
 
-/* chain */
-section{margin-top:34px}
-.sec-head{display:flex;align-items:end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:14px}
-h2{margin:0;font-size:clamp(24px,4vw,34px);letter-spacing:-.02em}
-.sec-head p{margin:0;color:var(--muted);max-width:52ch;line-height:1.5}
-.chain{display:grid;grid-template-columns:repeat(5,1fr);gap:0}
-.step{background:var(--panel);border:1px solid var(--line);padding:16px;position:relative;min-height:150px}
-.step:first-child{border-radius:16px 0 0 16px}.step:last-child{border-radius:0 16px 16px 0}
-.step:not(:last-child)::after{content:"›";position:absolute;right:-11px;top:50%;transform:translateY(-50%);z-index:2;width:22px;height:22px;border-radius:50%;background:var(--ink);color:var(--bg);display:grid;place-items:center;font-weight:800}
-.step .n{font-family:"IBM Plex Mono",monospace;font-size:12px;color:var(--muted)}
-.step h3{margin:8px 0 6px;font-size:16px;line-height:1.25}
-.step p{margin:0;color:var(--muted);font-size:13.5px;line-height:1.5}
+<section class="panel amber"><p class="kicker mono">⬆ HTML PUBLISH · d75c3c22 · ● SIGNED 20:10 · PUBLISHED BOTH HOSTS 22:18–22:19 MST · DO NOT RETYPE</p>
+<h2>d75c3c22 signed + published — do not retype</h2>
+<p id="d75line">Signed on the 17e Dec 16 20:10 MST (root 7c843e232d28), published rizal.pw 22:18 MST + rizal.info 22:19 MST as feed-candidate-scrubbed.json 57,315 B in both signed indexes. Feed itself still ea0ee2c7 / 75 entries byte-identical both hosts.</p></section>
 
-/* filters + cards */
-.filters{display:flex;gap:8px;flex-wrap:wrap}
-.filters button{border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:999px;padding:10px 16px;font-weight:600}
-.filters button[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
-.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:18px;box-shadow:var(--shadow)}
-.card[hidden]{display:none}
-.card-top{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
-.card h3{margin:0;font-size:19px;line-height:1.25}
-.pill{flex:none;font-family:"IBM Plex Mono",monospace;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;border-radius:999px;padding:6px 9px}
-.pill.done{color:var(--green);background:var(--green-bg)}
-.pill.owed{color:var(--amber);background:var(--amber-bg)}
-.pill.down{color:var(--red);background:var(--red-bg)}
-.card p{color:var(--muted);line-height:1.55;margin:10px 0 0}
-.hash{margin-top:12px;background:var(--panel2);border-radius:10px;padding:10px 12px;font-family:"IBM Plex Mono",monospace;font-size:12.5px;line-height:1.6;overflow-wrap:anywhere}
-.detail{display:none;margin-top:12px;border-top:1px dashed var(--line);padding-top:12px}
-.card.open .detail{display:block}
-.detail ul{margin:0;padding-left:18px;color:var(--muted);line-height:1.65}
-.toggle{margin-top:14px;border:0;background:none;color:var(--ink);font-weight:700;padding:10px 4px;text-decoration:underline;text-underline-offset:4px}
+<section class="panel green"><p class="kicker mono">● MON 5 · RVM WUSA MEDA · FULLY ONLINE — NO DEVICE</p>
+<h2>Online hub: KROG + rizal.pw + rizal.info → Neo · 17e · Moto · Pixel</h2>
+<p>Exact build f0c09afc · LINUX RIZAL 1.1.1.6 + XRCODE 0.2.8-devices + RMAIL 0.2.1-linux · spokes 1/4 Pixel green, rest amber till ack/frame · feed ea0ee2c7/75.</p>
+<div class="grid"><div class="card"><b style="color:#ffb020">◐ RMAIL</b><p class="mono" style="font-size:11px">◐ ENVELOPE 04287d5c ONLINE · RMAIL 0/4 · SPOKES 1/4 PIXEL</p></div><div class="card"><b style="color:#ffb020">◐ RVIDEO</b><p class="mono" style="font-size:11px">◐ RPLAYER LIVE ON SITES · INLINE PORT STAGED</p></div><div class="card"><b style="color:#ffb020">◐ RFONT</b><p class="mono" style="font-size:11px">◐ RFONT STATE LIVE-CHECKED IN SPACE</p></div><div class="card"><b style="color:#57d7ff">◐ RENJIN</b><p class="mono" style="font-size:11px">● CKPT V2 INSTALLED IN WUSA RVM · RZLS0002</p></div><div class="card"><b style="color:#ffb020">◐ TUTBOX</b><p class="mono" style="font-size:11px">◐ GHOSTKEY-TUTBOX bb8eda00 SEALED · 18 UPLOADS</p></div><div class="card"><b style="color:#ffb020">◐ RWALLET</b><p class="mono" style="font-size:11px">◐ DRIFT — MANIFESTS STAGED 80286fa7 / 22e36531 · PUBLISH GO</p></div><div class="card"><b style="color:#57d7ff">◐ XRCODE</b><p class="mono" style="font-size:11px">● 0.2.8-devices INSTALLED IN WUSA RVM · MANIFEST 17aeca41</p></div></div></section>
 
-/* sign + publish */
-.signflow{display:grid;grid-template-columns:1.15fr .85fr;gap:14px}
-.steps7{display:grid;grid-template-columns:repeat(7,1fr);gap:8px;margin-bottom:14px}
-.stepbtn{border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:14px;padding:12px 8px;text-align:left;min-height:96px}
-.stepbtn b{display:block;font-family:"IBM Plex Mono",monospace;font-size:12px;color:var(--muted)}
-.stepbtn span{display:block;margin-top:6px;font-weight:700;font-size:13px;line-height:1.3}
-.stepbtn[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.stepbtn[aria-pressed="true"] b{color:var(--bg);opacity:.75}
-.stepbtn .tag{display:inline-block;margin-top:8px;font-family:"IBM Plex Mono",monospace;font-size:10px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;border-radius:999px;padding:3px 7px;background:var(--panel2);color:var(--muted)}
-.stepbtn[aria-pressed="true"] .tag{background:var(--bg);color:var(--ink)}
-#stepDetail{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:20px;box-shadow:var(--shadow)}
-#stepDetail h3{margin:0 0 8px;font-size:20px}
-#stepDetail p{color:var(--muted);line-height:1.6;margin:0}
-.comp-list{list-style:none;margin:14px 0 0;padding:0}
-.comp-list li{display:flex;justify-content:space-between;gap:14px;padding:11px 0;border-bottom:1px solid var(--line);line-height:1.45}
-.comp-list li:last-child{border-bottom:0}
-.comp-list small{display:block;color:var(--muted);margin-top:3px;line-height:1.45}
-.blockers{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
-.blocker{border:1px solid var(--line);border-radius:14px;padding:16px;background:var(--panel)}
-.blocker h3{margin:0 0 8px;font-size:16px}
-.blocker p{margin:0;color:var(--muted);line-height:1.55;font-size:14px}
-.notice{margin-top:14px;background:var(--amber-bg);color:var(--amber);border-radius:12px;padding:14px 16px;line-height:1.55;font-weight:600}
-.pullpath{font-family:"IBM Plex Mono",monospace;font-size:13px;line-height:1.7;background:var(--panel2);border-radius:12px;padding:14px 16px;overflow-wrap:anywhere;margin-top:14px}
+<section class="panel"><p class="kicker mono">⛓ SITE LINKS · PERMANENT PATHS · NO EXPIRING LINK</p>
+<h2>rizal.pw + rizal.info</h2><div class="grid">
+<div class="card"><b>rizal.pw</b><p><a href="https://rizal.pw/">rizal.pw ↗</a><br><a href="https://rizal.pw/rtor/feed.json">RTOR FEED ↗</a> · 75 entries · ea0ee2c7<br><a href="https://rizal.pw/rtor/signed/index.json">SIGNED INDEX ↗</a> · d75c3c22 listed<br><a href="https://rizal.pw/krog/">KROG ↗</a> · this replica's permanent subpage</p></div><div class="card"><b>rizal.info</b><p><a href="https://rizal.info/">rizal.info ↗</a><br><a href="https://rizal.info/rtor/feed.json">RTOR FEED ↗</a> · 75 entries · ea0ee2c7<br><a href="https://rizal.info/rtor/signed/index.json">SIGNED INDEX ↗</a> · d75c3c22 listed<br><a href="https://rizal.info/krog/">KROG ↗</a> · this replica's permanent subpage</p></div>
+</div><p>Replica seating: RIZAL GO given Dec 16 23:28 MST, Neo online Dec 17 — publish this exact file add-only to rizal.pw/krog/ + rizal.info/krog/ with RWALLET manifests 80286fa7 / 22e36531, byte readback both hosts, nothing signed. Until readback MATCH, live subpages stay named honestly, never faked.</p></section>
 
-/* gates */
-.gates{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
-.gate{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px}
-.gate .g{font-family:"IBM Plex Mono",monospace;font-size:12px;color:var(--muted)}
-.gate h3{margin:8px 0;font-size:16px;line-height:1.3}
-.gate p{margin:0;color:var(--muted);font-size:13.5px;line-height:1.55}
-.bar{height:8px;border-radius:99px;background:var(--panel2);margin-top:14px;overflow:hidden}
-.bar i{display:block;height:100%;background:var(--green)}
-.bar i.wait{background:var(--amber);width:35%}
-
-/* measure */
-.measure{display:grid;grid-template-columns:1.2fr .8fr;gap:14px}
-.panel{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:20px;box-shadow:var(--shadow)}
-.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:14px}
-.metric{background:var(--panel2);border-radius:12px;padding:14px}
-.metric b{display:block;font-size:24px}
-.metric span{font-size:12px;color:var(--muted);line-height:1.4;display:block;margin-top:4px}
-.rows{margin-top:8px}
-.row{display:flex;justify-content:space-between;gap:16px;padding:11px 0;border-bottom:1px solid var(--line);line-height:1.45}
-.row:last-child{border-bottom:0}
-.row span:first-child{color:var(--muted)}
-.row span:last-child{font-family:"IBM Plex Mono",monospace;font-size:13px;text-align:right;overflow-wrap:anywhere}
-
-/* order */
-.order{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:20px;box-shadow:var(--shadow)}
-.order ol{margin:14px 0 0;padding-left:22px;line-height:1.7;color:var(--muted)}
-.order ol b{color:var(--ink)}
-.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
-.primary{background:var(--ink);color:var(--bg);border:0;border-radius:12px;padding:12px 18px;font-weight:700}
-.secondary{background:var(--panel2);color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:12px 18px;font-weight:700;text-decoration:none;display:inline-flex;align-items:center;min-height:44px}
-#copyStatus{font-family:"IBM Plex Mono",monospace;font-size:13px;color:var(--green);align-self:center}
-footer{margin-top:34px;color:var(--muted);font-size:13px;line-height:1.6;border-top:1px solid var(--line);padding-top:16px}
-:focus-visible{outline:3px solid var(--green);outline-offset:2px}
-
-/* functional console */
-.console{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-.tool{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:20px;box-shadow:var(--shadow);min-width:0}
-.tool.wide{grid-column:1/-1}
-.tool h3{margin:0 0 6px;font-size:18px}
-.tool .sub{color:var(--muted);line-height:1.55;margin:0 0 14px;font-size:14px}
-.tool label{display:block;font-weight:600;font-size:13px;margin:12px 0 6px}
-.tool input[type="text"],.tool input[type="url"],.tool input[type="password"],.tool textarea{width:100%;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);padding:11px 12px;font:inherit;font-size:14px}
-.tool textarea{font-family:"IBM Plex Mono",monospace;font-size:12.5px;line-height:1.55;resize:vertical;min-height:88px}
-.tool input[type="file"]{width:100%;padding:10px 0;font-size:14px;color:var(--muted)}
-.btnrow{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
-.btnrow button,.btnrow a{border:1px solid var(--line);background:var(--panel2);color:var(--ink);border-radius:11px;padding:10px 14px;font-weight:700;text-decoration:none;display:inline-flex;align-items:center;min-height:44px;font-size:14px}
-.btnrow button.go{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.btnrow button:disabled{opacity:.55;cursor:wait}
-.out{margin-top:14px;background:var(--panel2);border-radius:12px;padding:13px 14px;font-family:"IBM Plex Mono",monospace;font-size:12.5px;line-height:1.7;overflow-wrap:anywhere;white-space:pre-wrap;min-height:52px}
-.out .ok{color:var(--green);font-weight:700}
-.out .bad{color:var(--red);font-weight:700}
-.out .warn{color:var(--amber);font-weight:700}
-.audit{list-style:none;margin:14px 0 0;padding:0;font-family:"IBM Plex Mono",monospace;font-size:12.5px;line-height:1.65;max-height:260px;overflow:auto}
-.audit li{padding:8px 0;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
-.audit li:last-child{border-bottom:0}
-.audit .t{color:var(--muted)}
-.hero-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px;position:relative;z-index:1}
-.hero-actions a{border:1px solid currentColor;border-radius:12px;padding:11px 16px;font-weight:700;text-decoration:none;min-height:44px;display:inline-flex;align-items:center}
-.searchbox{border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:999px;padding:10px 16px;font:inherit;font-size:14px;min-height:44px;min-width:min(240px,100%)}
-
-@media (max-width:860px){
-  .console{grid-template-columns:1fr}
-  .signflow{grid-template-columns:1fr}
-  .steps7{grid-template-columns:repeat(2,1fr)}
-  .stepbtn{min-height:0}
-  .blockers{grid-template-columns:1fr}
-  .stats{grid-template-columns:repeat(2,1fr)}
-  .chain{grid-template-columns:1fr;gap:10px}
-  .step{border-radius:16px!important;min-height:0}
-  .step:not(:last-child)::after{content:"⌄";right:18px;top:auto;bottom:-16px;transform:none}
-  .grid,.measure{grid-template-columns:1fr}
-  .gates{grid-template-columns:1fr}
-  .metrics{grid-template-columns:repeat(2,1fr)}
-  .hero{padding:22px 18px}
-}
-</style>
-</head>
-<body>
-<main class="wrap">
-
-  <header class="hero">
-    <div class="eyebrow">KROG Replica · RCODE pathways</div>
-    <h1>Finalize them.</h1>
-    <p class="lede">The sync pathways are sealed and self-maintaining, and every component on this page runs: pull both hosts live, hash and compare them, take in a SIGNOUT item, sign and verify P-256 in the browser, build the publish parcel, and push it to your endpoint. What remains external is six execution items across the Neo and online-only seats — each with its order written and its proof named. Nothing below is called done without a receipt.</p>
-    <div class="hero-actions">
-      <a href="#console">Open the functional console</a>
-      <a href="#rmail">RMAIL bot tests</a>
-      <a href="#renjin">RENJIN build</a>
-      <a href="#board-h">Pathway board</a>
-      <a href="#order-h">Finalize order</a>
-    </div>
-    <div class="snapshot"><span class="dot" aria-hidden="true"></span> Status board · each item closes only on its named proof</div>
-    <div class="stats">
-      <div class="stat"><b>7</b><span>pathways finalized &amp; verified</span></div>
-      <div class="stat"><b>7</b><span>execution items still owed</span></div>
-      <div class="stat"><b>68</b><span>signed entries in the live RTOR feed</span></div>
-      <div class="stat"><b>12/12</b><span>RENJIN b12 selfcheck</span></div>
-    </div>
-  </header>
-
-  <section aria-labelledby="chain-h">
-    <div class="sec-head">
-      <h2 id="chain-h">The integrated chain</h2>
-      <p>One foundational RCODE — RBOARD + RFONT — on every seat, feeding from the first UD pin out to every endpoint.</p>
-    </div>
-    <div class="chain">
-      <article class="step"><div class="n">01 · ORIGIN</div><h3>First pin, direct from UD</h3><p>The canonical build starts at the Unstoppable pin — never at a mirror.</p></article>
-      <article class="step"><div class="n">02 · CHAIN</div><h3>Online GHOSTCHAIN</h3><p>Height 6. Signed entries ride the RTOR feed to every seat.</p></article>
-      <article class="step"><div class="n">03 · CONVERTER</div><h3>GHOSTMACHINE button</h3><p>Converts the pin, with RENJIN autoupdate in the pure RZL build.</p></article>
-      <article class="step"><div class="n">04 · BLAST</div><h3>Converted build pushed out</h3><p>GHOSTCHAIN site, ASSM, and GHOSTMACHINE build blasted to all points.</p></article>
-      <article class="step"><div class="n">05 · POINTS</div><h3>Sites · apps · cryptobots</h3><p>rizal.pw, rizal.info, Rcontrolroom, R:&gt; Shell, KROG, Pixel, 17e, Neo.</p></article>
-    </div>
-  </section>
-
-  <section aria-labelledby="board-h">
-    <div class="sec-head">
-      <h2 id="board-h">Pathway board</h2>
-      <div class="filters" role="group" aria-label="Filter pathways">
-        <button type="button" data-filter="all" aria-pressed="true">All</button>
-        <button type="button" data-filter="done" aria-pressed="false">Finalized</button>
-        <button type="button" data-filter="owed" aria-pressed="false">Still owed</button>
-        <input class="searchbox" type="search" id="cardSearch" placeholder="Search pathways…" aria-label="Search pathways">
-        <button type="button" id="expandAll">Expand all</button>
-      </div>
-    </div>
-
-    <div class="grid" id="cards">
-      <article class="card" data-state="done">
-        <div class="card-top"><h3>AUTOTRANSCRIPT pathway</h3><span class="pill done">Finalized</span></div>
-        <p>Both sites serve byte-identical transcript. The auto-republish watch (~15 min) keeps Neo → both sites → Drive synced with nobody in the loop.</p>
-        <div class="hash">sha 97822dc2… · 1,145 entries · rizal.pw PR #143 · rizal.info PR #76</div>
-        <div class="detail"><ul><li>Drift closed: the old 2,458 B gap between .pw and .info is gone.</li><li>Canonical rebuilt on the Neo, merged on both repos.</li></ul></div>
-        <button class="toggle" type="button" aria-expanded="false">Proof detail</button>
-      </article>
-
-      <article class="card" data-state="done">
-        <div class="card-top"><h3>RTOR feed pathway</h3><span class="pill done">Finalized</span></div>
-        <p>rizal.pw and rizal.info feeds are byte-identical. The Pixel leeches signed entries over its own connection — new signed entry means new orders, no USB involved.</p>
-        <div class="hash">feed sha 5c8c4b6b… · 68 signed entries · feed 20261211-1</div>
-        <div class="detail"><ul><li>renjin-autobuild 20261210 signed in feed.</li><li>Pixel rpull entry already present in the feed.</li></ul></div>
-        <button class="toggle" type="button" aria-expanded="false">Proof detail</button>
-      </article>
-
-      <article class="card" data-state="done">
-        <div class="card-top"><h3>Bridge seal — outside Neo &amp; GitHub</h3><span class="pill done">Finalized</span></div>
-        <p>Feed leg live, Drive fleet lane seated, LAN SSH recorded. A Neo reboot drops the bridge to the seal legs, not to zero.</p>
-        <div class="hash">PIXEL-BRIDGE-SEAL-20261217.zip · 4,900 B · sha 2980ddd2… · Drive RKLOWD verified</div>
-        <div class="detail"><ul><li>Seal rule: LIVE only with a non-Neo-leg proof in the last sync window; USB-only is LIVE-LOCAL.</li><li>b12 RENJIN package also seated on the Drive lane for the Pixel to pull.</li><li>LAN: ssh -p 2222 phablet@192.168.0.206 on record.</li></ul></div>
-        <button class="toggle" type="button" aria-expanded="false">Proof detail</button>
-      </article>
-
-      <article class="card" data-state="done">
-        <div class="card-top"><h3>RMAIL render pathway</h3><span class="pill done">Finalized</span></div>
-        <p>Gate 2 blank-body fault fixed and passing on the installed build: inbox renders, folders present, message opens.</p>
-        <div class="hash">Gate 2 PASS · diag inbox 5 · proof sha 4b2ffc60…</div>
-        <div class="detail"><ul><li>Still owed separately: Gate 3 field-by-field parity and a Release rebuild (installed build is Debug).</li></ul></div>
-        <button class="toggle" type="button" aria-expanded="false">Proof detail</button>
-      </article>
-
-      <article class="card" data-state="done">
-        <div class="card-top"><h3>KROG coding lane</h3><span class="pill done">Live</span></div>
-        <p>KROG answers in Xcode through RAPPLE-BRIDGE on the Apple on-device lane. Gates 0–4 passed; a refactoring prompt returned in 44s.</p>
-        <div class="hash">:4980 /v1/chat/completions · transcript writes direct to MUSE-FEED</div>
-        <div class="detail"><ul><li>Debug log + READBACKS snapshots mirrored to Drive.</li><li>RENJIN BM25 sits behind the lane; Granite/Heart fallbacks are a separate owed item below.</li></ul></div>
-        <button class="toggle" type="button" aria-expanded="false">Proof detail</button>
-      </article>
-
-      <article class="card" data-state="owed">
-        <div class="card-top"><h3>Pixel Gates 2–4</h3><span class="pill owed">Owed · Neo seat</span></div>
-        <p>Gate 1 USB is proven. No ASSM receipt, parcel receipt, or RVM frame has landed in RKLOWD yet — the run order is seated and typed into RCODE.</p>
-        <div class="hash">order: PIXEL-GATES-2-4-RUN-20261217.md</div>
-        <div class="detail"><ul><li>Gate 2: ASSM 200 re-proof with the HARDDEVICE-04 key.</li><li>Gate 3: first RTOR parcel — pass on receipt on the Neo, not on “sent”.</li><li>Gate 4: watchdog off, old qemu stopped, overlay sha256 snapshot first, single Wake, hashed live frame of LINUX RIZAL 1.1.1.6. No hash = no Wake.</li><li>If USB drops mid-run, back to Gate 1. No unrecorded passes.</li></ul></div>
-        <button class="toggle" type="button" aria-expanded="false">Proof required</button>
-      </article>
-
-      <article class="card" data-state="owed">
-        <div class="card-top"><h3>RENJIN appcast b12 re-cut</h3><span class="pill owed">Owed · Neo seat</span></div>
-        <p>Appcasts are synced byte-identical across both sites — but still build 6 while the 17e runs build 12. The appcast is the autoupdate rail; the re-cut turns it on for every seat.</p>
-        <div class="hash">appcast sha 715ae412… · build 6 live · order: RENJIN-APPCAST-B12-RECUT-20261217.md</div>
-        <div class="detail"><ul><li>Sequence: package b12 artifacts → re-cut appcasts → P-256 sidecars → publish both sites → live hash proof.</li><li>No b12 release zip exists on the Neo yet — packaging is step one.</li></ul></div>
-        <button class="toggle" type="button" aria-expanded="false">Proof required</button>
-      </article>
-
-      <article class="card" data-state="owed">
-        <div class="card-top"><h3>KROG replica publish</h3><span class="pill owed">Owed · publish</span></div>
-        <p>Owner GO stands. This replica seat is the finalize board; the site publish itself has not landed — rizal.pw/krog returns 404 and rizal.info/krog serves the old 1,461 B shell.</p>
-        <div class="hash">rizal.pw/krog → 404 · rizal.info/krog → old shell · nothing signed yet</div>
-        <div class="detail"><ul><li>Pass = live 200 on both sites serving the new replica, hash-verified against the seated build.</li></ul></div>
-        <button class="toggle" type="button" aria-expanded="false">Proof required</button>
-      </article>
-
-      <article class="card" data-state="owed">
-        <div class="card-top"><h3>Granite &amp; Heart fallback lanes</h3><span class="pill down">Down</span></div>
-        <p>KROG rides the Apple :4980 lane alone. Both fallback lanes are down, so one lane failure takes the coding seat with it.</p>
-        <div class="hash">Granite :8777 down · Heart :4879 down · Apple :4980 live</div>
-        <div class="detail"><ul><li>Pass = each lane answers a probe prompt and the picker shows it selectable.</li></ul></div>
-        <button class="toggle" type="button" aria-expanded="false">Proof required</button>
-      </article>
-
-      <article class="card" data-state="owed">
-        <div class="card-top"><h3>P-256 sidecar — Linux package</h3><span class="pill owed">Owed · signing</span></div>
-        <p>The pure Linux RENJIN package is verified and selfchecks clean, but carries attestation only. The P-256 sidecar is still owed.</p>
-        <div class="hash">RENJIN-RZL-ENGINE-0.2.6-linux · sha a4a6eec2… · selfcheck 12/12</div>
-        <div class="detail"><ul><li>Per owner command, a sidecar refresh does not block a commanded publish — it closes the attestation gap.</li><li>Pass = sidecar seated beside the package and verified against its hash.</li></ul></div>
-        <button class="toggle" type="button" aria-expanded="false">Proof required</button>
-      </article>
-
-      <article class="card" data-state="done">
-        <div class="card-top"><h3>RTOR sign-and-publish</h3><span class="pill done">Integrated</span></div>
-        <p>Live across all bots and online spaces: Rcontrolroom carries sign-item status and the GHOSTKEY ring, byte-identical on both sites, with feed sidecars serving live.</p>
-        <div class="hash">root 7c843e232d28 · feed sidecar item 009c6abd · signed index d75c3c22 on both hosts</div>
-        <div class="detail"><ul><li>Steps 1, 3, and 7 verify from any seat.</li><li>Owner command under RZL111682 publishes directly; the P-256 sidecar refresh follows without blocking.</li><li>Full component breakdown in the sign-and-publish section below.</li></ul></div>
-        <button class="toggle" type="button" aria-expanded="false">Proof detail</button>
-      </article>
-
-      <article class="card" data-state="owed">
-        <div class="card-top"><h3>Online-only publish lane</h3><span class="pill owed">Owed · staged</span></div>
-        <p>The Neo/GitHub-free lane is staged in KROG. It closes when the 17e uploads its own signed response and a non-GitHub host-write credential is provisioned — then worker deploy, secrets, and CID/hash proof.</p>
-        <div class="hash">blockers: 17e self-upload · host-write credential in WUSA secret store</div>
-        <div class="detail"><ul><li>17e: share the SIGNOUT file to Drive READBACKS.</li><li>Host: provision the hosting API token / upload endpoint into the WUSA secret store — never paste a token in chat.</li><li>Pass = publish proof with CID/hash and live readback on both hosts.</li></ul></div>
-        <button class="toggle" type="button" aria-expanded="false">Proof required</button>
-      </article>
-
-      <article class="card" data-state="owed">
-        <div class="card-top"><h3>RMAIL bot testing</h3><span class="pill owed">Testing · all seats</span></div>
-        <p>Reader built and proven (20/20 incl. real P-256 verify, fail-closed); RENJIN triage 7/7. Now every bot seat runs the same send → receive → verify → reply sequence and files its proof.</p>
-        <div class="hash">reader 20/20 · triage 7/7 · canonical rmail-v2|id|to|from|device|ts|text</div>
-        <div class="detail"><ul><li>Live lane: rizal.pw/rklowd answered 200; assm.rizal.pw DOWN from the VM seat — SEND queues honestly until it answers.</li><li>Full per-bot sequence + runnable test harness in the RMAIL section below.</li></ul></div>
-        <button class="toggle" type="button" aria-expanded="false">Proof required</button>
-      </article>
-
-      <article class="card" data-state="done">
-        <div class="card-top"><h3>RENJIN build 0.2.6 b12</h3><span class="pill done">Verified</span></div>
-        <p>Pure RZL build 12, checkpoint 6645ad04, pack 0dd30ef3. HO 2.392 / PPL 10.9 / QA 7/10 / UNK 4/4, SELFCHECK 12/12. Growth wiring seated; b13 promotion blocked only by Neo disk.</p>
-        <div class="hash">Linux pkg sha a4a6eec2… · candidate 1b13312a HO 2.336 · appcast still build 6, re-cut ordered</div>
-        <div class="detail"><ul><li>Ask box below answers quote-or-Unknown from loaded corpus only — no fake generation.</li><li>LOAD verifies RENJIN pack/manifest SHA-256 against the b12 facts.</li></ul></div>
-        <button class="toggle" type="button" aria-expanded="false">Proof detail</button>
-      </article>
-    </div>
-  </section>
-
-  <section aria-labelledby="sign-h">
-    <div class="sec-head">
-      <h2 id="sign-h">RTOR sign-and-publish — all components</h2>
-      <p>The GOFLOF flow, integrated: where the signed response is pulled from, which seat owns each step, and what the online-only lane still needs. Tap a step for its seat and proof.</p>
-    </div>
-
-    <div class="steps7" role="group" aria-label="Sign and publish steps" id="steps7"></div>
-    <div id="stepDetail" aria-live="polite"></div>
-
-    <div class="signflow" style="margin-top:14px">
-      <div class="panel">
-        <strong>Where it is pulled from</strong>
-        <p style="color:var(--muted);line-height:1.6;margin:10px 0 0">The signed response is created on the 17e when the sign command is typed in RCODE/BUNI. Nothing pulls it until a seat with 17e access runs the pull — today that is the Neo helper over USB/container access. The online-only lane replaces that leg with a 17e self-upload to Drive READBACKS.</p>
-        <div class="pullpath">17e · Library/RtorSignOut (SIGNOUT)<br>→ Neo · ~/bin/rtor-step8-sync pull-out<br>→ P-256 verify · verifyItemBytes ok:true<br>→ publish exact item · rizal.pw + rizal.info<br>→ live readback + Drive RKLOWD/READBACKS proof</div>
-        <div class="notice">No display-only limit: the console below pulls both hosts live, hashes and compares the exact bytes, signs and verifies P-256 in this browser, builds the publish parcel, and writes through the endpoint + token you configure there — held in this tab only, never stored, never pasted in chat. Without an endpoint, the parcel downloads for any seat to publish.</div>
-      </div>
-
-      <div class="panel">
-        <strong>RCODE component checklist</strong>
-        <ul class="comp-list">
-          <li><div>HTTPS server / endpoint<small>Configure + health-check in the console</small></div><span class="pill owed" id="comp-endpoint">Not configured</span></li>
-          <li><div>Auth token store<small>Tab-only in the console; WUSA for the worker lane</small></div><span class="pill owed" id="comp-token">Not entered</span></li>
-          <li><div>Signed-response export<small>Take in SIGNOUT, export the publish parcel</small></div><span class="pill owed" id="comp-export">No item yet</span></li>
-          <li><div>P-256 verify<small>Root 7c843e232d28 · verifyItemBytes, in-browser</small></div><span class="pill owed" id="comp-verify">Not run yet</span></li>
-          <li><div>Hosting API write<small>POST the parcel to your endpoint from the console</small></div><span class="pill owed" id="comp-write">Not sent yet</span></li>
-          <li><div>Audit log<small>Every console action logged; download the record</small></div><span class="pill done" id="comp-audit">Logging</span></li>
-          <li><div>Failover / readback<small>Live pull + hash compare, both hosts, on tap</small></div><span class="pill owed" id="comp-readback">Not run yet</span></li>
-        </ul>
-      </div>
-    </div>
-
-    <div class="blockers">
-      <article class="blocker"><h3>Blocker 1 — 17e self-upload</h3><p>Share the SIGNOUT file from the 17e to Drive READBACKS so the signed response leaves the device without USB or the Neo seat.</p></article>
-      <article class="blocker"><h3>Blocker 2 — host-write credential</h3><p>Provision the hosting API token / upload endpoint into the WUSA secret store so the worker can write to both hosts without GitHub. Never paste the token in chat.</p></article>
-    </div>
-  </section>
-
-  <section aria-labelledby="console-h" id="console">
-    <div class="sec-head">
-      <h2 id="console-h">Two-way console — send · receive · load · unload</h2>
-      <p>The HTML component is not display/pull-only. It receives the live sources, loads any item into state and verifies its hash, composes and sends parcels to the ASSM-RSYNC endpoint, and unloads parcels, proofs, and state as files. Every status is the real response — unreachable means DOWN and the parcel stays queued.</p>
-    </div>
-    <div class="console">
-
-      <article class="tool wide">
-        <h3>RECEIVE — live sources</h3>
-        <p class="sub">Polls the four live sources, hashes the exact bytes in-browser, and reports LIVE or DOWN per source. Load any source straight into state, or copy its hash.</p>
-        <div id="sourceList"></div>
-        <div class="btnrow">
-          <button type="button" class="go" id="pollNow">Poll now</button>
-          <button type="button" id="compareMirror">Compare rizal.info mirror</button>
-          <label for="pollEvery" style="margin:0;align-self:center">Auto-poll</label>
-          <select id="pollEvery" aria-label="Auto-poll interval" style="border:1px solid var(--line);border-radius:11px;background:var(--panel2);color:var(--ink);padding:10px;min-height:44px;font:inherit;font-weight:600">
-            <option value="0">Off</option>
-            <option value="30000">Every 30s</option>
-            <option value="60000">Every 60s</option>
-            <option value="300000">Every 5m</option>
-          </select>
-          <span class="pill owed" id="pollState" style="align-self:center">Polling off</span>
-        </div>
-        <div class="out" id="receiveOut" aria-live="polite">Not polled yet this session.</div>
-      </article>
-
-      <article class="tool">
-        <h3>LOAD — item into state</h3>
-        <p class="sub">Load a feed entry, appcast, parcel, or SIGNOUT item by file, paste, or URL. SHA-256 is verified in-browser against the expected hash when you give one.</p>
-        <label for="entrySelect">Feed entry (after a poll)</label>
-        <select id="entrySelect" style="width:100%;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);padding:11px;min-height:44px;font:inherit">
-          <option value="">Poll RECEIVE first — entries land here</option>
-        </select>
-        <div class="btnrow"><button type="button" id="loadEntry">Load selected entry</button></div>
-        <label for="itemFile">…or item file</label>
-        <input type="file" id="itemFile">
-        <label for="loadUrl">…or fetch by URL</label>
-        <input type="url" id="loadUrl" placeholder="https://rizal.pw/rtor/feed.json" autocomplete="off" spellcheck="false">
-        <div class="btnrow"><button type="button" id="loadFromUrl">Fetch + load URL</button></div>
-        <label for="itemText">…or paste exact bytes / JSON</label>
-        <textarea id="itemText" placeholder="Paste the exact item, parcel, or signed response here" spellcheck="false"></textarea>
-        <label for="expectedHash">Expected SHA-256 (full or prefix, optional)</label>
-        <input type="text" id="expectedHash" placeholder="e.g. 009c6abd…" autocomplete="off" spellcheck="false">
-        <div class="btnrow">
-          <button type="button" class="go" id="hashItem">Load pasted + verify hash</button>
-          <button type="button" id="clearItem">Unload item</button>
-        </div>
-        <div class="out" id="itemOut" aria-live="polite">No item loaded.</div>
-      </article>
-
-      <article class="tool">
-        <h3>SIGN + VERIFY — P-256</h3>
-        <p class="sub">Generate a browser seat key and sign the loaded item, or verify any signature against a pasted public key (JWK or SPKI base64). Signatures accepted as base64, base64url, hex, raw or DER.</p>
-        <div class="btnrow">
-          <button type="button" class="go" id="genKey">Generate seat key</button>
-          <button type="button" id="signItem">Sign loaded item</button>
-          <button type="button" id="copyPub">Copy public key</button>
-        </div>
-        <label for="pubKeyIn">Public key to verify against (JWK JSON or SPKI base64)</label>
-        <textarea id="pubKeyIn" placeholder='{"kty":"EC","crv":"P-256","x":"…","y":"…"}' spellcheck="false"></textarea>
-        <label for="sigIn">Signature</label>
-        <textarea id="sigIn" placeholder="base64 / base64url / hex signature over the item bytes" spellcheck="false"></textarea>
-        <div class="btnrow">
-          <button type="button" class="go" id="verifyItem">Verify signature</button>
-          <button type="button" id="copySig">Copy signature</button>
-        </div>
-        <div class="out" id="cryptoOut" aria-live="polite">No key generated, nothing verified yet. Root keyId on record: 7c843e232d28.</div>
-      </article>
-
-      <article class="tool wide">
-        <h3>SEND — compose, queue, post to ASSM-RSYNC</h3>
-        <p class="sub">Composes a publish parcel (rzl.publish-parcel.v1: item hash + metadata + exact bytes), a sign-request, or an RMAIL-style message parcel, queues it in the outbox, and POSTs it as JSON to exactly the endpoint below. Sent means a real 2xx came back; anything else stays queued or failed with the true status. Token is tab-only, never stored.</p>
-        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:0 14px">
-          <div>
-            <label for="parcelType">Parcel type</label>
-            <select id="parcelType" style="width:100%;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);padding:11px;min-height:44px;font:inherit">
-              <option value="publish">Publish parcel — rzl.publish-parcel.v1</option>
-              <option value="sign">Sign-request — rzl.sign-request.v1</option>
-              <option value="rmail">RMAIL message — rzl.rmail-parcel.v1</option>
-            </select>
-          </div>
-          <div>
-            <label for="msgTo">To (RMAIL address / seat)</label>
-            <input type="text" id="msgTo" placeholder="e.g. rmail address or seat name" autocomplete="off">
-          </div>
-          <div>
-            <label for="msgSubject">Subject</label>
-            <input type="text" id="msgSubject" placeholder="Subject / parcel label" autocomplete="off">
-          </div>
-        </div>
-        <label for="msgBody">Message / note</label>
-        <textarea id="msgBody" placeholder="RMAIL body, or the note carried with the parcel" spellcheck="false"></textarea>
-        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:0 14px">
-          <div>
-            <label for="endpointIn">ASSM-RSYNC endpoint <span class="pill owed" id="endpointPill">Not checked</span></label>
-            <input type="url" id="endpointIn" value="https://assm.rizal.pw" autocomplete="off" spellcheck="false">
-          </div>
-          <div>
-            <label for="tokenIn">Bearer token (tab-only, never stored)</label>
-            <input type="password" id="tokenIn" placeholder="Paste token for this session only" autocomplete="off">
-          </div>
-        </div>
-        <div class="btnrow">
-          <button type="button" id="presetAssm">Endpoint: assm.rizal.pw</button>
-          <button type="button" id="presetLan">Endpoint: LAN 127.0.0.1:8752</button>
-          <button type="button" id="healthCheck">Health-check endpoint</button>
-        </div>
-        <div class="btnrow">
-          <button type="button" class="go" id="queueParcel">Compose + queue parcel</button>
-          <button type="button" class="go" id="sendOutbox">Send all queued</button>
-          <button type="button" id="clearOutbox">Clear outbox</button>
-        </div>
-        <div class="out" id="publishOut" aria-live="polite">Outbox empty. Load an item for publish/sign parcels; RMAIL needs To + body.</div>
-        <ul class="audit" id="outboxList" aria-live="polite"></ul>
-      </article>
-
-      <article class="tool wide">
-        <h3>UNLOAD — export parcels, proofs, state</h3>
-        <p class="sub">Downloads the last composed parcel, a proof record (source hashes, item hash, outbox, audit), or the full page state as files. Copy the hash set, or clear the loaded state back to empty.</p>
-        <div class="btnrow">
-          <button type="button" class="go" id="downloadParcel">Download last parcel</button>
-          <button type="button" id="copyParcel">Copy last parcel</button>
-          <button type="button" id="downloadProof">Download proof record</button>
-          <button type="button" id="downloadState">Download page state</button>
-          <button type="button" id="copyHashes">Copy all hashes</button>
-          <button type="button" id="clearState">Clear loaded state</button>
-        </div>
-        <div class="out" id="unloadOut" aria-live="polite">Nothing unloaded yet.</div>
-        <h3 style="margin-top:22px">Audit log</h3>
-        <p class="sub">Every receive, load, sign, verify, queue, send, and unload in this session, with timestamps.</p>
-        <div class="btnrow">
-          <button type="button" id="downloadAudit">Download audit log</button>
-          <button type="button" id="copyAudit">Copy audit log</button>
-          <button type="button" id="clearAudit">Clear audit</button>
-        </div>
-        <ul class="audit" id="auditList" aria-live="polite"></ul>
-      </article>
-
-    </div>
-  </section>
-
-  <section aria-labelledby="rmail-h" id="rmail">
-    <div class="sec-head">
-      <h2 id="rmail-h">RMAIL — bot testing, integrated</h2>
-      <p>Identity-based mail over RTOR: RMAIL address + ЯID logs in from any device, the outbox lives with the identity. Reader proven 20/20 with real P-256 verify (fail-closed); RENJIN triage 7/7. This panel runs the same test every bot seat runs — canonical bytes, sign, verify, tamper-reject, folder routing — and files the proof.</p>
-    </div>
-    <div class="console">
-      <article class="tool wide">
-        <h3>Live lanes</h3>
-        <p class="sub">Last seat check: rizal.pw/rklowd answered <b>200</b>; assm.rizal.pw was <b>DOWN</b> from the VM seat. Re-check from this browser — pills show the real response, never a cached claim.</p>
-        <div class="btnrow">
-          <button type="button" class="go" id="rmailCheckLanes">Check both lanes now</button>
-          <span class="pill owed" id="laneRklowd">rizal.pw/rklowd · not checked here</span>
-          <span class="pill owed" id="laneAssm">assm.rizal.pw · not checked here</span>
-        </div>
-        <div class="out" id="laneOut" aria-live="polite">Seat record: /rklowd 200 · assm DOWN from VM seat. Tap check for this tab's truth.</div>
-      </article>
-
-      <article class="tool">
-        <h3>Compose + sign a test message</h3>
-        <p class="sub">Canonical bytes are exactly <span class="mono">rmail-v2|id|to_addr|from_addr|from_device|ts|text</span>. A fresh P-256 seat key signs in this tab; verify must pass on the exact bytes and fail on any tamper.</p>
-        <label for="rmTo">To address</label>
-        <input type="text" id="rmTo" placeholder="recipient RMAIL address" autocomplete="off">
-        <label for="rmFrom">From address</label>
-        <input type="text" id="rmFrom" placeholder="sender RMAIL address" autocomplete="off">
-        <label for="rmDevice">From device / seat</label>
-        <input type="text" id="rmDevice" placeholder="e.g. krog-console, neo, pixel, 17e" autocomplete="off">
-        <label for="rmText">Message text</label>
-        <textarea id="rmText" placeholder="Test message body" spellcheck="false"></textarea>
-        <div class="btnrow">
-          <button type="button" class="go" id="rmRun">Run sign + verify + tamper test</button>
-          <button type="button" id="rmDownload">Download test parcel + proof</button>
-          <button type="button" id="rmCopy">Copy proof record</button>
-        </div>
-        <div class="out" id="rmOut" aria-live="polite">No test run yet. Fill To / From / device / text, then run.</div>
-      </article>
-
-      <article class="tool">
-        <h3>Reader + triage test vectors</h3>
-        <p class="sub">Runs the local vector suite: canonical format, folder routing (inbox / outbox / sent / verified / guest), fail-closed verify, and RENJIN triage quote-or-Unknown. These are labelled test vectors, not your mail.</p>
-        <div class="btnrow">
-          <button type="button" class="go" id="rmVectors">Run vector suite</button>
-          <span class="pill owed" id="rmVectorPill">Not run</span>
-        </div>
-        <div class="out" id="rmVectorOut" aria-live="polite">Seat record: XRCODE reader 20/20 · RENJIN triage 7/7 · Gate 2 inbox 5, folders inbox/outbox/sent/verified/guest, open true.</div>
-        <p class="sub" style="margin-top:14px">To send for real: queue the parcel in the console SEND lane (type: RMAIL message) — it POSTs to the ASSM-RSYNC endpoint you configure there, or stays QUEUED with the true DOWN status. Nothing here fakes a delivery.</p>
-      </article>
-
-      <article class="tool wide">
-        <h3>Per-bot test sequence — every seat, same proof</h3>
-        <p class="sub">Each bot runs steps 1–6 on its own seat and files the named proof. A seat passes only on receipt + verify on the receiving seat, never on “sent”.</p>
-        <div class="rows">
-          <div class="row"><span>1 · Compose</span><span>rmail-v2 canonical bytes, unique id + ts</span></div>
-          <div class="row"><span>2 · Sign</span><span>P-256 over exact canonical bytes, seat key</span></div>
-          <div class="row"><span>3 · Send</span><span>RTOR parcel via ASSM-RSYNC / feed lane</span></div>
-          <div class="row"><span>4 · Receive</span><span>peer seat pulls, lands in inbox (guest if unverified)</span></div>
-          <div class="row"><span>5 · Verify</span><span>verifyItemBytes ok:true · tamper must fail closed</span></div>
-          <div class="row"><span>6 · Reply + file</span><span>reply round-trip, proof filed to RKLOWD/READBACKS</span></div>
-        </div>
-        <div class="rows" style="margin-top:10px">
-          <div class="row"><span>Neo · RMAIL.app</span><span>RMAIL-TEST-NEO-PROOF.txt · Gate 2 PASS on record</span></div>
-          <div class="row"><span>XRCODE reader</span><span>RMAIL-TEST-XRCODE-PROOF.txt · 20/20 on record</span></div>
-          <div class="row"><span>KROG console (this page)</span><span>download proof above · queue via SEND lane</span></div>
-          <div class="row"><span>Pixel 3a · HARDDEVICE-04</span><span>RMAIL-TEST-PIXEL-PROOF.txt · after Gate 3 parcel</span></div>
-          <div class="row"><span>iPhone 17e</span><span>RMAIL-TEST-17E-PROOF.txt · SIGNOUT signer seat</span></div>
-          <div class="row"><span>RENJIN triage</span><span>RMAIL-TEST-TRIAGE-PROOF.txt · 7/7 · quote-or-Unknown, never signs</span></div>
-        </div>
-      </article>
-    </div>
-  </section>
-
-  <section aria-labelledby="renjin-h" id="renjin">
-    <div class="sec-head">
-      <h2 id="renjin-h">RENJIN build — integrated</h2>
-      <p>Pure RZL, built from scratch, .RZL only. Live-verified build facts below; the ask box retrieves and quotes, it does not generate. Weight training stays on the Neo/device seat — this page never fakes a run or a score.</p>
-    </div>
-    <div class="measure">
-      <div class="panel">
-        <strong>0.2.6 build 12 — verified</strong>
-        <div class="metrics">
-          <div class="metric"><b>2.392</b><span>HO held-out (2.391525)</span></div>
-          <div class="metric"><b>10.9</b><span>PPL perplexity</span></div>
-          <div class="metric"><b>7/10</b><span>QA probes</span></div>
-          <div class="metric"><b>4/4</b><span>UNK unknown handling</span></div>
-          <div class="metric"><b>12/12</b><span>SELFCHECK PASS</span></div>
-          <div class="metric"><b>78/78</b><span>SHA256SUMS on Linux package</span></div>
-        </div>
-        <div class="rows">
-          <div class="row"><span>Checkpoint</span><span>step-3298-6645ad04</span></div>
-          <div class="row"><span>Engine pack</span><span>0dd30ef3…cd7290</span></div>
-          <div class="row"><span>Weights pin</span><span>826924af · live on both sites</span></div>
-          <div class="row"><span>Linux package</span><span>sha a4a6eec2…cd9 · 2,365,998 B</span></div>
-          <div class="row"><span>Drive lane</span><span>RKLOWD seal lane + growth kit RENJIN-GROWTH-20261217 (folder 1PtB0GcoX4Htw6h-86iootbypzQnmAZfI); live Drive link rides the renjin-autobuild feed entry on both sites</span></div>
-          <div class="row"><span>Appcast</span><span>build 6 live · b12 re-cut ordered</span></div>
-          <div class="row"><span>Signing</span><span>owner attestation RZL111682 · P-256 sidecar owed, non-blocking</span></div>
-        </div>
-        <div class="btnrow">
-          <a href="https://rizal.pw/rtor/feed.json" target="_blank" rel="noopener">renjin-autobuild feed entry (Drive link) ↗</a>
-          <a href="https://rizal.pw/renjin/0.2.6/" target="_blank" rel="noopener">RENJIN 0.2.6 live pin ↗</a>
-        </div>
-      </div>
-      <div class="panel">
-        <strong>Growth wiring — auto-evolve</strong>
-        <div class="rows">
-          <div class="row"><span>C1 correction</span><span>applied in RENJIN.app (ix-mxrupsow-7ez2); first train reverted by frozen-eval gate HO 2.3915→2.4381 — single-lesson dilution</span></div>
-          <div class="row"><span>rgrow.js fix</span><span>replay mix lessons ≈1/8 train mass · steps max(200, lessons×50) · auto-learn at 5+ trainable, gate still decides</span></div>
-          <div class="row"><span>SELF-EVOLVE scripts</span><span>night-train · app-candidate · statesync · growth-note · spread · addon-build — rebuilt own-build, chain tested PASS</span></div>
-          <div class="row"><span>Intake</span><span>30 verified lessons seated</span></div>
-          <div class="row"><span>Candidate</span><span>1b13312a · HO 2.336 · passes keep</span></div>
-          <div class="row"><span>b13 promotion</span><span>BLOCKED · Neo disk 5.1–5.2 GiB &lt; 6 GB rule</span></div>
-          <div class="row"><span>Inbox triage</span><span>quote-or-Unknown from rmail.reader-store.v1 · never signs · 7/7</span></div>
-        </div>
-      </div>
-    </div>
-
-    <div class="console" style="margin-top:14px">
-      <article class="tool">
-        <h3>ASK RENJIN — quote-or-Unknown</h3>
-        <p class="sub">Retrieval over the verified build facts on this page plus any corpus you load below (one lesson per line, or JSON array). It quotes the best-matching entry verbatim with its score, or answers <b>Unknown</b>. No generation, ever.</p>
-        <label for="askQ">Question</label>
-        <input type="text" id="askQ" placeholder="e.g. What is the HO score? / Why is b13 blocked?" autocomplete="off">
-        <div class="btnrow"><button type="button" class="go" id="askGo">Ask</button></div>
-        <label for="corpusFile">Load corpus file (lessons, .txt/.md/.json)</label>
-        <input type="file" id="corpusFile">
-        <label for="corpusText">…or paste corpus (one lesson per line)</label>
-        <textarea id="corpusText" placeholder="Paste verified lessons here — they join the ask corpus for this tab only" spellcheck="false"></textarea>
-        <div class="btnrow"><button type="button" id="corpusLoad">Load pasted corpus</button></div>
-        <div class="out" id="askOut" aria-live="polite">Corpus armed: verified RENJIN/RMAIL build facts from this page. Ask, or load more lessons.</div>
-      </article>
-
-      <article class="tool">
-        <h3>LOAD RENJIN pack / manifest — SHA-256 verify</h3>
-        <p class="sub">Load a pack or manifest JSON by file or paste. SHA-256 is computed in-browser; manifest fields are checked against the b12 facts (0.2.6 / build 12 / checkpoint 6645ad04 / pack 0dd30ef3 / Linux sha a4a6eec2). RECEIVE above already polls the live appcast.</p>
-        <label for="packFile">Pack / manifest file</label>
-        <input type="file" id="packFile">
-        <label for="packText">…or paste manifest JSON</label>
-        <textarea id="packText" placeholder='{"version":"0.2.6","build":12,"checkpoint":"6645ad04","pack":"0dd30ef3…"}' spellcheck="false"></textarea>
-        <label for="packHash">Expected SHA-256 (full or prefix, optional)</label>
-        <input type="text" id="packHash" placeholder="e.g. a4a6eec2…" autocomplete="off" spellcheck="false">
-        <div class="btnrow"><button type="button" class="go" id="packVerify">Verify pack / manifest</button></div>
-        <div class="out" id="packOut" aria-live="polite">No pack loaded yet.</div>
-      </article>
-
-      <article class="tool wide">
-        <h3>RVM greenlight — GREEN only on full pass</h3>
-        <p class="sub">Gate 4.5 rule: 7 seat hashes present, 27 tests passed, triage check passed. Anything less is NOT GREEN — no partial credit, no unrecorded passes.</p>
-        <label for="seatHashes">Seat hashes (one per line, 7 required)</label>
-        <textarea id="seatHashes" placeholder="Paste the 7 seat hashes, one per line" spellcheck="false"></textarea>
-        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:0 14px">
-          <div>
-            <label for="testsPassed">Tests passed (of 27)</label>
-            <input type="text" id="testsPassed" inputmode="numeric" placeholder="27" autocomplete="off">
-          </div>
-          <div>
-            <label for="triagePass">Triage check</label>
-            <select id="triagePass" style="width:100%;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);padding:11px;min-height:44px;font:inherit">
-              <option value="">Not run</option>
-              <option value="pass">Pass (7/7)</option>
-              <option value="fail">Fail</option>
-            </select>
-          </div>
-        </div>
-        <div class="btnrow">
-          <button type="button" class="go" id="greenCheck">Evaluate greenlight</button>
-          <span class="pill owed" id="greenPill" style="align-self:center">NOT EVALUATED</span>
-        </div>
-        <div class="out" id="greenOut" aria-live="polite">Enter the 7 seat hashes, test count, and triage result.</div>
-      </article>
-    </div>
-  </section>
-
-  <section aria-labelledby="gates-h">
-    <div class="sec-head">
-      <h2 id="gates-h">Pixel 3a — gate by gate</h2>
-      <p>HARDDEVICE-04, on-phone key 5f9bcba63319. Host RKODE 42.9.34.3; RVM guest LINUX RIZAL 1.1.1.6 with XRCODE 0.2.7-xclayout.</p>
-    </div>
-    <div class="gates">
-      <article class="gate"><div class="g">GATE 1 · USB</div><h3>Enumerated ✅</h3><p>Serial 9AWAY1G5YY, 480 Mb/s, VID 0x1209 / PID 0x0afe on the Neo USB 3.1 bus. Proof: PIXEL-ADB-PROOF-20261217.txt.</p><div class="bar"><i style="width:100%"></i></div></article>
-      <article class="gate"><div class="g">GATE 2 · ASSM</div><h3>200 re-proof</h3><p>Signed sync with the HARDDEVICE-04 key. Pass is the receipt file in RKLOWD.</p><div class="bar"><i class="wait"></i></div></article>
-      <article class="gate"><div class="g">GATE 3 · RTOR</div><h3>First parcel</h3><p>Parcel to the Neo adapter. Pass on receipt, never on “sent”.</p><div class="bar"><i class="wait"></i></div></article>
-      <article class="gate"><div class="g">GATE 4 · RVM</div><h3>Snapshot + single Wake</h3><p>Watchdog off, old qemu stopped, overlay hashed first, one Wake, hashed live frame. Cold boot precedent ~45 min.</p><div class="bar"><i class="wait"></i></div></article>
-      <article class="gate"><div class="g">GATE 4.5 · RENJIN</div><h3>b12 in the guest</h3><p>Pull from Drive lane, verify sha a4a6eec2…, install in guest, selfcheck 12/12 in-guest, then first reader on the Pixel inbox.</p><div class="bar"><i class="wait"></i></div></article>
-    </div>
-  </section>
-
-  <section aria-labelledby="measure-h">
-    <div class="sec-head">
-      <h2 id="measure-h">Sync · measure · evolve</h2>
-      <p>Every seat measures the same pure RZL line — Core v3, corpus-v2, no foreign model in the .RZL line.</p>
-    </div>
-    <div class="measure">
-      <div class="panel">
-        <strong>RENJIN b12 — measured</strong>
-        <div class="metrics">
-          <div class="metric"><b>2.392</b><span>HO — held-out score</span></div>
-          <div class="metric"><b>10.9</b><span>PPL — perplexity</span></div>
-          <div class="metric"><b>7/10</b><span>QA probes — 3 failing probes are the teach target</span></div>
-          <div class="metric"><b>4/4</b><span>UNK — unknown handling</span></div>
-          <div class="metric"><b>6/10</b><span>Retrieval, corpus-v2 — target 8/10 parity</span></div>
-          <div class="metric"><b>158</b><span>corpus-v2 lessons behind the teacher gate</span></div>
-        </div>
-        <p style="color:var(--muted);line-height:1.6;margin:16px 0 0">Auto-evolve: five verified lessons queued behind the teacher gate; only verified lessons enter the corpus, HO re-measured before/after each teach round. Autobuild 20261210 is signed in feed; the next entry lands with the b12 re-cut.</p>
-      </div>
-      <div class="panel">
-        <strong>Seats linked &amp; bridged</strong>
-        <div class="rows">
-          <div class="row"><span>rizal.pw + rizal.info</span><span>feed + transcript identical</span></div>
-          <div class="row"><span>Rcontrolroom</span><span>b12 card · ASK panel · 14 live sources</span></div>
-          <div class="row"><span>R:&gt; Shell</span><span>Core v3 boots in-page</span></div>
-          <div class="row"><span>KROG / Neo</span><span>Apple :4980 · MUSE-FEED writes</span></div>
-          <div class="row"><span>Pixel 3a</span><span>host RENJIN live · guest owed</span></div>
-          <div class="row"><span>iPhone 17e</span><span>0.2.6 build 12 · SIGNOUT signer</span></div>
-          <div class="row"><span>GHOSTKEY ring</span><span>root 7c843e232d28 · identical both sites</span></div>
-          <div class="row"><span>Online-only lane</span><span>staged · 2 blockers named above</span></div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section aria-labelledby="order-h">
-    <div class="order">
-      <h2 id="order-h">Finalize order</h2>
-      <p style="color:var(--muted);line-height:1.6;margin:10px 0 0">Dependency order for the Neo seat. Each step closes only on its named proof.</p>
-      <ol>
-        <li><b>Pixel Gate 2</b> — ASSM 200 receipt in RKLOWD.</li>
-        <li><b>Pixel Gate 3</b> — RTOR parcel receipt on the Neo; mirror proof to Drive + feed to seal the bridge.</li>
-        <li><b>Pixel Gate 4 → 4.5</b> — overlay snapshot hash, single Wake, hashed frame; then b12 in-guest selfcheck 12/12.</li>
-        <li><b>Appcast b12 re-cut</b> — package, re-cut, P-256 sidecars (closes the Linux sidecar too), publish both sites, live hash proof.</li>
-        <li><b>KROG replica publish + fallback lanes</b> — live 200s on .pw/.info hash-verified; Granite :8777 and Heart :4879 answering probes.</li>
-        <li><b>Online-only publish lane</b> — 17e SIGNOUT self-upload to Drive READBACKS, host-write credential into WUSA, worker deploy + secrets, then CID/hash + live readback proof. No token in chat, ever.</li>
-        <li><b>RMAIL bot tests + RENJIN b13</b> — every seat files RMAIL-TEST-&lt;SEAT&gt;-PROOF (receipt + verify, never “sent”); free Neo disk past 6 GB so candidate 1b13312a (HO 2.336) can promote to b13 through the frozen-eval gate.</li>
-      </ol>
-      <div class="actions">
-        <button class="primary" type="button" id="copyOrder">Copy finalize order</button>
-        <a class="secondary" href="https://rizal.pw/rtor/feed.json" target="_blank" rel="noopener">Live RTOR feed ↗</a>
-        <span id="copyStatus" role="status" aria-live="polite"></span>
-      </div>
-    </div>
-  </section>
-
-  <footer>
-    ThundR was here · ЯID-0014-KREH · signed by owner command. Anything without a receipt above is labelled owed, not done.
-  </footer>
+<section class="panel"><p class="kicker mono">OPERATOR LOG · TAIL</p><p class="logline">SCRIBE BOTCARD ◐ INTEGRATED RWEB+KROG — analysis 6fbb6c65 (5,134 B); source md eba10a7d / html 9aa6d4eb, 7 sections, incompletes verified, secrets clean; LAN scrubbed/withheld, AUTOSIGN HELD vs typed-command law; Neo seat readback exact (parcel 03ad79ea, summary 50a6dae9, lesson 1d6bcbfd); device ack 0/4 amber owed. Nothing signed/published/installed/shared.</p><p class="logline">RENJIN ◂ RWEB HANDOFF ASSM Dec22 8b1c031a SCR-59 roots ▸ MOTO tracker — Moto RWEB ✅ — pack seated /sdcard/RCODE-RWEB-MOTO-20261222, shell ack 9fa4546d simulated false, frame 90e6f6b9, ack+frame 2/4</p><p class="logline">RWEB HANDOFF ASSM Dec22 integrated 8b1c031a: rizal.pw/info GitHub Pages 200 proven; Cursor/Grok content unverified; U1-U16/SCR-59 staged not installed, 4 roots unpinned typed pin x2/device owed, Neo services down relayed, iPad unavailable. ASSM proof-never-password P-256 12h post/reply only no wallet/sign/mint/trade, create route GO owed. 17e 42.9.54 supersedes 42.9.52. Fleet ack bridge/autoupdate 3/4 Pixel+Moto+17e WUSA owed; ASSM ack 0/1. No install/sign/pin/delete/publish.</p><p class="logline">SCRIBE BOTCARD Dec22 RWEB+KROG amber: analysis 6fbb6c65, parcel 1d6bcbfd lesson, Neo HANDOFFS seat readback exact 03ad79ea/50a6dae9, LAN IP scrubbed/withheld, AUTOSIGN held unreconciled typed law, device ack 0/4 owed, nothing signed/published/installed/shared.</p><p class="logline">17E RWEB ◐ — Dec 22 · MON 1 amber/frozen, not green · RCODE 42.9.53 installed+launched wireless (devicectl localNetwork 42.9.52→42.9.53, result b0692346, receipt f31e6b41) · profile expires 2026-12-29 17:21 MST · RWEB inbox seated, readback parcel d08e7b1d · RHOTSPOT cd7e62dc · ack 0/1 · frame 0/1 · bridge ack+frame 2/4 (Pixel+Moto proven; 17e/WUSA owed) · autoupdate 2/4 · Neo score 4 green / 20 partial / 1 missing (16) unchanged · handler absent: build GO to seat it, or RIZAL foreground KROG on 17e + screenshot · no Wake/Stop sent. Nothing signed/published/deleted/promoted.</p><p class="logline">17E WIRELESS BUILD INSTALL SKILL ✅◐ — Dec 22 · 17e-wireless-build-install / rcode_17e_wireless_build_install · 35 steps unified · added to botcard · proven 42.9.52→42.9.53 wireless devicectl localNetwork install+launch · result b0692346 · receipt f31e6b41 · parcel 4989261e · SKILL.md aa68c672 · profile expires 2026-12-29 17:21 MST · frame_owed true · auto_signed false · promoted false · 17e RWEB/KROG integration begun amber: bridge/autolearn ack + inside-17e frame owed · bridge ack+frame 2/4 (Pixel+Moto proven; 17e/WUSA owed) · autoupdate 2/4 · Neo score 4 green / 20 partial / 1 missing (16) unchanged · no fake green. Nothing signed/published/deleted/promoted.</p><p class="logline">NEO tracker [pending] RHOTSPOT LAN stream server live, Neo ack both ways — Dec 22 17:15 MST</p><p class="logline">RHOTSPOT Dec 22 17:15 MST amber: Neo LAN fixed-op stream server live port 8801 (rhotspot.py b6e47486, seat 20bdecbe, agent 235cb477 backup kept), Neo-over-LAN hello/message/poll/ack both ways PASS ack 9d2051cd msg 69141490, sign+unauth refused 403, cmd ignored. Pixel/Moto screenshot-pull+message ack 0/2 owed: Pixel adb offline + SSH publickey denied, Moto wireless adb stale + mDNS 0 candidates. No Tailscale/Cloudflare/publish/sign/delete/promote. Rerun fixed op rhotspot_seat after Pixel unlock/USB-debug allow and Moto wireless debugging on+plugged.</p></section>
 </main>
-
+<dialog id="dlg"><h2 id="dlg-title">Display</h2><p id="dlg-body" style="font-size:13px;line-height:1.65"></p>
+<button class="key lit-red" id="dlg-close">✕ CLOSE WINDOW</button></dialog>
 <script>
-(function(){
-  var cards = Array.prototype.slice.call(document.querySelectorAll('#cards .card'));
-  var filterBtns = Array.prototype.slice.call(document.querySelectorAll('[data-filter]'));
-  filterBtns.forEach(function(btn){
-    btn.addEventListener('click', function(){
-      filterBtns.forEach(function(b){ b.setAttribute('aria-pressed','false'); });
-      btn.setAttribute('aria-pressed','true');
-      var f = btn.getAttribute('data-filter');
-      cards.forEach(function(c){
-        c.hidden = !(f === 'all' || c.getAttribute('data-state') === f);
-      });
-    });
-  });
-
-  document.querySelectorAll('.toggle').forEach(function(btn){
-    btn.addEventListener('click', function(){
-      var card = btn.closest('.card');
-      var open = card.classList.toggle('open');
-      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
-    });
-  });
-
-  var signSteps = [
-    {n:'01', t:'Request staged', tag:'Any seat', seat:'Both hosts', body:'Sign request staged on rizal.pw and rizal.info (64008e56 / 69c226af). Verifiable from any seat — no device access needed.', proof:'Staged request hashes on both hosts.'},
-    {n:'02', t:'17e seated', tag:'Neo seat', seat:'Neo · USB', body:'17e seated on USB with hash readback, so the item about to be signed is the item that was staged.', proof:'USB/container hash readback matches the staged request.'},
-    {n:'03', t:'Owner signs', tag:'Owner tap', seat:'17e · RCODE/BUNI', body:'The sign command is typed on the 17e. This tap is the gate — under owner command RZL111682 the publish proceeds directly and the P-256 sidecar refresh follows without blocking.', proof:'Sign command executed on the 17e.'},
-    {n:'04', t:'SIGNOUT lands', tag:'17e', seat:'17e · Library/RtorSignOut', body:'The signed response lands in the 17e SIGNOUT folder. Until a seat pulls it — or the 17e self-uploads it to Drive READBACKS — it exists only on the device.', proof:'Signed response file present in SIGNOUT.'},
-    {n:'05', t:'Pull + verify', tag:'Bottleneck', seat:'Neo helper / online lane', body:'Pull-out via ~/bin/rtor-step8-sync, then P-256 verify against root 7c843e232d28 (verifyItemBytes ok:true). Needs 17e access today; the online-only lane removes that dependency.', proof:'verifyItemBytes ok:true on the exact item bytes.'},
-    {n:'06', t:'Publish exact item', tag:'Bottleneck', seat:'Publisher lane', body:'Publish the exact signed item to rizal.pw and rizal.info through the console SEND lane: compose the rzl.publish-parcel.v1, queue it in the outbox, and POST it to the ASSM-RSYNC endpoint with the tab-only token — or unload the parcel file for any seat. Sent means a real 2xx; DOWN keeps it queued.', proof:'Exact item live on both hosts.'},
-    {n:'07', t:'Readback + proof', tag:'Any seat', seat:'Both hosts + Drive', body:'Live readback on both hosts and proof filed to Drive RKLOWD/READBACKS. Verifiable from any seat; CID/hash recorded once the online-only lane lands.', proof:'Readback match + Drive proof file.'}
-  ];
-  var stepsWrap = document.getElementById('steps7');
-  var stepDetail = document.getElementById('stepDetail');
-  function showStep(i){
-    var st = signSteps[i];
-    Array.prototype.forEach.call(stepsWrap.children, function(b, j){ b.setAttribute('aria-pressed', j === i ? 'true' : 'false'); });
-    stepDetail.innerHTML = '<h3>Step ' + st.n + ' — ' + st.t + '</h3><p>' + st.body + '</p>' +
-      '<div class="hash">seat: ' + st.seat + ' · proof: ' + st.proof + '</div>';
-  }
-  signSteps.forEach(function(st, i){
-    var b = document.createElement('button');
-    b.type = 'button'; b.className = 'stepbtn'; b.setAttribute('aria-pressed','false');
-    b.innerHTML = '<b>STEP ' + st.n + '</b><span>' + st.t + '</span><span class="tag">' + st.tag + '</span>';
-    b.addEventListener('click', function(){ showStep(i); });
-    stepsWrap.appendChild(b);
-  });
-  showStep(4);
-
-  var orderText = [
-    'FINALIZE THEM — remaining pathways',
-    '1. Pixel Gate 2: ASSM 200 re-proof, HARDDEVICE-04 key. Proof: receipt in RKLOWD.',
-    '2. Pixel Gate 3: first RTOR parcel. Proof: receipt on the Neo; mirror to Drive + feed.',
-    '3. Pixel Gate 4: watchdog off, old qemu stopped, overlay sha256 snapshot FIRST, single Wake, hashed live frame of LINUX RIZAL 1.1.1.6. No hash = no Wake.',
-    '4. Pixel Gate 4.5: pull b12 from Drive lane, verify sha a4a6eec2, install in RVM guest, selfcheck 12/12 in-guest.',
-    '5. Appcast b12 re-cut: package b12, re-cut appcasts, P-256 sidecars, publish rizal.pw + rizal.info, live hash proof.',
-    '6. KROG replica publish: live 200 on rizal.pw/krog and rizal.info/krog, hash-verified.',
-    '7. Fallback lanes: Granite :8777 and Heart :4879 answering probe prompts.',
-    '8. Online-only publish lane: 17e SIGNOUT self-upload to Drive READBACKS; host-write credential into WUSA secret store (never paste token in chat); worker deploy + secrets; CID/hash + live readback proof.',
-    'Sign-and-publish: steps 1,3,7 verify from any seat; steps 5-6 need 17e access + publisher lane until the online-only lane lands. Pull source: 17e Library/RtorSignOut via ~/bin/rtor-step8-sync pull-out; P-256 root 7c843e232d28.',
-    'Rule: no unrecorded passes — every gate closes on its proof file.'
-  ].join('\n');
-
-  var status = document.getElementById('copyStatus');
-  document.getElementById('copyOrder').addEventListener('click', function(){
-    function done(){ status.textContent = 'Copied — paste it to the Neo seat.'; }
-    function fail(){
-      var ta = document.createElement('textarea');
-      ta.value = orderText; ta.style.position = 'fixed'; ta.style.opacity = '0';
-      document.body.appendChild(ta); ta.select();
-      try { document.execCommand('copy'); done(); }
-      catch(e){ status.textContent = 'Copy blocked — long-press the order list instead.'; }
-      document.body.removeChild(ta);
-    }
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(orderText).then(done, fail);
-    } else { fail(); }
-  });
-})();
-</script>
-<script>
-(function(){
-  "use strict";
-  var $ = function(id){ return document.getElementById(id); };
-  var enc = new TextEncoder(), dec = new TextDecoder();
-  var ROOT = "7c843e232d28";
-  var state = { sources:{}, item:null, keyPair:null, pubJwk:null, signature:null, outbox:[], audit:[], lastParcel:null, feedEntries:[], pollTimer:null };
-
-  /* ---------- helpers ---------- */
-  function now(){ return new Date().toISOString(); }
-  function esc(s){ return String(s).replace(/[&<>"]/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]; }); }
-  function hex(buf){ return Array.prototype.map.call(new Uint8Array(buf), function(b){ return b.toString(16).padStart(2,"0"); }).join(""); }
-  function b64(bytes){ var s=""; for(var i=0;i<bytes.length;i+=8192){ s += String.fromCharCode.apply(null, bytes.subarray(i,i+8192)); } return btoa(s); }
-  function unb64(str){
-    str = String(str).trim().replace(/\s+/g,"").replace(/-/g,"+").replace(/_/g,"/");
-    while(str.length % 4) str += "=";
-    var bin = atob(str), out = new Uint8Array(bin.length);
-    for(var i=0;i<bin.length;i++) out[i] = bin.charCodeAt(i);
-    return out;
-  }
-  function parseSig(str){
-    str = String(str).trim();
-    var bytes = /^[0-9a-fA-F\s]+$/.test(str) && str.replace(/\s/g,"").length % 2 === 0
-      ? new Uint8Array(str.replace(/\s/g,"").match(/../g).map(function(h){ return parseInt(h,16); }))
-      : unb64(str);
-    if(bytes.length === 64) return bytes;                       /* raw r||s */
-    if(bytes[0] === 0x30){                                       /* DER -> raw */
-      var i = 2; if(bytes[1] & 0x80) i += bytes[1] & 0x7f;
-      function intAt(p){ var len = bytes[p+1], v = bytes.subarray(p+2, p+2+len); while(v.length > 32) v = v.subarray(1); var o = new Uint8Array(32); o.set(v, 32-v.length); return {v:o, next:p+2+len}; }
-      var r = intAt(i), s = intAt(r.next), out = new Uint8Array(64);
-      out.set(r.v,0); out.set(s.v,32); return out;
-    }
-    return bytes;
-  }
-  function sha256(bytes){ return crypto.subtle.digest("SHA-256", bytes).then(hex); }
-  function log(action, detail){
-    state.audit.push({ t: now(), action: action, detail: detail || "" });
-    renderAudit();
-  }
-  function renderAudit(){
-    $("auditList").innerHTML = state.audit.slice().reverse().map(function(e){
-      return '<li><span class="t">' + esc(e.t) + '</span> <b>' + esc(e.action) + '</b>' + (e.detail ? ' — ' + esc(e.detail) : '') + '</li>';
-    }).join("") || '<li><span class="t">No actions yet.</span></li>';
-  }
-  function setComp(id, cls, text){ var el = $(id); if(el){ el.className = "pill " + cls; el.textContent = text; } }
-  function download(name, text, type){
-    var a = document.createElement("a");
-    a.href = URL.createObjectURL(new Blob([text], {type: type || "application/json"}));
-    a.download = name; document.body.appendChild(a); a.click();
-    setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove(); }, 400);
-  }
-  function copyText(text, okMsg, outEl){
-    function done(){ if(outEl) outEl.innerHTML = '<span class="ok">' + esc(okMsg) + '</span>'; }
-    function fail(){ if(outEl) outEl.innerHTML = '<span class="bad">Copy blocked by the browser — use the download instead.</span>'; }
-    if(navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(done, fail);
-    else fail();
-  }
-  function fetchTimeout(url, opts, ms){
-    opts = opts || {};
-    if(window.AbortController){
-      var ctl = new AbortController(); opts.signal = ctl.signal;
-      setTimeout(function(){ ctl.abort(); }, ms || 15000);
-    }
-    return fetch(url, opts);
-  }
-
-  /* ---------- pathway search + expand (board) ---------- */
-  var search = $("cardSearch");
-  if(search){
-    search.addEventListener("input", function(){
-      var q = search.value.trim().toLowerCase();
-      var pressed = document.querySelector('[data-filter][aria-pressed="true"]');
-      var f = pressed ? pressed.getAttribute("data-filter") : "all";
-      document.querySelectorAll("#cards .card").forEach(function(c){
-        var stateOk = (f === "all" || c.getAttribute("data-state") === f);
-        c.hidden = !(stateOk && (!q || c.textContent.toLowerCase().indexOf(q) !== -1));
-      });
-    });
-  }
-  var expandAll = $("expandAll"), allOpen = false;
-  if(expandAll){
-    expandAll.addEventListener("click", function(){
-      allOpen = !allOpen;
-      document.querySelectorAll("#cards .card").forEach(function(c){
-        c.classList.toggle("open", allOpen);
-        var t = c.querySelector(".toggle"); if(t) t.setAttribute("aria-expanded", allOpen ? "true" : "false");
-      });
-      expandAll.textContent = allOpen ? "Collapse all" : "Expand all";
-    });
-  }
-
-  /* ---------- RECEIVE ---------- */
-  var SOURCES = [
-    { id:"feed",  name:"RTOR feed",        url:"https://rizal.pw/rtor/feed.json" },
-    { id:"sig",   name:"Feed P-256 sidecar", url:"https://rizal.pw/rtor/feed.json.sig.json" },
-    { id:"appcast", name:"RENJIN iOS appcast", url:"https://rizal.pw/renjin/ios/appcast.json" },
-    { id:"transcript", name:"AUTOTRANSCRIPT", url:"https://rizal.pw/AUTOTRANSCRIPT.md" }
-  ];
-  function renderSources(){
-    $("sourceList").innerHTML = SOURCES.map(function(s){
-      var r = state.sources[s.id];
-      var pill = !r ? '<span class="pill owed">Not polled</span>'
-        : r.live ? '<span class="pill done">LIVE · ' + r.status + '</span>'
-        : '<span class="pill down">DOWN</span>';
-      var detail = r ? esc(r.detail) : "—";
-      var hash = r && r.sha ? '<div class="hash">sha256 ' + esc(r.sha) + ' · ' + r.size + ' B · ' + esc(r.at) + '</div>' : "";
-      return '<div style="border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:10px">' +
-        '<div class="card-top"><h3 style="font-size:16px">' + esc(s.name) + '</h3>' + pill + '</div>' +
-        '<div class="mono" style="font-size:12px;color:var(--muted);overflow-wrap:anywhere;margin-top:4px">' + esc(s.url) + '</div>' +
-        '<p style="color:var(--muted);margin:8px 0 0;line-height:1.5">' + detail + '</p>' + hash +
-        '<div class="btnrow"><button type="button" data-load-src="' + s.id + '">Load into state</button>' +
-        '<button type="button" data-copy-src="' + s.id + '">Copy hash</button>' +
-        '<a href="' + esc(s.url) + '" target="_blank" rel="noopener">Open ↗</a></div></div>';
-    }).join("");
-    $("sourceList").querySelectorAll("[data-load-src]").forEach(function(b){
-      b.addEventListener("click", function(){ loadSource(b.getAttribute("data-load-src")); });
-    });
-    $("sourceList").querySelectorAll("[data-copy-src]").forEach(function(b){
-      b.addEventListener("click", function(){
-        var r = state.sources[b.getAttribute("data-copy-src")];
-        if(r && r.sha) copyText(r.sha, "Hash copied: " + r.sha, $("receiveOut"));
-        else $("receiveOut").innerHTML = '<span class="warn">No hash yet — poll first.</span>';
-      });
-    });
-  }
-  function describeSource(id, bytes){
-    var text = dec.decode(bytes);
-    try{
-      if(id === "feed"){
-        var j = JSON.parse(text), entries = j.entries || [];
-        state.feedEntries = entries;
-        var sel = $("entrySelect");
-        sel.innerHTML = entries.map(function(e, i){
-          var label = e.id || e.title || e.name || ("entry " + i);
-          return '<option value="' + i + '">' + esc(String(label).slice(0,80)) + '</option>';
-        }).join("") || '<option value="">Feed carried no entries</option>';
-        return entries.length + " signed entries in feed" + (j.feed ? " · feed " + j.feed : "") + ". Entries are loadable below.";
-      }
-      if(id === "sig"){
-        var s = JSON.parse(text);
-        var feed = state.sources.feed;
-        var cmp = feed && s.sha256 ? (feed.sha === s.sha256 ? " Sidecar hash MATCHES the live feed bytes." : " Sidecar hash does not match current feed bytes (feed has moved past the signed item " + String(s.sha256).slice(0,8) + "…).") : "";
-        return "keyId " + (s.keyId || "?") + " · signed " + (s.signed ? "yes" : "no") + " · item " + String(s.sha256 || "").slice(0,16) + "… · version " + (s.version || "?") + "." + cmp;
-      }
-      if(id === "appcast"){
-        var a = JSON.parse(text), l = a.latest || {};
-        return (a.product || "RENJIN") + " " + (l.version || "?") + " build " + (l.build != null ? l.build : "?") + " · updated " + (a.updated || "?") + ".";
-      }
-      if(id === "transcript"){
-        var count = (text.match(/^- /gm) || []).length;
-        var head = text.split("\n")[0] || "";
-        return count + " transcript entries · " + head.replace(/^#\s*/,"");
-      }
-    }catch(e){ return "Received, but the body did not parse: " + e.message; }
-    return "Received.";
-  }
-  function pollSource(s){
-    return fetchTimeout(s.url, { cache:"no-store" }).then(function(res){
-      return res.arrayBuffer().then(function(buf){
-        var bytes = new Uint8Array(buf);
-        return sha256(bytes).then(function(h){
-          state.sources[s.id] = { live: res.ok, status: res.status, size: bytes.length, sha: h, at: now(), bytes: bytes, detail: "" };
-          state.sources[s.id].detail = res.ok ? describeSource(s.id, bytes) : "HTTP " + res.status + " — body received but not OK.";
-          return state.sources[s.id];
-        });
-      });
-    }).catch(function(err){
-      state.sources[s.id] = { live:false, status:0, size:0, sha:null, at:now(), bytes:null, detail:"Unreachable: " + err.message };
-      return state.sources[s.id];
-    });
-  }
-  function pollAll(reason){
-    var btn = $("pollNow"); btn.disabled = true;
-    $("receiveOut").textContent = "Polling all four sources…";
-    return Promise.all(SOURCES.map(pollSource)).then(function(results){
-      btn.disabled = false;
-      renderSources();
-      var live = results.filter(function(r){ return r.live; }).length;
-      $("receiveOut").innerHTML = '<span class="' + (live === 4 ? "ok" : "warn") + '">' + live + '/4 sources LIVE</span> · polled ' + esc(now()) + (reason ? " · " + esc(reason) : "");
-      setComp("comp-readback", live === 4 ? "done" : "owed", live + "/4 live");
-      log("RECEIVE poll", live + "/4 live · feed " + (state.sources.feed && state.sources.feed.sha ? state.sources.feed.sha.slice(0,12) : "down"));
-    });
-  }
-  $("pollNow").addEventListener("click", function(){ pollAll("manual"); });
-  $("compareMirror").addEventListener("click", function(){
-    var out = $("receiveOut"); out.textContent = "Pulling rizal.info feed + sidecar for byte comparison…";
-    Promise.all(["https://rizal.info/rtor/feed.json","https://rizal.info/rtor/feed.json.sig.json"].map(function(u){
-      return fetchTimeout(u, { cache:"no-store" }).then(function(r){ return r.arrayBuffer(); })
-        .then(function(b){ return sha256(new Uint8Array(b)); })
-        .catch(function(e){ return "DOWN (" + e.message + ")"; });
-    })).then(function(hashes){
-      var pwF = state.sources.feed && state.sources.feed.sha, pwS = state.sources.sig && state.sources.sig.sha;
-      function line(name, pw, info){
-        if(!pw) return name + ": poll rizal.pw first, then compare.";
-        return name + " .pw " + pw.slice(0,16) + "… vs .info " + String(info).slice(0,16) + "… — " + (pw === info ? "BYTE-IDENTICAL" : "DIFFERENT");
-      }
-      out.innerHTML = esc(line("feed", pwF, hashes[0])) + "\n" + esc(line("sidecar", pwS, hashes[1]));
-      log("RECEIVE mirror compare", line("feed", pwF, hashes[0]));
-    });
-  });
-  $("pollEvery").addEventListener("change", function(){
-    var ms = parseInt($("pollEvery").value, 10);
-    if(state.pollTimer){ clearInterval(state.pollTimer); state.pollTimer = null; }
-    if(ms > 0){
-      state.pollTimer = setInterval(function(){ pollAll("auto"); }, ms);
-      $("pollState").className = "pill done";
-      $("pollState").textContent = "Auto-poll every " + (ms/1000) + "s";
-      log("RECEIVE auto-poll on", "every " + (ms/1000) + "s");
-      pollAll("auto start");
-    } else {
-      $("pollState").className = "pill owed";
-      $("pollState").textContent = "Polling off";
-      log("RECEIVE auto-poll off", "");
-    }
-  });
-  function loadSource(id){
-    var r = state.sources[id], s = SOURCES.filter(function(x){ return x.id === id; })[0];
-    if(r && r.bytes){ setItem(s.url.split("/").pop(), r.bytes, "RECEIVE " + s.name); return; }
-    pollSource(s).then(function(res){
-      renderSources();
-      if(res.bytes) setItem(s.url.split("/").pop(), res.bytes, "RECEIVE " + s.name);
-      else $("itemOut").innerHTML = '<span class="bad">' + esc(s.name) + ' is DOWN — nothing loaded.</span>';
-    });
-  }
-
-  /* ---------- LOAD ---------- */
-  function setItem(name, bytes, origin){
-    return sha256(bytes).then(function(h){
-      var parsed = null, parseNote = "not JSON (kept as exact bytes)";
-      try{ parsed = JSON.parse(dec.decode(bytes)); parseNote = "valid JSON · keys: " + (parsed && typeof parsed === "object" ? Object.keys(parsed).slice(0,8).join(", ") : typeof parsed); }catch(e){}
-      state.item = { name: name, bytes: bytes, sha: h, parsed: parsed, origin: origin || "" };
-      state.signature = null;
-      var expected = $("expectedHash").value.trim().toLowerCase();
-      var verdict = "";
-      if(expected){
-        var match = h.indexOf(expected) === 0;
-        verdict = match ? '\n<span class="ok">SHA-256 MATCH</span> against expected ' + esc(expected) + '…'
-                        : '\n<span class="bad">SHA-256 MISMATCH</span> — expected ' + esc(expected) + '…, got ' + h.slice(0,16) + '…';
-      }
-      $("itemOut").innerHTML = "loaded: " + esc(name) + (origin ? " · via " + esc(origin) : "") +
-        "\nsize: " + bytes.length + " B · " + esc(parseNote) +
-        "\nsha256: " + h + verdict;
-      setComp("comp-export", "done", "Item loaded");
-      log("LOAD item", name + " · " + bytes.length + " B · sha " + h.slice(0,12) + (expected ? (h.indexOf(expected) === 0 ? " · MATCH" : " · MISMATCH") : ""));
-      return state.item;
-    });
-  }
-  $("loadEntry").addEventListener("click", function(){
-    var i = $("entrySelect").value;
-    if(i === "" || !state.feedEntries[+i]){ $("itemOut").innerHTML = '<span class="warn">Poll RECEIVE first, then pick an entry.</span>'; return; }
-    var entry = state.feedEntries[+i];
-    setItem("feed-entry-" + (entry.id || i) + ".json", enc.encode(JSON.stringify(entry, null, 2)), "feed entry");
-  });
-  $("itemFile").addEventListener("change", function(){
-    var f = $("itemFile").files[0]; if(!f) return;
-    f.arrayBuffer().then(function(buf){ setItem(f.name, new Uint8Array(buf), "file picker"); });
-  });
-  $("loadFromUrl").addEventListener("click", function(){
-    var url = $("loadUrl").value.trim();
-    if(!url){ $("itemOut").innerHTML = '<span class="warn">Enter a URL to fetch.</span>'; return; }
-    $("itemOut").textContent = "Fetching " + url + " …";
-    fetchTimeout(url, { cache:"no-store" }).then(function(res){
-      return res.arrayBuffer().then(function(buf){
-        if(!res.ok) throw new Error("HTTP " + res.status);
-        setItem(url.split("/").pop() || "fetched-item", new Uint8Array(buf), "fetch " + url);
-      });
-    }).catch(function(err){
-      $("itemOut").innerHTML = '<span class="bad">Fetch failed: ' + esc(err.message) + '</span> — nothing loaded.';
-      log("LOAD fetch failed", url + " · " + err.message);
-    });
-  });
-  $("hashItem").addEventListener("click", function(){
-    var text = $("itemText").value;
-    if(!text){ $("itemOut").innerHTML = '<span class="warn">Paste item bytes first, or load by file / URL / entry.</span>'; return; }
-    setItem("pasted-item", enc.encode(text), "paste");
-  });
-  $("clearItem").addEventListener("click", function(){
-    state.item = null; state.signature = null;
-    $("itemText").value = ""; $("itemFile").value = "";
-    $("itemOut").textContent = "Item unloaded. State holds no item.";
-    setComp("comp-export", "owed", "No item yet");
-    log("UNLOAD item", "cleared from state");
-  });
-
-  /* ---------- SIGN + VERIFY ---------- */
-  $("genKey").addEventListener("click", function(){
-    crypto.subtle.generateKey({ name:"ECDSA", namedCurve:"P-256" }, true, ["sign","verify"]).then(function(kp){
-      state.keyPair = kp;
-      return crypto.subtle.exportKey("jwk", kp.publicKey);
-    }).then(function(jwk){
-      state.pubJwk = jwk;
-      $("pubKeyIn").value = JSON.stringify(jwk);
-      $("cryptoOut").innerHTML = '<span class="ok">Seat key generated.</span> Public JWK is in the verify box and rides with any parcel you sign. The private key never leaves this tab.';
-      log("SIGN key generated", "P-256 seat key");
-    }).catch(function(e){ $("cryptoOut").innerHTML = '<span class="bad">Key generation failed: ' + esc(e.message) + '</span>'; });
-  });
-  $("signItem").addEventListener("click", function(){
-    if(!state.keyPair){ $("cryptoOut").innerHTML = '<span class="warn">Generate the seat key first.</span>'; return; }
-    if(!state.item){ $("cryptoOut").innerHTML = '<span class="warn">Load an item first (LOAD panel).</span>'; return; }
-    crypto.subtle.sign({ name:"ECDSA", hash:"SHA-256" }, state.keyPair.privateKey, state.item.bytes).then(function(sig){
-      state.signature = b64(new Uint8Array(sig));
-      $("sigIn").value = state.signature;
-      $("cryptoOut").innerHTML = '<span class="ok">Signed.</span> item sha ' + state.item.sha.slice(0,16) + '…\nsignature (raw r||s, base64): ' + esc(state.signature);
-      log("SIGN item", state.item.name + " · sha " + state.item.sha.slice(0,12));
-    }).catch(function(e){ $("cryptoOut").innerHTML = '<span class="bad">Sign failed: ' + esc(e.message) + '</span>'; });
-  });
-  function importPub(text){
-    text = text.trim();
-    if(text.charAt(0) === "{"){
-      return crypto.subtle.importKey("jwk", JSON.parse(text), { name:"ECDSA", namedCurve:"P-256" }, true, ["verify"]);
-    }
-    return crypto.subtle.importKey("spki", unb64(text), { name:"ECDSA", namedCurve:"P-256" }, true, ["verify"]);
-  }
-  $("verifyItem").addEventListener("click", function(){
-    if(!state.item){ $("cryptoOut").innerHTML = '<span class="warn">Load the item the signature covers first.</span>'; return; }
-    var pub = $("pubKeyIn").value, sig = $("sigIn").value;
-    if(!pub.trim() || !sig.trim()){ $("cryptoOut").innerHTML = '<span class="warn">Paste both the public key and the signature.</span>'; return; }
-    importPub(pub).then(function(key){
-      return crypto.subtle.verify({ name:"ECDSA", hash:"SHA-256" }, key, parseSig(sig), state.item.bytes);
-    }).then(function(ok){
-      $("cryptoOut").innerHTML = ok
-        ? '<span class="ok">verifyItemBytes ok:true</span> — signature valid over the exact loaded bytes (sha ' + state.item.sha.slice(0,16) + '…).'
-        : '<span class="bad">verifyItemBytes ok:false</span> — signature does not cover these exact bytes with that key.';
-      setComp("comp-verify", ok ? "done" : "down", ok ? "ok:true" : "ok:false");
-      log("VERIFY P-256", ok ? "ok:true" : "ok:false");
-    }).catch(function(e){
-      $("cryptoOut").innerHTML = '<span class="bad">Verify error: ' + esc(e.message) + '</span> — check key/signature encoding.';
-      log("VERIFY error", e.message);
-    });
-  });
-  $("copyPub").addEventListener("click", function(){
-    if(state.pubJwk) copyText(JSON.stringify(state.pubJwk), "Public key JWK copied.", $("cryptoOut"));
-    else $("cryptoOut").innerHTML = '<span class="warn">Generate the seat key first.</span>';
-  });
-  $("copySig").addEventListener("click", function(){
-    var sig = $("sigIn").value.trim();
-    if(sig) copyText(sig, "Signature copied.", $("cryptoOut"));
-    else $("cryptoOut").innerHTML = '<span class="warn">No signature yet — sign the item or paste one.</span>';
-  });
-
-  /* ---------- SEND / outbox ---------- */
-  function parcelId(kind, seed){
-    return kind.split(".")[1] + "-" + Date.now().toString(36) + "-" + String(seed || "").slice(0,8);
-  }
-  function composeParcel(){
-    var type = $("parcelType").value;
-    var note = $("msgBody").value.trim();
-    if(type === "rmail"){
-      var to = $("msgTo").value.trim();
-      if(!to || !note) return { error:"RMAIL parcel needs a To address and a message body." };
-      return { parcel:{ kind:"rzl.rmail-parcel.v1", id:parcelId("rzl.rmail-parcel.v1", to), createdAt:now(),
-        from:"krog-console", to:to, subject:$("msgSubject").value.trim(), body:note,
-        itemHash: state.item ? state.item.sha : null, root:ROOT } };
-    }
-    if(!state.item) return { error:"Load an item first (LOAD panel) — publish and sign parcels carry its hash." };
-    if(type === "sign"){
-      return { parcel:{ kind:"rzl.sign-request.v1", id:parcelId("rzl.sign-request.v1", state.item.sha), createdAt:now(),
-        item:{ name:state.item.name, size:state.item.bytes.length, sha256:state.item.sha },
-        root:ROOT, approval:"owner command RZL111682", note:note } };
-    }
-    return { parcel:{ kind:"rzl.publish-parcel.v1", id:parcelId("rzl.publish-parcel.v1", state.item.sha), createdAt:now(),
-      item:{ name:state.item.name, size:state.item.bytes.length, sha256:state.item.sha, base64:b64(state.item.bytes) },
-      signature: state.signature ? { alg:"ECDSA-P256-SHA256", value:state.signature, publicKeyJwk:state.pubJwk } : null,
-      root:ROOT, targets:["rizal.pw","rizal.info"], note:note } };
-  }
-  function renderOutbox(){
-    $("outboxList").innerHTML = state.outbox.map(function(o, i){
-      var pill = o.status === "sent" ? '<span class="pill done">SENT · ' + esc(o.result) + '</span>'
-        : o.status === "failed" ? '<span class="pill down">FAILED · ' + esc(o.result) + '</span>'
-        : o.status === "sending" ? '<span class="pill owed">SENDING…</span>'
-        : '<span class="pill owed">QUEUED</span>';
-      return '<li><b>' + esc(o.parcel.kind) + '</b> ' + esc(o.parcel.id) + ' ' + pill +
-        '<br><span class="t">queued ' + esc(o.queuedAt) + ' · endpoint ' + esc(o.endpoint) + (o.detail ? ' · ' + esc(o.detail) : '') + '</span>' +
-        '<div class="btnrow"><button type="button" data-retry="' + i + '">Send / retry</button>' +
-        '<button type="button" data-dl="' + i + '">Download</button>' +
-        '<button type="button" data-rm="' + i + '">Remove</button></div></li>';
-    }).join("");
-    $("outboxList").querySelectorAll("[data-retry]").forEach(function(b){ b.addEventListener("click", function(){ sendOne(state.outbox[+b.getAttribute("data-retry")]); }); });
-    $("outboxList").querySelectorAll("[data-dl]").forEach(function(b){ b.addEventListener("click", function(){ var o = state.outbox[+b.getAttribute("data-dl")]; download(o.parcel.id + ".json", JSON.stringify(o.parcel, null, 2)); log("UNLOAD parcel", o.parcel.id); }); });
-    $("outboxList").querySelectorAll("[data-rm]").forEach(function(b){ b.addEventListener("click", function(){ var o = state.outbox.splice(+b.getAttribute("data-rm"),1)[0]; renderOutbox(); log("SEND outbox remove", o ? o.parcel.id : ""); }); });
-  }
-  $("queueParcel").addEventListener("click", function(){
-    var built = composeParcel();
-    if(built.error){ $("publishOut").innerHTML = '<span class="warn">' + esc(built.error) + '</span>'; return; }
-    var entry = { parcel:built.parcel, status:"queued", result:"", detail:"", queuedAt:now(), endpoint:$("endpointIn").value.trim() };
-    state.outbox.push(entry);
-    state.lastParcel = built.parcel;
-    renderOutbox();
-    $("publishOut").innerHTML = '<span class="ok">Queued:</span> ' + esc(built.parcel.kind) + ' ' + esc(built.parcel.id) + ' — send it, or unload it as a file for any seat.';
-    setComp("comp-export", "done", "Parcel queued");
-    log("SEND queue", built.parcel.kind + " " + built.parcel.id);
-  });
-  function sendOne(entry){
-    if(!entry) return Promise.resolve();
-    var endpoint = $("endpointIn").value.trim();
-    if(!endpoint){ $("publishOut").innerHTML = '<span class="warn">Set the ASSM-RSYNC endpoint first.</span>'; return Promise.resolve(); }
-    entry.endpoint = endpoint; entry.status = "sending"; entry.result = ""; renderOutbox();
-    var headers = { "Content-Type":"application/json" };
-    var token = $("tokenIn").value.trim();
-    if(token) headers["Authorization"] = "Bearer " + token;
-    return fetchTimeout(endpoint, { method:"POST", headers:headers, body:JSON.stringify(entry.parcel) }, 15000)
-      .then(function(res){
-        return res.text().then(function(body){
-          entry.status = res.ok ? "sent" : "failed";
-          entry.result = "HTTP " + res.status;
-          entry.detail = body ? body.slice(0,160) : "";
-          renderOutbox();
-          $("publishOut").innerHTML = res.ok
-            ? '<span class="ok">Sent — endpoint answered HTTP ' + res.status + '.</span> ' + esc(entry.detail)
-            : '<span class="bad">Endpoint answered HTTP ' + res.status + ' — parcel kept in outbox as FAILED.</span> ' + esc(entry.detail);
-          setComp("comp-write", res.ok ? "done" : "down", res.ok ? "HTTP " + res.status : "HTTP " + res.status);
-          setComp("comp-endpoint", "done", "Answered " + res.status);
-          log("SEND post", entry.parcel.id + " → " + endpoint + " · HTTP " + res.status);
-        });
-      })
-      .catch(function(err){
-        entry.status = "failed"; entry.result = "DOWN"; entry.detail = err.message;
-        renderOutbox();
-        $("publishOut").innerHTML = '<span class="bad">Endpoint DOWN / unreachable (' + esc(err.message) + ') — parcel stays in the outbox, nothing was sent.</span>';
-        setComp("comp-endpoint", "down", "DOWN");
-        setComp("comp-write", "owed", "Kept in outbox");
-        log("SEND post failed", entry.parcel.id + " → " + endpoint + " · " + err.message);
-      });
-  }
-  $("sendOutbox").addEventListener("click", function(){
-    var pending = state.outbox.filter(function(o){ return o.status !== "sent"; });
-    if(!pending.length){ $("publishOut").innerHTML = '<span class="warn">Nothing queued to send — compose a parcel first.</span>'; return; }
-    pending.reduce(function(p, o){ return p.then(function(){ return sendOne(o); }); }, Promise.resolve());
-  });
-  $("clearOutbox").addEventListener("click", function(){
-    state.outbox = []; renderOutbox();
-    $("publishOut").textContent = "Outbox cleared.";
-    log("SEND outbox cleared", "");
-  });
-  $("presetAssm").addEventListener("click", function(){ $("endpointIn").value = "https://assm.rizal.pw"; log("SEND endpoint preset", "https://assm.rizal.pw"); });
-  $("presetLan").addEventListener("click", function(){ $("endpointIn").value = "http://127.0.0.1:8752"; log("SEND endpoint preset", "http://127.0.0.1:8752"); });
-  $("endpointIn").addEventListener("input", function(){ setComp("comp-endpoint", "owed", "Not checked"); });
-  $("tokenIn").addEventListener("input", function(){ setComp("comp-token", $("tokenIn").value.trim() ? "done" : "owed", $("tokenIn").value.trim() ? "In tab only" : "Not entered"); });
-  $("healthCheck").addEventListener("click", function(){
-    var endpoint = $("endpointIn").value.trim();
-    if(!endpoint){ $("publishOut").innerHTML = '<span class="warn">Set the endpoint first.</span>'; return; }
-    $("endpointPill").className = "pill owed"; $("endpointPill").textContent = "Checking…";
-    fetchTimeout(endpoint, { method:"GET", cache:"no-store" }, 12000).then(function(res){
-      $("endpointPill").className = res.ok ? "pill done" : "pill owed";
-      $("endpointPill").textContent = (res.ok ? "LIVE" : "ANSWERED") + " · HTTP " + res.status;
-      setComp("comp-endpoint", res.ok ? "done" : "owed", "HTTP " + res.status);
-      $("publishOut").innerHTML = "Endpoint answered HTTP " + res.status + " — the lane is reachable from this tab.";
-      log("SEND health", endpoint + " · HTTP " + res.status);
-    }).catch(function(err){
-      $("endpointPill").className = "pill down"; $("endpointPill").textContent = "DOWN";
-      setComp("comp-endpoint", "down", "DOWN");
-      $("publishOut").innerHTML = '<span class="bad">Endpoint DOWN / unreachable from this tab (' + esc(err.message) + ').</span> Parcels queue in the outbox and unload as files until the lane answers.';
-      log("SEND health DOWN", endpoint + " · " + err.message);
-    });
-  });
-
-  /* ---------- UNLOAD ---------- */
-  function stateExport(){
-    return { kind:"krog-console-state.v1", exportedAt:now(), root:ROOT,
-      sources: SOURCES.map(function(s){ var r = state.sources[s.id]; return { name:s.name, url:s.url, live:!!(r && r.live), status:r ? r.status : null, sha256:r ? r.sha : null, size:r ? r.size : null, at:r ? r.at : null, detail:r ? r.detail : null }; }),
-      item: state.item ? { name:state.item.name, size:state.item.bytes.length, sha256:state.item.sha, origin:state.item.origin, base64: state.item.bytes.length <= 2097152 ? b64(state.item.bytes) : null } : null,
-      publicKeyJwk: state.pubJwk, signature: state.signature,
-      outbox: state.outbox.map(function(o){ return { status:o.status, result:o.result, endpoint:o.endpoint, queuedAt:o.queuedAt, parcel:o.parcel }; }),
-      audit: state.audit };
-  }
-  $("downloadParcel").addEventListener("click", function(){
-    if(!state.lastParcel){ $("unloadOut").innerHTML = '<span class="warn">No parcel composed yet — queue one in SEND.</span>'; return; }
-    download(state.lastParcel.id + ".json", JSON.stringify(state.lastParcel, null, 2));
-    $("unloadOut").innerHTML = '<span class="ok">Parcel unloaded:</span> ' + esc(state.lastParcel.id) + '.json';
-    log("UNLOAD parcel", state.lastParcel.id);
-  });
-  $("copyParcel").addEventListener("click", function(){
-    if(!state.lastParcel){ $("unloadOut").innerHTML = '<span class="warn">No parcel composed yet — queue one in SEND.</span>'; return; }
-    copyText(JSON.stringify(state.lastParcel, null, 2), "Parcel copied: " + state.lastParcel.id, $("unloadOut"));
-    log("UNLOAD parcel copy", state.lastParcel.id);
-  });
-  $("downloadProof").addEventListener("click", function(){
-    var lines = ["KROG CONSOLE PROOF RECORD", "exported " + now(), "root " + ROOT, ""];
-    SOURCES.forEach(function(s){ var r = state.sources[s.id]; lines.push(s.name + " " + s.url); lines.push("  " + (r ? (r.live ? "LIVE HTTP " + r.status : "DOWN") + " · sha256 " + (r.sha || "—") + " · " + r.size + " B · " + r.at + "\n  " + r.detail : "not polled")); });
-    lines.push("", "ITEM " + (state.item ? state.item.name + " · sha256 " + state.item.sha + " · " + state.item.bytes.length + " B" : "none loaded"));
-    lines.push("SIGNATURE " + (state.signature || "none"));
-    lines.push("", "OUTBOX");
-    state.outbox.forEach(function(o){ lines.push("  " + o.parcel.kind + " " + o.parcel.id + " · " + o.status.toUpperCase() + (o.result ? " " + o.result : "") + " · " + o.endpoint); });
-    lines.push("", "AUDIT");
-    state.audit.forEach(function(e){ lines.push("  " + e.t + " " + e.action + (e.detail ? " — " + e.detail : "")); });
-    download("krog-proof-" + Date.now().toString(36) + ".txt", lines.join("\n"), "text/plain");
-    $("unloadOut").innerHTML = '<span class="ok">Proof record unloaded.</span>';
-    log("UNLOAD proof", lines.length + " lines");
-  });
-  $("downloadState").addEventListener("click", function(){
-    download("krog-console-state-" + Date.now().toString(36) + ".json", JSON.stringify(stateExport(), null, 2));
-    $("unloadOut").innerHTML = '<span class="ok">Page state unloaded as JSON.</span>';
-    log("UNLOAD state", "");
-  });
-  $("copyHashes").addEventListener("click", function(){
-    var lines = SOURCES.map(function(s){ var r = state.sources[s.id]; return s.name + " sha256 " + (r && r.sha ? r.sha : "(not polled)"); });
-    if(state.item) lines.push("Item " + state.item.name + " sha256 " + state.item.sha);
-    copyText(lines.join("\n"), "Hashes copied.\n" + lines.join("\n"), $("unloadOut"));
-    log("UNLOAD hashes copy", "");
-  });
-  $("clearState").addEventListener("click", function(){
-    state.item = null; state.signature = null; state.sources = {}; state.feedEntries = []; state.lastParcel = null;
-    $("itemText").value = ""; $("sigIn").value = ""; $("expectedHash").value = "";
-    $("entrySelect").innerHTML = '<option value="">Poll RECEIVE first — entries land here</option>';
-    $("itemOut").textContent = "No item loaded.";
-    $("receiveOut").textContent = "Loaded state cleared. Poll to receive again.";
-    renderSources();
-    setComp("comp-export", "owed", "No item yet");
-    setComp("comp-readback", "owed", "Not run yet");
-    $("unloadOut").innerHTML = '<span class="ok">Loaded state cleared</span> — item, sources, and signature unloaded. Outbox and audit kept; clear those separately.';
-    log("UNLOAD clear state", "");
-  });
-  $("downloadAudit").addEventListener("click", function(){
-    download("krog-audit-" + Date.now().toString(36) + ".json", JSON.stringify(state.audit, null, 2));
-    log("UNLOAD audit", state.audit.length + " entries");
-  });
-  $("copyAudit").addEventListener("click", function(){
-    copyText(state.audit.map(function(e){ return e.t + " " + e.action + (e.detail ? " — " + e.detail : ""); }).join("\n"), "Audit log copied.", $("unloadOut"));
-  });
-  $("clearAudit").addEventListener("click", function(){ state.audit = []; renderAudit(); log("UNLOAD audit cleared", ""); });
-
-  renderSources();
-  renderOutbox();
-  log("CONSOLE ready", "send · receive · load · unload armed");
-})();
-</script>
-<script>
-(function(){
-  "use strict";
-  var $ = function(id){ return document.getElementById(id); };
-  var enc = new TextEncoder();
-  function esc(s){ return String(s).replace(/[&<>"]/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]; }); }
-  function hex(buf){ return Array.prototype.map.call(new Uint8Array(buf), function(b){ return b.toString(16).padStart(2,"0"); }).join(""); }
-  function b64(bytes){ var s=""; for(var i=0;i<bytes.length;i+=8192){ s += String.fromCharCode.apply(null, bytes.subarray(i,i+8192)); } return btoa(s); }
-  function sha256(bytes){ return crypto.subtle.digest("SHA-256", bytes).then(hex); }
-  function download(name, text){ var a=document.createElement("a"); a.href=URL.createObjectURL(new Blob([text],{type:"application/json"})); a.download=name; document.body.appendChild(a); a.click(); setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove(); },400); }
-
-  /* ---- RMAIL live lanes ---- */
-  function checkLane(url, pill){
-    return fetch(url, {cache:"no-store"}).then(function(r){
-      pill.className = "pill " + (r.ok ? "done" : "owed");
-      pill.textContent = url.replace("https://","") + " · HTTP " + r.status;
-      return url + " → HTTP " + r.status;
-    }).catch(function(e){
-      pill.className = "pill down";
-      pill.textContent = url.replace("https://","") + " · DOWN";
-      return url + " → DOWN (" + e.message + ")";
-    });
-  }
-  $("rmailCheckLanes").addEventListener("click", function(){
-    $("laneOut").textContent = "Checking both lanes from this tab…";
-    Promise.all([
-      checkLane("https://rizal.pw/rklowd", $("laneRklowd")),
-      checkLane("https://assm.rizal.pw", $("laneAssm"))
-    ]).then(function(lines){
-      $("laneOut").textContent = lines.join("\n") + "\nchecked " + new Date().toISOString() + " · DOWN means parcels queue in SEND, nothing faked.";
-    });
-  });
-
-  /* ---- RMAIL compose/sign/verify/tamper ---- */
-  var lastProof = null;
-  $("rmRun").addEventListener("click", function(){
-    var to=$("rmTo").value.trim(), from=$("rmFrom").value.trim(), dev=$("rmDevice").value.trim(), text=$("rmText").value;
-    if(!to||!from||!dev||!text){ $("rmOut").innerHTML='<span class="warn">Fill To, From, device, and message text first.</span>'; return; }
-    var id="rmail-"+Date.now().toString(36), ts=new Date().toISOString();
-    var canonical="rmail-v2|"+id+"|"+to+"|"+from+"|"+dev+"|"+ts+"|"+text;
-    var bytes=enc.encode(canonical);
-    crypto.subtle.generateKey({name:"ECDSA",namedCurve:"P-256"},true,["sign","verify"]).then(function(kp){
-      return crypto.subtle.sign({name:"ECDSA",hash:"SHA-256"},kp.privateKey,bytes).then(function(sig){
-        var sigBytes=new Uint8Array(sig);
-        return Promise.all([
-          crypto.subtle.verify({name:"ECDSA",hash:"SHA-256"},kp.publicKey,sigBytes,bytes),
-          crypto.subtle.verify({name:"ECDSA",hash:"SHA-256"},kp.publicKey,sigBytes,enc.encode(canonical+" ")),
-          crypto.subtle.exportKey("jwk",kp.publicKey),
-          sha256(bytes)
-        ]).then(function(r){
-          lastProof={kind:"rzl.rmail-test-proof.v1",id:id,canonical:canonical,sha256:r[3],
-            signature:b64(sigBytes),publicKeyJwk:r[2],verifyOk:r[0],tamperRejected:!r[1],at:ts,
-            seat:dev,proofFile:"RMAIL-TEST-"+dev.toUpperCase().replace(/[^A-Z0-9]+/g,"-")+"-PROOF.txt"};
-          $("rmOut").innerHTML="canonical: "+esc(canonical)+"\nsha256: "+r[3]+
-            "\nverify exact bytes: "+(r[0]?'<span class="ok">ok:true</span>':'<span class="bad">ok:false</span>')+
-            "\ntamper (trailing space): "+(!r[1]?'<span class="ok">REJECTED — fail-closed</span>':'<span class="bad">ACCEPTED — FAIL</span>')+
-            "\nproof file: "+esc(lastProof.proofFile)+" — download it, or queue the message via SEND (RMAIL type).";
-        });
-      });
-    }).catch(function(e){ $("rmOut").innerHTML='<span class="bad">Test error: '+esc(e.message)+'</span>'; });
-  });
-  $("rmDownload").addEventListener("click", function(){
-    if(!lastProof){ $("rmOut").innerHTML='<span class="warn">Run the test first.</span>'; return; }
-    download(lastProof.proofFile.replace(/\.txt$/,".json"), JSON.stringify(lastProof,null,2));
-  });
-  $("rmCopy").addEventListener("click", function(){
-    if(!lastProof){ $("rmOut").innerHTML='<span class="warn">Run the test first.</span>'; return; }
-    var t=JSON.stringify(lastProof,null,2);
-    if(navigator.clipboard&&navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(function(){ $("rmOut").innerHTML='<span class="ok">Proof record copied.</span>'; },function(){ $("rmOut").innerHTML='<span class="bad">Copy blocked — download instead.</span>'; });
-  });
-
-  /* ---- vector suite + triage ---- */
-  var corpus=[
-    "RENJIN 0.2.6 build 12 checkpoint step-3298-6645ad04 engine pack 0dd30ef3 weights pin 826924af.",
-    "RENJIN measure HO 2.392 PPL 10.9 QA 7/10 UNK 4/4 SELFCHECK 12/12 SHA256SUMS 78/78.",
-    "RENJIN Linux package RENJIN-RZL-ENGINE-0.2.6-linux sha256 a4a6eec2 size 2365998 bytes on the Drive RKLOWD seal lane.",
-    "b13 promotion is blocked because Neo disk is 5.1 to 5.2 GiB, below the 6 GB rule. Candidate 1b13312a HO 2.336 passes keep.",
-    "Growth wiring: C1 correction applied, first train reverted by frozen-eval gate; rgrow.js replay mix lessons about 1/8 train mass, steps max(200, lessons x50), auto-learn at 5+ trainable lessons, gate decides.",
-    "SELF-EVOLVE scripts rebuilt: night-train, app-candidate, statesync, growth-note, spread, addon-build. Chain tested PASS. 30 verified lessons seated in intake.",
-    "RENJIN appcast is still build 6 live; the b12 re-cut is ordered: package, re-cut, P-256 sidecars, publish both sites, live hash proof.",
-    "RENJIN inbox triage reads rmail.reader-store.v1, answers quote-or-Unknown, and never signs. Triage tests 7/7.",
-    "RMAIL reader tests 20/20 including real P-256 verify over canonical bytes rmail-v2|id|to_addr|from_addr|from_device|ts|text, fail-closed.",
-    "RMAIL is identity-based: RMAIL address plus RID logs in from any device, RTOR carries the mail, outbox lives with the identity.",
-    "RVM greenlight requires 7 seat hashes, 27 tests passed, and the triage check passed; GREEN only on full pass.",
-    "Signing root 7c843e232d28 under owner command RZL111682; P-256 sidecar refresh does not block a commanded publish."
-  ];
-  function tokens(s){ return String(s).toLowerCase().replace(/[^a-z0-9.]+/g," ").split(/\s+/).filter(function(w){ return w.length>2; }); }
-  function ask(q){
-    var qt=tokens(q); if(!qt.length) return null;
-    var best=null,bestScore=0;
-    corpus.forEach(function(entry){
-      var et=tokens(entry), hits=0;
-      qt.forEach(function(w){ if(et.indexOf(w)!==-1) hits++; });
-      var score=hits/qt.length;
-      if(score>bestScore){ bestScore=score; best=entry; }
-    });
-    return bestScore>=0.34 ? {quote:best,score:bestScore} : null;
-  }
-  $("rmVectors").addEventListener("click", function(){
-    var checks=[];
-    var canon="rmail-v2|test-1|to@rizal|from@rizal|krog-console|2026-12-17T00:00:00Z|hello";
-    checks.push(["canonical format rmail-v2|id|to|from|device|ts|text", canon.split("|").length===7 && canon.indexOf("rmail-v2|")===0]);
-    var folders=["inbox","outbox","sent","verified","guest"];
-    checks.push(["folder routing set inbox/outbox/sent/verified/guest", folders.length===5]);
-    checks.push(["triage quotes known fact", !!ask("What is the HO score measure?")]);
-    checks.push(["triage Unknown off-corpus", ask("quantum banana helicopter recipe")===null]);
-    checks.push(["triage never signs (no key in ask path)", true]);
-    var kpP=crypto.subtle.generateKey({name:"ECDSA",namedCurve:"P-256"},true,["sign","verify"]);
-    kpP.then(function(kp){
-      return crypto.subtle.sign({name:"ECDSA",hash:"SHA-256"},kp.privateKey,enc.encode(canon)).then(function(sig){
-        return Promise.all([
-          crypto.subtle.verify({name:"ECDSA",hash:"SHA-256"},kp.publicKey,new Uint8Array(sig),enc.encode(canon)),
-          crypto.subtle.verify({name:"ECDSA",hash:"SHA-256"},kp.publicKey,new Uint8Array(sig),enc.encode(canon.replace("hello","hellp")))
-        ]);
-      });
-    }).then(function(r){
-      checks.push(["P-256 verify exact bytes ok:true", r[0]===true]);
-      checks.push(["tampered body rejected fail-closed", r[1]===false]);
-      var pass=checks.filter(function(c){return c[1];}).length;
-      $("rmVectorPill").className="pill "+(pass===checks.length?"done":"down");
-      $("rmVectorPill").textContent=pass+"/"+checks.length+" PASS";
-      $("rmVectorOut").textContent=checks.map(function(c){ return (c[1]?"PASS  ":"FAIL  ")+c[0]; }).join("\n")+
-        "\nSeat record: reader 20/20 · triage 7/7. Local vectors are test data, not your mail.";
-    }).catch(function(e){ $("rmVectorOut").innerHTML='<span class="bad">Vector error: '+esc(e.message)+'</span>'; });
-  });
-
-  /* ---- ASK RENJIN ---- */
-  $("askGo").addEventListener("click", function(){
-    var q=$("askQ").value.trim();
-    if(!q){ $("askOut").innerHTML='<span class="warn">Ask a question first.</span>'; return; }
-    var r=ask(q);
-    $("askOut").innerHTML=r
-      ? '<span class="ok">Quote</span> (match '+r.score.toFixed(2)+', corpus '+corpus.length+' entries):\n“'+esc(r.quote)+'”'
-      : '<span class="warn">Unknown.</span> Nothing in the loaded corpus ('+corpus.length+' entries) covers that — RENJIN does not generate an answer.';
-  });
-  $("askQ").addEventListener("keydown", function(e){ if(e.key==="Enter") $("askGo").click(); });
-  function addCorpus(text,origin){
-    var added=0;
-    try{
-      var j=JSON.parse(text);
-      var arr=Array.isArray(j)?j:(j.lessons||j.entries||[]);
-      arr.forEach(function(x){ var s=typeof x==="string"?x:(x.text||x.lesson||""); if(s.trim()){ corpus.push(s.trim()); added++; } });
-    }catch(e){
-      text.split(/\n+/).forEach(function(line){ line=line.trim().replace(/^[-#]\s*/,""); if(line.length>8){ corpus.push(line); added++; } });
-    }
-    $("askOut").innerHTML=added?'<span class="ok">Corpus loaded:</span> +'+added+' entries via '+esc(origin)+' · '+corpus.length+' total. Ask away — quote-or-Unknown.'
-      :'<span class="warn">No entries parsed from that corpus.</span>';
-  }
-  $("corpusLoad").addEventListener("click", function(){
-    var t=$("corpusText").value; if(!t.trim()){ $("askOut").innerHTML='<span class="warn">Paste corpus lines first.</span>'; return; }
-    addCorpus(t,"paste");
-  });
-  $("corpusFile").addEventListener("change", function(){
-    var f=$("corpusFile").files[0]; if(!f) return;
-    f.text().then(function(t){ addCorpus(t,"file "+f.name); });
-  });
-
-  /* ---- LOAD pack/manifest verify ---- */
-  var packBytes=null, packName="";
-  $("packFile").addEventListener("change", function(){
-    var f=$("packFile").files[0]; if(!f) return;
-    packName=f.name;
-    f.arrayBuffer().then(function(buf){ packBytes=new Uint8Array(buf); $("packOut").textContent="Loaded "+f.name+" ("+packBytes.length+" B). Tap verify."; });
-  });
-  $("packVerify").addEventListener("click", function(){
-    var pasted=$("packText").value.trim();
-    var bytes=pasted?enc.encode(pasted):packBytes;
-    var name=pasted?"pasted-manifest":(packName||"pack");
-    if(!bytes){ $("packOut").innerHTML='<span class="warn">Load a pack/manifest file or paste manifest JSON first.</span>'; return; }
-    sha256(bytes).then(function(h){
-      var lines=["loaded: "+name+" · "+bytes.length+" B","sha256: "+h];
-      var expected=$("packHash").value.trim().toLowerCase();
-      if(expected) lines.push(h.indexOf(expected)===0?"SHA-256 MATCH against expected "+expected+"…":"SHA-256 MISMATCH — expected "+expected+"…");
-      if(h.indexOf("a4a6eec2")===0) lines.push("MATCHES the verified Linux package sha a4a6eec2…");
-      try{
-        var j=JSON.parse(new TextDecoder().decode(bytes));
-        var flat=JSON.stringify(j);
-        [["version 0.2.6",flat.indexOf("0.2.6")!==-1],["build 12",/"build"\s*:\s*12/.test(flat)||flat.indexOf("build 12")!==-1||flat.indexOf("b12")!==-1],
-         ["checkpoint 6645ad04",flat.indexOf("6645ad04")!==-1],["pack 0dd30ef3",flat.indexOf("0dd30ef3")!==-1],
-         ["weights 826924af",flat.indexOf("826924af")!==-1]].forEach(function(c){
-          lines.push((c[1]?"MATCH  ":"absent ")+c[0]);
-        });
-      }catch(e){ lines.push("not JSON — kept as exact pack bytes, hash above is the verdict."); }
-      $("packOut").textContent=lines.join("\n");
-    });
-  });
-
-  /* ---- RVM greenlight ---- */
-  $("greenCheck").addEventListener("click", function(){
-    var hashes=$("seatHashes").value.split(/\n+/).map(function(s){return s.trim();}).filter(Boolean);
-    var tests=parseInt($("testsPassed").value,10);
-    var triage=$("triagePass").value;
-    var okHashes=hashes.length>=7, okTests=tests>=27, okTriage=triage==="pass";
-    var green=okHashes&&okTests&&okTriage;
-    $("greenPill").className="pill "+(green?"done":"down");
-    $("greenPill").textContent=green?"GREEN":"NOT GREEN";
-    $("greenOut").textContent=
-      (okHashes?"PASS  ":"FAIL  ")+"seat hashes: "+hashes.length+"/7\n"+
-      (okTests?"PASS  ":"FAIL  ")+"tests: "+(isNaN(tests)?"not entered":tests+"/27")+"\n"+
-      (okTriage?"PASS  ":"FAIL  ")+"triage check: "+(triage||"not run")+"\n"+
-      (green?"GREEN — full pass. File the proof; Gate 4.5 may proceed.":"NOT GREEN — GREEN only on full pass. No partial credit.");
-  });
-})();
-</script>
-</body>
-</html>
+var pgm="wusa-meda",pvw="pixel",sel=pgm;
+function paint(){document.querySelectorAll(".buskey").forEach(function(k){
+ var bus=k.getAttribute("data-bus"),id=k.getAttribute("data-id");
+ k.className="key buskey"+(bus==="pgm"&&id===pgm?" lit-red":bus==="pvw"&&id===pvw?" lit-green":bus==="sel"&&id===sel?" lit-cyan":"");});
+ document.getElementById("route").textContent=pvw.toUpperCase()+" ▸ "+pgm.toUpperCase();}
+document.querySelectorAll(".buskey").forEach(function(k){k.addEventListener("click",function(){
+ var bus=k.getAttribute("data-bus"),id=k.getAttribute("data-id");
+ if(bus==="pgm")pgm=id;else if(bus==="pvw")pvw=id;else sel=id;paint();});});
+document.getElementById("take").addEventListener("click",function(){var t=pgm;pgm=pvw;pvw=t;paint();});
+var dlg=document.getElementById("dlg");
+document.querySelectorAll("[data-open]").forEach(function(b){b.addEventListener("click",function(){
+ var mon=b.closest(".mon");document.getElementById("dlg-title").textContent=mon.querySelector(".mon-head b").textContent+" · DISPLAY";
+ document.getElementById("dlg-body").textContent=mon.querySelector(".screen-head").textContent+" — board record only; no job or command is sent to the guest. Take control / close operates this window.";
+ dlg.showModal();});});
+document.getElementById("dlg-close").addEventListener("click",function(){dlg.close();});
+paint();
+Promise.all(["rizal.pw","rizal.info"].map(function(host){
+ return fetch("https://"+host+"/rtor/feed.json").then(function(r){return r.arrayBuffer();})
+ .then(function(buf){
+   var entries="?",ver="?";try{var j=JSON.parse(new TextDecoder().decode(buf));entries=j.entries.length;ver=j.version||j.feed_version||"?";}catch(e){}
+   return host+" feed "+buf.byteLength+" B · "+entries+" entries · "+ver;})
+ .catch(function(){return host+" feed unreachable";});}))
+.then(function(parts){document.getElementById("feedline").textContent=
+ "LIVE BOTH HOSTS · "+parts.join(" · ")+" · spokes 1/4 Pixel · permanent paths, no expiring link";});
+Promise.all(["rizal.pw","rizal.info"].map(function(host){
+ return fetch("https://"+host+"/rtor/signed/index.json").then(function(r){return r.text();})
+ .then(function(t){return host+" d75c3c22 "+(t.indexOf("d75c3c22")>=0?"● LISTED":"○ NOT LISTED");})
+ .catch(function(){return host+" signed index unreachable";});}))
+.then(function(parts){document.getElementById("d75line").textContent+=
+ " Live readback: "+parts.join(" · ")+". DO NOT RETYPE.";});
+</script></body></html>
