@@ -9,8 +9,8 @@ var OWNER="ЯID-0001-3QQS",HANDLE="@chaserizal",STACK=["RGHOSTCHAIN","RWALLET","
 var KIND={cryptogame:"game.asset",cryptobot_mint:"cryptobot",nft_mint:"game.asset",cryptoart:"cryptoart",cryptosocial:"cryptosocial"},NO_PRICE=["transfer","convert","index","token"];
 var loc=w.location||{},host=String(loc.hostname||""),isNeo=/^(127\.0\.0\.1|localhost)$/.test(host)&&!(w.DSNative||(w.webkit&&w.webkit.messageHandlers&&w.webkit.messageHandlers.rsign&&/iP(hone|ad)/.test((w.navigator||{}).userAgent||"")));
 var CFG=w.RMINT_CFG||{};
-var CHAIN=CFG.chain||(isNeo||/rizal\.(pw|info)$/.test(host)?["http://127.0.0.1:8765","http://127.0.0.1:8741"]:["http://192.168.0.113:8765"]);
-var PIPE=CFG.pipe||(isNeo||/rizal\.(pw|info)$/.test(host)?["http://127.0.0.1:8900/rscale"]:["http://192.168.0.113:8799/rscale","http://192.168.0.113:8900/rscale"]);
+var CHAIN=CFG.chain||(isNeo||/rizal\.(pw|info)$/.test(host)?["http://127.0.0.1:8765","http://127.0.0.1:8741"]:["http://127.0.0.1:8765"]);
+var PIPE=CFG.pipe||(isNeo||/rizal\.(pw|info)$/.test(host)?["http://127.0.0.1:8900/rscale"]:["http://127.0.0.1:8799/rscale","http://127.0.0.1:8900/rscale"]);
 var NODE=CFG.node||(w.DSNative?"moto":(w.webkit&&w.webkit.messageHandlers&&/iP(hone|ad)/.test((w.navigator||{}).userAgent||"")?"17e":(/rvm/i.test(host)?"rvm":"neo")));
 function ls(k,v){try{if(v===undefined)return JSON.parse(w.localStorage.getItem(k)||"null");w.localStorage.setItem(k,JSON.stringify(v))}catch(e){return null}}
 function now(){return new Date().toISOString().replace(/\.\d+Z$/,"Z")}
