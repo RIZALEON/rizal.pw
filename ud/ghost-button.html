@@ -1,0 +1,61 @@
+<!-- GHOST BUTTON v6 (2026-12-11, STAGED — not published). Supersedes the 2026-12-10 embed
+     (byte-exact copy kept at rtor/ghost-button.canonical-20261210.html).
+     v6 fixes: (1) ABSOLUTE feed URLs (works on any host: UD gateway, /ipfs/<cid>/, apps, other sites);
+     (2) a feed entry is honoured ONLY when f.signed===true AND the .sig.json sidecar verifies with
+     RTOR_VERIFY (active P-256 root 7c843e232d28; superseded Ed25519 e5833fdfbbfe accepted by rtor-verify 1.3 ring);
+     (3) prefers ids frankensteinrizal-ud-v6 > -v5 > -v3; (4) RTOR ghost-serve used only if it answers 200.
+     Resolution order: signed+verified feed -> frankensteinrizal.unstoppable.limo -> https://rizal.pw/rtor/ghost-serve/ -> built-in CID.
+     Variants: data-ghost-variant="site" (default) | "webview" (posts {type:"ghost-open",url} to webkit.messageHandlers.ghost). -->
+<a id="ghost-button" href="https://frankensteinrizal.unstoppable.limo/"
+   title="GHOSTMACHINE on frankensteinrizal.unstoppable — RTOR GhostChain serve"
+   style="display:inline-block;border:1px solid #39ff14;color:#39ff14;background:#0a0a12;border-radius:999px;padding:7px 16px;font-weight:700;font-size:13px;font-family:'RFONT',inherit;text-decoration:none">GHOSTMACHINE</a>
+<script>
+(function(){
+ var b=document.getElementById('ghost-button'); if(!b) return;
+ var FEEDS=['https://rizal.pw/rtor/feed.json','https://rizal.info/rtor/feed.json'];
+ var VERIFY_JS='https://rizal.pw/rtor/rtor-verify.js';
+ var IDS=['frankensteinrizal-ud-v6','frankensteinrizal-ud-v5','frankensteinrizal-ud-v3'];
+ var LIMO='https://frankensteinrizal.unstoppable.limo/';
+ var RTOR_SERVE='https://rizal.pw/rtor/ghost-serve/';
+ var CID=b.getAttribute('data-ghost-cid')||'QmXr99oQHcPHErPJXiih1Z8uMfE8K3EZLjVNC4KRhBiawE'; /* UD record value 2026-12-11 */
+ var BUILTIN='https://'+CID+'.ipfs.dweb.link/';
+ var variant=b.getAttribute('data-ghost-variant')||'site';
+ if(variant!=='webview'){b.target='_blank';b.rel='noopener';}
+ b.addEventListener('click',function(ev){
+  var h=window.webkit&&window.webkit.messageHandlers&&window.webkit.messageHandlers.ghost;
+  if(variant==='webview'&&h){ev.preventDefault();h.postMessage({type:'ghost-open',url:b.href});}
+ });
+ function set(u,why){b.href=u;b.setAttribute('data-ghost-source',why);b.title='GHOSTMACHINE — '+why;}
+ function loadVerify(){return new Promise(function(res){
+  if(window.RTOR_VERIFY) return res(window.RTOR_VERIFY);
+  var s=document.createElement('script');s.src=VERIFY_JS;s.async=true;
+  s.onload=function(){res(window.RTOR_VERIFY||null)};s.onerror=function(){res(null)};
+  (document.head||document.documentElement).appendChild(s);});}
+ function head(u){return fetch(u,{method:'GET',cache:'no-store',mode:'cors'}).then(function(r){return r.ok;}).catch(function(){return false;});}
+ function tryFeed(i,V){
+  if(i>=FEEDS.length) return Promise.resolve(null);
+  return V.fetchVerified(FEEDS[i]).then(function(r){
+   if(!r||!r.ok) return tryFeed(i+1,V);
+   var f=JSON.parse(new TextDecoder().decode(r.bytes));
+   if(f.signed!==true) return null;                 /* draft feed: never presented as signed */
+   var es=f.entries||f.files||[];
+   for(var k=0;k<IDS.length;k++) for(var j=0;j<es.length;j++){var e=es[j];
+    if(e.id===IDS[k]&&e.url&&/^https:\/\//.test(e.url)) return {url:e.url,why:'signed feed '+(f.version||'?')+' entry '+e.id+' (sidecar '+(r.entry&&r.entry.keyId)+' verified)'};}
+   return null;
+  }).catch(function(){return tryFeed(i+1,V);});
+ }
+ set(LIMO,'UD name (feed check pending)');
+ loadVerify().then(function(V){return V?tryFeed(0,V):null;}).then(function(hit){
+  if(hit) return set(hit.url,hit.why);
+  /* No signed+verified entry: UD name stays the pointer. limo answers 200 at / even when the CID has no provider,
+     so probe a sub-path that exists in the site; if it fails, try RTOR ghost-serve, then built-in CID. */
+  return head(LIMO+'site-root.js').then(function(ok){
+   if(ok) return set(LIMO,'UD name -> limo (record CID '+CID+'; feed unsigned/unverified)');
+   return head(RTOR_SERVE).then(function(ok2){
+    if(ok2) return set(RTOR_SERVE,'RTOR ghost-serve mirror (limo sub-path failed)');
+    set(BUILTIN,'built-in CID '+CID+' (limo + ghost-serve unavailable)');
+   });
+  });
+ }).catch(function(){set(LIMO,'UD name (verify error)');});
+})();
+</script>

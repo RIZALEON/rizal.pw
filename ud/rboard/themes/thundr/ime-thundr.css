@@ -1,0 +1,100 @@
+/* ThundR Design Standard 1.0.0 look for native RBOARD.
+   Additive overlay. Existing layers, swipe, hold, Baybayin, Maya, share stay. */
+:root, :host, body{
+  --r-green:#39FF14;
+  --r-purple:#8A2BE2;
+  --r-frame:#3F117E;
+  --r-globe:#2095E2;
+  --r-chrome:#EEEEEE;
+  --r-muted:#888888;
+  --r-glow-p:0 0 10px rgba(138,43,226,.55);
+  background:#000 !important;
+  color:var(--r-chrome) !important;
+  font-family:"IBM Plex Mono", RIZAL, GhostrootTagalog, GhostrootMayan, ui-monospace, monospace !important;
+}
+main, section{
+  background:#000 !important;
+  border:0 !important;
+  background-image:none !important;
+  box-shadow:none !important;
+  border-radius:0 !important;
+  padding:6px 6px 8px !important;
+  max-width:none !important;
+}
+.rb-top{
+  display:flex;align-items:center;gap:6px;
+  padding:2px 6px 8px;
+  font-family:VT323,"IBM Plex Mono",monospace;
+}
+.rb-top .pr{color:var(--r-green);font-size:18px;white-space:nowrap}
+.rb-top .cur{
+  display:inline-block;width:8px;height:18px;background:var(--r-green);
+  animation:rbblink 1s steps(1) infinite;vertical-align:middle;
+}
+@keyframes rbblink{50%{opacity:0}}
+.rb-top .sp{flex:1}
+nav, .tools{gap:5px !important}
+nav button, .tools button, #extras button, #keys button, #keys .corner-key, .alternate-panel button, #swipe-candidates button{
+  background:#000 !important;
+  border:1.5px solid var(--r-green) !important;
+  border-radius:12px !important;
+  color:#fff !important;
+  box-shadow:0 0 4px rgba(57,255,20,.2);
+  outline:none !important;
+}
+nav button:focus-visible, .tools button:focus-visible, #keys button:focus-visible{
+  outline:2px solid var(--r-purple) !important;outline-offset:2px !important;
+}
+nav button[aria-pressed="true"], button[aria-pressed="true"], .tools button[aria-pressed="true"]{
+  background:var(--r-purple) !important;
+  border-color:var(--r-purple) !important;
+  color:#fff !important;
+  box-shadow:var(--r-glow-p) !important;
+}
+#keys, #keys.qwerty-layout, .keys-wrap{
+  background:#000;
+  border:1.5px solid var(--r-frame);
+  border-radius:16px;
+  padding:8px 6px;
+  box-shadow:0 0 16px rgba(63,17,126,.45);
+}
+#keys .corner-key .english-base{
+  color:#fff !important;
+  font-family:"IBM Plex Mono", ui-monospace, monospace !important;
+}
+.corner-left, .phonetic-glyph{
+  color:var(--r-green) !important;
+  font-family:RIZAL, GhostrootTagalog, "Noto Sans Tagalog", sans-serif !important;
+}
+.spanish-corner{color:#CCFFEE !important;font-family:"IBM Plex Mono",system-ui,sans-serif !important}
+.mayan-corner{color:#9AD0FF !important;font-family:RIZAL,GhostrootMayan,system-ui,sans-serif !important}
+#hint{color:var(--r-muted) !important}
+.alternate-panel, #swipe-candidates, .swipe-candidates{
+  background:#110D1C !important;
+  border:1.5px solid var(--r-frame) !important;
+  border-radius:12px !important;
+  color:var(--r-chrome) !important;
+}
+.rboard-return{
+  background:var(--r-purple) !important;
+  border-color:var(--r-purple) !important;
+  color:#fff !important;
+  box-shadow:var(--r-glow-p) !important;
+  font-weight:700;
+}
+#space, button#space{
+  letter-spacing:.16em;
+  color:var(--r-green) !important;
+  font-weight:700;
+}
+.swipe-trail path{stroke:var(--r-green);stroke-width:3;fill:none;opacity:.85}
+#compose label, #compose input, #compose select{color:var(--r-chrome)!important;background:#000!important;border:1.5px solid var(--r-green)!important;border-radius:10px}
+small{color:var(--r-green)!important}
+
+/* t56u 5-script: Egyptian corner + choice colour (palette-derived light purple) and Maya corner flags */
+.egy-corner, .choice-egy, .egy-choice{color:#C792FF !important}
+.egy-corner .egy-glyph{font-family:GhostrootEgyptian,"Noto Sans Egyptian Hieroglyphs","Apple Symbols",system-ui !important}
+.egy-choice{font-family:GhostrootEgyptian,"Noto Sans Egyptian Hieroglyphs","Apple Symbols",system-ui !important}
+.five-script .english-base{font-weight:400 !important}
+/* ThundR frames the keys (1.5px key border + 6px frame padding), so phone keys are ~31px wide: shrink corner boxes to fit without overlap */
+@media(max-width:600px){.corner-key.five-script{--maya-h:13px;--maya-w:12.5px;--egy:12.5px;--bay:15px;--pad:1.5px}}
