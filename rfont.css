@@ -1,28 +1,26 @@
 /* rfont.css — generated from /fonts/rfont-feed.json by tools/rfont-publish.py
    Staging only. Do not publish without the Decider's GO.
-   Primary: RFONT 1.300 (RIZAL, RIZAL Mono, RFONT).
+   Primary: RFONT 1.4.1 (Version 1.401) for RIZAL, RIZAL Mono and RFONT (owner request 2026-12-25: everything written with RFONT).
+   The 1.300 files under /fonts/1.300/ are kept on disk, unchanged. Signed feed /fonts/rfont-feed.json is untouched.
    URLs are versioned so a feed bump cache-busts automatically.
 */
 @font-face {
   font-family: "RIZAL";
-  src: url("/fonts/1.300/RIZAL-Regular.woff2") format("woff2"),
-       url("/fonts/1.300/RIZAL-Regular.ttf") format("truetype");
+  src: url("/rtor/ghost-serve/rboard/fonts/RFONT-1.4.1.woff2") format("woff2"); /* RFONT 1.4.1 (Version 1.401), the one shared copy already in this repo */
   font-weight: 100 900;
   font-style: normal;
   font-display: swap;
 }
 @font-face {
   font-family: "RIZAL Mono";
-  src: url("/fonts/1.300/RIZAL-Regular.woff2") format("woff2"),
-       url("/fonts/1.300/RIZAL-Regular.ttf") format("truetype");
+  src: url("/rtor/ghost-serve/rboard/fonts/RFONT-1.4.1.woff2") format("woff2"); /* RFONT 1.4.1 (Version 1.401), the one shared copy already in this repo */
   font-weight: 100 900;
   font-style: normal;
   font-display: swap;
 }
 @font-face {
   font-family: "RFONT";
-  src: url("/fonts/1.300/RIZAL-Regular.woff2") format("woff2"),
-       url("/fonts/1.300/RIZAL-Regular.ttf") format("truetype");
+  src: url("/rtor/ghost-serve/rboard/fonts/RFONT-1.4.1.woff2") format("woff2"); /* RFONT 1.4.1 (Version 1.401), the one shared copy already in this repo */
   font-weight: 100 900;
   font-style: normal;
   font-display: swap;
@@ -83,14 +81,21 @@
 }
 
 :root {
-  --rfont-sans: RIZAL, RFONT, "Noto Sans Tagalog", "Noto Sans Mayan Numerals", "BabelStone Mayan Numerals", system-ui, -apple-system, "Segoe UI", "Helvetica Neue", Helvetica, Arial, sans-serif;
-  --rfont-mono: "RIZAL Mono", RIZAL, RFONT, "Noto Sans Tagalog", "Noto Sans Mayan Numerals", "BabelStone Mayan Numerals", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
-  --gm-font: "RIZAL Mono", RIZAL, RFONT, "Noto Sans Tagalog", "Noto Sans Mayan Numerals", "BabelStone Mayan Numerals", "Menlo", "SF Mono", ui-monospace, "Consolas", "Courier New", monospace;
+  --rfont-sans: RFONT, RIZAL, "Noto Sans Tagalog", "Noto Sans Mayan Numerals", "BabelStone Mayan Numerals", system-ui, -apple-system, "Segoe UI", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --rfont-mono: RFONT, "RIZAL Mono", RIZAL, "Noto Sans Tagalog", "Noto Sans Mayan Numerals", "BabelStone Mayan Numerals", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  --gm-font: RFONT, "RIZAL Mono", RIZAL, "Noto Sans Tagalog", "Noto Sans Mayan Numerals", "BabelStone Mayan Numerals", "Menlo", "SF Mono", ui-monospace, "Consolas", "Courier New", monospace;
 }
 
 html {
-  font-family: RIZAL, RFONT, "Noto Sans Tagalog", "Noto Sans Mayan Numerals", "BabelStone Mayan Numerals", system-ui, -apple-system, "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-family: RFONT, RIZAL, "Noto Sans Tagalog", "Noto Sans Mayan Numerals", "BabelStone Mayan Numerals", system-ui, -apple-system, "Helvetica Neue", Helvetica, Arial, sans-serif;
 }
 code, kbd, samp, tt, pre {
-  font-family: "RIZAL Mono", RIZAL, RFONT, "Noto Sans Tagalog", "Noto Sans Mayan Numerals", "BabelStone Mayan Numerals", ui-monospace, Menlo, Consolas, monospace;
+  font-family: RFONT, "RIZAL Mono", RIZAL, "Noto Sans Tagalog", "Noto Sans Mayan Numerals", "BabelStone Mayan Numerals", ui-monospace, Menlo, Consolas, monospace;
+}
+
+/* RFONT 1.4.1 everywhere (2026-12-25): one shared variable for every text element, including
+   controls and elements that set their own family inline or in component CSS. */
+:root { --rfont: RFONT, RIZAL, "RIZAL Mono", "Noto Sans Tagalog", "Noto Sans Mayan Numerals", "BabelStone Mayan Numerals", system-ui, -apple-system, "Segoe UI", "Helvetica Neue", Helvetica, Arial, sans-serif; }
+html, body, body *:not(svg):not(svg *) {
+  font-family: var(--rfont) !important;
 }

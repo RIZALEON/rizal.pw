@@ -4,7 +4,7 @@ function fresh(u){return /(\/|\.html|\.js|\.json|\.css)$/.test(u.pathname)}
 function isRfontFeed(u){return u.pathname==='/fonts/rfont-feed.json'||u.pathname==='/fonts/rfont-feed.json.sig.json'}
 var M='/sw-precache.json';
 /* swfix 20261029: browsers only install a new SW when sw.js bytes change. SWV must equal sw-precache.json "v" (CI test) so every precache bump ships a new SW. */
-var SWV='rtoken20261105-race-pack-rfont-feed-1.300';
+var SWV='rtoken20261105-race-pack-rfont-feed-1.300-renjin-krog-20261225';
 /* offline-granite fix 20261026: model manifests are precached with the core; the large weight parts (~222 MB) are cached
    (1) when the page's engine first fetches them online (fetch handler, held by waitUntil), and
    (2) by a waitUntil-held background fill when the page posts {t:'cache-models'} (sw-register.js). Install is never blocked on them. */
