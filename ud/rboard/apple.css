@@ -1,0 +1,98 @@
+/* RBOARD Apple (t63u): iPhone 17e / iOS 26 dark keyboard geometry in pt (=CSS px at 390 wide), RFONT 1.4.1 key symbols.
+   Geometry source: rboard-apple/spec.json (screenshot readings, see SPEC.md). Everything is absolutely positioned inside the 390x326 panel. */
+.apple{--ins:7.4px;--kw:31.5px;--kh:41.5px;--pitch:38.2px;--r1:52.6px;--r2:106.1px;--r3:159.6px;--r4:213.1px;--rad:7px;
+ --panel:#2b2b2e;--key:#6b6b6b;--fkey:#4a4a4a;--ret:#0A55FF;--ink:#ffffff;--sub:#9a9a9e;--kfont:RFONT,"SF Pro Text",-apple-system,system-ui,sans-serif;
+ --c-bay:#ffe3a6;--c-spc:#eadcf3;--c-egy:#a8f0d0;--c-maya:#00CED1;--border:0 solid transparent;--fborder:0 solid transparent;--glow:none}
+.apple.apple-thundr{--panel:#000;--key:#000;--fkey:#000;--ret:#2095E2;--ink:#eee;--sub:#888;--c-bay:#39FF14;--c-spc:#CCFFEE;--c-egy:#C792FF;--c-maya:#00CED1;--border:1.5px solid #39FF14;--fborder:1.5px solid #8A2BE2;--kfont:RFONT,"IBM Plex Mono",ui-monospace,monospace}
+:host{display:block;width:390px;background:transparent!important;color:#fff;font:16px RFONT,system-ui}
+.apple,.apple main{margin:0!important;padding:0!important;max-width:none!important;width:390px;background:transparent!important}
+.apple main>*:not(section){display:none!important}
+.apple section{position:relative;width:390px;height:326px;margin:0;padding:0!important;border:0!important;border-radius:20px 20px 0 0!important;background:var(--panel)!important;overflow:hidden;color:var(--ink);box-shadow:none!important}
+.apple section>label,.apple #output,.apple #compose,.apple #hint,.apple .tools:not(#extras) #use-draft,.apple .tools:not(#extras) #download,.apple .tools:not(#extras) #share-image{display:none!important}
+.apple .tools:not(#extras){display:block!important;margin:0!important;padding:0!important;gap:0!important;position:static!important}
+.apple button{font-family:var(--kfont);-webkit-tap-highlight-color:transparent}
+/* prediction bar */
+.apple #apple-pred{position:absolute;left:0;top:0;width:390px;height:43px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.apple #apple-pred b{font:700 15px/1.2 var(--kfont);color:var(--ink);max-width:290px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.apple #apple-pred span{font:400 10px/1.2 var(--kfont);color:var(--sub);margin-top:2px;max-width:310px;white-space:nowrap;overflow:hidden}
+.apple #apple-pred i{position:absolute;top:10.5px;width:1px;height:22px;background:#ffffff33}
+.apple #apple-pred i.l{left:31.3px}.apple #apple-pred i.r{left:358.6px}
+.apple .swipe-candidates{position:absolute!important;left:0;top:0;width:390px;height:43px;margin:0!important;display:flex!important;flex-wrap:nowrap!important;gap:0!important;background:var(--panel);z-index:20;align-items:stretch;padding:0}
+.apple .swipe-candidates[hidden]{display:none!important}
+.apple .swipe-candidates button{flex:1 1 0;min-width:0;min-height:0!important;height:100%;padding:0 4px!important;margin:0;border:0!important;border-left:1px solid #ffffff33!important;border-radius:0!important;background:transparent!important;color:var(--ink)!important;font:700 17px var(--kfont)!important;box-shadow:none!important}
+.apple .swipe-candidates button:first-child{border-left:0!important}
+.apple .swipe-candidates button[aria-pressed=true]{background:#ffffff1a!important}
+/* key field */
+.apple .keys-wrap{position:absolute!important;left:0;top:0;width:390px;height:326px;margin:0;padding:0!important;border:0!important;background:transparent!important;box-shadow:none!important;border-radius:0!important;pointer-events:none}
+.apple #keys,.apple #keys.qwerty-layout{position:absolute;left:0;top:0;width:390px;height:326px;margin:0;padding:0!important;gap:0!important;border:0!important;background:transparent!important;box-shadow:none!important;border-radius:0!important;display:block}
+.apple .keyboard-row{position:absolute;left:0;width:390px;height:var(--kh);display:block!important;margin:0!important}
+.apple #keys>.keyboard-row:nth-child(1){top:var(--r1)}
+.apple #keys>.keyboard-row:nth-child(2){top:var(--r1)}
+.apple #keys>.keyboard-row:nth-child(3){top:var(--r2)}
+.apple #keys>.keyboard-row:nth-child(4){top:var(--r3)}
+.apple[data-mode=abc] #keys>.keyboard-row:nth-child(1),.apple[data-mode=sym] #keys>.keyboard-row{display:none!important}
+.apple[data-mode=num] #keys>.keyboard-row:nth-child(n+2){display:none!important}
+.apple .keyboard-row>button{position:absolute;top:0;width:var(--kw);height:var(--kh)}
+.apple #keys>.keyboard-row:nth-child(-n+2)>button{left:calc(var(--ins) + var(--n,0)*var(--pitch))}
+.apple #keys>.keyboard-row:nth-child(3)>button{left:calc(var(--ins) + 19.1px + var(--n,0)*var(--pitch))}
+.apple #keys>.keyboard-row:nth-child(4)>button{left:64.4px;margin-left:calc(var(--n,0)*var(--pitch))}
+.apple .keyboard-row>button:nth-child(1){--n:0}.apple .keyboard-row>button:nth-child(2){--n:1}.apple .keyboard-row>button:nth-child(3){--n:2}.apple .keyboard-row>button:nth-child(4){--n:3}.apple .keyboard-row>button:nth-child(5){--n:4}.apple .keyboard-row>button:nth-child(6){--n:5}.apple .keyboard-row>button:nth-child(7){--n:6}.apple .keyboard-row>button:nth-child(8){--n:7}.apple .keyboard-row>button:nth-child(9){--n:8}.apple .keyboard-row>button:nth-child(10){--n:9}
+/* key faces (all key types) */
+.apple #keys .corner-key,.apple #extras .corner-key,.apple #extras>button,.apple #keys>button,.apple .tools:not(#extras) button,.apple .apple-fn{
+ box-sizing:border-box;margin:0;padding:0;min-height:0!important;min-width:0;border-radius:var(--rad)!important;box-shadow:none!important;outline:none;color:var(--ink)!important;overflow:visible}
+.apple #keys .corner-key,.apple #extras .corner-key,.apple #extras>button,.apple #keys>button{background:var(--key)!important;border:var(--border)!important}
+.apple .tools:not(#extras) button,.apple .apple-fn{background:var(--fkey)!important;border:var(--fborder)!important}
+.apple .tools:not(#extras) #space{background:var(--key)!important;border:var(--border)!important}
+.apple .tools:not(#extras) button.rboard-return,.apple .tools:not(#extras) #apple-return{background:var(--ret)!important;border:0!important}
+.apple .tools:not(#extras) button:focus-visible,.apple #keys button:focus-visible{outline:2px solid #ffffff88}
+.apple #keys .corner-key.phonetic-key.five-script,.apple #extras .corner-key.phonetic-key.five-script,.apple #extras .corner-key.digraph-key.five-script,.apple #keys .corner-key{
+ --bay:10px;--spc:8px;--maya-h:9px;--egy:9px;--ctr:18px;--pad:2.5px;min-height:0!important;min-width:0!important;padding:0!important;display:flex;align-items:center;justify-content:center;position:absolute}
+.apple .corner-key *{font-family:var(--kfont)}
+.apple .five-script .english-base,.apple #keys .corner-key .english-base{font:500 var(--ctr)/1 var(--kfont)!important;margin:0!important;color:var(--ink)!important;text-align:center;position:relative;top:0}
+.apple .five-script .corner-left{left:var(--pad);top:var(--pad);font-size:var(--bay);color:var(--c-bay);line-height:1}
+.apple .five-script .corner-right.special-corner{right:var(--pad);top:var(--pad);font-size:var(--spc);color:var(--c-spc);padding-top:0!important;line-height:1}
+.apple .five-script .corner-right.special-corner.multi{flex-direction:column;align-items:flex-end;line-height:1}
+.apple .five-script .corner-bl{left:var(--pad);bottom:var(--pad)}
+.apple #keys button[data-key="q"]{--egy:6.4px!important}
+.apple .five-script .corner-br.egy-corner{right:var(--pad);bottom:var(--pad);color:var(--c-egy)}
+.apple .maya-glyph-ink{color:var(--c-maya)}
+.apple .five-script .maya-corner-flag{top:-4px;left:-2px;font:700 6px/1 var(--kfont);color:#ff9d9d}
+.apple #keys .corner-key:not(.five-script) .corner-right{right:var(--pad,2.5px);top:2.5px;font-size:9px;color:var(--c-spc)}
+.apple #keys .corner-key:not(.five-script) .corner-left{left:2.5px;top:2.5px;font-size:10px;color:var(--c-bay)}
+/* function keys */
+.apple .tools:not(#extras){--fy:159.6px}
+.apple .tools:not(#extras) #shift{position:absolute;left:7.4px;top:159.6px;width:43.5px;height:41.5px}
+.apple .tools:not(#extras) #back{position:absolute;left:339.1px;top:159.6px;width:43.5px;height:41.5px}
+.apple .tools:not(#extras) #space{position:absolute;left:101.04px;top:213.1px;width:184px;height:41.5px}
+.apple .tools:not(#extras) #apple-return{position:absolute;left:291.61px;top:213.1px;width:91px;height:41.5px}
+.apple #apple-123{position:absolute;left:7.4px;top:213.1px;width:41.5px;height:41.5px;font:500 15px var(--kfont)}
+.apple #apple-emoji{position:absolute;left:55.47px;top:213.1px;width:39px;height:41.5px}
+.apple .tools:not(#extras) button svg,.apple .apple-fn svg{display:block;margin:auto;width:22px;height:22px;fill:none;stroke:var(--ink);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}
+.apple .tools:not(#extras) #shift[aria-pressed=true] svg{fill:var(--ink)}
+.apple .tools:not(#extras) #apple-return svg{stroke:#fff}
+.apple.apple-thundr .tools #apple-return svg{stroke:#000}
+.apple #space small{position:absolute;right:6px;bottom:3px;font:500 8px/1 var(--kfont);color:var(--ink);opacity:.8;letter-spacing:.02em}
+.apple #apple-globe,.apple #apple-mic{position:absolute;top:273.9px;width:24px;height:24px;background:transparent!important;border:0!important;padding:0;display:block}
+.apple #apple-globe{left:30.9px}.apple #apple-mic{left:334.3px}
+.apple #apple-globe svg,.apple #apple-mic svg{width:24px;height:24px;stroke-width:1.6;stroke:var(--ink)}
+.apple.apple-thundr #apple-globe svg{stroke:#2095E2}
+/* extras: hidden in ABC; grid in 123 / symbols modes; hold panel floats */
+.apple #extras{position:absolute;left:0;top:0;width:390px;height:326px;margin:0;padding:0;pointer-events:none;display:block}
+.apple #extras>button{display:none!important}
+.apple[data-mode=num] #extras,.apple[data-mode=sym] #extras{display:grid!important;left:var(--ins);width:calc(390px - 2*var(--ins));grid-template-columns:repeat(10,var(--kw));column-gap:6.7px;row-gap:12px;height:auto;align-content:start;grid-auto-rows:var(--kh)}
+.apple[data-mode=num] #extras{top:var(--r2)}.apple[data-mode=sym] #extras{top:var(--r1)}
+.apple[data-mode=num] #extras>button:nth-child(n+4):nth-child(-n+20){display:flex!important;pointer-events:auto;position:static!important;width:var(--kw);height:var(--kh)}
+.apple[data-mode=num] #extras>button:nth-child(14){grid-column-start:2;margin-left:15.75px}
+.apple[data-mode=sym] #extras>button:nth-child(-n+27){display:flex!important;pointer-events:auto;position:static!important;width:var(--kw);height:var(--kh)}
+.apple[data-mode=sym] #extras>button:nth-child(21){grid-column-start:2;margin-left:15.75px}
+.apple #extras .alternate-panel{position:absolute!important;display:flex;left:6px;right:6px;top:2px;bottom:auto;width:auto!important;max-height:236px;padding:8px;gap:6px;border:1px solid #ffffff44;border-radius:14px;background:#1c1c1ee8;z-index:50;pointer-events:auto;box-shadow:0 8px 24px #0008;overflow:auto;grid-column:1/-1}
+.apple.apple-thundr #extras .alternate-panel{background:#000;border:1.5px solid #3F117E}
+.apple .alternate-panel button{min-width:44px;min-height:44px;font-size:22px;background:var(--fkey)!important;color:var(--ink)!important;border:var(--fborder)!important;border-radius:8px!important}
+.apple .alternate-panel button small{font-size:9px}
+/* other layers (Baybayin / Spanish / Maya / Numerals): simple grid inside the same key field */
+.apple[data-layer=Baybayin] #keys,.apple[data-layer=Maya] #keys,.apple[data-layer=Numerals] #keys{display:grid;grid-template-columns:repeat(8,1fr);gap:6px;left:var(--ins);width:calc(390px - 2*var(--ins));top:var(--r1);height:148.5px;overflow:auto;align-content:start;pointer-events:auto}
+.apple[data-layer=Baybayin] #keys>button,.apple[data-layer=Maya] #keys>button,.apple[data-layer=Numerals] #keys>button{position:static;height:var(--kh);width:auto;font-size:20px}
+.apple[data-layer=Baybayin] #extras>button,.apple[data-layer=Maya] #extras>button,.apple[data-layer=Numerals] #extras>button{display:none!important}
+.apple[data-layer] #keys button,.apple #extras .alternate-panel,.apple .tools:not(#extras) button,.apple .apple-fn,.apple .swipe-candidates{pointer-events:auto}
+.apple .swipe-trail{z-index:30}
+.apple #apple-layer-tag{position:absolute;right:8px;top:2px;font:600 8px var(--kfont);color:var(--sub);pointer-events:none}

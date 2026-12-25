@@ -1,0 +1,27 @@
+{
+  "id": "renjin-live-pin-826924af-web",
+  "what": "RENJIN live pin, browser edition (offline, online hooks off)",
+  "live_weights": {
+    "file": "rzl-tx-0.1.0-live-826924af.rzlw",
+    "bytes": 35744,
+    "sha256": "826924afcd20515ecac10abac6a9a214e7a9d11136075f4e70625ddb783c51b1",
+    "held_out_loss": 2.4204,
+    "held_out_ppl": 11.25,
+    "reading": "STEP 3267 · LOSS 1.4992",
+    "fallback_foundation_weights": "4a371ef3"
+  },
+  "engine": {
+    "signed_pack_sha256": "9ea0f9cfcc2115fad8e024015f5d29002b20525e3d18374298267acafc4d59fb",
+    "signed_pack_bytes": 654967,
+    "web_pack": "RZL-ENGINE-0.2.6-RSHELL-web.rzl",
+    "web_pack_sha256": "cf8304617498efbd0cb7af3bae70d32b8d1731ed6bb315bb25f6c44f357dcd0d",
+    "web_pack_bytes": 655441,
+    "web_pack_root": "382dbdc675b8a39c4354d284b0331a6839df4a1ef6932e69ab039ff4b9a6ebae",
+    "web_pack_signed": false,
+    "derive": "DERIVE-WEB-PACK.py"
+  },
+  "rtor": { "request": "8254bb43", "signed_root": "7c843e232d28", "signature_in_this_folder": false },
+  "online_hooks": "off",
+  "page_signs": false,
+  "quickstart_auto_arm_included": false
+}
