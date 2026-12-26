@@ -9,13 +9,14 @@ function E(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'
 function hex(b){return Array.prototype.map.call(new Uint8Array(b),function(x){return('0'+x.toString(16)).slice(-2)}).join('')}
 function cached(){try{return JSON.parse(localStorage.getItem(KEY))}catch(e){return null}}
 function load(){
+ return fetch('/api/ghostchain/live',{cache:'no-store'}).then(function(r){if(!r.ok)throw Error('live '+r.status);return r.json()}).then(function(d){if(!d||!d.ok)throw Error('live not ok');return{doc:d,source:'live RTOR GhostChain · height '+d.height+' ✓',ok:true,sha256:d.tip||''}}).catch(function(){
  return Promise.all([fetch(BASE+'rghostchain.json',{cache:'no-store'}).then(function(r){if(!r.ok)throw Error('json '+r.status);return r.arrayBuffer()}),
                      fetch(BASE+'SHA256SUMS',{cache:'no-store'}).then(function(r){if(!r.ok)throw Error('sums '+r.status);return r.text()})])
  .then(function(x){var want=((x[1].match(/^([0-9a-f]{64})\s+\*?rghostchain\.json$/m)||[])[1]);
    return crypto.subtle.digest('SHA-256',x[0]).then(function(d){var got=hex(d);if(!want||got!==want)throw Error('sha256 mismatch');
      var doc=JSON.parse(new TextDecoder().decode(x[0]));var c={doc:doc,sha256:got,fetched:new Date().toISOString()};
      try{localStorage.setItem(KEY,JSON.stringify(c))}catch(e){}return{doc:doc,source:'live · sha256 ✓',ok:true,sha256:got}})})
- .catch(function(e){var c=cached();return c?{doc:c.doc,source:'cached '+c.fetched.slice(0,16)+' ('+e.message+')',ok:false,sha256:c.sha256}:{doc:null,source:'unreachable ('+e.message+')',ok:false}})}
+ .catch(function(e){var c=cached();return c?{doc:c.doc,source:'cached '+c.fetched.slice(0,16)+' ('+e.message+')',ok:false,sha256:c.sha256}:{doc:null,source:'unreachable ('+e.message+')',ok:false}})})}
 function render(el,r){var d=r.doc;el.setAttribute('style','display:block;margin-top:6px;border:1px solid #b388ff;background:#000;color:#b388ff;padding:6px 8px;font:11px RIZAL,RFONT,Menlo,monospace');
  if(!d){el.innerHTML='<b>Я RGHOSTCHAIN</b> · '+E(r.source);return}
  el.innerHTML='<b style="letter-spacing:.15em">Я RGHOSTCHAIN</b> · '+E(r.source)+'<br>height '+E(d.height)+' · tip '+E(String(d.tip||'').slice(0,16))+'…'+
