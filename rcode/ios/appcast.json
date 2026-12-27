@@ -30,5 +30,29 @@
  },
  "note": "Signature: rcode/ios/appcast.json.sig.json (GHOSTKEY 7c843e232d28, RCODE auto-sign on the 17e). Owner GO: Rizal t748u 2026-12-03 4:24 PM MT.",
  "updated": "2026-12-03T23:28:02Z",
- "authorization": "owner-command"
+ "authorization": "owner-command",
+ "languagePacks": [
+  {
+   "ed25519": "",
+   "hosts": [
+    "rcode"
+   ],
+   "id": "tagalog-pack-rcode",
+   "kind": "egg",
+   "minHostVersion": "42.9",
+   "name": "tagalog-pack-rcode-1.0.0.rzl",
+   "platforms": [
+    "ios",
+    "ipados",
+    "macos",
+    "android",
+    "linux"
+   ],
+   "sha256": "162b68fa0e015e95502716c120f2b256f3d75d1868c01b7773872e49766ce76e",
+   "size": 41006,
+   "title": "Tagalog Language & Offline Translate Pack 1.0.0 (RCODE) · 100% offline EN<->TL + UI i18n · UNSIGNED",
+   "url": "https://raw.githubusercontent.com/RIZALEON/RZL-EGG/main/packs/tagalog-1.0.0/tagalog-pack-rcode-1.0.0.rzl",
+   "version": "1.0.0"
+  }
+ ]
 }

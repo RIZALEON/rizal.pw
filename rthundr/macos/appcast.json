@@ -28,5 +28,28 @@
   "version": "1.2.2",
   "build": 6,
   "appTreeSha256": "bfb51491cced997c154911b8439ccbeb62afd079db1982762c7d0241786b719c"
- }
+ },
+ "languagePacks": [
+  {
+   "ed25519": "",
+   "hosts": [
+    "rthundr"
+   ],
+   "id": "tagalog-pack-rthundr",
+   "kind": "egg",
+   "minHostVersion": "1.2.3",
+   "name": "tagalog-pack-rthundr-1.0.0.rzl",
+   "platforms": [
+    "macos",
+    "linux",
+    "ios",
+    "android"
+   ],
+   "sha256": "2da803eb124b80edc1b9d063edf0cd599777870419ed52ab809ce03f751ed1ba",
+   "size": 41016,
+   "title": "Tagalog Language & Offline Translate Pack 1.0.0 (RTHUNDR) · 100% offline EN<->TL + UI i18n · UNSIGNED",
+   "url": "https://raw.githubusercontent.com/RIZALEON/RZL-EGG/main/packs/tagalog-1.0.0/tagalog-pack-rthundr-1.0.0.rzl",
+   "version": "1.0.0"
+  }
+ ]
 }
