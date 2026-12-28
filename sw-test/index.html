@@ -1,0 +1,8 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RZL SW TEST</title>
+<script>if('serviceWorker' in navigator){window.addEventListener('load',()=>{navigator.serviceWorker.register('/rzl-sw.js').then(r=>{document.getElementById('s').textContent='SW registered scope '+r.scope;}).catch(e=>{document.getElementById('s').textContent='SW error '+e;});});}</script>
+</head><body style="background:#12002b;color:#fff;font-family:monospace;padding:24px">
+<h1>RZL OFFLINE LEG TEST</h1><p id="s">SW registering…</p>
+<p>Proof: reload offline — this page must still render from cache rzl-offline-v1.</p>
+</body></html>
