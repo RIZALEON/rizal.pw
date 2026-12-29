@@ -11,11 +11,32 @@
  "signed": false,
  "note": "UNSIGNED - no update offered (no real egg yet); ed25519 after GO + Face ID",
  "previousUpdateMethod": "update badge + Mac relay feed (REggKit)",
- "items": [],
+ "items": [
+  {
+   "ed25519": "",
+   "hosts": [
+    "ybot"
+   ],
+   "id": "tagalog-pack-rbot",
+   "kind": "egg",
+   "minHostVersion": "2.1.9",
+   "name": "tagalog-pack-rbot-1.0.0.rzl",
+   "platforms": [
+    "ios",
+    "ipados",
+    "macos"
+   ],
+   "sha256": "150a215767789880ffaa55709bcd3e5fd5d25899b0251cf986d175c60090b8e4",
+   "size": 41012,
+   "title": "Tagalog Language & Offline Translate Pack 1.0.0 (ЯBOT) · 100% offline EN<->TL + UI i18n · UNSIGNED",
+   "url": "https://raw.githubusercontent.com/RIZALEON/RZL-EGG/main/rbot/ios/eggs/tagalog-pack-rbot-1.0.0.rzl",
+   "version": "1.0.0"
+  }
+ ],
  "mirrors": [
   "https://raw.githubusercontent.com/RIZALEON/RZL-EGG/main/rbot/ios/appcast.json",
   "https://rizaleon.github.io/RZL-EGG/rbot/ios/appcast.json",
   "http://rizals-macbook-neo.local:8341/rbot/ios/appcast.json"
  ],
- "updated": "2026-10-24T13:05:00-06:00"
+ "updated": "2026-12-26T17:30:00Z"
 }
