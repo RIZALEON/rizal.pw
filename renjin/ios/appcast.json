@@ -43,27 +43,5 @@
   "rule": "install only when this appcast's sidecar verifies against the GHOSTKEY root and the artifact's size+sha256 match latest.artifact"
  },
  "signed": false,
- "note": "Signature lives only in the sidecar (appcast.json.sig.json), made by RCODE on the iPhone 17e under the auto-sign policy; bots never sign. Unsigned, tampered or size/sha256-mismatched = REFUSED.",
- "languagePacks": [
-  {
-   "ed25519": "",
-   "hosts": [
-    "renjin"
-   ],
-   "id": "tagalog-pack-renjin",
-   "kind": "egg",
-   "minHostVersion": "0.2.6",
-   "name": "tagalog-pack-renjin-1.0.0.rzl",
-   "platforms": [
-    "ios",
-    "ipados",
-    "macos"
-   ],
-   "sha256": "ff755e32ead9085ba369e9cd5c6fc84b8044332f634f635663a36c15d39d565f",
-   "size": 41021,
-   "title": "Tagalog Language & Offline Translate Pack 1.0.0 (RENJIN) · 100% offline EN<->TL + UI i18n · UNSIGNED",
-   "url": "https://raw.githubusercontent.com/RIZALEON/RZL-EGG/main/packs/tagalog-1.0.0/tagalog-pack-renjin-1.0.0.rzl",
-   "version": "1.0.0"
-  }
- ]
+ "note": "Signature lives only in the sidecar (appcast.json.sig.json), made by RCODE on the iPhone 17e under the auto-sign policy; bots never sign. Unsigned, tampered or size/sha256-mismatched = REFUSED."
 }

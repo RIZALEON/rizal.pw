@@ -11,33 +11,11 @@
  "signed": false,
  "note": "UNSIGNED - no update offered (no real egg yet); ed25519 after GO + Face ID",
  "previousUpdateMethod": "update badge + relay; old combined appcast",
- "items": [
-  {
-   "ed25519": "",
-   "hosts": [
-    "rbowzr"
-   ],
-   "id": "tagalog-pack-rbowzr",
-   "kind": "egg",
-   "minHostVersion": "2.1.9",
-   "name": "tagalog-pack-rbowzr-1.0.0.rzl",
-   "platforms": [
-    "ios",
-    "ipados",
-    "android",
-    "macos"
-   ],
-   "sha256": "47d1ba78369ab183fc71e8e5151f706579a66bdf788ff6ce4b2d0d67de1002b8",
-   "size": 41025,
-   "title": "Tagalog Language & Offline Translate Pack 1.0.0 (ЯBOWZR) · 100% offline EN<->TL + UI i18n · UNSIGNED",
-   "url": "https://raw.githubusercontent.com/RIZALEON/RZL-EGG/main/rbowzr/ios/eggs/tagalog-pack-rbowzr-1.0.0.rzl",
-   "version": "1.0.0"
-  }
- ],
+ "items": [],
  "mirrors": [
   "https://raw.githubusercontent.com/RIZALEON/RZL-EGG/main/rbowzr/ios/appcast.json",
   "https://rizaleon.github.io/RZL-EGG/rbowzr/ios/appcast.json",
   "http://rizals-macbook-neo.local:8341/rbowzr/ios/appcast.json"
  ],
- "updated": "2026-12-26T17:30:00Z"
+ "updated": "2026-10-24T13:05:00-06:00"
 }
