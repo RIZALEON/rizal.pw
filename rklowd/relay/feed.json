@@ -1,0 +1,328 @@
+{
+ "schema": "rklowd3-relay-feed-v1",
+ "v": "rklowd3-0.1",
+ "ts": "2027-01-01T12:47:56-0700",
+ "ack_schema": "rklowd-bridge-ack-v1",
+ "mesh_manifest_sha256": "73cceed8ee5f4f44a0c44da38b30be06ecc7d108fce5839fbf3f152a34d31eff",
+ "note": "Public, unsigned, scrubbed. Pixel and Moto poll this; commands here exclude open_app and expire after 24 h.",
+ "commands": [],
+ "acks": [
+  {
+   "schema": "rklowd-bridge-ack-v1",
+   "device": "moto",
+   "mesh_manifest_sha256": "73cceed8ee5f4f44a0c44da38b30be06ecc7d108fce5839fbf3f152a34d31eff",
+   "request_id": "retest-moto-ping-1796530352",
+   "request_sha256": "a6c1d0d067280b07eb1d68ce580e7629e610022bf6c6a7fa617ca2d00690aa65",
+   "result": "pass",
+   "device_hello": {
+    "device": "moto",
+    "node": "rklowd.moto",
+    "version": "rklowd3-neo-bridge-0.3.1"
+   },
+   "signed": false,
+   "timestamp": "2026-12-05T21:25:21-0700",
+   "trust": "unsigned ack until RTOR sidecar and Rizal GHOSTKEY signature verify when trust is required",
+   "paths": [
+    "adb via Neo (USB or wireless debugging, when connected)",
+    "RKLOWD III Drive via Neo"
+   ],
+   "action": "ping"
+  },
+  {
+   "schema": "rklowd-bridge-ack-v1",
+   "device": "moto",
+   "mesh_manifest_sha256": "73cceed8ee5f4f44a0c44da38b30be06ecc7d108fce5839fbf3f152a34d31eff",
+   "request_id": "sched-moto-ping-1796500975",
+   "request_sha256": "d4c36f78a18335e46648da68b0970fa6b62e2a98af4997eb0fceea1598b59ca0",
+   "result": "pass",
+   "device_hello": {
+    "device": "moto",
+    "node": "rklowd.moto",
+    "version": "rklowd3-neo-bridge-0.3.0"
+   },
+   "signed": false,
+   "timestamp": "2026-12-05T15:58:35-0700",
+   "trust": "unsigned ack until RTOR sidecar and Rizal GHOSTKEY signature verify when trust is required",
+   "paths": [
+    "adb via Neo (when connected)",
+    "RKLOWD III Drive via Neo"
+   ],
+   "action": "ping"
+  },
+  {
+   "schema": "rklowd-bridge-ack-v1",
+   "device": "neo",
+   "mesh_manifest_sha256": "73cceed8ee5f4f44a0c44da38b30be06ecc7d108fce5839fbf3f152a34d31eff",
+   "request_id": "retest-neo-status-1796530352",
+   "request_sha256": "e3bd00ae55e0ab38c062ab03c124094fb0ca833729f02e22167dac2839abde47",
+   "result": "pass",
+   "device_hello": {
+    "device": "neo",
+    "node": "rklowd.neo",
+    "version": "rklowd3-neo-bridge-0.3.0"
+   },
+   "signed": false,
+   "timestamp": "2026-12-05T21:12:32-0700",
+   "trust": "unsigned ack until RTOR sidecar and Rizal GHOSTKEY signature verify when trust is required",
+   "paths": [
+    "RKLOWD III Drive inbox/outbox (routine)",
+    "Neo HUB file lane",
+    "RTOR GHOSTCHAIN read-only"
+   ],
+   "action": "status"
+  },
+  {
+   "schema": "rklowd-bridge-ack-v1",
+   "device": "neo",
+   "mesh_manifest_sha256": "73cceed8ee5f4f44a0c44da38b30be06ecc7d108fce5839fbf3f152a34d31eff",
+   "request_id": "sched-neo-status-1796500975",
+   "request_sha256": "e795b23aed756fc8c966d5c53e71cc3ffbda99048f2a321e4e065e9e52605394",
+   "result": "pass",
+   "device_hello": {
+    "device": "neo",
+    "node": "rklowd.neo",
+    "version": "rklowd3-neo-bridge-0.3.0"
+   },
+   "signed": false,
+   "timestamp": "2026-12-05T15:48:04-0700",
+   "trust": "unsigned ack until RTOR sidecar and Rizal GHOSTKEY signature verify when trust is required",
+   "paths": [
+    "RKLOWD III Drive inbox/outbox (routine)",
+    "Neo HUB file lane",
+    "RTOR GHOSTCHAIN read-only"
+   ],
+   "action": "status"
+  },
+  {
+   "schema": "rklowd-bridge-ack-v1",
+   "device": "pixel",
+   "mesh_manifest_sha256": "73cceed8ee5f4f44a0c44da38b30be06ecc7d108fce5839fbf3f152a34d31eff",
+   "request_id": "drive-e2e-1796500345",
+   "request_sha256": "c79017d306ed39a9c6e2eeda8cdae4e33c80f93cbaace59f742c2f7cd98a533d",
+   "result": "pass",
+   "device_hello": {
+    "device": "pixel",
+    "node": "rklowd.pixel",
+    "version": "rklowd3-pixel-hub-0.1.0"
+   },
+   "signed": false,
+   "timestamp": "2026-12-05T12:53:04-0700",
+   "trust": "unsigned ack until RTOR sidecar and Rizal GHOSTKEY signature verify when trust is required",
+   "paths": [
+    "ssh file-drop via Neo",
+    "RKLOWD III Drive via Neo"
+   ],
+   "action": "refresh"
+  },
+  {
+   "schema": "rklowd-bridge-ack-v1",
+   "device": "pixel",
+   "mesh_manifest_sha256": "73cceed8ee5f4f44a0c44da38b30be06ecc7d108fce5839fbf3f152a34d31eff",
+   "request_id": "e2e-heart-1796500243",
+   "request_sha256": "e1948b6446c39dc534bf1b0a25a27a84d01baa5bd7ea2e499453333426f2ae84",
+   "result": "pass",
+   "device_hello": {
+    "device": "pixel",
+    "node": "rklowd.pixel",
+    "version": "rklowd3-pixel-hub-0.1.0"
+   },
+   "signed": false,
+   "timestamp": "2026-12-05T12:50:45-0700",
+   "trust": "unsigned ack until RTOR sidecar and Rizal GHOSTKEY signature verify when trust is required",
+   "paths": [
+    "ssh file-drop via Neo",
+    "RKLOWD III Drive via Neo"
+   ],
+   "action": "heart_check"
+  },
+  {
+   "schema": "rklowd-bridge-ack-v1",
+   "device": "pixel",
+   "mesh_manifest_sha256": "73cceed8ee5f4f44a0c44da38b30be06ecc7d108fce5839fbf3f152a34d31eff",
+   "request_id": "e2e-open-1796500243",
+   "request_sha256": "9a62e1f2d08cc788798be44f0d6e73c985c5071f0976b167bf006aabf0f88eb7",
+   "result": "pass",
+   "device_hello": {
+    "device": "pixel",
+    "node": "rklowd.pixel",
+    "version": "rklowd3-pixel-hub-0.1.0"
+   },
+   "signed": false,
+   "timestamp": "2026-12-05T12:51:35-0700",
+   "trust": "unsigned ack until RTOR sidecar and Rizal GHOSTKEY signature verify when trust is required",
+   "paths": [
+    "ssh file-drop via Neo",
+    "RKLOWD III Drive via Neo"
+   ],
+   "action": "open_app"
+  },
+  {
+   "schema": "rklowd-bridge-ack-v1",
+   "device": "pixel",
+   "mesh_manifest_sha256": "73cceed8ee5f4f44a0c44da38b30be06ecc7d108fce5839fbf3f152a34d31eff",
+   "request_id": "e2e-ping-1796500243",
+   "request_sha256": "e00ab9c70a92a57883f5d792c8acc0203bb7d492ad90a1ac3e8eb4802a507218",
+   "result": "pass",
+   "device_hello": {
+    "device": "pixel",
+    "node": "rklowd.pixel",
+    "version": "rklowd3-pixel-hub-0.1.0"
+   },
+   "signed": false,
+   "timestamp": "2026-12-05T12:50:45-0700",
+   "trust": "unsigned ack until RTOR sidecar and Rizal GHOSTKEY signature verify when trust is required",
+   "paths": [
+    "ssh file-drop via Neo",
+    "RKLOWD III Drive via Neo"
+   ],
+   "action": "ping"
+  },
+  {
+   "schema": "rklowd-bridge-ack-v1",
+   "device": "pixel",
+   "mesh_manifest_sha256": "73cceed8ee5f4f44a0c44da38b30be06ecc7d108fce5839fbf3f152a34d31eff",
+   "request_id": "e2e-refuse-1796500243",
+   "request_sha256": "3dedbf52cb7304b77048a1bd999d5d78156140704f7e3bd3dfd4a75517ec6d39",
+   "result": "fail",
+   "device_hello": {
+    "device": "pixel",
+    "node": "rklowd.pixel",
+    "version": "rklowd3-pixel-hub-0.1.0"
+   },
+   "signed": false,
+   "timestamp": "2026-12-05T12:51:34-0700",
+   "trust": "unsigned ack until RTOR sidecar and Rizal GHOSTKEY signature verify when trust is required",
+   "paths": [
+    "ssh file-drop via Neo",
+    "RKLOWD III Drive via Neo"
+   ],
+   "action": "install"
+  },
+  {
+   "schema": "rklowd-bridge-ack-v1",
+   "device": "pixel",
+   "mesh_manifest_sha256": "73cceed8ee5f4f44a0c44da38b30be06ecc7d108fce5839fbf3f152a34d31eff",
+   "request_id": "sched-pixel-ping-1796500975",
+   "request_sha256": "226ca6211e5a40f9c2100a5448533c1be1811352582cd867f9fbf82abf22e3e8",
+   "result": "fail",
+   "device_hello": {
+    "device": "pixel",
+    "node": "rklowd.pixel",
+    "version": "rklowd3-pixel-hub-0.1.0"
+   },
+   "signed": false,
+   "timestamp": "2026-12-07T11:38:43-0700",
+   "trust": "unsigned ack until RTOR sidecar and Rizal GHOSTKEY signature verify when trust is required",
+   "paths": [
+    "ssh file-drop via Neo",
+    "RKLOWD III Drive via Neo"
+   ],
+   "action": "ping"
+  }
+ ],
+ "seats": {
+  "neo": {
+   "type": "RTOR-SIGNAL-NEO-PUBLIC",
+   "v": "rklowd3-0.1",
+   "sha256": "f4aae0a297aba3aa36ec9e06b07a8d5b7b79b55af05fd8def1bcab3547594e04",
+   "signal": {
+    "seat": "neo",
+    "ts": "2027-01-01T12:47:17-0700",
+    "device": {
+     "name": "MacBook Neo",
+     "os": "macOS "
+    },
+    "online": true,
+    "uptime_h": 0.0,
+    "battery": {
+     "percent": null,
+     "charging": false
+    },
+    "storage_home_free_gb": 21.3,
+    "ghostchain": {
+     "up": false,
+     "chain_height": null
+    },
+    "rvm": "down (not started by bots)",
+    "hub": "rklowd3-neo-bridge-0.3.3-transponder"
+   }
+  },
+  "moto": {
+   "type": "RTOR-SIGNAL-MOTO-PUBLIC",
+   "v": "rklowd3-0.1",
+   "sha256": "4c2d6c987e38559a8bc97e86c1f0892856b32186980d38a5641abe68dd7b7c98",
+   "signal": {
+    "seat": "moto",
+    "ts": "2027-01-01T09:29:46-0700",
+    "device": {
+     "name": "moto g 5G 2024",
+     "android": "15"
+    },
+    "online": true,
+    "uptime_h": 5.7,
+    "battery": {
+     "percent": 98,
+     "charging": false
+    },
+    "apps_versioncode": {
+     "info.rizal.rthundr": "8",
+     "info.rizal.rkode": "103",
+     "info.rizal.rwallet": "15",
+     "info.rizal.rghostkey": "23",
+     "info.rizal.renjin": "109",
+     "info.rizal.rcode": "4375",
+     "info.rizal.rtorghostchain": "7",
+     "info.rizal.rtrackr": "1",
+     "info.rizal.rdragon.rmail": "20261110",
+     "info.rizal.xrcode": "27",
+     "com.rzl.dragonskull": "44",
+     "info.rizal.rscribe": "42",
+     "info.rizal.rbowzr": "2026113003",
+     "info.rizal.terraformr": "38",
+     "info.rizal.rboard": "1130",
+     "info.rizal.rsync": "1"
+    },
+    "hub": "rklowd3-neo-bridge-0.3.3-transponder"
+   }
+  },
+  "pixel": {
+   "type": "RTOR-SIGNAL-PIXEL-PUBLIC",
+   "v": "rklowd3-0.1",
+   "sha256": "dda7ba3a2ae6a6f4d283ead39241ee68a8b07a63da9c8b1a9a5a80c6784877b4",
+   "signal": {
+    "seat": "pixel",
+    "ts": "2027-01-01T07:26:25-0700",
+    "device": {
+     "name": "Pixel 3a",
+     "codename": "sargo",
+     "os": "Ubuntu Touch 24.04-1.4 (UBports)"
+    },
+    "online": true,
+    "uptime_h": 12.0,
+    "battery": {
+     "percent": 4,
+     "charging": false
+    },
+    "storage_home_free_gb": 19.9,
+    "apps": {
+     "renjin.rizal": "1.0.4",
+     "rkode.rizal": "42.9.34.3"
+    },
+    "heart": {
+     "apps_with_heart": 2,
+     "running_now": 1
+    },
+    "mesh": {
+     "rnsd": true,
+     "public_relays_up": 2
+    },
+    "ghostchain": {
+     "up": false,
+     "chain_height": null
+    },
+    "hub": "rklowd3-pixel-hub-0.1.0"
+   }
+  }
+ },
+ "sha256": "fc349e2f3693f3b56e0670cf5c03b2760219f9fb8b50d9c7105cf8705defa282"
+}
