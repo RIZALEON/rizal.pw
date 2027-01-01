@@ -1,7 +1,7 @@
 {
  "schema": "rzl.rpipe.pins.v1",
  "keyId": "7c843e232d28",
- "ts": "2027-01-01T19:40:05Z",
+ "ts": "2027-01-01T19:44:25Z",
  "pins": {
   "renjin_weights_sha256": "826924afcd20515ecac10abac6a9a214e7a9d11136075f4e70625ddb783c51b1",
   "renjin_pack_sha256_prefix": "f0b7c60b",
@@ -15,7 +15,7 @@
   "renjin_ios_latest_manifest_sha256": "65877ba1d88baac74cc27ab92ac792fd43033ec878b73e362e279c31290ede43",
   "renjin_ios_appcast_sha256": "f5f5b4923c024a5b1541da155669a5529be4a9483bdec42e369c45ce3604573e",
   "renjin_ios_hot_version": "0.2.6-hot-v2-20270101",
-  "renjin_ios_hot_sha256": "185dd9b984669998dc076ce460ac4493fae3c7002c05f734e8433848f93f978b"
+  "renjin_ios_hot_sha256": "8d0fa2fe83d56bcd6137fda57630a871cdf0a3dd989d0bfd557b981239804958"
  },
  "rule": "Every device and space verifies against these pins at every hop; a mismatch refuses and names the pin."
 }
