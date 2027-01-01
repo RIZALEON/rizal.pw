@@ -1,4 +1,4 @@
-/* RENJIN 17e Hot-Patch Bundle (2027-01-01, zero size cap): borderflow + top-right ghost bookend + 17e RMAIL */
+/* RENJIN 17e Hot-Patch v2 (2027-01-01, zero size cap): hot v2 · 5G ok + borderflow + top-right ghost + 17e RMAIL send/recv */
 (function(){
   try {
     var shell = document.getElementById('shell');
@@ -326,23 +326,128 @@
   return 'ok';
 })();
 
-/* 17e internet RMAIL + live relay/api poller for standalone web/hot-patch mode (zero Neo/LAN, zero size cap) */
+/* RENJIN 17e Hot-Patch v2 (2027-01-01): hot v2 · 5G ok + off-LAN Send & Receive via api.rizal.pw (zero size cap) */
 (function () {
   'use strict';
-  if (window.__RENJIN_17E_HOT_POLLER__) return;
-  window.__RENJIN_17E_HOT_POLLER__ = true;
+  window.__RENJIN_HOT_VERSION__ = 'hot-v2';
+  var SEAT = '17e-renjin';
+  var RID = 'Я-DEVICE-K3FMW4H8HT-RV';
   var WATCH = { '17e-renjin': 1, '17e-renjin@rizal.pw': 1, '17e@rizal.pw': 1, '17e': 1, 'iphone-17e': 1 };
   var OWN = { '17e-renjin': 1, '17e-renjin@rizal.pw': 1 };
   var KEY = 'renjin_17e_rmail_last_rx';
-  var lastRx = Number(localStorage.getItem(KEY) || 0) || Date.now();
-  try { if (!localStorage.getItem(KEY)) localStorage.setItem(KEY, String(lastRx)); } catch (e) {}
+  var lastRx = Number(localStorage.getItem(KEY) || 0) || 0;
+  var latestMsgs = [];
+
+  function saveLastRx(v) {
+    lastRx = Math.max(lastRx, v || Date.now());
+    try { localStorage.setItem(KEY, String(lastRx)); } catch (e) {}
+  }
+
+  function ensureDrawer() {
+    var d = document.getElementById('renjin-17e-rmail-drawer');
+    if (d) return d;
+    d = document.createElement('div');
+    d.id = 'renjin-17e-rmail-drawer';
+    d.style.cssText = 'position:fixed;inset:12px;z-index:99999;background:rgba(6,10,18,0.97);border:1.5px solid #7b6cff;border-radius:14px;padding:14px;color:#e6f4ea;font:12px/1.45 ui-monospace,SFMono-Regular,Menlo,monospace;display:none;flex-direction:column;gap:10px;box-shadow:0 0 30px rgba(123,108,255,0.4);';
+    d.innerHTML =
+      '<div style="display:flex;align-items:center;justify-content:space-between;gap:8px">' +
+        '<div><span style="display:inline-block;width:8px;height:8px;border-radius:50%;background:#7b6cff;margin-right:6px"></span><strong>RMAIL 17e · hot v2 · 5G ok</strong></div>' +
+        '<button id="rmail-17e-close" style="background:#1c2536;color:#e6f4ea;border:1px solid #3df58f;border-radius:6px;padding:4px 10px;font:inherit;cursor:pointer">✕</button>' +
+      '</div>' +
+      '<div id="rmail-17e-status" style="font-size:11px;color:#9a8cff">seat: 17e-renjin · endpoint: api.rizal.pw</div>' +
+      '<div id="rmail-17e-list" style="flex:1 1 auto;overflow:auto;border:1px solid rgba(61,245,143,0.25);border-radius:8px;padding:8px;background:#050810"></div>' +
+      '<div style="display:flex;gap:6px;flex-wrap:wrap">' +
+        '<input id="rmail-17e-to" value="neo-renjin" placeholder="to_addr" style="width:120px;background:#0b1220;color:#3df58f;border:1px solid #3df58f;border-radius:6px;padding:6px;font:inherit">' +
+        '<input id="rmail-17e-text" placeholder="Reply or message over 5G..." style="flex:1 1 160px;background:#0b1220;color:#e6f4ea;border:1px solid #7b6cff;border-radius:6px;padding:6px;font:inherit">' +
+        '<button id="rmail-17e-send" style="background:#7b6cff;color:#fff;border:0;border-radius:6px;padding:6px 14px;font:inherit;font-weight:700;cursor:pointer">SEND</button>' +
+      '</div>';
+    document.body.appendChild(d);
+    document.getElementById('rmail-17e-close').onclick = function () { d.style.display = 'none'; };
+    document.getElementById('rmail-17e-send').onclick = sendNow;
+    document.getElementById('rmail-17e-text').addEventListener('keydown', function (ev) { if (ev.key === 'Enter') sendNow(); });
+    return d;
+  }
+
+  function renderList() {
+    var box = document.getElementById('rmail-17e-list');
+    if (!box) return;
+    if (!latestMsgs.length) {
+      box.innerHTML = '<div style="opacity:.6">No messages yet for 17e-renjin. Send a reply below to test 5G outbound.</div>';
+      return;
+    }
+    var html = '';
+    for (var i = latestMsgs.length - 1; i >= 0; i--) {
+      var m = latestMsgs[i] || {};
+      var ts = m.rx ? new Date(m.rx).toLocaleTimeString() : '';
+      var fr = String(m.from_addr || m.from || '?').replace(/</g, '&lt;');
+      var to = String(m.to_addr || m.to || '?').replace(/</g, '&lt;');
+      var tx = String(m.text || '').replace(/</g, '&lt;');
+      html += '<div style="padding:6px 0;border-bottom:1px solid rgba(255,255,255,0.08)">' +
+        '<div style="font-size:10px;color:#3df58f">' + fr + ' → ' + to + ' · ' + ts + '</div>' +
+        '<div style="margin-top:2px">' + tx + '</div></div>';
+    }
+    box.innerHTML = html;
+  }
+
+  function sendNow() {
+    var toEl = document.getElementById('rmail-17e-to');
+    var txEl = document.getElementById('rmail-17e-text');
+    var stEl = document.getElementById('rmail-17e-status');
+    var to = (toEl && toEl.value || 'neo-renjin').trim();
+    var text = (txEl && txEl.value || '').trim();
+    if (!text) return;
+    if (stEl) stEl.textContent = 'Sending to ' + to + ' via api.rizal.pw...';
+    fetch('https://api.rizal.pw/api/v1/rmail/enqueue', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'X-Rizal-Seat-RID': RID },
+      body: JSON.stringify({ from_addr: SEAT, to_addr: to, text: text, rid: RID, kind: 'rmail' })
+    }).then(function (r) { return r.json().then(function (j) { return { status: r.status, j: j }; }); })
+      .then(function (res) {
+        if (res.status >= 200 && res.status < 300 && res.j && res.j.ok) {
+          if (txEl) txEl.value = '';
+          if (stEl) stEl.textContent = 'Sent OK (id ' + res.j.id + ') to ' + to + ' over internet';
+          pollRmail();
+        } else {
+          if (stEl) stEl.textContent = 'Send error HTTP ' + res.status + ': ' + JSON.stringify(res.j);
+        }
+      }).catch(function (e) {
+        if (stEl) stEl.textContent = 'Send failed: ' + (e && e.message || e);
+      });
+  }
+
+  function openDrawer() {
+    var d = ensureDrawer();
+    d.style.display = 'flex';
+    var newest = Date.now();
+    for (var i = 0; i < latestMsgs.length; i++) {
+      var rx = Number(latestMsgs[i].rx || 0) || 0;
+      if (rx > newest) newest = rx;
+    }
+    saveLastRx(newest);
+    if (window.__RMAIL_GHOST__) window.__RMAIL_GHOST__.setState({ 'new': 0 });
+    renderList();
+    pollRmail();
+  }
+
+  function bindGhostClick() {
+    var g = document.getElementById('rmail-ghost-badge');
+    if (!g || g.__renjinHotV2Bound) return;
+    g.__renjinHotV2Bound = true;
+    g.addEventListener('click', function (ev) {
+      ev.preventDefault();
+      ev.stopPropagation();
+      openDrawer();
+    }, true);
+  }
 
   function pollRmail() {
-    fetch('https://api.rizal.pw/api/v1/rmail/messages?addr=17e-renjin&since=' + lastRx, { cache: 'no-store' })
+    bindGhostClick();
+    fetch('https://api.rizal.pw/api/v1/rmail/messages?addr=17e-renjin&since=0', { cache: 'no-store' })
       .then(function (r) { return r.ok ? r.json() : null; })
       .then(function (d) {
         if (!d) return;
         var msgs = d.messages || d.envelopes || d.items || [];
+        latestMsgs = msgs;
         var count = 0;
         for (var i = 0; i < msgs.length; i++) {
           var m = msgs[i] || {};
@@ -352,10 +457,12 @@
           if (WATCH[to] && !OWN[fr] && rx > lastRx) count++;
         }
         if (window.__RMAIL_GHOST__) window.__RMAIL_GHOST__.setState({ 'new': count });
+        renderList();
       }).catch(function () {});
   }
 
   function pollHealth() {
+    bindGhostClick();
     Promise.all([
       fetch('https://relay.rizal.pw/health', { cache: 'no-store' }).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; }),
       fetch('https://api.rizal.pw/api/v1/health', { cache: 'no-store' }).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; })
@@ -364,16 +471,18 @@
       var aq = (res[1] && typeof res[1].queue_depth === 'number') ? res[1].queue_depth : 0;
       var live = !!(res[0] && res[0].ok) || !!(res[1] && res[1].ok);
       var line = live
-        ? ('NOW working · relay q' + rq + ' · api q' + aq + ' · seat 17e-renjin · UNLI TURBO')
-        : 'NOW working · offline · retrying';
+        ? ('NOW working · hot v2 · 5G ok · relay q' + rq + ' · api q' + aq + ' · seat 17e-renjin')
+        : 'NOW working · hot v2 · offline · retrying';
       if (window.__RTRACER_BORDERFLOW__ && window.__RTRACER_BORDERFLOW__.setLines) {
-        window.__RTRACER_BORDERFLOW__.setLines([line, 'RMAIL 17e-renjin · api.rizal.pw · top-right ghost active']);
+        window.__RTRACER_BORDERFLOW__.setLines([line, 'hot v2 · 5G ok · RMAIL 17e-renjin send+recv live on api.rizal.pw']);
       }
     });
   }
 
+  if (window.__RENJIN_17E_HOT_TIMERS__) {
+    try { clearInterval(window.__RENJIN_17E_HOT_TIMERS__[0]); clearInterval(window.__RENJIN_17E_HOT_TIMERS__[1]); } catch (e) {}
+  }
   pollRmail();
   pollHealth();
-  setInterval(pollRmail, 10000);
-  setInterval(pollHealth, 5000);
+  window.__RENJIN_17E_HOT_TIMERS__ = [setInterval(pollRmail, 10000), setInterval(pollHealth, 5000)];
 })();
