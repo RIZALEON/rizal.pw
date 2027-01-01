@@ -1,33 +1,50 @@
 {
- "schema": "rtor-rmail-index-v1",
- "lane": "public-rtor-feed",
- "updated": "2026-12-12T20:37:00-07:00",
- "hosts": [
-  "https://rizal.pw",
-  "https://rizal.info"
- ],
- "feed": [
-  "https://rizal.pw/rtor/feed.json",
-  "https://rizal.info/rtor/feed.json"
- ],
- "ghostchain": "/rtrackr/data/rghostchain.json",
- "rtor_live": "/rtrackr/data/rtor-live.json",
- "note": "Public RMAIL lane: envelope root-signed 2026-12-12 (rtor sign all), sidecar /rtor/signed/sign48-20261212/rmail-envelope-8a8edd06.sig.json; fetched + sha256-verified by rmail-rtor.js on both sites.",
- "entries": [
-  {
-   "kind": "rmail",
-   "id": "rmail-drop-8a8edd06e941",
-   "version": "20261211",
-   "name": "rmail-drop-8a8edd06e941.json",
-   "size": 1078,
-   "sha256": "04287d5c777eda835906a1e91f056fa5bc7ce6c3773eb260f5cbdedaba95c76d",
-   "url": "/rtor/rmail/rmail-drop-8a8edd06e941.json",
-   "signed": true,
-   "status": "signed-by-ghostkey",
-   "to": "@chaserizal",
-   "subject": "RMAIL public-lane proof test 2026-12-11 \u2014 spaces to device",
-   "sig": "/rtor/signed/sign48-20261212/rmail-envelope-8a8edd06.sig.json",
-   "keyId": "7c843e232d28"
-  }
- ]
+  "schema": "rtor-rmail-index-v1",
+  "lane": "public-rtor-feed",
+  "updated": "2027-01-01T04:15:00-07:00",
+  "hosts": [
+    "https://rizal.pw",
+    "https://rizal.info"
+  ],
+  "feed": [
+    "https://rizal.pw/rtor/feed.json",
+    "https://rizal.info/rtor/feed.json"
+  ],
+  "ghostchain": "/rtrackr/data/rghostchain.json",
+  "rtor_live": "/rtrackr/data/rtor-live.json",
+  "note": "Public RMAIL lane: envelope root-signed 2026-12-12 (rtor sign all), sidecar /rtor/signed/sign48-20261212/rmail-envelope-8a8edd06.sig.json; fetched + sha256-verified by rmail-rtor.js on both sites.",
+  "entries": [
+    {
+      "kind": "rmail",
+      "id": "rmail-drop-8a8edd06e941",
+      "version": "20261211",
+      "name": "rmail-drop-8a8edd06e941.json",
+      "size": 1078,
+      "sha256": "04287d5c777eda835906a1e91f056fa5bc7ce6c3773eb260f5cbdedaba95c76d",
+      "url": "/rtor/rmail/rmail-drop-8a8edd06e941.json",
+      "signed": true,
+      "status": "signed-by-ghostkey",
+      "to": "@chaserizal",
+      "subject": "RMAIL public-lane proof test 2026-12-11 — spaces to device",
+      "sig": "/rtor/signed/sign48-20261212/rmail-envelope-8a8edd06.sig.json",
+      "keyId": "7c843e232d28"
+    }
+  ],
+  "send_relay": {
+    "mode": "read-only-static-pages",
+    "lan_door": "POST /api/rmail/drop (Neo :8753, Pixel :8752)",
+    "rtunnel_relay": "/rmail/rtunnel.html (staged in PR #188)"
+  },
+  "fleet_seats": [
+    "neo",
+    "neo-rvm-lab",
+    "pixel",
+    "pixel-rvm",
+    "moto",
+    "moto-rvm-a64",
+    "17e",
+    "17e-rvm-lab",
+    "ipad",
+    "wusa"
+  ]
 }
