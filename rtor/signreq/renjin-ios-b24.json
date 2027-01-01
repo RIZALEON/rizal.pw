@@ -1,0 +1,25 @@
+{
+ "schema": "rzl.rtor.signreq.v1",
+ "id": "renjin-ios-b24",
+ "sha8": "7a97921e",
+ "sha256": "7a97921e00f88be99f9320dcba0d462827fdfa4cdf513d09bc75acc99820af2a",
+ "kind": "appcast",
+ "product": "RENJIN",
+ "platform": "ios",
+ "bundleId": "info.rizalward.renjin.cryptobot",
+ "version": "0.2.6",
+ "build": 24,
+ "createdAt": "2027-01-01T18:22:55Z",
+ "artifact": {
+  "name": "RENJIN-0.2.6-b24-17e.ipa",
+  "size": 8675279,
+  "sha256": "5c9a23838fcb91d72285415251bdb3137439c40fc8fb86d34b9be678b973358f",
+  "url": "https://rizal.pw/renjin/ios/latest/RENJIN-17e.ipa",
+  "manifestUrl": "https://rizal.pw/renjin/ios/latest/manifest.plist",
+  "itmsServicesUrl": "itms-services://?action=download-manifest&url=https%3A%2F%2Frizal.pw%2Frenjin%2Fios%2Flatest%2Fmanifest.plist"
+ },
+ "messageB64": "cmxhYi11cGRhdGUtdjEKYXBwY2FzdApyZW5qaW4taW9zLWIyNAowLjIuNi1iMjQKUkVOSklOLTAuMi42LWIyNC0xN2UuaXBhCjg2NzUyNzkKNWM5YTIzODM4ZmNiOTFkNzIyODU0MTUyNTFiZGIzMTM3NDM5YzQwZmM4ZmI4NmQzNGI5YmU2NzhiOTczMzU4Zg==",
+ "signed": false,
+ "requested_by": "RENJIN 17e OTA pipeline \u2014 UNSIGNED request; owner typed command required: rtor sign item 7a97921e",
+ "approval": "owner typed command only (rtor sign item 7a97921e in RCODE on GHOSTKEY device)"
+}

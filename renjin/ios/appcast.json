@@ -4,26 +4,26 @@
  "platform": "ios",
  "bundleId": "info.rizalward.renjin.cryptobot",
  "lineVersion": "0.2",
- "updated": "2027-01-01T17:50:13Z",
+ "updated": "2027-01-01T18:22:55Z",
  "latest": {
   "version": "0.2.6",
-  "build": 23,
+  "build": 24,
   "artifact": {
-   "name": "RENJIN-0.2.6-b23-17e.ipa",
-   "size": 8662597,
-   "sha256": "a4814ffdf8174784182929f32b4c71f1a05be69bf8ec02ce81d5b1125da20e02",
+   "name": "RENJIN-0.2.6-b24-17e.ipa",
+   "size": 8675279,
+   "sha256": "5c9a23838fcb91d72285415251bdb3137439c40fc8fb86d34b9be678b973358f",
    "url": "https://rizal.pw/renjin/ios/latest/RENJIN-17e.ipa",
-   "versionedUrl": "https://rizal.pw/renjin/ios/0.2.6-b23/RENJIN-0.2.6-b23-17e.ipa",
+   "versionedUrl": "https://rizal.pw/renjin/ios/0.2.6-b24/RENJIN-0.2.6-b24-17e.ipa",
    "mirrorUrl": "https://rizal.info/renjin/ios/latest/RENJIN-17e.ipa"
   },
   "manifest": {
    "url": "https://rizal.pw/renjin/ios/latest/manifest.plist",
-   "sha256": "0a18ac37cdbc24e6d9718dba02983c785eaaa32467a2b5af20ff0a0da1ac44c1",
-   "versionedUrl": "https://rizal.pw/renjin/ios/0.2.6-b23/manifest.plist",
+   "sha256": "65877ba1d88baac74cc27ab92ac792fd43033ec878b73e362e279c31290ede43",
+   "versionedUrl": "https://rizal.pw/renjin/ios/0.2.6-b24/manifest.plist",
    "mirrorUrl": "https://rizal.info/renjin/ios/latest/manifest.plist",
    "vercelUrl": "https://api.rizal.pw/api/v1/manifest?format=plist"
   },
-  "notes": "Build 23: Over-the-air self-updater (RAPPCAST/EGGCAST/Vercel), indigo RTRACER NOW update line with tap-to-install itms-services, 17e internet RMAIL ghost badge via api.rizal.pw, preserving .shell corner/resize behavior and top-right ghost bookend."
+  "notes": "Build 24: Over-the-air self-updater (RAPPCAST/EGGCAST/Vercel), indigo RTRACER NOW update line with tap-to-install itms-services, 17e internet RMAIL ghost badge via api.rizal.pw, preserving .shell corner/resize behavior and top-right ghost bookend."
  },
  "install": {
   "method": "Over-the-air itms-services manifest (zero Neo/USB required once signed with Ad Hoc/Enterprise distribution profile)",
