@@ -4,7 +4,7 @@
  "platform": "ios",
  "bundleId": "info.rizalward.renjin.cryptobot",
  "lineVersion": "0.2",
- "updated": "2027-01-01T18:22:55Z",
+ "updated": "2027-01-01T20:04:32Z",
  "latest": {
   "version": "0.2.6",
   "build": 24,
@@ -14,7 +14,8 @@
    "sha256": "5c9a23838fcb91d72285415251bdb3137439c40fc8fb86d34b9be678b973358f",
    "url": "https://rizal.pw/renjin/ios/latest/RENJIN-17e.ipa",
    "versionedUrl": "https://rizal.pw/renjin/ios/0.2.6-b24/RENJIN-0.2.6-b24-17e.ipa",
-   "mirrorUrl": "https://rizal.info/renjin/ios/latest/RENJIN-17e.ipa"
+   "mirrorUrl": "https://rizal.info/renjin/ios/latest/RENJIN-17e.ipa",
+   "path": "Desktop/RKLOWD/RENJIN-RTRACER-BORDERFLOW-20270101/ios-b24/RENJIN-0.2.6-b24-17e.ipa"
   },
   "manifest": {
    "url": "https://rizal.pw/renjin/ios/latest/manifest.plist",
@@ -23,7 +24,19 @@
    "mirrorUrl": "https://rizal.info/renjin/ios/latest/manifest.plist",
    "vercelUrl": "https://api.rizal.pw/api/v1/manifest?format=plist"
   },
-  "notes": "Build 24: Over-the-air self-updater (RAPPCAST/EGGCAST/Vercel), indigo RTRACER NOW update line with tap-to-install itms-services, 17e internet RMAIL ghost badge via api.rizal.pw, preserving .shell corner/resize behavior and top-right ghost bookend."
+  "notes": "Build 24: Over-the-air self-updater (RAPPCAST/EGGCAST/Vercel), indigo RTRACER NOW update line with tap-to-install itms-services, 17e internet RMAIL ghost badge via api.rizal.pw, preserving .shell corner/resize behavior and top-right ghost bookend.",
+  "appTreeSha256": "b24641b39abe58e949189b5826d6f5d96bcb1045eb4728a1a70677f40afcb5b3",
+  "appTreeFiles": 76,
+  "binarySha256": "db8d22e573ce0e972aa78e18efde3dda1ece6a01625811ce532ff2009d81434a",
+  "hot": {
+   "version": "0.2.6-hot-v2-20270101",
+   "marker": "hot v2 · 5G ok",
+   "name": "renjin-17e-hot-patch.js",
+   "jsUrl": "https://rizal.pw/renjin/ios/hot/renjin-17e-hot-patch.js",
+   "mirrorJsUrl": "https://rizal.info/renjin/ios/hot/renjin-17e-hot-patch.js",
+   "size": 38535,
+   "sha256": "8d0fa2fe83d56bcd6137fda57630a871cdf0a3dd989d0bfd557b981239804958"
+  }
  },
  "install": {
   "method": "Over-the-air itms-services manifest (zero Neo/USB required once signed with Ad Hoc/Enterprise distribution profile)",
@@ -46,5 +59,5 @@
   "rule": "verify artifact sha256 and RTOR sidecar signature"
  },
  "signed": false,
- "note": "Unsigned until owner types rtor sign item <sha8> on GHOSTKEY device."
+ "note": "Staged for RCODE internal root signing (rzl.rtor.rootsignreq.v1); sidecar published automatically post-sign."
 }
