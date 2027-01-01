@@ -1,16 +1,17 @@
 {
   "schema": "rzl.renjin.hot.v1",
-  "version": "0.2.6-hot-20270101",
-  "updated": "2027-01-01T18:22:15Z",
+  "version": "0.2.6-hot-v2-20270101",
+  "marker": "hot v2 \u00b7 5G ok",
+  "updated": "2027-01-01T19:40:05Z",
   "sizeLimit": null,
   "seat": "17e-renjin",
   "jsUrl": "https://rizal.pw/renjin/ios/hot/renjin-17e-hot-patch.js",
   "mirrorJsUrl": "https://rizal.info/renjin/ios/hot/renjin-17e-hot-patch.js",
-  "size": 32852,
-  "sha256": "0d1e687f4d2e11b8328fab6e7909ad68fbf1c1f1442ea25763f7d5288a86d858",
-  "includes": [
-    "RTracerBorderFlow (.shell resize-only refit, corner/drag preserved, nonstop marquee, 4.5s rotation, pulsing indigo dot, conic border light)",
-    "rmail-ghost-badge.js (bigger ghost mail badge pinned as top-right bookend of #brand)",
-    "17e-renjin pure-JS RMAIL poller via https://api.rizal.pw/api/v1/rmail/messages?addr=17e-renjin"
-  ]
+  "size": 38516,
+  "sha256": "185dd9b984669998dc076ce460ac4493fae3c7002c05f734e8433848f93f978b",
+  "rmail": {
+    "receiveUrl": "https://api.rizal.pw/api/v1/rmail/messages?addr=17e-renjin",
+    "sendUrl": "https://api.rizal.pw/api/v1/rmail/enqueue",
+    "auth": "X-Rizal-Seat-RID (fleet device RID) or Bearer RTOR_RELAY_TOKEN"
+  }
 }
