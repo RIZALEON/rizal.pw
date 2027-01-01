@@ -1,7 +1,7 @@
 {
  "schema": "rzl.rpipe.pins.v1",
  "keyId": "7c843e232d28",
- "ts": "2027-01-01T20:53:43Z",
+ "ts": "2027-01-01T21:01:14Z",
  "pins": {
   "renjin_weights_sha256": "826924afcd20515ecac10abac6a9a214e7a9d11136075f4e70625ddb783c51b1",
   "renjin_pack_sha256_prefix": "f0b7c60b",
@@ -15,7 +15,10 @@
   "renjin_ios_latest_manifest_sha256": "65f7dc113f83942a52bc9240aaa8761413dcdd29fd7e0c5d9d43a7fe45b94826",
   "renjin_ios_appcast_sha256": "f6425637d84dae0a61b2cb7313c00048f505ffc9f4c94b2bfb4d6027187617cb",
   "renjin_ios_hot_version": "0.2.6-hot-v2-20270101",
-  "renjin_ios_hot_sha256": "8d0fa2fe83d56bcd6137fda57630a871cdf0a3dd989d0bfd557b981239804958"
+  "renjin_ios_hot_sha256": "8d0fa2fe83d56bcd6137fda57630a871cdf0a3dd989d0bfd557b981239804958",
+  "renjin_ios_appcast_signreq_nonce": "1d22fc45ebfd836f2f1fa9174833e0f9",
+  "renjin_ios_appcast_signreq_sha256": "f6425637d84dae0a61b2cb7313c00048f505ffc9f4c94b2bfb4d6027187617cb",
+  "renjin_ios_appcast_signreq_supersedes": "944350e864980e9ef6315f62d5038712"
  },
  "rule": "Every device and space verifies against these pins at every hop; a mismatch refuses and names the pin."
 }
