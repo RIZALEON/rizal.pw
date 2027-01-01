@@ -3,7 +3,7 @@
  * mailbox relay → RKLOWD store-and-forward → private VPN address (config only) → offline queue (rmint.queue.v1 + rmint.ops.v1).
  * Never holds keys, never signs. Queued items are either already-sealed mints (signature present) or session ops; unsigned
  * mints are never queued. Config: window.RMINT_NET (or localStorage "rmint.net.cfg.v1", no secrets) overrides the defaults below;
- * the old hard-coded 127.0.0.1 / 192.168.0.113 values stay as the defaults. */
+ * the old hard-coded 127.0.0.1 values stay as the defaults; the legacy LAN IP default was removed (2026-12-28 unified add-on). */
 (function(w){"use strict";
 var QK="rmint.queue.v1",OK="rmint.ops.v1",CK="rmint.net.cfg.v1",LK="rmint.net.last.v1";
 function ls(k,v){try{if(v===undefined)return JSON.parse(w.localStorage.getItem(k)||"null");w.localStorage.setItem(k,JSON.stringify(v))}catch(e){return null}}
@@ -11,12 +11,12 @@ var loc=w.location||{},host=String(loc.hostname||""),ua=String((w.navigator||{})
 var isIOS=/iP(hone|ad)/.test(ua),isAndroid=/Android/.test(ua)||!!w.DSNative;
 var DEF={
   loopback:["http://127.0.0.1:8765","http://127.0.0.1:8741"],          // on Neo itself (rcryptoforge proxy, then submitd)
-  lan:["http://192.168.0.113:8765","http://rizals-MacBook-Neo.local:8765"], // home Wi-Fi (legacy default kept first)
+  lan:["http://rizals-MacBook-Neo.local:8765"], // home Wi-Fi (Neo by Bonjour name; legacy LAN IP removed)
   hotspot:["http://rizals-MacBook-Neo.local:8765","http://172.20.10.2:8765","http://192.168.43.2:8765"], // Neo joined the phone hotspot (iOS 172.20.10.x / Android 192.168.43.x)
   usb:["http://127.0.0.1:18765"],                                     // moto: `adb reverse tcp:18765 tcp:8765` · 17e: usbmux/iproxy (native)
   bluetooth:["ble:rghost-neo"],                                        // native RBtNative / Web Bluetooth GATT (stub until the Neo peripheral ships)
   icloud:["icloud:GHOSTMACHINE-TRANSPONDER/SIGNAL-QUEUE/rmint"],       // native bridge writes a request file; Neo watcher answers
-  rklowd:["http://192.168.0.113:8799/rscale","http://127.0.0.1:8900/rscale"], // RKLOWD put → forwarded when Neo sees it
+  rklowd:["http://rizals-MacBook-Neo.local:8799/rscale","http://127.0.0.1:8900/rscale"], // RKLOWD put → forwarded when Neo sees it
   vpn:[]                                                               // e.g. "http://neo.<tailnet>.ts.net:8765" (Rizal installs the VPN)
 };
 var ORDER=["loopback","lan","hotspot","usb","bluetooth","icloud","rklowd","vpn","queue"];

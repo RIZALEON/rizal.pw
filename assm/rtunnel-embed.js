@@ -23,6 +23,7 @@
   var HANDLE = "@chaserizal";
   var TIMEOUT = 3000;
   var NEO = "192.168.0.113";
+  var NEO = "rizals-MacBook-Neo.local"; // Bonjour name; users can override with neoHost in rtunnel.config.v1
 
   /* Lane table (from rcode-ports.js + RMAIL/RWEB route contracts). probe = GET paths tried in order. */
   var LANES = [
