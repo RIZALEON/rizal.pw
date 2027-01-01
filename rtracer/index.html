@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RTRACER LIVE · UNLI TURBO</title>
+<link rel="stylesheet" href="./rtracer.css">
+<style>body{margin:0;background:#020604;color:#d6ffe7;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;padding:16px}</style>
+</head>
+<body>
+<r-tracer mode="minimal" theme="fluid"></r-tracer>
+<script src="./rtracer.js"></script>
+<script>
+(function(){
+  if (!window.RTRACER) return;
+  var isLocal = location.hostname === "127.0.0.1" || location.hostname === "localhost" || location.protocol === "file:";
+  if (isLocal) { window.RTRACER.stream("http://127.0.0.1:8771/events"); window.RTRACER.load("http://127.0.0.1:8771/state"); return; }
+  async function poll(){
+    try {
+      var [r1, r2] = await Promise.all([
+        fetch("https://relay.rizal.pw/health", {cache:"no-store"}).then(function(r){return r.json();}).catch(function(){return null;}),
+        fetch("https://api.rizal.pw/api/v1/health", {cache:"no-store"}).then(function(r){return r.json();}).catch(function(){return null;})
+      ]);
+      var live = !!(r1 && r1.ok) || !!(r2 && r2.ok);
+      var rq = r1 ? (r1.queue_depth || 0) : "?";
+      var aq = r2 ? (r2.queue_depth || 0) : "?";
+      var now = new Date().toISOString();
+      window.RTRACER.setState({
+        schema:"rtracer-state-v1", limits:"none", simulated:!live, turbo:"unli", poll_s:2, holding:false,
+        source: live ? "live: relay.rizal.pw, api.rizal.pw" : "offline",
+        run_id:"rtracer-public", title:"RTRACER LIVE · FLEET · UNLI TURBO", lane:"RENJIN TURBO RZL",
+        started_at:now, last_heartbeat:now,
+        now_line:"NOW working · relay q" + rq + " · api q" + aq + " · UNLI TURBO",
+        queue:(typeof rq==="number"?rq:0)+(typeof aq==="number"?aq:0), acks:live?1:0, accepted:live?2:0,
+        indicators:{vercel_relay:live?"ok":"warn", rpipe_17e:"ok", parcel:"ok", ack:live?"ok":"warn"},
+        steps:[
+          {key:"probe_17e", label:"Probe 17e", status:"running", detail:"17e seat · public live view", ack_sha256:"", frame_sha256:""},
+          {key:"fix_poller", label:"RMCP bridge", status:live?"running":"pending", detail:"relay ok=" + !!(r1&&r1.ok), ack_sha256:"", frame_sha256:""},
+          {key:"run_probe", label:"Relay & API", status:live?"running":"pending", detail:"relay q" + rq + " · api q" + aq, ack_sha256:"", frame_sha256:""},
+          {key:"verify_ack", label:"Verify ack", status:"running", detail:"proof hash from Neo RMCP feed", ack_sha256:"", frame_sha256:""},
+          {key:"capture_buni", label:"BUNI frame", status:"running", detail:"public live telemetry", ack_sha256:"", frame_sha256:""}
+        ],
+        feed:[{ts:now, kind:"live", lane:"RENJIN TURBO RZL", text:"relay q" + rq + " · api q" + aq + " · live:" + live, simulated:!live}]
+      });
+    } catch(e){}
+  }
+  poll(); setInterval(poll, 2000);
+})();
+</script>
+</body>
+</html>

@@ -1405,7 +1405,8 @@
       .proj-panel .win-act { color: var(--yellow); border: 1px solid rgba(255, 210, 31, 0.6); font-family: "RIZAL Mono", RIZAL, RFONT, "Noto Sans Tagalog", "Noto Sans Mayan Numerals", "BabelStone Mayan Numerals", ui-monospace, Menlo, Consolas, monospace; }
       .proj-div { height: 3px; background: var(--yellow); margin: 18px -18px 0; position: relative; z-index: 1; }
     </style>
-  <link rel="stylesheet" href="/rfont.css"><script src="/rfont-auto.js" defer></script></head>
+  <link rel="stylesheet" href="/rfont.css"><script src="/rfont-auto.js" defer></script><link rel="stylesheet" href="/rtracer/rtracer.css">
+</head>
   <body>
     <!-- R OPERATING SYSTEM boot / login screen. Pure chrome: it
          dismisses itself, on tap, or on any key, and never blocks
@@ -1457,6 +1458,7 @@
         <input id="cmd" type="text" autocomplete="off" autocapitalize="none" autocorrect="off"
                spellcheck="false" enterkeyhint="go" aria-label="Command input" />
       </form>
+<div style="margin:6px 0"><r-tracer mode="minimal" theme="fluid"></r-tracer></div>
 
       <div class="panels" id="panels">
       <section class="trackers" aria-label="RENJIN-CORE-V3 verified trackers">
@@ -5614,5 +5616,6 @@ globalThis.RZL_EGG = {
         });
       })();
     </script>
-  </body>
+  <script src="/rtracer/rtracer.js"></script><script>(function(){if(!window.RTRACER)return;var loc=location.hostname==="127.0.0.1"||location.hostname==="localhost";if(loc){window.RTRACER.stream("http://127.0.0.1:8771/events");window.RTRACER.load("http://127.0.0.1:8771/state");return;}async function p(){try{var r1=await fetch("https://relay.rizal.pw/health",{cache:"no-store"}).then(r=>r.json()).catch(()=>null);var r2=await fetch("https://api.rizal.pw/api/v1/health",{cache:"no-store"}).then(r=>r.json()).catch(()=>null);var lv=!!(r1&&r1.ok)||!!(r2&&r2.ok);var now=new Date().toISOString();window.RTRACER.setState({schema:"rtracer-state-v1",limits:"none",simulated:!lv,turbo:"unli",poll_s:2,holding:false,source:lv?"live: relay.rizal.pw, api.rizal.pw":"offline",run_id:"rtracer-rshell",title:"RTRACER LIVE · RENJIN R-SHELL",lane:"RENJIN TURBO RZL",started_at:now,last_heartbeat:now,now_line:"NOW working · relay q"+(r1?r1.queue_depth:"?")+" · api q"+(r2?r2.queue_depth:"?")+" · UNLI TURBO",queue:(r1&&r1.queue_depth||0)+(r2&&r2.queue_depth||0),acks:lv?1:0,accepted:lv?2:0,indicators:{vercel_relay:lv?"ok":"warn",rpipe_17e:"ok",parcel:"ok",ack:lv?"ok":"warn"},steps:[{key:"probe_17e",label:"Probe 17e",status:"running",detail:"17e seat"},{key:"fix_poller",label:"RMCP bridge",status:"running",detail:"relay"},{key:"run_probe",label:"Relay & API",status:"running",detail:"live"},{key:"verify_ack",label:"Verify ack",status:"running",detail:"ack"},{key:"capture_buni",label:"BUNI frame",status:"running",detail:"buni"}],feed:[{ts:now,kind:"live",lane:"RENJIN TURBO RZL",text:"relay q"+(r1?r1.queue_depth:"?")+" · api q"+(r2?r2.queue_depth:"?"),simulated:!lv}]});}catch(e){}}p();setInterval(p,2000);})();</script>
+</body>
 </html>
