@@ -1,1 +1,32 @@
-{"lane":"rmail","schema":1,"seats":["neo","moto.renjin marker 15","iphone17e rcode 42.9.45","drive rklowd","pixel3a ubuntu-touch rmail 8753/8797"],"sync_marker":"RMAIL-SYNC-MARKER-20261217.json","sync_marker_sha256":"c4d5cf9aba3ee6ff97b2d96915135e9ee70aab0274e08c6fdfbbb6b78cc5c0a8","feed_sha8":"ea0ee2c7","signed":false}
+{
+  "lane": "rmail",
+  "schema": 1,
+  "seats": [
+    "neo (hub :8752 / lan-door :8753 / bridge :8797)",
+    "neo-rvm-lab (guest :8797 / hub 10.0.2.2:8752)",
+    "pixel3a ubuntu-touch (direct :8752 / rmail-node)",
+    "pixel-rvm (staged guest)",
+    "moto g 5g (adb drop-pickup + direct outbound)",
+    "moto-rvm-a64 (staged guest)",
+    "iphone17e (rcode / rdragon / renjin)",
+    "17e-rvm-lab (staged guest)",
+    "ipad (staged)",
+    "wusa (staged)",
+    "drive rklowd",
+    "neo",
+    "moto.renjin marker 15",
+    "iphone17e rcode 42.9.45",
+    "pixel3a ubuntu-touch rmail 8753/8797"
+  ],
+  "sync_marker": "RMAIL-SYNC-MARKER-20261217.json",
+  "sync_marker_sha256": "c4d5cf9aba3ee6ff97b2d96915135e9ee70aab0274e08c6fdfbbb6b78cc5c0a8",
+  "feed_sha8": "ea0ee2c7",
+  "signed": false,
+  "updated": "2027-01-01T04:15:00-07:00",
+  "envelope_schema": "rmail.v2",
+  "send_relay": {
+    "static_host_post": "405-read-only",
+    "lan_door": "/api/rmail/drop (Neo :8753 / Pixel :8752)",
+    "rtunnel_pr": "RIZALEON/rizal.pw#188 (/rmail/rtunnel.html)"
+  }
+}
