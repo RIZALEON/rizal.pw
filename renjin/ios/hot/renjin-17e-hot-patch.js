@@ -399,7 +399,7 @@
     if (stEl) stEl.textContent = 'Sending to ' + to + ' via api.rizal.pw...';
     fetch('https://api.rizal.pw/api/v1/rmail/enqueue', {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json', 'X-Rizal-Seat-RID': RID },
+      headers: { 'Content-Type': 'application/json', 'X-Rizal-Seat-RID': 'DEVICE-K3FMW4H8HT-RV' },
       body: JSON.stringify({ from_addr: SEAT, to_addr: to, text: text, rid: RID, kind: 'rmail' })
     }).then(function (r) { return r.json().then(function (j) { return { status: r.status, j: j }; }); })
       .then(function (res) {
