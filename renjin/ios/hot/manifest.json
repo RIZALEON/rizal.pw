@@ -1,11 +1,11 @@
 {
   "schema": "rzl.renjin.hot.v1",
   "version": "0.2.6-hot-v2-20270101",
-  "marker": "hot v2 \u00b7 5G ok",
+  "marker": "hot v2 · 5G ok",
   "updated": "2027-01-01T19:44:25Z",
   "sizeLimit": null,
   "seat": "17e-renjin",
-  "jsUrl": "https://rizal.pw/renjin/ios/hot/renjin-17e-hot-patch.js",
+  "jsUrl": "https://api.rizal.pw/renjin/ios/hot/renjin-17e-hot-patch.js",
   "mirrorJsUrl": "https://rizal.info/renjin/ios/hot/renjin-17e-hot-patch.js",
   "size": 38535,
   "sha256": "8d0fa2fe83d56bcd6137fda57630a871cdf0a3dd989d0bfd557b981239804958",
@@ -13,5 +13,6 @@
     "receiveUrl": "https://api.rizal.pw/api/v1/rmail/messages?addr=17e-renjin",
     "sendUrl": "https://api.rizal.pw/api/v1/rmail/enqueue",
     "auth": "X-Rizal-Seat-RID (fleet device RID) or Bearer RTOR_RELAY_TOKEN"
-  }
+  },
+  "vercelJsUrl": "https://api.rizal.pw/renjin/ios/hot/renjin-17e-hot-patch.js"
 }
