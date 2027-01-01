@@ -1,0 +1,20 @@
+{
+  "schema": "rmail.mailbox.v1",
+  "id": "gizmo-verify-20270101-103436",
+  "ts": "2027-01-01T10:34:36-0700",
+  "from": "17e-rdragon@rizal.pw",
+  "to": "ghost@rizal.pw",
+  "box": "rmail/boxes/17e-rdragon",
+  "lane": "rizal.pw/rmail",
+  "via": [
+    "neo :8797 bridge -> rmail_rdragon_site_export (add-only)"
+  ],
+  "subject": "GIZMO-VERIFY-20270101 RDRAGON RMAIL two-way sync test",
+  "body": "GIZMO-VERIFY-20270101: Automated end-to-end RMAIL verification parcel from Neo :8797 bridge to rizal.pw and rizal.info boxes/17e-rdragon.",
+  "body_sha256": "068e8e2feff7ddc2a6da1e6ca686b590408d165020dcab3ca1d31b03d1039835",
+  "from_addr": "17e-rdragon@rizal.pw",
+  "to_addr": "ghost@rizal.pw",
+  "from_seat": "17e-rdragon",
+  "to_seat": "site-inbox",
+  "signed": false
+}
