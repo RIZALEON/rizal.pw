@@ -1,7 +1,7 @@
 {
   "lane": "rmail",
   "site": "rizal.pw",
-  "updated": "2027-01-01T22:16-07:00",
+  "updated": "2027-01-01T22:22-07:00",
   "boxes": {
     "ghost-rizal-pw": [
       "boxes/ghost-rizal-pw/SCOUT-RMAIL-RIZALPW-TEST-17e-20261220-092113-17e-to-neo.json",
@@ -23,7 +23,9 @@
       "boxes/17e-rdragon/myds4kvh17ovp3g.json",
       "boxes/17e-rdragon/mydt62d419qsjw5.json",
       "boxes/17e-rdragon/myduokw860uz3f.json",
-      "boxes/17e-rdragon/mydyxlhiwfxxll.json"
+      "boxes/17e-rdragon/mydyxlhiwfxxll.json",
+      "boxes/17e-rdragon/mydz3hl51rciygf.json",
+      "boxes/17e-rdragon/mydz3nn21u8ixcj.json"
     ]
   },
   "shared_inbox": {
@@ -53,5 +55,5 @@
   "sync_marker_sha256": "c4d5cf9aba3ee6ff97b2d96915135e9ee70aab0274e08c6fdfbbb6b78cc5c0a8",
   "signed": false,
   "drop_pickup_seats_count": 26,
-  "previous_updated": "2027-01-01T17:27-07:00"
+  "previous_updated": "2027-01-01T22:16-07:00"
 }
