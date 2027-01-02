@@ -1,0 +1,20 @@
+{
+  "schema": "rmail.mailbox.v1",
+  "id": "mye10ajzafxnv7",
+  "ts": "2027-01-01T23:13:49-0700",
+  "from": "rtor-client",
+  "to": "rtor-17e-rcode@rizal.pw",
+  "box": "rmail/boxes/17e-rdragon",
+  "lane": "rizal.pw/rmail",
+  "via": [
+    "neo :8797 bridge -> rmail_rdragon_site_export (add-only)"
+  ],
+  "subject": "RTOR seed: rcode-state.8cdf5d27.json (1143770 B)",
+  "body": "RTOR seed: rcode-state.8cdf5d27.json (1143770 B)\nmagnet:?xt=urn:sha256:74c5663209021d8ce91624a90e5cdb1f4d972520a91ebde3591ee6d6a6672ed0&dn=rcode%2Dstate%2E8cdf5d27%2Ejson&xl=1143770&tr=https://rizal.pw/rtrackr\nsha256 74c5663209021d8ce91624a90e5cdb1f4d972520a91ebde3591ee6d6a6672ed0\nrid ЯID-0018-AS6M",
+  "body_sha256": "eec4b2015f278d1d052ac0d3882d150a9990bf538d688a73e5c60ed3f1caa607",
+  "from_addr": "rtor-client",
+  "to_addr": "rtor-17e-rcode@rizal.pw",
+  "from_seat": "rtor-ios-rizals-iphone.local",
+  "to_seat": "site-inbox",
+  "signed": false
+}
